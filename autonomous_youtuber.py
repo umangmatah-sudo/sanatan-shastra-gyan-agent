@@ -257,6 +257,21 @@ def _ass_font_name() -> str:
     return "Nirmala UI" if platform.system() == "Windows" else "Noto Sans Devanagari"
 
 
+def _drawtext_font_arg() -> str:
+    candidates = [
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+        "C:/Windows/Fonts/NirmalaB.ttf",
+        "C:/Windows/Fonts/mangalb.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            escaped = path.replace(":", "\\:")
+            return f"fontfile='{escaped}'"
+    return f"font='{_ass_font_name()}'"
+
+
 def _render_fallback_graphic(
     output_path: Path, title: str = "SANATAN SHASTRA GYAN", aspect_ratio: str = "16:9"
 ) -> Path:
@@ -716,7 +731,7 @@ def render_video(
     global_shot_idx = 0
     locked_voice: Optional[str] = None
     total_scenes = max(1, len(blueprint.scenes))
-    font_name = _ass_font_name()
+    font_arg = _drawtext_font_arg()
 
     for scene in blueprint.scenes:
         idx = scene.scene_number
@@ -816,7 +831,7 @@ def render_video(
             f"[0:v][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1,"
             f"drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
             f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
-            f"drawtext=font='{font_name}':text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
+            f"drawtext={font_arg}:text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
             f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
         )
 
