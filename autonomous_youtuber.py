@@ -21,10 +21,12 @@ import json
 import math
 import os
 import platform
+import re
 import subprocess
 import textwrap
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -649,32 +651,42 @@ def format_timestamp(seconds: float) -> str:
 
 
 def build_shot_motion_filter(
-    shot_global_idx: int, width: int, height: int, frames: int, fps: int, duration: float
+    shot_global_idx: int,
+    width: int,
+    height: int,
+    frames: int,
+    fps: int,
+    duration: float,
+    apply_fades: bool = False,
 ) -> str:
     mode = shot_global_idx % 4
-    fade_out_start = max(0.0, duration - 0.18)
     denom = max(1, frames)
 
     if mode == 0:
         zp = (
-            f"zoompan=z='1.0+0.18*(on/{denom})':d={frames}:fps={fps}:"
+            f"zoompan=z='1.0+0.30*(on/{denom})':d={frames}:fps={fps}:"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
     elif mode == 1:
         zp = (
-            f"zoompan=z='1.18-0.18*(on/{denom})':d={frames}:fps={fps}:"
+            f"zoompan=z='1.30-0.30*(on/{denom})':d={frames}:fps={fps}:"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
     elif mode == 2:
         zp = (
-            f"zoompan=z='1.14':d={frames}:fps={fps}:"
-            f"x='(iw-iw/zoom)*(on/{denom})':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+            f"zoompan=z='1.22':d={frames}:fps={fps}:"
+            f"x='(iw-iw/zoom)*(on/{denom})':y='(ih-ih/zoom)*(on/{denom})':s={width}x{height}"
         )
     else:
         zp = (
-            f"zoompan=z='1.14':d={frames}:fps={fps}:"
+            f"zoompan=z='1.22':d={frames}:fps={fps}:"
             f"x='(iw-iw/zoom)*(1-on/{denom})':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
+
+    fade_part = ""
+    if apply_fades:
+        fade_out_start = max(0.0, duration - 0.18)
+        fade_part = f"fade=t=in:st=0:d=0.18,fade=t=out:st={fade_out_start:.3f}:d=0.18,"
 
     return (
         f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
@@ -682,9 +694,97 @@ def build_shot_motion_filter(
         f"{zp},"
         "eq=contrast=1.06:saturation=1.12,"
         "vignette=PI/5,"
-        f"fade=t=in:st=0:d=0.18,fade=t=out:st={fade_out_start:.3f}:d=0.18,"
+        f"{fade_part}"
         "format=yuv420p"
     )
+
+
+def try_fetch_pexels_clip(
+    prompt: str, output_path: Path, width: int, height: int
+) -> Optional[Path]:
+    """Optional $0 stock video B-roll via Pexels API when PEXELS_API_KEY is set."""
+    api_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        keywords = " ".join(
+            [w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split() if len(w) > 3][:4]
+        ) or "temple light nature"
+        orientation = "landscape" if width >= height else "portrait"
+        req = urllib.request.Request(
+            f"https://api.pexels.com/videos/search?query={urllib.parse.quote(keywords)}&orientation={orientation}&per_page=3",
+            headers={"Authorization": api_key, "User-Agent": "SanatanShastraGyan/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for vid in data.get("videos", []):
+            files = sorted(
+                vid.get("video_files", []),
+                key=lambda f: abs((f.get("width") or 0) - width),
+            )
+            for vf in files:
+                link = vf.get("link")
+                if link and vf.get("file_type") == "video/mp4":
+                    urllib.request.urlretrieve(link, str(output_path))
+                    if output_path.exists() and output_path.stat().st_size > 10_000:
+                        return output_path
+    except Exception as exc:
+        print(f"[info] Pexels B-roll skipped ({exc}); using animated image.")
+    return None
+
+
+def concat_shots_with_xfade(
+    shot_clips: List[Path],
+    render_shot_duration: float,
+    output_path: Path,
+    fps: int,
+    xfade_dur: float = 0.35,
+) -> None:
+    """Joins shot clips with dynamic FFmpeg xfade transitions (falls back to concat)."""
+    if len(shot_clips) <= 1 or render_shot_duration <= xfade_dur * 2:
+        shot_list = output_path.with_suffix(".shots.txt")
+        shot_list.write_text("\n".join(f"file '{p.resolve()}'" for p in shot_clips))
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(shot_list), "-c", "copy", str(output_path)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return
+
+    transitions = ["slideleft", "wipeleft", "smoothup", "circleopen", "diagtl"]
+    inputs: List[str] = []
+    for clip in shot_clips:
+        inputs.extend(["-i", str(clip)])
+
+    filter_parts: List[str] = []
+    prev_label = "[0:v]"
+    offset = render_shot_duration - xfade_dur
+    for i in range(1, len(shot_clips)):
+        out_label = f"[vx{i}]" if i < len(shot_clips) - 1 else "[vout]"
+        trans = transitions[(i - 1) % len(transitions)]
+        filter_parts.append(
+            f"{prev_label}[{i}:v]xfade=transition={trans}:duration={xfade_dur:.3f}:offset={max(0.1, offset):.3f}{out_label}"
+        )
+        prev_label = out_label
+        offset += render_shot_duration - xfade_dur
+
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", *inputs,
+                "-filter_complex", ";".join(filter_parts),
+                "-map", "[vout]",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-r", str(fps),
+                "-pix_fmt", "yuv420p", str(output_path),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        shot_list = output_path.with_suffix(".shots.txt")
+        shot_list.write_text("\n".join(f"file '{p.resolve()}'" for p in shot_clips))
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(shot_list), "-c", "copy", str(output_path)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
 
 
 def _escape_drawtext(text: str) -> str:
@@ -767,12 +867,18 @@ def render_video(
             "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
         ]
         shot_duration = scene_duration / len(shots)
+        xfade_dur = 0.35
+        render_shot_duration = shot_duration + (
+            (xfade_dur * (len(shots) - 1)) / len(shots)
+            if len(shots) > 1 and shot_duration > 1.0
+            else 0.0
+        )
         shot_clips: List[Path] = []
         visual_data = _parse_visual_data(scene.visual_data_json)
 
         for s_idx, shot_prompt in enumerate(shots, start=1):
             shot_clip = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.mp4"
-            frames = max(1, int(round(shot_duration * fps)))
+            frames = max(1, int(round(render_shot_duration * fps)))
 
             if s_idx == 1 and scene.visual_type != "cinematic_broll":
                 try:
@@ -782,7 +888,7 @@ def render_video(
                         output_path=shot_clip,
                         width=width,
                         height=height,
-                        duration=shot_duration,
+                        duration=render_shot_duration,
                         fps=fps,
                     )
                     shot_clips.append(shot_clip)
@@ -791,29 +897,43 @@ def render_video(
                 except Exception as exc:
                     print(f"[warn] Motion shot fallback to image ({exc})")
 
-            img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
-            generate_image_asset(client, shot_prompt, img_path, aspect_ratio)
-            vf = build_shot_motion_filter(
-                global_shot_idx, width, height, frames, fps, shot_duration
+            pexels_clip = try_fetch_pexels_clip(
+                shot_prompt,
+                work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
+                width,
+                height,
             )
-            cmd = [
-                "ffmpeg", "-y", "-i", str(img_path),
-                "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
-                "-crf", "20", "-r", str(fps), "-t", f"{shot_duration:.3f}",
-                str(shot_clip),
-            ]
+            if pexels_clip is not None:
+                vf = (
+                    f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+                    f"crop={width}:{height},fps={fps},"
+                    "eq=contrast=1.06:saturation=1.12,vignette=PI/5,"
+                    "format=yuv420p"
+                )
+                cmd = [
+                    "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(pexels_clip),
+                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
+                    "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
+                    str(shot_clip),
+                ]
+            else:
+                img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
+                generate_image_asset(client, shot_prompt, img_path, aspect_ratio)
+                vf = build_shot_motion_filter(
+                    global_shot_idx, width, height, frames, fps, render_shot_duration
+                )
+                cmd = [
+                    "ffmpeg", "-y", "-i", str(img_path),
+                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
+                    "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
+                    str(shot_clip),
+                ]
             subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             shot_clips.append(shot_clip)
             global_shot_idx += 1
 
-        shot_list = work_dir / f"scene_{idx:02d}_shots.txt"
-        shot_list.write_text("\n".join(f"file '{p.resolve()}'" for p in shot_clips))
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                "-i", str(shot_list), "-c", "copy", str(scene_vid_only),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        concat_shots_with_xfade(
+            shot_clips, render_shot_duration, scene_vid_only, fps, xfade_dur=xfade_dur
         )
 
         wave_size = "320x44" if width >= 1920 else "360x52"
@@ -829,6 +949,7 @@ def render_video(
         video_chain = (
             f"[1:a]showwaves=s={wave_size}:mode=cline:colors=0xFF9933|0xFFD700:rate={fps},format=rgba[wave];"
             f"[0:v][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1,"
+            f"drawbox=x=0:y=0:w='iw*min(1,t/{max(0.5, scene_duration):.3f})':h=6:color=0xFF9933@0.95:t=fill,"
             f"drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
             f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
             f"drawtext={font_arg}:text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
