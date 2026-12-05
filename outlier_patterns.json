@@ -1,1 +1,103 @@
-{}
+{
+  "top_outliers": [
+    {
+      "title": "Sita Haran: What Does Valmiki Actually Say? #SitaHaran #ValmikiRamayana #Ramayana #Ravana #Sita",
+      "views": 6245383,
+      "subs": 13600,
+      "outlier_ratio": 459.22
+    },
+    {
+      "title": "अगर अभिमन्यु की जगह अर्जुन चक्रव्यूह में जाते तो? 😱 | महाभारत ने खुद दिया जवाब #mahabharat #shorts",
+      "views": 8382244,
+      "subs": 20100,
+      "outlier_ratio": 417.03
+    },
+    {
+      "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? गरुड़ पुराण का रहस्यमयी वर्णन 😱 | Garuda Purana",
+      "views": 5592375,
+      "subs": 14400,
+      "outlier_ratio": 388.36
+    },
+    {
+      "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? गरुड़ पुराण का रहस्य !",
+      "views": 13882410,
+      "subs": 41500,
+      "outlier_ratio": 334.52
+    },
+    {
+      "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? 😨 गरुड़ पुराण का रहस्य!",
+      "views": 17544051,
+      "subs": 64200,
+      "outlier_ratio": 273.27
+    },
+    {
+      "title": "🌛 गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
+      "views": 4346948,
+      "subs": 16100,
+      "outlier_ratio": 270.0
+    },
+    {
+      "title": "VAALI — Why Even Ravana Feared Him || The Untold Story Of Kishkindha || 100% AI Generated",
+      "views": 4522713,
+      "subs": 22200,
+      "outlier_ratio": 203.73
+    },
+    {
+      "title": "गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
+      "views": 2120411,
+      "subs": 11100,
+      "outlier_ratio": 191.03
+    },
+    {
+      "title": "द्रोणाचार्य ने अर्जुन से ये विद्या क्यों छिपाई? 😱 | Mahabharata Mystery | #shorts",
+      "views": 2366601,
+      "subs": 14500,
+      "outlier_ratio": 163.21
+    },
+    {
+      "title": "भगवान शिव की बारात में ऐसा क्या हुआ कि झुक गई पूरी पृथ्वी? 😱 | महादेव की अद्भुत बारात #vaishnavite",
+      "views": 6138275,
+      "subs": 41000,
+      "outlier_ratio": 149.71
+    },
+    {
+      "title": "रोज गीता सुनो, शांति पाओ | Geeta Saar | Shree Krishna motivational speech | #krishnamotivation ",
+      "views": 2395191,
+      "subs": 17500,
+      "outlier_ratio": 136.87
+    },
+    {
+      "title": "श्रीकृष्ण रथ से उतरे और अर्जुन का रथ जल गया! 😱 क्यों? | Mahabharat Katha #shorts",
+      "views": 11148205,
+      "subs": 85200,
+      "outlier_ratio": 130.85
+    }
+  ],
+  "playbook": {
+    "structural_hooks": [
+      "Post-Death Existential Mystery Hook: Opening with unsettling, specific questions about the soul's 13-day journey after death based on Garuda Purana scriptures.",
+      "Counterfactual 'What If' Scenario: Hooking viewers by introducing alternate epic scenarios (e.g., Arjun entering the Chakravyuh instead of Abhimanyu) and promising the original text's hidden answer.",
+      "Scriptural Truth vs Popular Myth: Disproving common folklore by starting with 'What does [Valmiki/Vyasa] actually say about this incident?'",
+      "Suppressed Knowledge / Secret Betrayal Hook: Framing iconic guru-disciple interactions as hidden secrets (e.g., Why Dronacharya hid secret weapons/vidya from Arjuna).",
+      "Passive Sleep & Serenity Utility Hook: Presenting Geeta Saar audio tracks as a soothing bedtime ritual for deep sleep and anxiety relief.",
+      "Power Scaling / Fear Factor Hook: Establishing extreme power levels of lesser-known characters by highlighting why supreme villains like Ravana feared them."
+    ],
+    "title_formulas": [
+      "[Mythic Event]: What Does [Original Text] Actually Say?",
+      "अगर [Character A] की जगह [Character B] [Event] में जाते तो? 😱 | [Epic Name] ने खुद दिया जवाब",
+      "मृत्यु के बाद [Timeframe/Soul] के साथ क्या होता है? [Sacred Text] का रहस्य 😱",
+      "[Sacred Text] सुनो, [Benefit: गहरी नींद में सो जाओ / शांति पाओ] | [Deity] Saar",
+      "[Warrior A] — Why Even [Warrior B] Feared Him || The Untold Story Of [Topic]",
+      "[Character A] ने [Character B] से ये [Secret/Vidya] क्यों छिपाई? 😱 | [Epic Name] Mystery",
+      "[Deity/Hero] [Action A] और [Shocking Consequence B]! 😱 क्यों?"
+    ],
+    "thumbnail_concepts": [
+      "Dark, atmospheric illustration of a glowing translucent soul leaving a body under a moonlight sky with bold Hindi text '13 दिनों का रहस्य'.",
+      "High-contrast depiction of a burning divine chariot destroyed by cosmic energy, featuring Krishna stepping down and an arrow pointing to the flames.",
+      "Dual character face-off graphic showing Dronacharya concealing a glowing celestial weapon behind his back while a confused Arjuna looks on.",
+      "Calming dark blue nighttime scene showing a sleeping silhouette alongside a radiant celestial visual of Lord Krishna bestowing Geeta Saar.",
+      "Power-scaling graphic placing a towering, glowing warrior silhouette (Vaali) with a defeated Ravana shadowed in the background.",
+      "Side-by-side comparison thumbnail contrasting popular television media visuals with authentic ancient palm-leaf manuscript text graphics."
+    ]
+  }
+}
