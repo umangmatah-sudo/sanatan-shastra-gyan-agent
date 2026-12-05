@@ -1,17 +1,15 @@
 {
   "winning_patterns": [
-    "Using curiosity-driven mystery hooks like 'वह रहस्य जो कोई नहीं जानता' (the secret no one knows) to invoke instant intrigue",
-    "Structuring titles around universally recognized holy sites, deities, and major traditions like Mount Kailash, Krishna Janma, and Jagannath Rath Yatra",
-    "Posing direct mystery-focused questions such as 'कोई इंसान शिखर पर क्यों नहीं पहुंच पाया?' to drive curiosity clicks"
+    "Using specific intrigue-driven question titles that pique curiosity (e.g. Kailash Parvat peak mystery)",
+    "Focusing on widely searched sacred places and iconic deities (Jagannath, Kailash, Krishna)"
   ],
   "patterns_to_avoid": [
-    "Publishing multiple Shorts within extremely short time windows (e.g., minutes apart), causing self-cannibalization",
-    "Using identical title frames repeatedly across consecutive uploads leading to template fatigue",
-    "Relying on generic mystery claims without hinting at a specific scriptural or geographical hook"
+    "Overusing identical phrase templates like 'वह रहस्य जो कोई नहीं जानता' across multiple titles",
+    "Posting multiple shorts within a tight 2 to 3 hour timeframe causing self-competition"
   ],
   "recommended_angles": [
-    "Unexplained supernatural phenomena and spiritual mysteries of sacred Himalayan locations and temples",
-    "Hidden stories and lesser-known scriptural backstories behind major festivals and divine incarnations",
-    "Scientific anomalies versus ancient Shastra explanations regarding sacred holy sites"
+    "Deep-dive trivia and quiz hooks based on obscure epic facts (e.g. Ramayana symbols, flag origins)",
+    "Mythological vs scientific mystery angles for holy geographic sites",
+    "Lesser-known backstory and symbolism behind major Hindu festivals and rituals"
   ]
 }
