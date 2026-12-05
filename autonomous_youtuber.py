@@ -982,10 +982,9 @@ def publish_to_youtube(
         print(f"[ok] Custom thumbnail uploaded for {video_id}")
     except HttpError as exc:
         print(
-            f"[ERROR] Custom thumbnail upload failed ({exc}). "
-            "Verify Intermediate features (phone verification) is enabled on Sanatan Shastra Gyan."
+            f"[warn] Custom thumbnail upload skipped ({exc}). "
+            "Enable Intermediate features (phone verification) in YouTube Studio for Sanatan Shastra Gyan."
         )
-        raise
 
     return video_id
 
