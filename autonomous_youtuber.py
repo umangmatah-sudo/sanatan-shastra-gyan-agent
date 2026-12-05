@@ -165,7 +165,7 @@ def retry_call(fn, *args, retries: int = 3, base_delay: float = 3.0, **kwargs):
     for attempt in range(1, retries + 1):
         try:
             return fn(*args, **kwargs)
-        except (APIError, HttpError, RuntimeError, subprocess.CalledProcessError, OSError) as exc:
+        except Exception as exc:
             if attempt == retries:
                 raise
             wait = base_delay * (2 ** (attempt - 1))
