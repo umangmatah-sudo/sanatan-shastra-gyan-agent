@@ -565,9 +565,16 @@ def build_ass_subtitles(
 
 
 async def _synthesize_with_timings(
-    text: str, audio_path: Path, voice: str, rate: str = "+2%"
+    text: str,
+    audio_path: Path,
+    voice: str,
+    rate: str = "+10%",
+    pitch: str = "+2Hz",
+    volume: str = "+10%",
 ) -> List[tuple[float, float, str]]:
-    communicate = edge_tts.Communicate(text, voice, rate=rate)
+    communicate = edge_tts.Communicate(
+        text, voice, rate=rate, pitch=pitch, volume=volume
+    )
     word_events: List[tuple[float, float, str]] = []
     with open(audio_path, "wb") as f:
         async for chunk in communicate.stream():
@@ -596,20 +603,42 @@ def _estimate_word_timings(text: str, duration: float) -> List[tuple[float, floa
     return events
 
 
+def _boost_gtts_energy(audio_path: Path) -> None:
+    """Makes gTTS Hindi fallback brisk and punchy instead of flat 1.0x speed."""
+    tmp_path = audio_path.with_suffix(".fast.mp3")
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(audio_path),
+                "-af", "asetrate=24000*1.03,aresample=24000,atempo=1.15,volume=1.15",
+                "-c:a", "libmp3lame", "-b:a", "192k", str(tmp_path),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        tmp_path.replace(audio_path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+
+
 def synthesize_voiceover(
     text: str,
     audio_path: Path,
     preferred_voice: str = "hi-IN-MadhurNeural",
     locked_voice: Optional[str] = None,
-    rate: str = "+2%",
+    rate: str = "+10%",
+    pitch: str = "+2Hz",
 ) -> Tuple[List[tuple[float, float, str]], str]:
-    """Synthesize Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural / gTTS hi)."""
+    """Synthesize energetic Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural / brisk gTTS)."""
     if locked_voice is not None:
         if locked_voice == "gtts":
             gTTS(text=text, lang="hi").save(str(audio_path))
+            _boost_gtts_energy(audio_path)
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
         events = retry_call(
-            lambda: asyncio.run(_synthesize_with_timings(text, audio_path, locked_voice, rate=rate)),
+            lambda: asyncio.run(
+                _synthesize_with_timings(text, audio_path, locked_voice, rate=rate, pitch=pitch)
+            ),
             retries=3,
             base_delay=2.0,
         )
@@ -624,7 +653,9 @@ def synthesize_voiceover(
     for candidate in candidates:
         try:
             events = retry_call(
-                lambda v=candidate: asyncio.run(_synthesize_with_timings(text, audio_path, v, rate=rate)),
+                lambda v=candidate: asyncio.run(
+                    _synthesize_with_timings(text, audio_path, v, rate=rate, pitch=pitch)
+                ),
                 retries=3,
                 base_delay=2.0,
             )
@@ -634,8 +665,9 @@ def synthesize_voiceover(
         except Exception as exc:
             print(f"[warn] Voice {candidate} failed after retries ({exc}); trying fallback.")
 
-    print("[warn] Falling back to Hindi gTTS for entire video narration.")
+    print("[warn] Falling back to energetic Hindi gTTS for entire video narration.")
     gTTS(text=text, lang="hi").save(str(audio_path))
+    _boost_gtts_energy(audio_path)
     return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
 
 
@@ -891,13 +923,20 @@ def render_video(
         scene_vid_only = work_dir / f"scene_{idx:02d}_video.mp4"
         scene_final = work_dir / f"seg_{idx:02d}.mp4"
 
-        scene_rate = "+5%" if idx in (1, total_scenes) else "+1%"
+        is_short = aspect_ratio != "16:9"
+        if is_short:
+            scene_rate = "+16%" if idx in (1, total_scenes) else "+12%"
+            scene_pitch = "+4Hz" if idx in (1, total_scenes) else "+2Hz"
+        else:
+            scene_rate = "+12%" if idx in (1, total_scenes) else "+8%"
+            scene_pitch = "+3Hz" if idx in (1, total_scenes) else "+1Hz"
         word_events, locked_voice = synthesize_voiceover(
             scene.narration,
             aud_path,
             preferred_voice=voice,
             locked_voice=locked_voice,
             rate=scene_rate,
+            pitch=scene_pitch,
         )
         scene_duration = get_audio_duration(aud_path) + 0.25
         chapters.append((format_timestamp(cumulative_seconds), scene.chapter_title))
