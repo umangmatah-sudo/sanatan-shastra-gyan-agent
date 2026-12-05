@@ -22,8 +22,12 @@ def _font(size: int, mono: bool = False) -> ImageFont.FreeTypeFont | ImageFont.I
         ]
         if mono
         else [
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+            "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
+            "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+            "C:/Windows/Fonts/NirmalaB.ttf",
+            "C:/Windows/Fonts/mangalb.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "DejaVuSans-Bold.ttf",
             "C:/Windows/Fonts/arialbd.ttf",
         ]
     )
@@ -38,6 +42,177 @@ def _font(size: int, mono: bool = False) -> ImageFont.FreeTypeFont | ImageFont.I
 def _ease_out_cubic(t: float) -> float:
     t = max(0.0, min(1.0, t))
     return 1.0 - (1.0 - t) ** 3
+
+
+def _draw_cosmic_backdrop(width: int, height: int) -> Image.Image:
+    img = Image.new("RGB", (width, height), (12, 6, 24))
+    draw = ImageDraw.Draw(img)
+    cx, cy = width // 2, int(height * 0.44)
+    for r in range(min(width, height) // 2, 40, -60):
+        shade = max(14, 40 - r // 22)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(shade + 22, shade + 6, shade + 34), width=2)
+    draw.rectangle([width // 5, 0, (width * 4) // 5, 6], fill=(255, 153, 51))
+    return img
+
+
+def _render_sacred_mandala(
+    draw: ImageDraw.ImageDraw,
+    w: int,
+    h: int,
+    progress: float,
+    data: Dict[str, Any],
+) -> None:
+    title = str(data.get("title", "SANATAN SHASTRA GYAN"))[:44]
+    subtitle = str(data.get("subtitle", "सनातन धर्म एवं पुराण रहस्य"))[:50]
+    cx, cy = w // 2, int(h * 0.42)
+    base_r = 250 if w >= 1920 else 230
+    eased = _ease_out_cubic(min(1.0, progress * 1.4))
+
+    # Rotating outer & inner sacred geometry rings
+    for ring_idx, (radius, spokes, speed, color) in enumerate(
+        [
+            (base_r, 12, 1.0, (255, 153, 51)),
+            (int(base_r * 0.76), 8, -1.5, (255, 215, 0)),
+            (int(base_r * 0.50), 6, 2.2, (255, 180, 70)),
+        ]
+    ):
+        r_now = int(radius * (0.7 + 0.3 * eased))
+        draw.ellipse([cx - r_now, cy - r_now, cx + r_now, cy + r_now], outline=color, width=4)
+        angle_offset = progress * math.pi * 2 * speed
+        for k in range(spokes):
+            ang = angle_offset + (2 * math.pi * k / spokes)
+            px = cx + int(r_now * math.cos(ang))
+            py = cy + int(r_now * math.sin(ang))
+            draw.line([(cx, cy), (px, py)], fill=(90, 48, 22), width=2)
+            draw.ellipse([px - 8, py - 8, px + 8, py + 8], fill=color)
+
+    # Pulsing central divine core
+    pulse = 1.0 + 0.12 * math.sin(progress * math.pi * 4)
+    core_r = int(46 * pulse)
+    draw.ellipse([cx - core_r, cy - core_r, cx + core_r, cy + core_r], fill=(255, 215, 0), outline=(255, 153, 51), width=6)
+
+    # Floating golden embers
+    for i in range(18):
+        ex = int(((i * 97 + progress * 140) % w))
+        ey = int(h - ((i * 113 + progress * h * 0.85) % h))
+        er = 3 + (i % 4)
+        draw.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(255, 200, 80))
+
+    f_title = _font(50 if w >= 1920 else 44)
+    f_sub = _font(32 if w >= 1920 else 28)
+    tb = draw.textbbox((0, 0), title, font=f_title)
+    draw.text((cx - (tb[2] - tb[0]) // 2, cy + base_r + 56), title, font=f_title, fill=(255, 235, 180))
+    sb = draw.textbbox((0, 0), subtitle, font=f_sub)
+    draw.text((cx - (sb[2] - sb[0]) // 2, cy + base_r + 124), subtitle, font=f_sub, fill=(255, 153, 51))
+
+
+def _render_shloka_reveal(
+    draw: ImageDraw.ImageDraw,
+    w: int,
+    h: int,
+    progress: float,
+    data: Dict[str, Any],
+) -> None:
+    title = str(data.get("title", "शास्त्र वचन"))[:42]
+    lines: List[str] = data.get("lines") or [title]
+    pad_x = 120 if w >= 1920 else 72
+    box_y = int(h * 0.24)
+    box_h = int(h * 0.44)
+    eased = _ease_out_cubic(min(1.0, progress * 1.5))
+    cur_w = int((w - pad_x * 2) * eased)
+
+    draw.rounded_rectangle([pad_x, box_y, pad_x + max(40, cur_w), box_y + box_h], radius=24, fill=(24, 14, 44), outline=(255, 180, 60), width=4)
+    f_hdr = _font(36 if w >= 1920 else 32)
+    f_body = _font(44 if w >= 1920 else 36)
+    draw.text((pad_x + 42, box_y + 34), title, font=f_hdr, fill=(255, 153, 51))
+
+    visible_count = max(1, int(len(lines) * min(1.0, progress * 1.4)) + 1)
+    for idx, line in enumerate(lines[:visible_count]):
+        ly = box_y + 112 + idx * (64 if w >= 1920 else 56)
+        if ly < box_y + box_h - 40:
+            draw.text((pad_x + 42, ly), str(line)[:42], font=f_body, fill=(255, 244, 214))
+
+    for i in range(14):
+        ex = int(((i * 131 + progress * 110) % w))
+        ey = int(h - ((i * 89 + progress * h * 0.7) % h))
+        draw.ellipse([ex - 3, ey - 3, ex + 3, ey + 3], fill=(255, 215, 0))
+
+
+def _render_cosmic_timeline(
+    draw: ImageDraw.ImageDraw,
+    w: int,
+    h: int,
+    progress: float,
+    data: Dict[str, Any],
+) -> None:
+    title = str(data.get("title", "कथा क्रम"))[:40]
+    steps: List[str] = (data.get("steps") or ["प्रारंभ", "रहस्य", "परीक्षा", "सत्य"])[:4]
+    f_title = _font(44 if w >= 1920 else 36)
+    f_step = _font(28 if w >= 1920 else 24)
+    tb = draw.textbbox((0, 0), title, font=f_title)
+    draw.text((w // 2 - (tb[2] - tb[0]) // 2, int(h * 0.16)), title, font=f_title, fill=(255, 225, 160))
+
+    n = max(1, len(steps))
+    vertical = h > w
+    eased = _ease_out_cubic(min(1.0, progress * 1.3))
+    for i, step in enumerate(steps):
+        active = eased >= (i / n)
+        fill_c = (255, 153, 51) if active else (45, 28, 74)
+        txt_c = (255, 245, 220) if active else (150, 130, 175)
+        if vertical:
+            cx, cy = w // 2, int(h * (0.30 + i * 0.13))
+            bw, bh = w - 180, 96
+            if i > 0:
+                prev_cy = int(h * (0.30 + (i - 1) * 0.13))
+                draw.line([(cx, prev_cy + 48), (cx, cy - 48)], fill=fill_c, width=6)
+        else:
+            cx = int(w * (0.16 + i * 0.22))
+            cy = int(h * 0.50)
+            bw, bh = 300, 110
+            if i > 0:
+                prev_cx = int(w * (0.16 + (i - 1) * 0.22))
+                draw.line([(prev_cx + 150, cy), (cx - 150, cy)], fill=fill_c, width=6)
+        draw.rounded_rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], radius=18, fill=(26, 14, 48), outline=fill_c, width=4)
+        sb = draw.textbbox((0, 0), str(step)[:24], font=f_step)
+        draw.text((cx - (sb[2] - sb[0]) // 2, cy - (sb[3] - sb[1]) // 2), str(step)[:24], font=f_step, fill=txt_c)
+
+
+def render_ember_overlay(
+    output_path: Path,
+    width: int,
+    height: int,
+    duration: float = 4.0,
+    fps: int = 30,
+) -> Path:
+    """Generates a seamless looping 30fps golden divine-dust/ember overlay on black."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    total_frames = max(1, int(round(duration * fps)))
+    cmd = [
+        "ffmpeg", "-y", "-f", "rawvideo", "-vcodec", "rawvideo",
+        "-s", f"{width}x{height}", "-pix_fmt", "rgb24", "-r", str(fps),
+        "-i", "-", "-an", "-c:v", "libx264", "-preset", "ultrafast",
+        "-crf", "22", "-pix_fmt", "yuv420p", "-t", f"{duration:.3f}", str(output_path),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    assert proc.stdin is not None
+    particles = [
+        ((i * 73) % width, (i * 137) % height, 2 + (i % 4), 1 + (i % 3), (255, 190 + (i % 55), 60 + (i % 50)))
+        for i in range(36)
+    ]
+    try:
+        for f_idx in range(total_frames):
+            t = f_idx / total_frames
+            frame = Image.new("RGB", (width, height), (0, 0, 0))
+            draw = ImageDraw.Draw(frame)
+            for idx, (x0, y0, r, speed, col) in enumerate(particles):
+                px = int((x0 + math.sin(t * 2 * math.pi + idx) * 28) % width)
+                py = int((y0 - t * height * speed * 0.5) % height)
+                draw.ellipse([px - r, py - r, px + r, py + r], fill=col)
+            proc.stdin.write(frame.tobytes())
+    finally:
+        proc.stdin.close()
+        proc.wait()
+    return output_path
 
 
 def _draw_backdrop(width: int, height: int) -> Image.Image:
@@ -314,13 +489,18 @@ def render_motion_shot(
         "bar_comparison": _render_bar_comparison,
         "node_flow": _render_node_flow,
         "terminal_proof": _render_terminal_proof,
+        "sacred_mandala": _render_sacred_mandala,
+        "shloka_reveal": _render_shloka_reveal,
+        "cosmic_timeline": _render_cosmic_timeline,
     }
-    render_fn = renderer_map.get(shot_type, _render_motion_counter)
+    render_fn = renderer_map.get(shot_type, _render_sacred_mandala)
+    is_sanatan = shot_type in ("sacred_mandala", "shloka_reveal", "cosmic_timeline")
+    active_backdrop = _draw_cosmic_backdrop(width, height) if is_sanatan else backdrop
 
     try:
         for f_idx in range(total_frames):
             progress = f_idx / max(1, total_frames - 1)
-            frame = backdrop.copy()
+            frame = active_backdrop.copy()
             draw = ImageDraw.Draw(frame)
             render_fn(draw, width, height, progress, visual_data)
             proc.stdin.write(frame.tobytes())

@@ -45,7 +45,7 @@ from gtts import gTTS
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
-from motion_renderer import render_live_capture_shot, render_motion_shot
+from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
 
 
@@ -256,7 +256,21 @@ def _load_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 
 def _ass_font_name() -> str:
-    return "Nirmala UI" if platform.system() == "Windows" else "Noto Sans Devanagari"
+    if platform.system() == "Windows":
+        return "Nirmala UI"
+    try:
+        out = subprocess.check_output(
+            ["fc-list", ":lang=hi", "family"], text=True, stderr=subprocess.DEVNULL
+        )
+        families = [f.split(",")[0].strip() for f in out.splitlines() if f.strip()]
+        for preferred in ("Noto Sans Devanagari", "Lohit Devanagari", "Noto Serif Devanagari"):
+            if preferred in families:
+                return preferred
+        if families:
+            return families[0]
+    except Exception:
+        pass
+    return "Lohit Devanagari" if Path("/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf").exists() else "Noto Sans Devanagari"
 
 
 def _drawtext_font_arg() -> str:
@@ -524,7 +538,7 @@ def build_ass_subtitles(
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Default,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00120A1E,&H80000000,"
-        f"-1,0,0,0,100,100,0.4,0,1,4.0,1.8,2,80,80,{margin_v},1\n\n"
+        f"-1,0,0,0,100,100,0,0,1,4.0,1.8,2,80,80,{margin_v},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
@@ -828,6 +842,12 @@ def render_video(
     cumulative_seconds = 0.0
     width, height = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
     fps = 30
+    ember_loop_path = work_dir / "ember_loop.mp4"
+    try:
+        render_ember_overlay(ember_loop_path, width, height, duration=4.0, fps=fps)
+    except Exception as exc:
+        print(f"[warn] Ember overlay generation skipped ({exc})")
+        ember_loop_path = None
     global_shot_idx = 0
     locked_voice: Optional[str] = None
     total_scenes = max(1, len(blueprint.scenes))
@@ -880,11 +900,23 @@ def render_video(
             shot_clip = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.mp4"
             frames = max(1, int(round(render_shot_duration * fps)))
 
-            if s_idx == 1 and scene.visual_type != "cinematic_broll":
+            shot_motion_type = scene.visual_type
+            shot_motion_data = dict(visual_data)
+            if s_idx == 1 and shot_motion_type == "cinematic_broll" and (idx == 1 or idx % 2 == 1):
+                sanatan_modes = ["sacred_mandala", "shloka_reveal", "cosmic_timeline"]
+                shot_motion_type = sanatan_modes[(idx - 1) % len(sanatan_modes)]
+                shot_motion_data = {
+                    "title": scene.chapter_title[:40],
+                    "subtitle": blueprint.seo_title[:44],
+                    "lines": [s.strip() for s in re.split(r"[।.!?]+", scene.narration) if s.strip()][:3] or [scene.chapter_title],
+                    "steps": [w for w in scene.chapter_title.split() if w.strip()][:4] or ["प्रारंभ", "रहस्य", "परीक्षा", "सत्य"],
+                }
+
+            if s_idx == 1 and shot_motion_type != "cinematic_broll":
                 try:
                     render_motion_shot(
-                        shot_type=scene.visual_type,
-                        visual_data=visual_data,
+                        shot_type=shot_motion_type,
+                        visual_data=shot_motion_data,
                         output_path=shot_clip,
                         width=width,
                         height=height,
@@ -922,12 +954,23 @@ def render_video(
                 vf = build_shot_motion_filter(
                     global_shot_idx, width, height, frames, fps, render_shot_duration
                 )
-                cmd = [
-                    "ffmpeg", "-y", "-i", str(img_path),
-                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
-                    "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
-                    str(shot_clip),
-                ]
+                if ember_loop_path is not None and ember_loop_path.exists():
+                    cmd = [
+                        "ffmpeg", "-y", "-i", str(img_path),
+                        "-stream_loop", "-1", "-i", str(ember_loop_path),
+                        "-filter_complex",
+                        f"[0:v]{vf}[bg];[bg][1:v]blend=all_mode=screen:shortest=1,format=yuv420p[vout]",
+                        "-map", "[vout]", "-an", "-c:v", "libx264", "-preset", "fast",
+                        "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
+                        str(shot_clip),
+                    ]
+                else:
+                    cmd = [
+                        "ffmpeg", "-y", "-i", str(img_path),
+                        "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
+                        "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
+                        str(shot_clip),
+                    ]
             subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             shot_clips.append(shot_clip)
             global_shot_idx += 1
@@ -959,7 +1002,8 @@ def render_video(
         if word_events:
             build_ass_subtitles(word_events, ass_path, width, height, words_per_chunk=4)
             escaped_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
-            video_chain += f",ass='{escaped_ass}'"
+            fonts_dir_opt = "" if platform.system() == "Windows" else ":fontsdir='/usr/share/fonts'"
+            video_chain += f",ass='{escaped_ass}'{fonts_dir_opt}"
 
         video_chain += "[vout]"
 
