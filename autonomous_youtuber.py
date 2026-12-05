@@ -1,0 +1,1257 @@
+"""
+Sanatan Shastra Gyan — Autonomous Hindi Mythology & Shastra YouTube Agent
+========================================================================
+End-to-end daily autonomous YouTube pipeline for Hindi Hindu Mythology,
+Puranic Katha, and Sanatan Shastra storytelling:
+1. Generates viral Hindi scripts (Devanagari) with 0:00-0:08 pattern-interrupt hooks,
+   tension bridges, and seamless Shorts loops via Gemini structured output.
+2. Synthesizes expressive Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural)
+   with exact WordBoundary timings and Devanagari ASS subtitles.
+3. Renders 30fps Ken Burns cinematic mythological visuals + CC0 SFX/music bed.
+4. Generates 3 high-CTR saffron/gold thumbnail variants + brightness QA guard.
+5. Uploads via YouTube Data API v3 (defaultLanguage="hi", synthetic media disclosure)
+   and posts an engaging Hindi community comment.
+"""
+
+import argparse
+import asyncio
+import base64
+import io
+import json
+import math
+import os
+import platform
+import subprocess
+import textwrap
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Literal, Optional, Tuple
+
+import edge_tts
+from google import genai
+from google.genai import types
+from google.genai.errors import APIError
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+from gtts import gTTS
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
+from pydantic import BaseModel, Field
+
+from motion_renderer import render_live_capture_shot, render_motion_shot
+from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
+
+
+# ==============================================================================
+# 1. CHANNEL CONFIGURATION, MODELS & STRUCTURED OUTPUT SCHEMA
+# ==============================================================================
+
+TEXT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-4-hydrogen"]
+
+DEFAULT_CHANNEL_NICHE = (
+    "Channel: Sanatan Shastra Gyan (@SanatanShastraGyanHindi) | "
+    "Niche: Hindi Hindu Mythology, Puranic Katha (Mahabharata, Ramayana, Garuda Purana, "
+    "Shiv Purana, Bhagavad Gita, Upanishads), Vedic Wisdom & Temple Mysteries | "
+    "Language: Natural, dramatic, respectful Hindi (Devanagari) | "
+    "Audience: Hindi-speaking spiritual & mythology enthusiasts across India and worldwide | "
+    "Format: {format} | Primary CTA: {cta_url}"
+)
+
+
+class VideoScene(BaseModel):
+    scene_number: int
+    chapter_title: str = Field(
+        description="Short 3-5 word Hindi or Hinglish YouTube chapter title for this scene"
+    )
+    narration: str = Field(
+        description="Clean spoken Hindi (Devanagari) narration with open loops and tension bridges (no markdown or stage directions)"
+    )
+    visual_type: Literal[
+        "cinematic_broll",
+        "node_flow",
+        "motion_counter",
+        "bar_comparison",
+    ] = Field(
+        default="cinematic_broll",
+        description="Prefer cinematic_broll for mythological storytelling; use node_flow only for structured concepts (e.g. 4 Yugas, 7 Chakras)",
+    )
+    visual_data_json: str = Field(
+        default="{}",
+        description="Compact JSON string if visual_type is node_flow/motion_counter/bar_comparison; otherwise '{}'",
+    )
+    shots: List[str] = Field(
+        min_length=2,
+        max_length=5,
+        description="2-5 distinct, strictly text-free cinematic English image prompts depicting divine/epic Indian mythological scenes",
+    )
+
+
+class YouTubeBlueprint(BaseModel):
+    approved: bool
+    rejection_reason: str = ""
+    seo_title: str = Field(
+        max_length=70,
+        description="High-CTR Hindi or Hinglish curiosity title under 65 chars (never repeat thumbnail text)",
+    )
+    alt_title: str = Field(
+        max_length=70,
+        description="Alternative high-CTR angle under 65 chars for 48h A/B rescue if initial velocity is flat",
+    )
+    seo_description_intro: str = Field(
+        description="2 engaging Hindi sentences summarizing the Puranic story or Shastra mystery"
+    )
+    key_takeaways: List[str] = Field(
+        min_length=3,
+        max_length=5,
+        description="3-5 concise Hindi takeaway bullets from the Shastra/Purana",
+    )
+    tags: List[str] = Field(
+        min_length=10,
+        max_length=15,
+        description="10-15 Hindi & English YouTube search tags totaling under 400 characters",
+    )
+    category_id: str = Field(default="27", description="27 = Education")
+    thumbnail_headline: str = Field(
+        description="2-3 ULTRA-SHORT punchy Hindi or Hinglish words (e.g., 'गरुड़ पुराण रहस्य' or 'असली सच!')"
+    )
+    thumbnail_headline_b: str = Field(
+        default="अनसुना रहस्य",
+        description="Alternative 2-3 word hook for Thumbnail Variant B",
+    )
+    thumbnail_prompt: str = Field(
+        description="Strictly text-free dramatic epic Indian mythological artwork with golden temple lighting, cosmic aura, and deep indigo/saffron contrast"
+    )
+    scenes: List[VideoScene]
+
+
+SYSTEM_PROMPT = """# Role and Objective
+You are an Elite Hindi Mythology & Shastra Storyteller, YouTube Packaging Strategist, and Visual Director for **Sanatan Shastra Gyan**. Transform a seed topic into a deeply respectful, awe-inspiring, high-retention Hindi video engineered for YouTube Browse & Shorts feeds.
+
+# Context and Inputs
+You will receive XML-delimited inputs per run:
+- `<channel_niche>`: Positioning, format (`long_form` 16:9 or `shorts` 9:16), and CTA link.
+- `<past_titles>`: Already-published titles (never repeat or slightly reword).
+- `<winning_playbook>`: Data-driven rules learned from past channel performance (if available).
+- `<outlier_patterns>`: Structural curiosity formulas from recent viral Hindi mythology outliers (if available).
+- `<seed_topic>`: Raw Puranic, epic, or Shastra topic.
+
+# Step-by-Step Instructions
+1. **Policy & Respect Gate:** Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice. Stay faithful to authentic Puranas, Epics (*Mahabharata*, *Ramayana*), *Bhagavad Gita*, and *Upanishads*.
+2. **0:00-0:08 Pattern Interrupt + Open Loop:** Open Scene 1 mid-story with an intriguing Shastra mystery or dramatic question in natural spoken Hindi. Zero generic greetings ("नमस्कार दोस्तों, स्वागत है...").
+3. **Tension Bridges:** End every scene with a curiosity bridge ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...") leading into the next scene.
+4. **Format Pacing & Loops:**
+   - `long_form`: 8 scenes (~900-1,100 Hindi words), 3-4 vivid visual `shots` per scene. Use `cinematic_broll` for epic storytelling.
+   - `shorts`: 4 scenes (~115-135 Hindi words, ~45s), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of Scene 4 so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop).
+5. **Strictly Text-Free `shots`:** Write `shots` in English for the image generator. Never include text, letters, or watermarks. Describe cinematic ancient Indian temples, cosmic Vishnu/Shiva/Devi silhouettes, golden diya lighting, palm-leaf manuscripts, Kurukshetra battlefield mist, volumetric divine rays.
+6. **Clutter-Free Packaging:**
+   - `seo_title` & `alt_title`: Under 65 chars, Hindi or Hinglish curiosity + mystery. Append `#Shorts` only if `shorts`.
+   - `thumbnail_headline`: 2-3 words MAX in Hindi (Devanagari). NEVER repeat the title.
+
+# Output Specification
+Return ONLY valid JSON matching the enforced schema. No markdown fences."""
+
+
+# ==============================================================================
+# 2. RETRY HELPER & GEMINI BLUEPRINT ARCHITECT
+# ==============================================================================
+
+
+def retry_call(fn, *args, retries: int = 3, base_delay: float = 3.0, **kwargs):
+    for attempt in range(1, retries + 1):
+        try:
+            return fn(*args, **kwargs)
+        except (APIError, HttpError, RuntimeError, subprocess.CalledProcessError, OSError) as exc:
+            if attempt == retries:
+                raise
+            wait = base_delay * (2 ** (attempt - 1))
+            print(f"[retry {attempt}/{retries}] {exc} — retrying in {wait:.1f}s")
+            time.sleep(wait)
+
+
+def _load_optional_json(path: Path) -> str:
+    if path.exists():
+        try:
+            return path.read_text(encoding="utf-8")[:2500]
+        except OSError:
+            return "{}"
+    return "{}"
+
+
+def generate_video_blueprint(
+    client: genai.Client,
+    channel_niche: str,
+    past_titles: List[str],
+    seed_topic: str,
+) -> YouTubeBlueprint:
+    playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
+    outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
+
+    payload = (
+        f"<channel_niche>{channel_niche}</channel_niche>\n"
+        f"<past_titles>{json.dumps(past_titles, ensure_ascii=False)}</past_titles>\n"
+        f"<winning_playbook>{playbook_ctx}</winning_playbook>\n"
+        f"<outlier_patterns>{outlier_ctx}</outlier_patterns>\n"
+        f"<seed_topic>{seed_topic}</seed_topic>"
+    )
+
+    last_exc: Optional[Exception] = None
+    for model_name in TEXT_MODELS:
+        try:
+            def _call(m: str = model_name):
+                response = client.models.generate_content(
+                    model=m,
+                    contents=payload,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.55,
+                        response_mime_type="application/json",
+                        response_schema=YouTubeBlueprint,
+                    ),
+                )
+                return YouTubeBlueprint.model_validate_json(response.text)
+
+            return retry_call(_call)
+        except Exception as exc:
+            last_exc = exc
+            print(f"[warn] Text model {model_name} failed ({exc}); trying next fallback.")
+
+    raise RuntimeError(f"All text models failed: {last_exc}")
+
+
+# ==============================================================================
+# 3. VISUALS, DEVANAGARI FONTS, BRIGHTNESS QA, THUMBNAILS & HINDI VOICEOVER
+# ==============================================================================
+
+
+def _image_mean_brightness(image_path: Path) -> float:
+    with Image.open(image_path) as img:
+        gray = img.convert("L")
+        return float(ImageStat.Stat(gray).mean[0])
+
+
+def _load_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load a Devanagari-capable bold font across Linux (GitHub Actions) and Windows."""
+    candidates = [
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+        "C:/Windows/Fonts/NirmalaB.ttf",
+        "C:/Windows/Fonts/mangalb.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+    ]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size=size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def _ass_font_name() -> str:
+    return "Nirmala UI" if platform.system() == "Windows" else "Noto Sans Devanagari"
+
+
+def _render_fallback_graphic(
+    output_path: Path, title: str = "SANATAN SHASTRA GYAN", aspect_ratio: str = "16:9"
+) -> Path:
+    """Render a warm saffron-gold & deep-indigo cosmic sacred-geometry mandala graphic."""
+    width, height = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
+    cx, cy = width // 2, int(height * 0.46)
+
+    sw, sh = (192, 108) if aspect_ratio == "16:9" else (108, 192)
+    grad_small = Image.new("RGB", (sw, sh))
+    px = grad_small.load()
+    scx, scy = sw // 2, int(sh * 0.46)
+    smax = math.hypot(max(scx, sw - scx), max(scy, sh - scy))
+    for y in range(sh):
+        for x in range(sw):
+            t = max(0.0, 1.0 - (math.hypot(x - scx, y - scy) / smax))
+            t_glow = t ** 1.7
+            r = int(28 + (215 - 28) * t_glow)
+            g = int(18 + (120 - 18) * t_glow)
+            b = int(48 + (30 - 48) * t_glow)
+            px[x, y] = (r, g, b)
+
+    base = grad_small.resize((width, height), Image.Resampling.BICUBIC).convert("RGBA")
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Sacred mandala concentric rings & golden rays
+    for radius, alpha in [(140, 110), (240, 85), (360, 60), (480, 40), (620, 25)]:
+        draw.ellipse(
+            [cx - radius, cy - radius, cx + radius, cy + radius],
+            outline=(255, 200, 70, alpha),
+            width=3,
+        )
+
+    for deg in range(0, 360, 15):
+        rad = math.radians(deg)
+        x1 = cx + int(math.cos(rad) * 140)
+        y1 = cy + int(math.sin(rad) * 140)
+        x2 = cx + int(math.cos(rad) * 620)
+        y2 = cy + int(math.sin(rad) * 620)
+        draw.line([(x1, y1), (x2, y2)], fill=(255, 180, 50, 45), width=2)
+
+    # Central glowing lotus/bindu core
+    for r_glow, a in [(95, 40), (60, 80), (30, 150), (14, 230)]:
+        draw.ellipse(
+            [cx - r_glow, cy - r_glow, cx + r_glow, cy + r_glow],
+            fill=(255, 215, 90, a),
+        )
+
+    composed = Image.alpha_composite(base, overlay).convert("RGB")
+    composed.save(output_path, format="PNG")
+    print(
+        f"[fallback-graphic] Rendered sacred-mandala graphic ({_image_mean_brightness(output_path):.1f}/255): {output_path.name}"
+    )
+    return output_path
+
+
+def generate_image_cloudflare(
+    prompt: str, output_path: str, steps: int = 4, max_retries: int = 2
+) -> bool:
+    """Generate an image via Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell)."""
+    cf_account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    cf_api_token = os.environ.get("CF_API_TOKEN", "").strip()
+    if not cf_account_id or not cf_api_token:
+        return False
+
+    url = (
+        f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}"
+        "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    )
+    clamped_steps = max(1, min(int(steps), 4))
+    payload = json.dumps({"prompt": prompt[:2048], "steps": clamped_steps}).encode("utf-8")
+    headers = {
+        "Authorization": f"Bearer {cf_api_token}",
+        "Content-Type": "application/json",
+    }
+
+    out_file = Path(output_path)
+    for attempt in range(1, max_retries + 1):
+        try:
+            req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                content_type = (resp.headers.get("Content-Type") or "").lower()
+                raw_body = resp.read()
+
+            if "application/json" in content_type or raw_body.lstrip().startswith(b"{"):
+                data = json.loads(raw_body.decode("utf-8"))
+                b64_img = (data.get("result") or {}).get("image")
+                if not b64_img:
+                    raise RuntimeError(f"Cloudflare AI returned no image payload: {data.get('errors')}")
+                img_bytes = base64.b64decode(b64_img)
+            else:
+                img_bytes = raw_body
+
+            if len(img_bytes) < 5000:
+                raise RuntimeError(f"Cloudflare image too small ({len(img_bytes)} bytes < 5000)")
+
+            if out_file.suffix.lower() == ".png":
+                with Image.open(io.BytesIO(img_bytes)) as img:
+                    img.convert("RGB").save(out_file, format="PNG")
+            else:
+                out_file.write_bytes(img_bytes)
+
+            brightness = _image_mean_brightness(out_file)
+            if brightness < 14.0:
+                raise RuntimeError(f"Cloudflare image too dark ({brightness:.2f}/255 < 14.0)")
+            return True
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                return False
+            print(f"[warn] Cloudflare AI HTTP {exc.code} (attempt {attempt}/{max_retries}): {exc}")
+        except Exception as exc:
+            print(f"[warn] Cloudflare AI error (attempt {attempt}/{max_retries}): {exc}")
+
+        if attempt < max_retries:
+            time.sleep(2.0 * attempt)
+
+    return False
+
+
+def generate_image_asset(
+    client: genai.Client,
+    prompt: str,
+    output_path: Path,
+    aspect_ratio: str = "16:9",
+) -> Path:
+    if generate_image_cloudflare(prompt, str(output_path)):
+        return output_path
+    return _render_fallback_graphic(output_path, title="SANATAN SHASTRA GYAN", aspect_ratio=aspect_ratio)
+
+
+def _save_jpeg_under_limit(img: Image.Image, output_path: Path) -> Path:
+    rgb = img.convert("RGB")
+    for quality in (92, 85, 78, 70):
+        rgb.save(output_path, format="JPEG", quality=quality, optimize=True)
+        if output_path.stat().st_size < 1_900_000:
+            break
+    print(f"[thumbnail] Created {output_path.name} ({output_path.stat().st_size / 1024:.1f} KB)")
+    return output_path
+
+
+def create_branded_thumbnail(
+    raw_image_path: Path,
+    headline: str,
+    output_path: Path,
+    accent_rgb: Tuple[int, int, int] = (255, 180, 40),
+    show_text: bool = True,
+) -> Path:
+    """Create a clutter-free 1280x720 high-CTR JPEG thumbnail (<1.9 MB) with Devanagari support."""
+    target_w, target_h = 1280, 720
+    with Image.open(raw_image_path) as src:
+        base = ImageOps.fit(
+            src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
+        ).convert("RGBA")
+
+    scrim_strip = Image.new("RGBA", (target_w, 1))
+    s_px = scrim_strip.load()
+    for x in range(target_w):
+        ratio = x / (target_w - 1)
+        alpha = int(215 * max(0.0, 1.0 - ratio * 1.2) + 15) if show_text else 35
+        s_px[x, 0] = (14, 8, 24, min(230, alpha))
+    scrim = scrim_strip.resize((target_w, target_h), Image.Resampling.BILINEAR)
+    composed = Image.alpha_composite(base, scrim)
+    draw = ImageDraw.Draw(composed)
+
+    if show_text:
+        clean = " ".join(headline.split()) or "असली रहस्य"
+        lines = textwrap.wrap(clean, width=12)[:2]
+        font_sz = 110 if len(lines) == 1 else 96
+        head_font = _load_bold_font(font_sz)
+        y_cursor = 220 if len(lines) == 1 else 160
+        line_spacing = 132
+
+        for idx, line in enumerate(lines):
+            fill_col = (*accent_rgb, 255) if idx == 1 or len(lines) == 1 else (255, 255, 255, 255)
+            draw.text((70, y_cursor + 8), line, font=head_font, fill=(0, 0, 0, 240))
+            draw.text((64, y_cursor), line, font=head_font, fill=fill_col)
+            y_cursor += line_spacing
+
+    draw.rectangle([0, target_h - 10, target_w, target_h], fill=(*accent_rgb, 255))
+    return _save_jpeg_under_limit(composed, output_path)
+
+
+def create_thumbnail_variants(
+    raw_image_path: Path,
+    headline_a: str,
+    headline_b: str,
+    work_dir: Path,
+) -> Tuple[Path, Path, Path]:
+    thumb_a = create_branded_thumbnail(
+        raw_image_path, headline_a, work_dir / "thumbnail_A.jpg", accent_rgb=(255, 180, 40), show_text=True
+    )
+    thumb_b = create_branded_thumbnail(
+        raw_image_path, headline_b, work_dir / "thumbnail_B.jpg", accent_rgb=(239, 68, 68), show_text=True
+    )
+    thumb_c = create_branded_thumbnail(
+        raw_image_path, "", work_dir / "thumbnail_C.jpg", accent_rgb=(255, 153, 51), show_text=False
+    )
+    return thumb_a, thumb_b, thumb_c
+
+
+def assert_video_not_black(video_path: Path, work_dir: Path) -> None:
+    duration = get_audio_duration(video_path)
+    midpoint = max(0.5, duration / 2.0)
+    probe_frame = work_dir / "qa_midpoint_frame.png"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-ss", f"{midpoint:.2f}",
+            "-i", str(video_path), "-vframes", "1", str(probe_frame),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    brightness = _image_mean_brightness(probe_frame)
+    print(f"[qa] Midpoint frame brightness: {brightness:.2f}/255")
+    if brightness < 12.0:
+        raise RuntimeError(f"QA FAILED: video appears black ({brightness:.2f}/255)")
+
+
+def _ass_time(seconds: float) -> str:
+    cs = max(0, int(round(seconds * 100)))
+    hrs, rem = divmod(cs, 360000)
+    mins, rem = divmod(rem, 6000)
+    secs, centis = divmod(rem, 100)
+    return f"{hrs}:{mins:02d}:{secs:02d}.{centis:02d}"
+
+
+def build_ass_subtitles(
+    word_events: List[tuple[float, float, str]],
+    ass_path: Path,
+    width: int,
+    height: int,
+    words_per_chunk: int = 4,
+) -> Path:
+    """Builds bold Devanagari-compatible ASS subtitles chunked 4 words at a time."""
+    font_size = 58 if width >= 1920 else 70
+    margin_v = 68 if width >= 1920 else 230
+    font_name = _ass_font_name()
+
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        f"PlayResX: {width}\n"
+        f"PlayResY: {height}\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Default,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00120A1E,&H80000000,"
+        f"-1,0,0,0,100,100,0.4,0,1,4.0,1.8,2,80,80,{margin_v},1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+
+    lines = [header]
+    for i in range(0, len(word_events), words_per_chunk):
+        chunk = word_events[i : i + words_per_chunk]
+        if not chunk:
+            continue
+        start = chunk[0][0]
+        end = max(chunk[-1][1], start + 0.35)
+        text = (
+            " ".join(w[2] for w in chunk)
+            .replace("\n", " ")
+            .replace("{", "")
+            .replace("}", "")
+        )
+        lines.append(
+            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text}\n"
+        )
+
+    ass_path.write_text("".join(lines), encoding="utf-8")
+    return ass_path
+
+
+async def _synthesize_with_timings(
+    text: str, audio_path: Path, voice: str, rate: str = "+2%"
+) -> List[tuple[float, float, str]]:
+    communicate = edge_tts.Communicate(text, voice, rate=rate)
+    word_events: List[tuple[float, float, str]] = []
+    with open(audio_path, "wb") as f:
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                start = chunk["offset"] / 10_000_000.0
+                dur = chunk["duration"] / 10_000_000.0
+                word_events.append((start, start + dur, chunk["text"]))
+    if not audio_path.exists() or audio_path.stat().st_size < 1000:
+        raise RuntimeError(f"edge-tts produced empty audio for voice {voice}")
+    return word_events
+
+
+def _estimate_word_timings(text: str, duration: float) -> List[tuple[float, float, str]]:
+    words = [w for w in text.split() if w.strip()]
+    if not words:
+        return []
+    total_chars = max(1, sum(len(w) for w in words))
+    t = 0.0
+    events: List[tuple[float, float, str]] = []
+    for w in words:
+        w_dur = max(0.08, duration * (len(w) / total_chars))
+        events.append((t, min(duration, t + w_dur), w))
+        t += w_dur
+    return events
+
+
+def synthesize_voiceover(
+    text: str,
+    audio_path: Path,
+    preferred_voice: str = "hi-IN-MadhurNeural",
+    locked_voice: Optional[str] = None,
+    rate: str = "+2%",
+) -> Tuple[List[tuple[float, float, str]], str]:
+    """Synthesize Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural / gTTS hi)."""
+    if locked_voice is not None:
+        if locked_voice == "gtts":
+            gTTS(text=text, lang="hi").save(str(audio_path))
+            return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
+        events = retry_call(
+            lambda: asyncio.run(_synthesize_with_timings(text, audio_path, locked_voice, rate=rate)),
+            retries=3,
+            base_delay=2.0,
+        )
+        if not events:
+            events = _estimate_word_timings(text, get_audio_duration(audio_path))
+        return events, locked_voice
+
+    candidates = [preferred_voice]
+    if "hi-IN-SwaraNeural" not in candidates:
+        candidates.append("hi-IN-SwaraNeural")
+
+    for candidate in candidates:
+        try:
+            events = retry_call(
+                lambda v=candidate: asyncio.run(_synthesize_with_timings(text, audio_path, v, rate=rate)),
+                retries=3,
+                base_delay=2.0,
+            )
+            if not events:
+                events = _estimate_word_timings(text, get_audio_duration(audio_path))
+            return events, candidate
+        except Exception as exc:
+            print(f"[warn] Voice {candidate} failed after retries ({exc}); trying fallback.")
+
+    print("[warn] Falling back to Hindi gTTS for entire video narration.")
+    gTTS(text=text, lang="hi").save(str(audio_path))
+    return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
+
+
+def get_audio_duration(audio_path: Path) -> float:
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(audio_path),
+    ]
+    return float(subprocess.check_output(cmd).decode().strip())
+
+
+def format_timestamp(seconds: float) -> str:
+    total_sec = max(0, int(round(seconds)))
+    mins, secs = divmod(total_sec, 60)
+    return f"{mins:02d}:{secs:02d}"
+
+
+# ==============================================================================
+# 4. FFMPEG FACELESS MOTION + SFX ENGINE
+# ==============================================================================
+
+
+def build_shot_motion_filter(
+    shot_global_idx: int, width: int, height: int, frames: int, fps: int, duration: float
+) -> str:
+    mode = shot_global_idx % 4
+    fade_out_start = max(0.0, duration - 0.18)
+    denom = max(1, frames)
+
+    if mode == 0:
+        zp = (
+            f"zoompan=z='1.0+0.18*(on/{denom})':d={frames}:fps={fps}:"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+        )
+    elif mode == 1:
+        zp = (
+            f"zoompan=z='1.18-0.18*(on/{denom})':d={frames}:fps={fps}:"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+        )
+    elif mode == 2:
+        zp = (
+            f"zoompan=z='1.14':d={frames}:fps={fps}:"
+            f"x='(iw-iw/zoom)*(on/{denom})':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+        )
+    else:
+        zp = (
+            f"zoompan=z='1.14':d={frames}:fps={fps}:"
+            f"x='(iw-iw/zoom)*(1-on/{denom})':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+        )
+
+    return (
+        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+        f"crop={width * 2}:{height * 2},"
+        f"{zp},"
+        "eq=contrast=1.06:saturation=1.12,"
+        "vignette=PI/5,"
+        f"fade=t=in:st=0:d=0.18,fade=t=out:st={fade_out_start:.3f}:d=0.18,"
+        "format=yuv420p"
+    )
+
+
+def _escape_drawtext(text: str) -> str:
+    return (
+        text.replace("\\", "\\\\")
+        .replace(":", "\\:")
+        .replace("'", "\\'")
+        .replace("%", "\\%")
+    )
+
+
+def _parse_visual_data(raw_json: str) -> Dict[str, Any]:
+    try:
+        parsed = json.loads(raw_json)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def render_video(
+    client: genai.Client,
+    blueprint: YouTubeBlueprint,
+    work_dir: Path,
+    aspect_ratio: str = "16:9",
+    voice: str = "hi-IN-MadhurNeural",
+) -> tuple[Path, Path, List[tuple[str, str]]]:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    sfx_pack = ensure_sfx_pack(Path("assets/sfx"))
+
+    raw_thumb_path = work_dir / "thumbnail_raw.png"
+    generate_image_asset(client, blueprint.thumbnail_prompt, raw_thumb_path, "16:9")
+    thumb_a, _thumb_b, _thumb_c = create_thumbnail_variants(
+        raw_thumb_path,
+        blueprint.thumbnail_headline,
+        blueprint.thumbnail_headline_b,
+        work_dir,
+    )
+
+    scene_segments: List[Path] = []
+    chapters: List[tuple[str, str]] = []
+    cumulative_seconds = 0.0
+    width, height = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
+    fps = 30
+    global_shot_idx = 0
+    locked_voice: Optional[str] = None
+    total_scenes = max(1, len(blueprint.scenes))
+    font_name = _ass_font_name()
+
+    for scene in blueprint.scenes:
+        idx = scene.scene_number
+        aud_path = work_dir / f"scene_{idx:02d}.mp3"
+        master_audio_path = work_dir / f"scene_{idx:02d}_master.m4a"
+        ass_path = work_dir / f"scene_{idx:02d}.ass"
+        scene_vid_only = work_dir / f"scene_{idx:02d}_video.mp4"
+        scene_final = work_dir / f"seg_{idx:02d}.mp4"
+
+        scene_rate = "+5%" if idx in (1, total_scenes) else "+1%"
+        word_events, locked_voice = synthesize_voiceover(
+            scene.narration,
+            aud_path,
+            preferred_voice=voice,
+            locked_voice=locked_voice,
+            rate=scene_rate,
+        )
+        scene_duration = get_audio_duration(aud_path) + 0.25
+        chapters.append((format_timestamp(cumulative_seconds), scene.chapter_title))
+        cumulative_seconds += scene_duration
+
+        build_mastered_scene_audio(
+            vo_path=aud_path,
+            word_events=word_events,
+            sfx_pack=sfx_pack,
+            scene_idx=idx,
+            total_scenes=total_scenes,
+            out_audio_path=master_audio_path,
+            duration=scene_duration,
+        )
+
+        shots = scene.shots or [
+            "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
+        ]
+        shot_duration = scene_duration / len(shots)
+        shot_clips: List[Path] = []
+        visual_data = _parse_visual_data(scene.visual_data_json)
+
+        for s_idx, shot_prompt in enumerate(shots, start=1):
+            shot_clip = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.mp4"
+            frames = max(1, int(round(shot_duration * fps)))
+
+            if s_idx == 1 and scene.visual_type != "cinematic_broll":
+                try:
+                    render_motion_shot(
+                        shot_type=scene.visual_type,
+                        visual_data=visual_data,
+                        output_path=shot_clip,
+                        width=width,
+                        height=height,
+                        duration=shot_duration,
+                        fps=fps,
+                    )
+                    shot_clips.append(shot_clip)
+                    global_shot_idx += 1
+                    continue
+                except Exception as exc:
+                    print(f"[warn] Motion shot fallback to image ({exc})")
+
+            img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
+            generate_image_asset(client, shot_prompt, img_path, aspect_ratio)
+            vf = build_shot_motion_filter(
+                global_shot_idx, width, height, frames, fps, shot_duration
+            )
+            cmd = [
+                "ffmpeg", "-y", "-i", str(img_path),
+                "-vf", vf, "-an", "-c:v", "libx264", "-preset", "fast",
+                "-crf", "20", "-r", str(fps), "-t", f"{shot_duration:.3f}",
+                str(shot_clip),
+            ]
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            shot_clips.append(shot_clip)
+            global_shot_idx += 1
+
+        shot_list = work_dir / f"scene_{idx:02d}_shots.txt"
+        shot_list.write_text("\n".join(f"file '{p.resolve()}'" for p in shot_clips))
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+                "-i", str(shot_list), "-c", "copy", str(scene_vid_only),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+        wave_size = "320x44" if width >= 1920 else "360x52"
+        wave_y = "H-h-145" if width >= 1920 else "H-h-345"
+        banner_x = 64 if width >= 1920 else 48
+        banner_y = height - 220 if width >= 1920 else height - 430
+        banner_w = 660 if width >= 1920 else 740
+        banner_h = 56 if width >= 1920 else 62
+        banner_font_sz = 24 if width >= 1920 else 28
+        banner_enable = "between(t,0.2,4.2)"
+        chapter_label = _escape_drawtext(f"{idx:02d} // {scene.chapter_title}")
+
+        video_chain = (
+            f"[1:a]showwaves=s={wave_size}:mode=cline:colors=0xFF9933|0xFFD700:rate={fps},format=rgba[wave];"
+            f"[0:v][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1,"
+            f"drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
+            f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
+            f"drawtext=font='{font_name}':text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
+            f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
+        )
+
+        if word_events:
+            build_ass_subtitles(word_events, ass_path, width, height, words_per_chunk=4)
+            escaped_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
+            video_chain += f",ass='{escaped_ass}'"
+
+        video_chain += "[vout]"
+
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-i", str(scene_vid_only),
+                "-i", str(master_audio_path),
+                "-filter_complex", video_chain,
+                "-map", "[vout]",
+                "-map", "1:a:0",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(fps),
+                "-c:a", "copy",
+                "-t", f"{scene_duration:.3f}",
+                str(scene_final),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        scene_segments.append(scene_final)
+
+    concat_list = work_dir / "concat.txt"
+    concat_list.write_text("\n".join(f"file '{p.resolve()}'" for p in scene_segments))
+
+    final_video = work_dir / "final_upload.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+            "-i", str(concat_list), "-c", "copy", str(final_video),
+        ],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    assert_video_not_black(final_video, work_dir)
+    return final_video, thumb_a, chapters
+
+
+def build_final_description(
+    blueprint: YouTubeBlueprint,
+    cta_label: str,
+    cta_url: str,
+    chapters: List[tuple[str, str]],
+) -> str:
+    chapter_lines = "\n".join(f"{ts} {title}" for ts, title in chapters)
+    takeaway_lines = "\n".join(f"• {point}" for point in blueprint.key_takeaways)
+    return (
+        f"{blueprint.seo_description_intro.strip()}\n\n"
+        f"🙏 {cta_label}: {cta_url}\n\n"
+        f"इस वीडियो के मुख्य बिंदु:\n{takeaway_lines}\n\n"
+        f"Chapters:\n{chapter_lines}\n\n"
+        "सूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n"
+        "#SanatanDharma #HinduMythology #ShastraGyan #PuranicKatha #Hindi"
+    )
+
+
+# ==============================================================================
+# 5. HEADLESS YOUTUBE DATA API V3 UPLOAD + THUMBNAIL + AI DISCLOSURE
+# ==============================================================================
+
+
+def get_youtube_client():
+    creds = Credentials(
+        token=None,
+        refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["YOUTUBE_CLIENT_ID"],
+        client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+    )
+    creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds)
+
+
+def wait_for_processing(youtube, video_id: str, timeout_sec: int = 300) -> None:
+    deadline = time.time() + timeout_sec
+    while time.time() < timeout_sec + time.time() and time.time() < deadline:
+        resp = youtube.videos().list(part="processingDetails", id=video_id).execute()
+        items = resp.get("items", [])
+        status = (
+            items[0].get("processingDetails", {}).get("processingStatus")
+            if items
+            else None
+        )
+        if status == "succeeded":
+            return
+        if status in ("failed", "terminated"):
+            raise RuntimeError(f"YouTube processing failed for {video_id}: {status}")
+        time.sleep(10)
+    print(f"[warn] Timed out waiting for processing on {video_id}; attempting thumbnail upload anyway.")
+
+
+def publish_to_youtube(
+    video_path: Path,
+    thumbnail_path: Path,
+    blueprint: YouTubeBlueprint,
+    description: str,
+    privacy_status: Literal["public", "unlisted", "private"] = "public",
+) -> str:
+    youtube = get_youtube_client()
+    body = {
+        "snippet": {
+            "title": blueprint.seo_title,
+            "description": description,
+            "tags": blueprint.tags,
+            "categoryId": blueprint.category_id,
+            "defaultLanguage": "hi",
+            "defaultAudioLanguage": "hi",
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,
+        },
+    }
+
+    media = MediaFileUpload(
+        str(video_path),
+        chunksize=4 * 1024 * 1024,
+        resumable=True,
+        mimetype="video/mp4",
+    )
+    request = youtube.videos().insert(
+        part="snippet,status",
+        body=body,
+        media_body=media,
+    )
+
+    response = None
+    while response is None:
+        _, response = retry_call(request.next_chunk)
+
+    video_id = response["id"]
+    wait_for_processing(youtube, video_id)
+
+    try:
+        retry_call(
+            lambda: youtube.thumbnails()
+            .set(
+                videoId=video_id,
+                media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg"),
+            )
+            .execute()
+        )
+        print(f"[ok] Custom thumbnail uploaded for {video_id}")
+    except HttpError as exc:
+        print(
+            f"[ERROR] Custom thumbnail upload failed ({exc}). "
+            "Verify Intermediate features (phone verification) is enabled on Sanatan Shastra Gyan."
+        )
+        raise
+
+    return video_id
+
+
+def post_initial_comment(video_id: str, cta_label: str, cta_url: str) -> None:
+    try:
+        youtube = get_youtube_client()
+        comment_text = (
+            f"🙏 हर हर महादेव! जय श्री कृष्ण!\n\n"
+            f"आप अगली कथा किस पुराण या शास्त्र पर देखना चाहते हैं? कमेंट में जरूर बताएं!\n\n"
+            f"{cta_label}: {cta_url}"
+        )
+        youtube.commentThreads().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "topLevelComment": {"snippet": {"textOriginal": comment_text}},
+                }
+            },
+        ).execute()
+        print(f"[ok] Posted initial engagement comment on {video_id}")
+    except Exception as exc:
+        print(f"[warn] Initial comment skipped ({exc})")
+
+
+def export_blueprint_markdown(
+    video_id: str,
+    blueprint: YouTubeBlueprint,
+    cta_label: str,
+    cta_url: str,
+    chapters: List[tuple[str, str]],
+    out_dir: Path = Path("blueprints"),
+) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md_path = out_dir / f"{video_id}.md"
+    takeaways = "\n".join(f"- {t}" for t in blueprint.key_takeaways)
+    chap_lines = "\n".join(f"- `{ts}` {title}" for ts, title in chapters)
+    content = (
+        f"# {blueprint.seo_title}\n\n"
+        f"**Watch on YouTube:** https://www.youtube.com/watch?v={video_id}\n\n"
+        f"{blueprint.seo_description_intro}\n\n"
+        f"## मुख्य बिंदु\n{takeaways}\n\n"
+        f"## Chapters\n{chap_lines}\n\n"
+        f"- [{cta_label}]({cta_url})\n"
+    )
+    md_path.write_text(content, encoding="utf-8")
+    return md_path
+
+
+# ==============================================================================
+# 6. AUTO-REFILLING QUEUE, METADATA LOGGING & CLI ENTRYPOINT
+# ==============================================================================
+
+
+class RefillTopicItem(BaseModel):
+    seed_topic: str
+    cta_label: str
+
+
+class RefillTopicBatch(BaseModel):
+    topics: List[RefillTopicItem]
+
+
+def auto_refill_topics(
+    client: genai.Client, topics_file: Path, history_file: Path, count: int = 10
+) -> List[dict]:
+    past_titles = (
+        json.loads(history_file.read_text(encoding="utf-8"))
+        if history_file.exists()
+        else []
+    )
+    playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
+    outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
+
+    prompt = (
+        f"Generate {count} mass-appeal, curiosity-driven Hindi Hindu mythology & Shastra YouTube topics "
+        "for Sanatan Shastra Gyan (Garuda Purana, Mahabharata, Ramayana, Shiv Purana, Bhagavad Gita, "
+        "Upanishads, ancient temple mysteries). Write seed_topic and cta_label in natural Hindi (Devanagari). "
+        f"None may repeat or overlap with: {json.dumps(past_titles[-60:], ensure_ascii=False)}. "
+        f"Winning playbook: {playbook_ctx}. Outlier formulas: {outlier_ctx}."
+    )
+
+    last_exc: Optional[Exception] = None
+    batch: Optional[RefillTopicBatch] = None
+    for model_name in TEXT_MODELS:
+        try:
+            resp = retry_call(
+                lambda m=model_name: client.models.generate_content(
+                    model=m,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.75,
+                        response_mime_type="application/json",
+                        response_schema=RefillTopicBatch,
+                    ),
+                )
+            )
+            batch = RefillTopicBatch.model_validate_json(resp.text)
+            break
+        except Exception as exc:
+            last_exc = exc
+            print(f"[warn] Refill model {model_name} failed ({exc}); trying fallback.")
+
+    if batch is None:
+        raise RuntimeError(f"All text models failed during topic refill: {last_exc}")
+
+    new_items = [
+        {
+            "seed_topic": t.seed_topic,
+            "cta_label": t.cta_label,
+            "cta_url": "https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
+        }
+        for t in batch.topics
+    ]
+    topics_file.write_text(
+        json.dumps(new_items, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"[auto-refill] Added {len(new_items)} fresh Hindi topics to {topics_file}")
+    return new_items
+
+
+def pop_next_topic(
+    topics_file: Path, history_file: Path = Path("published_titles.json")
+) -> Optional[dict]:
+    queue = (
+        json.loads(topics_file.read_text(encoding="utf-8"))
+        if topics_file.exists()
+        else []
+    )
+    if not queue:
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if not api_key:
+            return None
+        client = genai.Client(api_key=api_key)
+        queue = auto_refill_topics(client, topics_file, history_file)
+    if not queue:
+        return None
+    item = queue.pop(0)
+    topics_file.write_text(
+        json.dumps(queue, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return item
+
+
+def _record_published_metadata(
+    video_id: str,
+    blueprint: YouTubeBlueprint,
+    metadata_log_file: Path = Path("published_metadata.json"),
+) -> None:
+    raw = (
+        json.loads(metadata_log_file.read_text(encoding="utf-8"))
+        if metadata_log_file.exists()
+        else []
+    )
+    meta = raw if isinstance(raw, list) else []
+    meta.append(
+        {
+            "video_id": video_id,
+            "title": blueprint.seo_title,
+            "alt_title": blueprint.alt_title,
+            "thumbnail_headline": blueprint.thumbnail_headline,
+            "thumbnail_headline_b": blueprint.thumbnail_headline_b,
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "rescued": False,
+        }
+    )
+    metadata_log_file.write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def run_pipeline(
+    seed_topic: str,
+    cta_label: str,
+    cta_url: str,
+    video_format: Literal["long_form", "shorts"] = "long_form",
+    privacy_status: Literal["public", "unlisted", "private"] = "public",
+    history_file: Path = Path("published_titles.json"),
+    dry_run: bool = False,
+) -> None:
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    past_titles = (
+        json.loads(history_file.read_text(encoding="utf-8"))
+        if history_file.exists()
+        else []
+    )
+    channel_niche = DEFAULT_CHANNEL_NICHE.format(format=video_format, cta_url=cta_url)
+
+    blueprint = generate_video_blueprint(client, channel_niche, past_titles, seed_topic)
+    if not blueprint.approved:
+        print(f"Skipped topic per policy/dedup gate: {blueprint.rejection_reason}")
+        return
+
+    if dry_run:
+        print(blueprint.model_dump_json(indent=2))
+        return
+
+    aspect_ratio = "16:9" if video_format == "long_form" else "9:16"
+    work_dir = Path("./build_artifacts")
+    video_file, thumb_file, chapters = render_video(
+        client,
+        blueprint,
+        work_dir,
+        aspect_ratio=aspect_ratio,
+    )
+    description = build_final_description(blueprint, cta_label, cta_url, chapters)
+
+    video_id = publish_to_youtube(
+        video_file,
+        thumb_file,
+        blueprint,
+        description=description,
+        privacy_status=privacy_status,
+    )
+
+    export_blueprint_markdown(video_id, blueprint, cta_label, cta_url, chapters)
+    post_initial_comment(video_id, cta_label, cta_url)
+
+    past_titles.append(blueprint.seo_title)
+    history_file.write_text(
+        json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    _record_published_metadata(video_id, blueprint)
+    print(f"Published ({privacy_status}): https://www.youtube.com/watch?v={video_id}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Sanatan Shastra Gyan — Autonomous Hindi YouTube Agent"
+    )
+    parser.add_argument("--topic", type=str, help="Single seed topic override")
+    parser.add_argument(
+        "--topics-file",
+        type=Path,
+        default=Path("topics_queue.json"),
+        help="JSON queue of topics to pop from",
+    )
+    parser.add_argument("--format", choices=["long_form", "shorts"], default="long_form")
+    parser.add_argument(
+        "--privacy", choices=["unlisted", "public", "private"], default="public"
+    )
+    parser.add_argument(
+        "--cta-label",
+        type=str,
+        default="सनातन शास्त्र ज्ञान से जुड़ने के लिए सब्सक्राइब करें",
+    )
+    parser.add_argument(
+        "--cta-url",
+        type=str,
+        default="https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate blueprint JSON without rendering or uploading",
+    )
+    args = parser.parse_args()
+
+    if args.topic:
+        seed_topic = args.topic
+        cta_label = args.cta_label
+        cta_url = args.cta_url
+    else:
+        item = pop_next_topic(args.topics_file)
+        if not item:
+            print("Topics queue is empty and GEMINI_API_KEY is unset.")
+            return
+        seed_topic = item["seed_topic"]
+        cta_label = item.get("cta_label", args.cta_label)
+        cta_url = item.get("cta_url", args.cta_url)
+
+    run_pipeline(
+        seed_topic=seed_topic,
+        cta_label=cta_label,
+        cta_url=cta_url,
+        video_format=args.format,
+        privacy_status=args.privacy,
+        dry_run=args.dry_run,
+    )
+
+
+if __name__ == "__main__":
+    main()

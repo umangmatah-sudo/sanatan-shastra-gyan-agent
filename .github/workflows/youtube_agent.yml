@@ -1,0 +1,106 @@
+name: Sanatan Shastra Gyan — Autonomous Hindi YouTube Agent
+
+on:
+  schedule:
+    # 3 Flagship Long-Form (16:9) per week: Tue/Thu/Sat 13:30 UTC (7:00 PM IST)
+    - cron: "30 13 * * 2,4,6"
+    # 1 Viral Short (9:16) daily: 11:30 UTC (5:00 PM IST)
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "Upload privacy status"
+        required: true
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+      format:
+        description: "Video aspect ratio format"
+        required: true
+        default: "long_form"
+        type: choice
+        options:
+          - long_form
+          - shorts
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sanatan-shastra-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Devanagari Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-devanagari espeak-ng
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Cultural & Festival Trend Watcher
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 trend_watcher.py
+
+      - name: Run Autonomous Hindi YouTube Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          PRIVACY="${{ github.event.inputs.privacy || 'public' }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FORMAT="${{ github.event.inputs.format || 'long_form' }}"
+          elif [ "${{ github.event.schedule }}" = "30 13 * * 2,4,6" ]; then
+            FORMAT="long_form"
+          else
+            FORMAT="shorts"
+          fi
+          echo "Running format=$FORMAT privacy=$PRIVACY"
+          python3 autonomous_youtuber.py --format "$FORMAT" --privacy "$PRIVACY"
+
+      - name: Run Closed-Loop Analytics & Outlier Optimizer
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python3 analytics_loop.py
+
+      - name: Commit updated history, blueprints, queue, and analytics memory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in published_titles.json topics_queue.json published_metadata.json performance_memory.json winning_playbook.json outlier_patterns.json trend_state.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          [ -d blueprints ] && git add blueprints
+          git diff --cached --quiet || git commit -m "chore: update published history, blueprints, queue, and analytics memory"
+          git pull --rebase
+          git push

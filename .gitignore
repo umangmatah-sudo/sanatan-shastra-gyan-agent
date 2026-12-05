@@ -1,0 +1,8 @@
+client_secret.json
+build_artifacts/
+__pycache__/
+*.pyc
+.env
+.venv/
+*.mp4
+*.mp3
