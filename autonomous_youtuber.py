@@ -747,6 +747,36 @@ def try_fetch_pexels_clip(
     return None
 
 
+def try_fetch_pixabay_clip(
+    prompt: str, output_path: Path, width: int, height: int
+) -> Optional[Path]:
+    """Optional $0 stock video B-roll via Pixabay API when PIXABAY_API_KEY is set."""
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        keywords = " ".join(
+            [w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split() if len(w) > 3][:4]
+        ) or "temple light nature"
+        req = urllib.request.Request(
+            f"https://pixabay.com/api/videos/?key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(keywords)}&per_page=3",
+            headers={"User-Agent": "SanatanShastraGyan/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for hit in data.get("hits", []):
+            videos = hit.get("videos", {})
+            for tier in ("large", "medium", "small"):
+                url = (videos.get(tier) or {}).get("url")
+                if url:
+                    urllib.request.urlretrieve(url, str(output_path))
+                    if output_path.exists() and output_path.stat().st_size > 10_000:
+                        return output_path
+    except Exception as exc:
+        print(f"[info] Pixabay B-roll skipped ({exc}); using animated image.")
+    return None
+
+
 def concat_shots_with_xfade(
     shot_clips: List[Path],
     render_shot_duration: float,
@@ -929,11 +959,19 @@ def render_video(
                 except Exception as exc:
                     print(f"[warn] Motion shot fallback to image ({exc})")
 
-            pexels_clip = try_fetch_pexels_clip(
-                shot_prompt,
-                work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
-                width,
-                height,
+            pexels_clip = (
+                try_fetch_pexels_clip(
+                    shot_prompt,
+                    work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
+                    width,
+                    height,
+                )
+                or try_fetch_pixabay_clip(
+                    shot_prompt,
+                    work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pixabay.mp4",
+                    width,
+                    height,
+                )
             )
             if pexels_clip is not None:
                 vf = (

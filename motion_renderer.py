@@ -4,6 +4,7 @@ Renders animated dollar counters, bar comparison races, sequential node-flow dia
 and live terminal proof cards directly to MP4 via Pillow + FFmpeg rawvideo pipe.
 """
 
+import json
 import math
 import subprocess
 from pathlib import Path
@@ -447,6 +448,18 @@ def render_motion_shot(
     fps: int = 30,
 ) -> Path:
     """Render a programmatic 30fps motion-graphics clip directly into output_path."""
+    html_clip = render_html_animation_shot(
+        shot_type=shot_type,
+        visual_data=visual_data,
+        output_path=output_path,
+        width=width,
+        height=height,
+        duration=duration,
+        fps=fps,
+    )
+    if html_clip is not None:
+        return html_clip
+
     total_frames = max(1, int(round(duration * fps)))
     backdrop = _draw_backdrop(width, height)
 
@@ -587,5 +600,157 @@ def render_live_capture_shot(
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+    )
+    return output_path
+
+
+def render_html_animation_shot(
+    shot_type: str,
+    visual_data: Dict[str, Any],
+    output_path: Path,
+    width: int,
+    height: int,
+    duration: float,
+    fps: int = 30,
+) -> Optional[Path]:
+    """Renders smooth Sanatan cosmic HTML5 Canvas + CSS3 animations via Playwright."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+
+    raw_video_dir = output_path.parent / "_pw_anim"
+    raw_video_dir.mkdir(parents=True, exist_ok=True)
+    payload_json = json.dumps({"type": shot_type, "data": visual_data, "duration": duration}, ensure_ascii=False)
+
+    html_doc = f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    width: {width}px; height: {height}px; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #241042 0%, #0B0516 78%);
+    color: #FFF7E6; font-family: 'Noto Sans Devanagari', 'Lohit Devanagari', 'Nirmala UI', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }}
+  canvas#bg {{ position: fixed; inset: 0; z-index: 0; }}
+  .stage {{ position: relative; z-index: 2; width: 84%; max-width: 1400px; text-align: center; }}
+  .title {{ font-size: {50 if width >= 1920 else 44}px; font-weight: 800; color: #FFE8B3; text-shadow: 0 0 28px rgba(255,153,51,0.55); margin-top: {360 if width >= 1920 else 340}px; }}
+  .sub {{ font-size: {32 if width >= 1920 else 28}px; color: #FF9933; margin-top: 16px; font-weight: 700; }}
+  .scroll-card {{ background: rgba(24,12,44,0.9); border: 3px solid #FFB43C; border-radius: 24px; padding: 44px; box-shadow: 0 0 50px rgba(255,153,51,0.28); text-align: left; }}
+  .scroll-hdr {{ color: #FF9933; font-size: {36 if width >= 1920 else 32}px; font-weight: 800; margin-bottom: 24px; }}
+  .scroll-line {{ font-size: {42 if width >= 1920 else 34}px; line-height: 1.6; opacity: 0; transform: translateY(12px); transition: all 0.5s ease; }}
+  .scroll-line.show {{ opacity: 1; transform: translateY(0); }}
+  .tl-wrap {{ display: flex; flex-direction: {'row' if width >= height else 'column'}; gap: 26px; justify-content: center; align-items: center; margin-top: 32px; }}
+  .tl-node {{ padding: 24px 30px; border-radius: 18px; background: rgba(26,14,48,0.92); border: 3px solid #4A2C7A; font-size: {30 if width >= 1920 else 28}px; font-weight: 700; opacity: 0.3; transform: scale(0.95); transition: all 0.45s ease; min-width: 220px; }}
+  .tl-node.active {{ opacity: 1; transform: scale(1); border-color: #FF9933; box-shadow: 0 0 32px rgba(255,153,51,0.45); color: #FFE8B3; }}
+</style>
+</head>
+<body>
+<canvas id="bg" width="{width}" height="{height}"></canvas>
+<div class="stage" id="stage"></div>
+<script>
+const CFG = {payload_json};
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+const stars = Array.from({{length: 70}}, (_, i) => ({{
+  x: (i * 157) % {width}, y: (i * 223) % {height}, r: 1.5 + (i % 3), phase: i * 0.7
+}}));
+const embers = Array.from({{length: 36}}, (_, i) => ({{
+  x: (i * 97) % {width}, y: (i * 173) % {height}, vy: -1.1 - (i % 4) * 0.45, r: 2 + (i % 4), a: 0.4 + (i % 5) * 0.12
+}}));
+let t = 0;
+function loop() {{
+  t += 0.025;
+  ctx.clearRect(0, 0, {width}, {height});
+  for (const s of stars) {{
+    const alpha = 0.25 + 0.55 * Math.abs(Math.sin(t + s.phase));
+    ctx.fillStyle = `rgba(255, 235, 180, ${{alpha}})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }}
+  if (CFG.type === 'sacred_mandala' || !['shloka_reveal','cosmic_timeline'].includes(CFG.type)) {{
+    const cx = {width} / 2, cy = {height} * 0.40, baseR = {240 if width >= 1920 else 220};
+    const rings = [[baseR, 12, 0.45, '#FF9933'], [baseR * 0.74, 8, -0.7, '#FFD700'], [baseR * 0.48, 6, 1.0, '#FFB446']];
+    for (const [rad, spokes, spd, col] of rings) {{
+      ctx.strokeStyle = col; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < spokes; k++) {{
+        const ang = t * spd + (Math.PI * 2 * k / spokes);
+        const px = cx + rad * Math.cos(ang), py = cy + rad * Math.sin(ang);
+        ctx.strokeStyle = 'rgba(255,153,51,0.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      }}
+    }}
+    const pulse = 44 + 7 * Math.sin(t * 2.5);
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, pulse * 2.2);
+    g.addColorStop(0, '#FFF7CC'); g.addColorStop(0.4, '#FFD700'); g.addColorStop(1, 'rgba(255,153,51,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, pulse * 2.2, 0, Math.PI * 2); ctx.fill();
+  }}
+  for (const e of embers) {{
+    e.y = (e.y + e.vy + {height}) % {height};
+    e.x = (e.x + Math.sin(t + e.y * 0.01) * 0.6 + {width}) % {width};
+    ctx.fillStyle = `rgba(255, 200, 80, ${{e.a}})`;
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+  }}
+  requestAnimationFrame(loop);
+}}
+requestAnimationFrame(loop);
+
+const stage = document.getElementById('stage');
+const d = CFG.data || {{}};
+if (CFG.type === 'shloka_reveal') {{
+  const lines = (d.lines || [d.title || 'सनातन धर्म']).slice(0, 4);
+  stage.innerHTML = `<div class="scroll-card"><div class="scroll-hdr">${{d.title || 'शास्त्र वचन'}}</div>` +
+    lines.map((l, i) => `<div class="scroll-line" id="sl_${{i}}">${{l}}</div>`).join('') + `</div>`;
+  lines.forEach((_, i) => setTimeout(() => document.getElementById('sl_' + i)?.classList.add('show'), 180 + i * 420));
+}} else if (CFG.type === 'cosmic_timeline') {{
+  const steps = (d.steps || ['प्रारंभ', 'रहस्य', 'परीक्षा', 'सत्य']).slice(0, 4);
+  stage.innerHTML = `<div style="font-size:{44 if width >= 1920 else 38}px;font-weight:800;color:#FFE8B3;">${{d.title || 'कथा क्रम'}}</div><div class="tl-wrap">` +
+    steps.map((s, i) => `<div class="tl-node" id="tn_${{i}}">${{s}}</div>`).join('') + `</div>`;
+  steps.forEach((_, i) => setTimeout(() => document.getElementById('tn_' + i)?.classList.add('active'), 180 + i * 380));
+}} else {{
+  stage.innerHTML = `<div class="title">${{d.title || 'SANATAN SHASTRA GYAN'}}</div><div class="sub">${{d.subtitle || 'सनातन धर्म एवं पुराण रहस्य'}}</div>`;
+}}
+</script>
+</body>
+</html>"""
+
+    recorded_webm: Optional[Path] = None
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                viewport={"width": width, "height": height},
+                color_scheme="dark",
+                record_video_dir=str(raw_video_dir),
+                record_video_size={"width": width, "height": height},
+            )
+            page = context.new_page()
+            page.set_content(html_doc, wait_until="load")
+            page.wait_for_timeout(int(max(1.2, duration) * 1000))
+            video_obj = page.video
+            context.close()
+            browser.close()
+            if video_obj:
+                recorded_webm = Path(video_obj.path())
+    except Exception as exc:
+        print(f"[motion_renderer] HTML animation fallback to Pillow ({exc})")
+        return None
+
+    if not recorded_webm or not recorded_webm.exists():
+        return None
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(recorded_webm),
+            "-vf", f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},fps={fps},format=yuv420p",
+            "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+            "-t", f"{duration:.3f}", str(output_path),
+        ],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     return output_path
