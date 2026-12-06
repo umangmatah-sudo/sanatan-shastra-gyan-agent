@@ -1,17 +1,17 @@
 {
   "winning_patterns": [
-    "Focusing on major, widely recognized deities and pilgrimage sites like Shri Krishna, Kailash Parvat, and Jagannath Temple",
-    "Using intrigue-driven title hooks containing phrases like 'रहस्य जो कोई नहीं जानता' (Secret no one knows)",
-    "Asking clear mystery-based questions in the title (e.g., 'कोई इंसान शिखर पर क्यों नहीं पहुंच पाया?')"
+    "Curiosity-driven headlines using mystery-inducing phrases like 'वह रहस्य जो कोई नहीं जानता' paired with major deities or iconic sites (e.g., Shri Krishna, Kailash Parvat)",
+    "Direct provocative questions addressing well-known geographical or mythological mysteries, such as why climbers cannot reach Kailash peak",
+    "Focusing on universally worshipped entities and famous pilgrimage legends rather than minor architectural details"
   ],
   "patterns_to_avoid": [
-    "Overly obscure mythological trivia questions (e.g., 'राजध्वज पर किस पेड़ का निशान था?')",
-    "Generic self-help framing of scriptural verses (e.g., 'गीता के वो 3 श्लोक...')",
-    "Technical or ritualistic topics without broad narrative mystery (e.g., 'मूर्ति की प्राण प्रतिष्ठा')"
+    "Overly niche trivia questions (e.g., specific symbols on royal flags) that lack broad mainstream hook",
+    "Generic spiritual advice or shloka summaries without compelling curiosity-driven narrative hooks",
+    "Publishing without optimization for the Shorts feed or using vague headlines for long-form content"
   ],
   "recommended_angles": [
-    "Unexplained phenomena behind famous sacred places and ancient temples",
-    "Lesser-known facts and secrets behind major avatar births and miraculous events",
-    "Direct 'Why' (क्यों) questions addressing famous mythological unsolved mysteries"
+    "Unexplained physical and divine mysteries of famous temples (e.g., secrets of Jagannath Puri temple or Kedarnath)",
+    "Hidden or lesser-known incidents from Krishna Leela and Shiva Puran framed around mysterious outcomes",
+    "Prophecies and timeline predictions from Vishnu Puran and Kalki Avatar with high-urgency questions"
   ]
 }
