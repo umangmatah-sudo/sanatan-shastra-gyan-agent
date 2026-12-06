@@ -770,6 +770,79 @@ def _save_jpeg_under_limit(img: Image.Image, output_path: Path) -> Path:
     return output_path
 
 
+def _render_ass_text_on_image(
+    bg_image: Image.Image,
+    lines: List[str],
+    output_path: Path,
+    width: int,
+    height: int,
+    font_size: int,
+    line_spacing: int,
+    y_start: int,
+    accent_rgb: Tuple[int, int, int],
+    centered: bool = False,
+    x_pos: int = 64,
+    is_jpeg: bool = False,
+) -> bool:
+    """Render properly shaped Devanagari text onto an image via FFmpeg libass (HarfBuzz)."""
+    font_name = _ass_font_name()
+    accent_ass = f"&H00{accent_rgb[2]:02X}{accent_rgb[1]:02X}{accent_rgb[0]:02X}&"
+    white_ass = "&H00FFFFFF&"
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        f"PlayResX: {width}\n"
+        f"PlayResY: {height}\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Head,{font_name},{font_size},&H00FFFFFF,&H00FFFFFF,&H00080410,&HA0000000,"
+        "-1,0,0,0,100,100,0,0,1,5.0,3.5,7,20,20,20,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    events = [header]
+    for idx, line in enumerate(lines):
+        clean_line = line.replace("{", "").replace("}", "").replace("\n", " ")
+        col = accent_ass if (idx == len(lines) - 1) else white_ass
+        y = y_start + idx * line_spacing
+        if centered:
+            tag = f"{{\\an8\\pos({width // 2},{y})\\c{col}}}"
+        else:
+            tag = f"{{\\an7\\pos({x_pos},{y})\\c{col}}}"
+        events.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Head,,0,0,0,,{tag}{clean_line}\n")
+
+    bg_tmp = output_path.with_suffix(".bg_tmp.png")
+    ass_tmp = output_path.with_suffix(".thumb.ass")
+    out_png = output_path.with_suffix(".out_tmp.png") if is_jpeg else output_path
+    try:
+        bg_image.convert("RGB").save(bg_tmp, format="PNG")
+        ass_tmp.write_text("".join(events), encoding="utf-8")
+        escaped_ass = str(ass_tmp.resolve()).replace("\\", "/").replace(":", "\\:")
+        fonts_dir_opt = "" if platform.system() == "Windows" else ":fontsdir='/usr/share/fonts'"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(bg_tmp),
+                "-vf", f"ass='{escaped_ass}'{fonts_dir_opt}",
+                "-frames:v", "1", str(out_png),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        if is_jpeg:
+            with Image.open(out_png) as rendered:
+                _save_jpeg_under_limit(rendered, output_path)
+        return True
+    except Exception as exc:
+        print(f"[warn] FFmpeg libass text overlay fallback to Pillow ({exc})")
+        return False
+    finally:
+        for tmp in (bg_tmp, ass_tmp, out_png if is_jpeg else None):
+            if tmp and tmp.exists():
+                tmp.unlink(missing_ok=True)
+
+
 def create_branded_thumbnail(
     raw_image_path: Path,
     headline: str,
@@ -777,7 +850,7 @@ def create_branded_thumbnail(
     accent_rgb: Tuple[int, int, int] = (255, 180, 40),
     show_text: bool = True,
 ) -> Path:
-    """Create a clutter-free 1280x720 high-CTR JPEG thumbnail (<1.9 MB) with Devanagari support."""
+    """Create a clutter-free 1280x720 high-CTR JPEG thumbnail (<1.9 MB) with HarfBuzz Devanagari shaping."""
     target_w, target_h = 1280, 720
     with Image.open(raw_image_path) as src:
         base = ImageOps.fit(
@@ -793,22 +866,28 @@ def create_branded_thumbnail(
     scrim = scrim_strip.resize((target_w, target_h), Image.Resampling.BILINEAR)
     composed = Image.alpha_composite(base, scrim)
     draw = ImageDraw.Draw(composed)
+    draw.rectangle([0, target_h - 10, target_w, target_h], fill=(*accent_rgb, 255))
 
     if show_text:
         clean = " ".join(headline.split()) or "असली रहस्य"
         lines = textwrap.wrap(clean, width=12)[:2]
-        font_sz = 110 if len(lines) == 1 else 96
-        head_font = _load_bold_font(font_sz)
+        font_sz = 116 if len(lines) == 1 else 102
         y_cursor = 220 if len(lines) == 1 else 160
         line_spacing = 132
+        if _render_ass_text_on_image(
+            composed, lines, output_path, target_w, target_h,
+            font_sz, line_spacing, y_cursor, accent_rgb,
+            centered=False, x_pos=64, is_jpeg=True,
+        ):
+            return output_path
 
+        head_font = _load_bold_font(font_sz)
         for idx, line in enumerate(lines):
             fill_col = (*accent_rgb, 255) if idx == 1 or len(lines) == 1 else (255, 255, 255, 255)
             draw.text((70, y_cursor + 8), line, font=head_font, fill=(0, 0, 0, 240))
             draw.text((64, y_cursor), line, font=head_font, fill=fill_col)
             y_cursor += line_spacing
 
-    draw.rectangle([0, target_h - 10, target_w, target_h], fill=(*accent_rgb, 255))
     return _save_jpeg_under_limit(composed, output_path)
 
 
@@ -818,7 +897,7 @@ def create_shorts_hook_frame(
     output_path: Path,
     accent_rgb: Tuple[int, int, int] = (255, 180, 40),
 ) -> Path:
-    """Create a 1080x1920 9:16 Shorts opening hook card with safe-zone centered Devanagari text."""
+    """Create a 1080x1920 9:16 Shorts opening hook card with HarfBuzz-shaped Devanagari text."""
     target_w, target_h = 1080, 1920
     with Image.open(raw_image_path) as src:
         base = ImageOps.fit(
@@ -831,8 +910,7 @@ def create_shorts_hook_frame(
 
     clean = " ".join(headline.split()) or "असली रहस्य"
     lines = textwrap.wrap(clean, width=11)[:3]
-    font_sz = 102 if len(lines) <= 2 else 88
-    head_font = _load_bold_font(font_sz)
+    font_sz = 108 if len(lines) <= 2 else 92
     line_spacing = int(font_sz * 1.24)
     total_h = len(lines) * line_spacing
     y_cursor = (target_h - total_h) // 2 - 120
@@ -844,6 +922,14 @@ def create_shorts_hook_frame(
         outline=(*accent_rgb, 230),
         width=4,
     )
+    if _render_ass_text_on_image(
+        composed, lines, output_path, target_w, target_h,
+        font_sz, line_spacing, y_cursor, accent_rgb,
+        centered=True, is_jpeg=False,
+    ):
+        return output_path
+
+    head_font = _load_bold_font(font_sz)
     for idx, line in enumerate(lines):
         bbox = draw.textbbox((0, 0), line, font=head_font)
         tw = bbox[2] - bbox[0]
@@ -1609,7 +1695,7 @@ def render_video(
                         "ffmpeg", "-y", "-i", str(img_path),
                         "-stream_loop", "-1", "-i", str(ember_loop_path),
                         "-filter_complex",
-                        f"[0:v]{vf}[bg];[bg][1:v]blend=all_mode=screen:shortest=1,format=yuv420p[vout]",
+                        f"[0:v]{vf},format=gbrp[bg];[1:v]format=gbrp[emb];[bg][emb]blend=all_mode=screen:shortest=1,format=yuv420p[vout]",
                         "-map", "[vout]", "-an", "-c:v", "libx264", "-preset", "fast",
                         "-crf", "20", "-r", str(fps), "-t", f"{render_shot_duration:.3f}",
                         str(shot_clip),
