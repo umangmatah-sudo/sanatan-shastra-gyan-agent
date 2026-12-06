@@ -118,8 +118,8 @@ class YouTubeBlueprint(BaseModel):
     )
     tags: List[str] = Field(
         min_length=10,
-        max_length=15,
-        description="10-15 Hindi & English YouTube search tags totaling under 400 characters",
+        max_length=18,
+        description="10-18 Hindi, Hinglish (Roman Hindi), and English Dharmik YouTube search tags totaling under 450 characters",
     )
     category_id: str = Field(default="27", description="27 = Education")
     thumbnail_headline: str = Field(
@@ -154,9 +154,10 @@ You will receive XML-delimited inputs per run:
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
 5. **Beat-by-Beat Visual Sync (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** (e.g., if speaking about Lord Jagannath's Rath Yatra, describe Lord Jagannath's idol or the grand Nandighosha chariot at Puri Temple; if speaking about Kailash, describe snow-capped Mount Kailash with Lord Shiva). Never use abstract backgrounds, plain gradients, text, letters, or watermarks.
-6. **High-CTR Clickbait Packaging (Respectful yet Irresistible):**
+6. **High-CTR Clickbait Packaging & Dharmik SEO (Respectful yet Irresistible):**
    - `seo_title` & `alt_title`: Under 65 chars. Use bold viral curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?", "भूलकर भी...") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
    - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
+   - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish (Roman Hindi) + English** phrases Dharmik viewers search (`"sanatan dharma"`, `"dharmik katha"`, `"bhakti"`, `"hindu mythology"`, plus topic-specific Hinglish keywords like `"ashwatthama rahasya"`, `"kalyug ka ant"`).
 
 # Output Specification
 Return ONLY valid JSON matching the enforced schema. No markdown fences."""
@@ -1596,21 +1597,92 @@ def render_video(
     return final_video, thumb_a, chapters
 
 
+CORE_DHARMIK_TAGS = [
+    "sanatan dharma",
+    "dharmik katha",
+    "bhakti",
+    "hindu mythology",
+    "pauraanik katha",
+    "hinduism",
+    "shastra gyan",
+    "spiritual hindi",
+    "सनातन धर्म",
+    "धार्मिक कथा",
+]
+
+SHORTS_DISCOVERY_TAGS = [
+    "shorts",
+    "youtubeshorts",
+    "ytshorts",
+    "dharmik shorts",
+    "bhakti shorts",
+    "sanatan shorts",
+]
+
+
+def optimize_dharmik_tags(tags: List[str], is_short: bool = False) -> List[str]:
+    """Merge topic tags with core Dharmik & Shorts audience tags under YouTube's 500-char limit."""
+    merged: List[str] = []
+    seen: set[str] = set()
+    total_chars = 0
+    pool = list(tags) + (SHORTS_DISCOVERY_TAGS if is_short else []) + CORE_DHARMIK_TAGS
+    for raw in pool:
+        tag = " ".join(str(raw).strip().split())
+        if not tag:
+            continue
+        low = tag.lower()
+        if low in seen:
+            continue
+        added_len = len(tag) + (2 if merged else 0)
+        if total_chars + added_len > 480:
+            continue
+        seen.add(low)
+        merged.append(tag)
+        total_chars += added_len
+    return merged
+
+
+def build_dynamic_hashtags(tags: List[str], is_short: bool = False) -> str:
+    """Build topic-relevant + core Dharmik hashtags for YouTube discovery."""
+    base = ["#SanatanDharma", "#Hinduism", "#Bhakti", "#DharmikKatha", "#PuranicKatha", "#Hindi"]
+    if is_short:
+        base.insert(0, "#Shorts")
+    topic_tags: List[str] = []
+    seen = {h.lower() for h in base}
+    for raw in tags:
+        if not re.match(r"^[a-zA-Z0-9\s]+$", str(raw)):
+            continue
+        camel = "".join(w.capitalize() for w in str(raw).split() if len(w) > 1)
+        if 3 <= len(camel) <= 24:
+            ht = f"#{camel}"
+            if ht.lower() not in seen:
+                seen.add(ht.lower())
+                topic_tags.append(ht)
+        if len(topic_tags) >= 4:
+            break
+    return " ".join(topic_tags + base)
+
+
 def build_final_description(
     blueprint: YouTubeBlueprint,
     cta_label: str,
     cta_url: str,
     chapters: List[tuple[str, str]],
+    is_short: bool = False,
 ) -> str:
     chapter_lines = "\n".join(f"{ts} {title}" for ts, title in chapters)
     takeaway_lines = "\n".join(f"• {point}" for point in blueprint.key_takeaways)
+    opt_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
+    keyword_line = ", ".join(opt_tags[:10])
+    hashtags = build_dynamic_hashtags(opt_tags, is_short=is_short)
     return (
         f"{blueprint.seo_description_intro.strip()}\n\n"
         f"🙏 {cta_label}: {cta_url}\n\n"
         f"इस वीडियो के मुख्य बिंदु:\n{takeaway_lines}\n\n"
         f"Chapters:\n{chapter_lines}\n\n"
+        f"Topics & Search Keywords: {keyword_line}\n\n"
         "सूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n"
-        "#SanatanDharma #HinduMythology #ShastraGyan #PuranicKatha #Hindi"
+        f"{hashtags}"
     )
 
 
@@ -1655,13 +1727,15 @@ def publish_to_youtube(
     blueprint: YouTubeBlueprint,
     description: str,
     privacy_status: Literal["public", "unlisted", "private"] = "public",
+    is_short: bool = False,
 ) -> str:
     youtube = get_youtube_client()
+    seo_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
     body = {
         "snippet": {
             "title": blueprint.seo_title,
             "description": description,
-            "tags": blueprint.tags,
+            "tags": seo_tags,
             "categoryId": blueprint.category_id,
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
@@ -1939,7 +2013,10 @@ def run_pipeline(
         work_dir,
         aspect_ratio=aspect_ratio,
     )
-    description = build_final_description(blueprint, cta_label, cta_url, chapters)
+    is_short = video_format == "shorts"
+    description = build_final_description(
+        blueprint, cta_label, cta_url, chapters, is_short=is_short
+    )
 
     video_id = publish_to_youtube(
         video_file,
@@ -1947,6 +2024,7 @@ def run_pipeline(
         blueprint,
         description=description,
         privacy_status=privacy_status,
+        is_short=is_short,
     )
 
     export_blueprint_markdown(video_id, blueprint, cta_label, cta_url, chapters)

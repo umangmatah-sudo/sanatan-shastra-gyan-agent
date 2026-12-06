@@ -59,12 +59,15 @@ def check_description_and_chapters() -> None:
         (agent.format_timestamp(125.2), "जीवन का अंतिम संदेश"),
     ]
     desc = agent.build_final_description(
-        dummy, "सब्सक्राइब करें", "https://www.youtube.com/@SanatanShastraGyanHindi", chapters
+        dummy, "सब्सक्राइब करें", "https://www.youtube.com/@SanatanShastraGyanHindi", chapters, is_short=True
     )
     assert "00:00 रहस्य की शुरुआत" in desc
     assert "00:43 गरुड़ पुराण का सत्य" in desc
     assert "02:05 जीवन का अंतिम संदेश" in desc
     assert "AI की सहायता" in desc
+    assert "#Shorts" in desc and "#DharmikKatha" in desc
+    opt_tags = agent.optimize_dharmik_tags(dummy.tags, is_short=True)
+    assert "dharmik shorts" in opt_tags and sum(len(t) for t in opt_tags) <= 500
     font = agent._load_bold_font(64)
     assert font is not None
 
