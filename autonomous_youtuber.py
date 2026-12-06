@@ -153,7 +153,7 @@ You will receive XML-delimited inputs per run:
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
-5. **Strictly Text-Free `shots`:** Write `shots` in English for the image generator. Never include text, letters, or watermarks. Describe cinematic ancient Indian temples, cosmic Vishnu/Shiva/Devi silhouettes, golden diya lighting, palm-leaf manuscripts, Kurukshetra battlefield mist, volumetric divine rays.
+5. **Beat-by-Beat Visual Sync (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** (e.g., if speaking about Lord Jagannath's Rath Yatra, describe Lord Jagannath's idol or the grand Nandighosha chariot at Puri Temple; if speaking about Kailash, describe snow-capped Mount Kailash with Lord Shiva). Never use abstract backgrounds, plain gradients, text, letters, or watermarks.
 6. **Clutter-Free Packaging:**
    - `seo_title` & `alt_title`: Under 65 chars, Hindi or Hinglish curiosity + mystery. Append `#Shorts` only if `shorts`.
    - `thumbnail_headline`: 2-3 words MAX in Hindi (Devanagari). NEVER repeat the title.
@@ -1286,17 +1286,8 @@ def render_video(
 
             shot_motion_type = scene.visual_type
             shot_motion_data = dict(visual_data)
-            if s_idx == 1 and shot_motion_type == "cinematic_broll" and idx > 1 and idx % 2 == 1:
-                sanatan_modes = ["sacred_mandala", "shloka_reveal", "cosmic_timeline"]
-                shot_motion_type = sanatan_modes[(idx - 1) % len(sanatan_modes)]
-                shot_motion_data = {
-                    "title": scene.chapter_title[:40],
-                    "subtitle": blueprint.seo_title[:44],
-                    "lines": [s.strip() for s in re.split(r"[।.!?]+", scene.narration) if s.strip()][:3] or [scene.chapter_title],
-                    "steps": [w for w in scene.chapter_title.split() if w.strip()][:4] or ["प्रारंभ", "रहस्य", "परीक्षा", "सत्य"],
-                }
 
-            if s_idx == 1 and shot_motion_type != "cinematic_broll":
+            if s_idx == 1 and shot_motion_type == "shloka_card":
                 try:
                     render_motion_shot(
                         shot_type=shot_motion_type,
@@ -1311,7 +1302,7 @@ def render_video(
                     global_shot_idx += 1
                     continue
                 except Exception as exc:
-                    print(f"[warn] Motion shot fallback to image ({exc})")
+                    print(f"[warn] Shloka card fallback to artwork ({exc})")
 
             veo_clip = (
                 try_generate_veo_clip(
