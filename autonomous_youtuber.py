@@ -149,7 +149,7 @@ You will receive XML-delimited inputs per run:
 # Step-by-Step Instructions
 1. **Policy & Respect Gate:** Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice. Stay faithful to authentic Puranas, Epics (*Mahabharata*, *Ramayana*), *Bhagavad Gita*, and *Upanishads*.
 2. **0:00-0:08 Pattern Interrupt + Open Loop:** Open Scene 1 mid-story with an intriguing Shastra mystery or dramatic question in natural spoken Hindi. Zero generic greetings ("नमस्कार दोस्तों, स्वागत है...").
-3. **Tension Bridges:** End every scene with a curiosity bridge ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...") leading into the next scene.
+3. **Seamless Narrative Flow:** Write all scenes as ONE continuous, unbroken documentary story. Each scene MUST flow naturally from the previous sentence with zero awkward pauses or abrupt topic jumps, using smooth tension bridges ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...").
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
@@ -905,7 +905,7 @@ def synthesize_voiceover(
 ) -> Tuple[List[tuple[float, float, str]], str]:
     """Synthesize Hindi voiceover (ElevenLabs eleven_multilingual_v2 when configured, else edge-tts/gTTS)."""
     el_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-    el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB").strip()
+    el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb").strip()
 
     if locked_voice is not None:
         if locked_voice == "elevenlabs" and el_key:
@@ -1250,7 +1250,8 @@ def render_video(
             pitch=scene_pitch,
         )
         scene_start_sec = cumulative_seconds
-        scene_duration = get_audio_duration(aud_path) + 0.25
+        tail_pad = 0.04 if is_short else 0.08
+        scene_duration = get_audio_duration(aud_path) + tail_pad
         chapters.append((format_timestamp(cumulative_seconds), scene.chapter_title))
         cumulative_seconds += scene_duration
         for w_start, w_end, w_text in word_events:
@@ -1443,7 +1444,11 @@ def render_video(
     subprocess.run(
         [
             "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-            "-i", str(concat_list), "-c", "copy", str(final_video),
+            "-i", str(concat_list),
+            "-c:v", "copy",
+            "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
+            "-af", "aresample=async=1",
+            str(final_video),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )

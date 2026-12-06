@@ -228,7 +228,8 @@ def build_mastered_scene_audio(
             f"volume=0.022[b2];"
             f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},"
             f"volume=0.014[b3];"
-            "[b1][b2][b3]amix=inputs=3:duration=first,lowpass=f=360[bed]"
+            f"[b1][b2][b3]amix=inputs=3:duration=first,lowpass=f=360,"
+            f"afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed]"
         ),
     ]
 
