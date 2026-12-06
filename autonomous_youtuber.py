@@ -153,7 +153,7 @@ You will receive XML-delimited inputs per run:
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
-5. **Beat-by-Beat Visual Sync (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** (e.g., if speaking about Lord Jagannath's Rath Yatra, describe Lord Jagannath's idol or the grand Nandighosha chariot at Puri Temple; if speaking about Kailash, describe snow-capped Mount Kailash with Lord Shiva). Never use abstract backgrounds, plain gradients, text, letters, or watermarks.
+5. **Beat-by-Beat Visual Sync & Rich Color Variety (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`**, AND vary the visual environment/palette across consecutive shots (e.g., golden sunrise temple, deep indigo cosmic night, emerald sacred forest, fiery Kurukshetra dusk, snow-capped Himalayas, underwater Dwarka). Never repeat the same mood, abstract gradients, text, letters, or watermarks.
 6. **High-CTR Clickbait Packaging & Dharmik SEO (Respectful yet Irresistible):**
    - `seo_title` & `alt_title`: Under 65 chars. Use bold viral curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?", "भूलकर भी...") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
    - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
@@ -1139,29 +1139,51 @@ def build_shot_motion_filter(
     duration: float,
     apply_fades: bool = False,
 ) -> str:
-    mode = shot_global_idx % 4
+    mode = shot_global_idx % 6
     denom = max(1, frames)
 
     if mode == 0:
         zp = (
-            f"zoompan=z='1.0+0.30*(on/{denom})':d={frames}:fps={fps}:"
+            f"zoompan=z='1.0+0.32*(on/{denom})':d={frames}:fps={fps}:"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
     elif mode == 1:
         zp = (
-            f"zoompan=z='1.30-0.30*(on/{denom})':d={frames}:fps={fps}:"
+            f"zoompan=z='1.32-0.32*(on/{denom})':d={frames}:fps={fps}:"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
     elif mode == 2:
         zp = (
-            f"zoompan=z='1.22':d={frames}:fps={fps}:"
+            f"zoompan=z='1.24':d={frames}:fps={fps}:"
             f"x='(iw-iw/zoom)*(on/{denom})':y='(ih-ih/zoom)*(on/{denom})':s={width}x{height}"
         )
-    else:
+    elif mode == 3:
         zp = (
-            f"zoompan=z='1.22':d={frames}:fps={fps}:"
+            f"zoompan=z='1.24':d={frames}:fps={fps}:"
             f"x='(iw-iw/zoom)*(1-on/{denom})':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
+    elif mode == 4:
+        # Vertical upward reveal (great for temples, deities & 9:16 Shorts)
+        zp = (
+            f"zoompan=z='1.24':d={frames}:fps={fps}:"
+            f"x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-on/{denom})':s={width}x{height}"
+        )
+    else:
+        # Subtle dramatic breathing pulse
+        zp = (
+            f"zoompan=z='1.12+0.08*sin(2*PI*on/{denom})':d={frames}:fps={fps}:"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
+        )
+
+    color_grades = [
+        "colorbalance=rs=0.06:gs=0.02:bs=-0.05,eq=contrast=1.08:saturation=1.22",   # Golden temple glow
+        "colorbalance=rs=-0.04:gs=-0.01:bs=0.08,eq=contrast=1.10:saturation=1.18",  # Mystic indigo night
+        "colorbalance=rs=0.08:gs=-0.02:bs=-0.04,eq=contrast=1.09:saturation=1.26",  # Saffron & crimson
+        "colorbalance=rs=-0.03:gs=0.06:bs=0.02,eq=contrast=1.07:saturation=1.20",   # Sacred emerald forest
+        "colorbalance=rs=0.07:gs=0.04:bs=-0.06,eq=contrast=1.08:saturation=1.24",   # Divine sunset amber
+        "eq=contrast=1.12:saturation=1.18:brightness=0.02",                         # Crisp epic contrast
+    ]
+    grade_filter = color_grades[shot_global_idx % len(color_grades)]
 
     fade_part = ""
     if apply_fades:
@@ -1172,7 +1194,7 @@ def build_shot_motion_filter(
         f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
         f"crop={width * 2}:{height * 2},"
         f"{zp},"
-        "eq=contrast=1.06:saturation=1.12,"
+        f"{grade_filter},"
         "vignette=PI/5,"
         f"{fade_part}"
         "format=yuv420p"
@@ -1340,10 +1362,19 @@ def render_video(
     )
     shorts_hook_path: Optional[Path] = None
     if aspect_ratio != "16:9":
+        hook_accents = [
+            (255, 180, 40),   # Gold
+            (255, 102, 51),   # Saffron
+            (239, 68, 68),    # Crimson
+            (56, 189, 248),   # Celestial Blue
+            (16, 185, 129),   # Emerald
+        ]
+        hook_accent = hook_accents[sum(ord(c) for c in blueprint.seo_title) % len(hook_accents)]
         shorts_hook_path = create_shorts_hook_frame(
             raw_thumb_path,
             blueprint.thumbnail_headline,
             work_dir / "shorts_hook.png",
+            accent_rgb=hook_accent,
         )
 
     all_srt_events: List[tuple[float, float, str]] = []
