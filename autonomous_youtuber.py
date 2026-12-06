@@ -167,6 +167,33 @@ Return ONLY valid JSON matching the enforced schema. No markdown fences."""
 # ==============================================================================
 
 
+def get_gemini_keys() -> List[str]:
+    """Collect all configured Gemini API keys (GEMINI_API_KEYS, GEMINI_API_KEY, GEMINI_API_KEY_2/3)."""
+    keys: List[str] = []
+    multi = os.environ.get("GEMINI_API_KEYS", "")
+    for part in multi.split(","):
+        k = part.strip()
+        if k and k not in keys:
+            keys.append(k)
+    for var in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        k = os.environ.get(var, "").strip()
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
+def get_gemini_clients(primary: Optional[genai.Client] = None) -> List[genai.Client]:
+    """Return [primary] followed by clients for any additional configured Gemini API keys."""
+    clients: List[genai.Client] = []
+    if primary is not None:
+        clients.append(primary)
+    for k in get_gemini_keys():
+        c = genai.Client(api_key=k)
+        if primary is None or getattr(c, "_api_client", None) != getattr(primary, "_api_client", None):
+            clients.append(c)
+    return clients
+
+
 def retry_call(fn, *args, retries: int = 3, base_delay: float = 3.0, **kwargs):
     for attempt in range(1, retries + 1):
         try:
@@ -206,27 +233,28 @@ def generate_video_blueprint(
     )
 
     last_exc: Optional[Exception] = None
-    for model_name in TEXT_MODELS:
-        try:
-            def _call(m: str = model_name):
-                response = client.models.generate_content(
-                    model=m,
-                    contents=payload,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        temperature=0.55,
-                        response_mime_type="application/json",
-                        response_schema=YouTubeBlueprint,
-                    ),
-                )
-                return YouTubeBlueprint.model_validate_json(response.text)
+    for c_idx, active_client in enumerate(get_gemini_clients(client), start=1):
+        for model_name in TEXT_MODELS:
+            try:
+                def _call(m: str = model_name, ac: genai.Client = active_client):
+                    response = ac.models.generate_content(
+                        model=m,
+                        contents=payload,
+                        config=types.GenerateContentConfig(
+                            system_instruction=SYSTEM_PROMPT,
+                            temperature=0.55,
+                            response_mime_type="application/json",
+                            response_schema=YouTubeBlueprint,
+                        ),
+                    )
+                    return YouTubeBlueprint.model_validate_json(response.text)
 
-            return retry_call(_call)
-        except Exception as exc:
-            last_exc = exc
-            print(f"[warn] Text model {model_name} failed ({exc}); trying next fallback.")
+                return retry_call(_call)
+            except Exception as exc:
+                last_exc = exc
+                print(f"[warn] Key#{c_idx} model {model_name} failed ({exc}); trying next fallback.")
 
-    raise RuntimeError(f"All text models failed: {last_exc}")
+    raise RuntimeError(f"All Gemini keys/models failed: {last_exc}")
 
 
 # ==============================================================================
@@ -486,25 +514,26 @@ def try_generate_gemini_image(
     output_path: Path,
     aspect_ratio: str = "16:9",
 ) -> bool:
-    """Try generating an image via Gemini native image generation before web/fallback."""
-    try:
-        resp = client.models.generate_content(
-            model="gemini-2.5-flash-image",
-            contents=f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, no text, no watermarks.",
-            config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
-        )
-        for cand in getattr(resp, "candidates", None) or []:
-            content = getattr(cand, "content", None)
-            for part in getattr(content, "parts", None) or []:
-                inline = getattr(part, "inline_data", None)
-                if inline and getattr(inline, "data", None):
-                    with Image.open(io.BytesIO(inline.data)) as img:
-                        img.convert("RGB").save(output_path, format="PNG")
-                    if _image_mean_brightness(output_path) >= 14.0:
-                        print(f"[gemini-image] Generated artwork: {output_path.name}")
-                        return True
-    except Exception as exc:
-        print(f"[info] Gemini image generation skipped ({exc})")
+    """Try generating an image via Gemini native image generation across configured keys."""
+    for c_idx, active_client in enumerate(get_gemini_clients(client), start=1):
+        try:
+            resp = active_client.models.generate_content(
+                model="gemini-2.5-flash-image",
+                contents=f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, no text, no watermarks.",
+                config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
+            )
+            for cand in getattr(resp, "candidates", None) or []:
+                content = getattr(cand, "content", None)
+                for part in getattr(content, "parts", None) or []:
+                    inline = getattr(part, "inline_data", None)
+                    if inline and getattr(inline, "data", None):
+                        with Image.open(io.BytesIO(inline.data)) as img:
+                            img.convert("RGB").save(output_path, format="PNG")
+                        if _image_mean_brightness(output_path) >= 14.0:
+                            print(f"[gemini-image] Generated artwork (key#{c_idx}): {output_path.name}")
+                            return True
+        except Exception as exc:
+            print(f"[info] Gemini image generation key#{c_idx} skipped ({exc})")
     return False
 
 
@@ -1601,10 +1630,10 @@ def pop_next_topic(
         else []
     )
     if not queue:
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
+        keys = get_gemini_keys()
+        if not keys:
             return None
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(api_key=keys[0])
         queue = auto_refill_topics(client, topics_file, history_file)
     if not queue:
         return None
@@ -1651,7 +1680,10 @@ def run_pipeline(
     history_file: Path = Path("published_titles.json"),
     dry_run: bool = False,
 ) -> None:
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    keys = get_gemini_keys()
+    if not keys:
+        raise EnvironmentError("Set GEMINI_API_KEY (or GEMINI_API_KEY_2 / GEMINI_API_KEYS).")
+    client = genai.Client(api_key=keys[0])
     past_titles = (
         json.loads(history_file.read_text(encoding="utf-8"))
         if history_file.exists()
