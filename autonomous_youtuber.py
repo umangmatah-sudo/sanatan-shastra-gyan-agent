@@ -41,7 +41,10 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
-from gtts import gTTS
+try:
+    from gtts import gTTS
+except ImportError:
+    gTTS = None
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
@@ -291,23 +294,33 @@ def _drawtext_font_arg() -> str:
 def _render_fallback_graphic(
     output_path: Path, title: str = "SANATAN SHASTRA GYAN", aspect_ratio: str = "16:9"
 ) -> Path:
-    """Render a warm saffron-gold & deep-indigo cosmic sacred-geometry mandala graphic."""
+    """Render a distinct, title-seeded sacred temple & cosmic mandala visual."""
     width, height = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
-    cx, cy = width // 2, int(height * 0.46)
+    seed = sum(ord(ch) * (i + 1) for i, ch in enumerate(title or "SANATAN"))
+    palettes = [
+        ((255, 190, 55), (235, 105, 25), (28, 16, 48)),   # Saffron Gold / Amber / Deep Indigo
+        ((255, 215, 90), (200, 55, 65), (34, 12, 28)),    # Gold / Crimson / Maroon
+        ((90, 210, 255), (255, 195, 70), (14, 22, 48)),   # Celestial Blue / Gold / Night Sky
+        ((160, 235, 150), (255, 185, 50), (18, 30, 28)),  # Emerald / Saffron / Forest
+    ]
+    c_gold, c_warm, c_bg = palettes[seed % len(palettes)]
+
+    cx = int(width * (0.46 + (seed % 9) * 0.01))
+    cy = int(height * (0.42 + (seed % 7) * 0.01))
 
     sw, sh = (192, 108) if aspect_ratio == "16:9" else (108, 192)
     grad_small = Image.new("RGB", (sw, sh))
     px = grad_small.load()
-    scx, scy = sw // 2, int(sh * 0.46)
+    scx, scy = int(sw * (cx / width)), int(sh * (cy / height))
     smax = math.hypot(max(scx, sw - scx), max(scy, sh - scy))
     for y in range(sh):
         for x in range(sw):
             t = max(0.0, 1.0 - (math.hypot(x - scx, y - scy) / smax))
-            t_glow = t ** 1.7
-            r = int(28 + (215 - 28) * t_glow)
-            g = int(18 + (120 - 18) * t_glow)
-            b = int(48 + (30 - 48) * t_glow)
-            px[x, y] = (r, g, b)
+            t_glow = t ** 1.65
+            r = int(c_bg[0] + (c_warm[0] - c_bg[0]) * t_glow * 0.85)
+            g = int(c_bg[1] + (c_warm[1] - c_bg[1]) * t_glow * 0.75)
+            b = int(c_bg[2] + (c_warm[2] - c_bg[2]) * t_glow * 0.65)
+            px[x, y] = (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)))
 
     base = grad_small.resize((width, height), Image.Resampling.BICUBIC).convert("RGBA")
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -317,29 +330,43 @@ def _render_fallback_graphic(
     for radius, alpha in [(140, 110), (240, 85), (360, 60), (480, 40), (620, 25)]:
         draw.ellipse(
             [cx - radius, cy - radius, cx + radius, cy + radius],
-            outline=(255, 200, 70, alpha),
+            outline=(*c_gold, alpha),
             width=3,
         )
 
-    for deg in range(0, 360, 15):
+    ray_step = 15 if seed % 2 == 0 else 20
+    for deg in range(0, 360, ray_step):
         rad = math.radians(deg)
         x1 = cx + int(math.cos(rad) * 140)
         y1 = cy + int(math.sin(rad) * 140)
         x2 = cx + int(math.cos(rad) * 620)
         y2 = cy + int(math.sin(rad) * 620)
-        draw.line([(x1, y1), (x2, y2)], fill=(255, 180, 50, 45), width=2)
+        draw.line([(x1, y1), (x2, y2)], fill=(*c_warm, 50), width=2)
+
+    # Stylized temple shikhara silhouette at bottom for grounded mythological depth
+    base_y = height
+    spire_w = int(width * 0.22)
+    spire_h = int(height * 0.34)
+    sx = int(width * (0.68 if aspect_ratio == "16:9" else 0.50))
+    temple_poly = [
+        (sx - spire_w // 2, base_y),
+        (sx - spire_w // 3, base_y - int(spire_h * 0.55)),
+        (sx - spire_w // 6, base_y - int(spire_h * 0.82)),
+        (sx, base_y - spire_h),
+        (sx + spire_w // 6, base_y - int(spire_h * 0.82)),
+        (sx + spire_w // 3, base_y - int(spire_h * 0.55)),
+        (sx + spire_w // 2, base_y),
+    ]
+    draw.polygon(temple_poly, fill=(10, 6, 16, 210), outline=(*c_gold, 110))
 
     # Central glowing lotus/bindu core
-    for r_glow, a in [(95, 40), (60, 80), (30, 150), (14, 230)]:
-        draw.ellipse(
-            [cx - r_glow, cy - r_glow, cx + r_glow, cy + r_glow],
-            fill=(255, 215, 90, a),
-        )
+    for r_glow, a in [(95, 45), (60, 85), (30, 155), (14, 235)]:
+        draw.ellipse([cx - r_glow, cy - r_glow, cx + r_glow, cy + r_glow], fill=(*c_gold, a))
 
     composed = Image.alpha_composite(base, overlay).convert("RGB")
     composed.save(output_path, format="PNG")
     print(
-        f"[fallback-graphic] Rendered sacred-mandala graphic ({_image_mean_brightness(output_path):.1f}/255): {output_path.name}"
+        f"[fallback-graphic] Rendered distinct sacred graphic ({_image_mean_brightness(output_path):.1f}/255): {output_path.name}"
     )
     return output_path
 
@@ -407,15 +434,67 @@ def generate_image_cloudflare(
     return False
 
 
+def try_fetch_wikimedia_image(prompt: str, output_path: Path) -> bool:
+    """Fetch a public-domain/CC Indian temple or heritage photo from Wikimedia Commons."""
+    keywords = [w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split() if len(w) > 3][:4]
+    query = " ".join(keywords) if keywords else "ancient Indian Hindu temple"
+    if "temple" not in query.lower() and "india" not in query.lower():
+        query = f"{query} Hindu temple India"
+    api_url = (
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+        f"&gsrnamespace=6&gsrsearch={urllib.parse.quote(query)}&gsrlimit=5"
+        "&prop=imageinfo&iiprop=url|mime|size&format=json"
+    )
+    try:
+        req = urllib.request.Request(
+            api_url,
+            headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        pages = (data.get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            infos = page.get("imageinfo") or []
+            if not infos:
+                continue
+            info = infos[0]
+            mime = (info.get("mime") or "").lower()
+            w = int(info.get("width") or 0)
+            h = int(info.get("height") or 0)
+            img_url = info.get("url")
+            if img_url and mime in ("image/jpeg", "image/png") and w >= 800 and h >= 500:
+                img_req = urllib.request.Request(
+                    img_url,
+                    headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
+                )
+                with urllib.request.urlopen(img_req, timeout=10) as img_resp:
+                    raw = img_resp.read()
+                with Image.open(io.BytesIO(raw)) as im:
+                    im.convert("RGB").save(output_path, format="PNG")
+                if _image_mean_brightness(output_path) >= 14.0:
+                    print(f"[wikimedia] Fetched heritage photo for '{query}': {output_path.name}")
+                    return True
+    except Exception as exc:
+        print(f"[warn] Wikimedia Commons fallback skipped ({exc})")
+    return False
+
+
 def generate_image_asset(
     client: genai.Client,
     prompt: str,
     output_path: Path,
     aspect_ratio: str = "16:9",
+    fallback_title: str = "",
 ) -> Path:
     if generate_image_cloudflare(prompt, str(output_path)):
         return output_path
-    return _render_fallback_graphic(output_path, title="SANATAN SHASTRA GYAN", aspect_ratio=aspect_ratio)
+    if try_fetch_wikimedia_image(prompt, output_path):
+        return output_path
+    return _render_fallback_graphic(
+        output_path,
+        title=fallback_title or prompt[:60] or "SANATAN SHASTRA GYAN",
+        aspect_ratio=aspect_ratio,
+    )
 
 
 def _save_jpeg_under_limit(img: Image.Image, output_path: Path) -> Path:
@@ -470,6 +549,51 @@ def create_branded_thumbnail(
     return _save_jpeg_under_limit(composed, output_path)
 
 
+def create_shorts_hook_frame(
+    raw_image_path: Path,
+    headline: str,
+    output_path: Path,
+    accent_rgb: Tuple[int, int, int] = (255, 180, 40),
+) -> Path:
+    """Create a 1080x1920 9:16 Shorts opening hook card with safe-zone centered Devanagari text."""
+    target_w, target_h = 1080, 1920
+    with Image.open(raw_image_path) as src:
+        base = ImageOps.fit(
+            src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
+        ).convert("RGBA")
+
+    scrim = Image.new("RGBA", (target_w, target_h), (14, 8, 24, 140))
+    composed = Image.alpha_composite(base, scrim)
+    draw = ImageDraw.Draw(composed)
+
+    clean = " ".join(headline.split()) or "असली रहस्य"
+    lines = textwrap.wrap(clean, width=11)[:3]
+    font_sz = 102 if len(lines) <= 2 else 88
+    head_font = _load_bold_font(font_sz)
+    line_spacing = int(font_sz * 1.24)
+    total_h = len(lines) * line_spacing
+    y_cursor = (target_h - total_h) // 2 - 120
+
+    draw.rounded_rectangle(
+        [72, y_cursor - 44, target_w - 72, y_cursor + total_h + 44],
+        radius=28,
+        fill=(18, 10, 28, 220),
+        outline=(*accent_rgb, 230),
+        width=4,
+    )
+    for idx, line in enumerate(lines):
+        bbox = draw.textbbox((0, 0), line, font=head_font)
+        tw = bbox[2] - bbox[0]
+        tx = max(96, (target_w - tw) // 2)
+        fill_col = (*accent_rgb, 255) if idx == len(lines) - 1 else (255, 255, 255, 255)
+        draw.text((tx + 5, y_cursor + 6), line, font=head_font, fill=(0, 0, 0, 240))
+        draw.text((tx, y_cursor), line, font=head_font, fill=fill_col)
+        y_cursor += line_spacing
+
+    composed.convert("RGB").save(output_path, format="PNG")
+    return output_path
+
+
 def create_thumbnail_variants(
     raw_image_path: Path,
     headline_a: str,
@@ -505,6 +629,37 @@ def assert_video_not_black(video_path: Path, work_dir: Path) -> None:
     print(f"[qa] Midpoint frame brightness: {brightness:.2f}/255")
     if brightness < 12.0:
         raise RuntimeError(f"QA FAILED: video appears black ({brightness:.2f}/255)")
+
+
+def _srt_time(seconds: float) -> str:
+    ms = max(0, int(round(seconds * 1000)))
+    hrs, rem = divmod(ms, 3600000)
+    mins, rem = divmod(rem, 60000)
+    secs, millis = divmod(rem, 1000)
+    return f"{hrs:02d}:{mins:02d}:{secs:02d},{millis:03d}"
+
+
+def build_srt_subtitles(
+    word_events: List[tuple[float, float, str]],
+    srt_path: Path,
+    words_per_chunk: int = 8,
+) -> Path:
+    """Build standard .srt closed-caption file for YouTube CC upload."""
+    blocks: List[str] = []
+    cue_idx = 1
+    for i in range(0, len(word_events), words_per_chunk):
+        chunk = word_events[i : i + words_per_chunk]
+        if not chunk:
+            continue
+        start_t = chunk[0][0]
+        end_t = max(start_t + 0.35, chunk[-1][1])
+        text = " ".join(w for _, _, w in chunk).strip()
+        if not text:
+            continue
+        blocks.append(f"{cue_idx}\n{_srt_time(start_t)} --> {_srt_time(end_t)}\n{text}\n")
+        cue_idx += 1
+    srt_path.write_text("\n".join(blocks), encoding="utf-8")
+    return srt_path
 
 
 def _ass_time(seconds: float) -> str:
@@ -632,6 +787,8 @@ def synthesize_voiceover(
     """Synthesize energetic Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural / brisk gTTS)."""
     if locked_voice is not None:
         if locked_voice == "gtts":
+            if gTTS is None:
+                raise RuntimeError("gTTS is not installed and primary TTS voices failed.")
             gTTS(text=text, lang="hi").save(str(audio_path))
             _boost_gtts_energy(audio_path)
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
@@ -666,6 +823,8 @@ def synthesize_voiceover(
             print(f"[warn] Voice {candidate} failed after retries ({exc}); trying fallback.")
 
     print("[warn] Falling back to energetic Hindi gTTS for entire video narration.")
+    if gTTS is None:
+        raise RuntimeError("gTTS is not installed and primary TTS voices failed.")
     gTTS(text=text, lang="hi").save(str(audio_path))
     _boost_gtts_energy(audio_path)
     return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
@@ -891,13 +1050,28 @@ def render_video(
     sfx_pack = ensure_sfx_pack(Path("assets/sfx"))
 
     raw_thumb_path = work_dir / "thumbnail_raw.png"
-    generate_image_asset(client, blueprint.thumbnail_prompt, raw_thumb_path, "16:9")
+    generate_image_asset(
+        client,
+        blueprint.thumbnail_prompt,
+        raw_thumb_path,
+        aspect_ratio,
+        fallback_title=blueprint.seo_title,
+    )
     thumb_a, _thumb_b, _thumb_c = create_thumbnail_variants(
         raw_thumb_path,
         blueprint.thumbnail_headline,
         blueprint.thumbnail_headline_b,
         work_dir,
     )
+    shorts_hook_path: Optional[Path] = None
+    if aspect_ratio != "16:9":
+        shorts_hook_path = create_shorts_hook_frame(
+            raw_thumb_path,
+            blueprint.thumbnail_headline,
+            work_dir / "shorts_hook.png",
+        )
+
+    all_srt_events: List[tuple[float, float, str]] = []
 
     scene_segments: List[Path] = []
     chapters: List[tuple[str, str]] = []
@@ -938,9 +1112,12 @@ def render_video(
             rate=scene_rate,
             pitch=scene_pitch,
         )
+        scene_start_sec = cumulative_seconds
         scene_duration = get_audio_duration(aud_path) + 0.25
         chapters.append((format_timestamp(cumulative_seconds), scene.chapter_title))
         cumulative_seconds += scene_duration
+        for w_start, w_end, w_text in word_events:
+            all_srt_events.append((scene_start_sec + w_start, scene_start_sec + w_end, w_text))
 
         build_mastered_scene_audio(
             vo_path=aud_path,
@@ -1027,7 +1204,13 @@ def render_video(
                 ]
             else:
                 img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
-                generate_image_asset(client, shot_prompt, img_path, aspect_ratio)
+                generate_image_asset(
+                    client,
+                    shot_prompt,
+                    img_path,
+                    aspect_ratio,
+                    fallback_title=f"{scene.chapter_title}_{idx}_{s_idx}",
+                )
                 vf = build_shot_motion_filter(
                     global_shot_idx, width, height, frames, fps, render_shot_duration
                 )
@@ -1082,13 +1265,17 @@ def render_video(
             fonts_dir_opt = "" if platform.system() == "Windows" else ":fontsdir='/usr/share/fonts'"
             video_chain += f",ass='{escaped_ass}'{fonts_dir_opt}"
 
-        video_chain += "[vout]"
+        ffmpeg_inputs = ["-i", str(scene_vid_only), "-i", str(master_audio_path)]
+        if idx == 1 and shorts_hook_path is not None and shorts_hook_path.exists():
+            ffmpeg_inputs.extend(["-loop", "1", "-t", "0.65", "-i", str(shorts_hook_path)])
+            video_chain += "[pre_hook];[pre_hook][2:v]overlay=0:0:enable='between(t,0,0.65)'[vout]"
+        else:
+            video_chain += "[vout]"
 
         subprocess.run(
             [
                 "ffmpeg", "-y",
-                "-i", str(scene_vid_only),
-                "-i", str(master_audio_path),
+                *ffmpeg_inputs,
                 "-filter_complex", video_chain,
                 "-map", "[vout]",
                 "-map", "1:a:0",
@@ -1113,6 +1300,8 @@ def render_video(
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     assert_video_not_black(final_video, work_dir)
+    if all_srt_events:
+        build_srt_subtitles(all_srt_events, work_dir / "captions.srt")
     return final_video, thumb_a, chapters
 
 
@@ -1227,6 +1416,29 @@ def publish_to_youtube(
             f"[warn] Custom thumbnail upload skipped ({exc}). "
             "Enable Intermediate features (phone verification) in YouTube Studio for Sanatan Shastra Gyan."
         )
+
+    srt_file = video_path.parent / "captions.srt"
+    if srt_file.exists():
+        try:
+            retry_call(
+                lambda: youtube.captions()
+                .insert(
+                    part="snippet",
+                    body={
+                        "snippet": {
+                            "videoId": video_id,
+                            "language": "hi",
+                            "name": "Hindi",
+                            "isDraft": False,
+                        }
+                    },
+                    media_body=MediaFileUpload(str(srt_file), mimetype="application/octet-stream"),
+                )
+                .execute()
+            )
+            print(f"[ok] Hindi closed captions uploaded for {video_id}")
+        except Exception as exc:
+            print(f"[warn] Closed caption upload skipped ({exc})")
 
     return video_id
 

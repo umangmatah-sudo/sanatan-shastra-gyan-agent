@@ -1,11 +1,11 @@
-name: Sanatan Shastra Gyan — Autonomous Hindi YouTube Agent (2 Long-Form + 3 Shorts/Day)
+name: Sanatan Shastra Gyan — Autonomous Hindi YouTube Agent (2 Long-Form + 3 Shorts/Week)
 
 on:
   schedule:
-    # 2 Flagship Long-Form (16:9) daily: 07:00 UTC (12:30 PM IST) & 16:00 UTC (9:30 PM IST)
-    - cron: "0 7,16 * * *"
-    # 3 Viral Shorts (9:16) daily: 02:00 UTC (7:30 AM IST), 12:00 UTC (5:30 PM IST), 21:00 UTC (2:30 AM IST)
-    - cron: "0 2,12,21 * * *"
+    # 2 Flagship Long-Form (16:9) per week: Tue & Fri at 14:00 UTC (7:30 PM IST)
+    - cron: "0 14 * * 2,5"
+    # 3 Viral Shorts (9:16) per week: Mon, Wed, Sat at 12:00 UTC (5:30 PM IST)
+    - cron: "0 12 * * 1,3,6"
   workflow_dispatch:
     inputs:
       privacy:
@@ -43,7 +43,7 @@ jobs:
       - name: Install FFmpeg & Devanagari Fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-deva espeak-ng
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-deva espeak-ng libraqm-dev
           sudo apt-get install -y fonts-noto-devanagari || true
           fc-cache -fv
 
@@ -80,7 +80,7 @@ jobs:
           PRIVACY="${{ github.event.inputs.privacy || 'public' }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             FORMAT="${{ github.event.inputs.format || 'long_form' }}"
-          elif [ "${{ github.event.schedule }}" = "0 7,16 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "0 14 * * 2,5" ]; then
             FORMAT="long_form"
           else
             FORMAT="shorts"

@@ -67,7 +67,25 @@ def check_description_and_chapters() -> None:
     assert "AI की सहायता" in desc
     font = agent._load_bold_font(64)
     assert font is not None
-    print("[PASS] Chapter formatting, Hindi description builder, and Devanagari font verified")
+
+    with tempfile.TemporaryDirectory(prefix="yt_sanatan_test_") as tmp:
+        tmp_dir = Path(tmp)
+        raw1 = agent._render_fallback_graphic(tmp_dir / "r1.png", title="इन्द्रप्रस्थ का रहस्य", aspect_ratio="16:9")
+        raw2 = agent._render_fallback_graphic(tmp_dir / "r2.png", title="कलयुग का अंत", aspect_ratio="16:9")
+        assert raw1.read_bytes() != raw2.read_bytes(), "Fallback graphics should vary by title"
+
+        t16 = agent.create_branded_thumbnail(raw1, "इन्द्रप्रस्थ का रहस्य", tmp_dir / "t16.jpg")
+        with Image.open(t16) as im16:
+            assert im16.size == (1280, 720), f"Expected 1280x720, got {im16.size}"
+
+        t9 = agent.create_shorts_hook_frame(raw2, "कलयुग का सच", tmp_dir / "t9.png")
+        with Image.open(t9) as im9:
+            assert im9.size == (1080, 1920), f"Expected 1080x1920, got {im9.size}"
+
+        srt = agent.build_srt_subtitles([(0.0, 0.5, "नमस्ते"), (0.5, 1.0, "भारत")], tmp_dir / "c.srt")
+        assert "00:00:00,000 --> 00:00:01,000" in srt.read_text(encoding="utf-8")
+
+    print("[PASS] Chapter formatting, Hindi description, Devanagari font, distinct thumbnails & SRT verified")
 
 
 def check_ffmpeg_zoompan_and_concat() -> None:
