@@ -2,102 +2,99 @@
   "top_outliers": [
     {
       "title": "Sita Haran: What Does Valmiki Actually Say? #SitaHaran #ValmikiRamayana #Ramayana #Ravana #Sita",
-      "views": 6347466,
-      "subs": 13900,
-      "outlier_ratio": 456.65
+      "views": 6360124,
+      "subs": 14000,
+      "outlier_ratio": 454.29
     },
     {
       "title": "अगर अभिमन्यु की जगह अर्जुन चक्रव्यूह में जाते तो? 😱 | महाभारत ने खुद दिया जवाब #mahabharat #shorts",
-      "views": 8405152,
+      "views": 8409104,
       "subs": 20100,
-      "outlier_ratio": 418.17
+      "outlier_ratio": 418.36
     },
     {
       "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? गरुड़ पुराण का रहस्यमयी वर्णन 😱 | Garuda Purana",
-      "views": 5592716,
+      "views": 5592788,
       "subs": 14400,
-      "outlier_ratio": 388.38
+      "outlier_ratio": 388.39
     },
     {
       "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? गरुड़ पुराण का रहस्य !",
-      "views": 13882438,
+      "views": 13882454,
       "subs": 41500,
       "outlier_ratio": 334.52
     },
     {
       "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? 😨 गरुड़ पुराण का रहस्य!",
-      "views": 17581643,
-      "subs": 64200,
-      "outlier_ratio": 273.86
+      "views": 17593719,
+      "subs": 64300,
+      "outlier_ratio": 273.62
     },
     {
       "title": "🌛 गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
-      "views": 4360523,
-      "subs": 16300,
-      "outlier_ratio": 267.52
+      "views": 4362871,
+      "subs": 16400,
+      "outlier_ratio": 266.03
     },
     {
       "title": "VAALI — Why Even Ravana Feared Him || The Untold Story Of Kishkindha || 100% AI Generated",
-      "views": 4534754,
+      "views": 4535460,
       "subs": 22200,
-      "outlier_ratio": 204.27
+      "outlier_ratio": 204.3
     },
     {
       "title": "गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
-      "views": 2133674,
+      "views": 2137742,
       "subs": 11100,
-      "outlier_ratio": 192.22
+      "outlier_ratio": 192.59
     },
     {
       "title": "द्रोणाचार्य ने अर्जुन से ये विद्या क्यों छिपाई? 😱 | Mahabharata Mystery | #shorts",
-      "views": 2373794,
+      "views": 2374744,
       "subs": 14500,
-      "outlier_ratio": 163.71
+      "outlier_ratio": 163.78
     },
     {
       "title": "भगवान शिव की बारात में ऐसा क्या हुआ कि झुक गई पूरी पृथ्वी? 😱 | महादेव की अद्भुत बारात #vaishnavite",
-      "views": 6144115,
+      "views": 6145307,
       "subs": 41100,
-      "outlier_ratio": 149.49
+      "outlier_ratio": 149.52
     },
     {
       "title": "रोज गीता सुनो, शांति पाओ | Geeta Saar | Shree Krishna motivational speech | #krishnamotivation ",
-      "views": 2401544,
+      "views": 2406197,
       "subs": 17600,
-      "outlier_ratio": 136.45
+      "outlier_ratio": 136.72
     },
     {
       "title": "श्रीकृष्ण रथ से उतरे और अर्जुन का रथ जल गया! 😱 क्यों? | Mahabharat Katha #shorts",
-      "views": 11168148,
-      "subs": 85400,
-      "outlier_ratio": 130.77
+      "views": 11173335,
+      "subs": 85500,
+      "outlier_ratio": 130.68
     }
   ],
   "playbook": {
     "structural_hooks": [
-      "Textual Truth vs Popular Legend: Hooking viewers by challenging mainstream pop-culture beliefs against what the original Shastras (Valmiki Ramayana, Vyasa Mahabharata) 'actually say'.",
-      "Hypothetical 'What-If' Solved by Scripture: Opening with a intriguing hypothetical scenario (e.g., Arjun in Chakravyuh instead of Abhimanyu) and immediately asserting that the text itself answered it.",
-      "Existential Timeline & Afterlife Mysteries: Leveraging taboos and curiosity around death by breaking down specific post-death timelines (e.g., 13 days) using Garuda Purana references.",
-      "Underrated Character Power Scaling: Establishing awe by contrasting secondary characters against iconic villains (e.g., Why Ravana feared Vali) to highlight lesser-known epic lore.",
-      "Dramatic Incident Mystery: Highlighting a bizarre visual climax (e.g., Arjun's chariot bursting into flames after Krishna steps off) and posing an immediate 'Why?' question.",
-      "Functional Wellness & Sleep Aid Framing: Positioning scriptural discourses (Geeta Saar) as functional tools for deep sleep, peace, and stress relief rather than simple storytelling."
+      "Textual Authenticity & Myth Busting: Hooking viewers by contrasting popular folklore against authentic scripture citations (e.g., Valmiki Ramayana or Garuda Purana).",
+      "Hypothetical Alternate History ('What If'): Engaging audiences with epic swap scenarios resolved by canonical scriptural references.",
+      "Afterlife & Morbid Curiosity: Tapping into existential mystery regarding post-death soul journeys, specifically referencing the 13-day period in Garuda Purana.",
+      "Functional Sleep & Peace Utility: Structuring content as calm audio experiences designed for deep sleep, stress relief, and meditation via Geeta Saar.",
+      "Character Power-Scaling & Secret Lore: Highlighting unexpected strength dynamics (e.g., why Ravana feared Vali) or secret motives of iconic characters."
     ],
     "title_formulas": [
-      "[Topic/Event]: What Does [Original Scripture] Actually Say?",
-      "अगर [Character A] की जगह [Character B] [Event/Situation] में जाते तो? 😱 | [Scripture] ने खुद दिया जवाब",
-      "मृत्यु के बाद [Timeframe/Situation] तक कहाँ रहती है आत्मा? [Scripture] का रहस्य! 😨",
-      "[Character A] — Why Even [Famous Villain/God] Feared Him || The Untold Story Of [Location/Epic]",
-      "[Character A] ने [Character B] से ये [Knowledge/Weapon/Secret] क्यों छिपाई? 😱 | [Epic] Mystery",
-      "[God/Goddess] की [Event] में ऐसा क्या हुआ कि [Cosmic Consequence]? 😱",
-      "[Character A] [Action] और [Character B] का [Object] [Catastrophe]! 😱 क्यों? | [Epic] Katha",
-      "[Scripture/God] सुनो, [Desired Wellness State, e.g., गहरी नींद में सो जाओ / शांति पाओ] | [Type] Speech"
+      "[Event/Topic]: What Does [Scripture Name] Actually Say?",
+      "अगर [Character A] की जगह [Character B] [Action] तो? 😱 | [Epic Name] ने खुद दिया जवाब",
+      "मृत्यु के बाद [Timeframe/Soul Question]? [Scripture Name] का रहस्य! 😱",
+      "[Scripture/Deity] सुनो, [Desired State: गहरी नींद/शांति] पाओ | [Keyword]",
+      "[Character A] — Why Even [Character B] Feared Him || The Untold Story Of [Location]",
+      "[Deity/Guru] ने [Protagonist] से ये [Secret/Knowledge] क्यों [Action]? 😱"
     ],
     "thumbnail_concepts": [
-      "Scriptural Truth vs Myth Split: Side-by-side comparison of a popular depiction vs an ancient palm-leaf manuscript with bold glowing Hindi text asking 'असली सच क्या है?'.",
-      "High-Contrast Power Scaling Clash: Visual of a glowing, towering silhouette of an underrated hero overshadowing a famous villain with bold text 'इतना डर क्यों?'.",
-      "Ethereal Afterlife & Ghostly Atman: Spectral luminous soul ascending over a traditional funeral/sacred ritual flame background with large question text '13 दिन का रहस्य'.",
-      "Fiery Climax Reaction Scene: High-action scene showing Arjun's chariot exploding in divine flames while Krishna steps away, annotated with red shock arrows and text 'रथ क्यों जला?'.",
-      "Calm Midnight Aesthetic for Sleep/Peace: Dark navy moonlight visual of Lord Krishna with glowing lotus flowers and soft, elegant text reading 'गहरी नींद के लिए सुनो'."
+      "Scripture vs Reality Split: Visual of an ancient palm-leaf manuscript juxtaposed with a dramatic rendering of a mythic event.",
+      "Ethereal Afterlife Journey: A glowing soul silhouette ascending from a mortal body towards a dark cosmic vortex with Garuda Purana iconography.",
+      "Climactic Shock Moment: High-action depiction of a dramatic event (e.g., Arjun's chariot bursting into flames as Krishna steps down).",
+      "Serene Nighttime Meditation: Atmospheric dark-blue aesthetic featuring Lord Krishna with glowing lotus/flute elements designed for sleep content.",
+      "Dominance & Power Clash: Character showdown featuring bold, stark power contrast (e.g., Vali effortlessly restraining Ravana)."
     ]
   }
 }
