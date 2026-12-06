@@ -463,48 +463,70 @@ def generate_image_cloudflare(
     return False
 
 
+_GEMINI_IMG_EXHAUSTED = False
+_POLLINATIONS_EXHAUSTED = False
+_USED_WIKIMEDIA_URLS: set[str] = set()
+
+
 def try_fetch_wikimedia_image(prompt: str, output_path: Path) -> bool:
-    """Fetch a public-domain/CC Indian temple or heritage photo from Wikimedia Commons."""
+    """Fetch a unique public-domain/CC Indian temple or mythology painting from Wikimedia Commons."""
     keywords = [w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split() if len(w) > 3][:4]
-    query = " ".join(keywords) if keywords else "ancient Indian Hindu temple"
-    if "temple" not in query.lower() and "india" not in query.lower():
-        query = f"{query} Hindu temple India"
-    api_url = (
-        "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
-        f"&gsrnamespace=6&gsrsearch={urllib.parse.quote(query)}&gsrlimit=5"
-        "&prop=imageinfo&iiprop=url|mime|size&format=json"
-    )
-    try:
-        req = urllib.request.Request(
-            api_url,
-            headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
+    primary_q = " ".join(keywords) if keywords else "ancient Indian Hindu temple"
+    if "temple" not in primary_q.lower() and "india" not in primary_q.lower():
+        primary_q = f"{primary_q} Hindu temple India"
+
+    queries = [
+        primary_q,
+        f"{' '.join(keywords[:2])} Hindu painting" if keywords else "Mahabharata painting",
+        "Mahabharata painting",
+        "Hindu deity painting",
+        "ancient Indian Hindu temple architecture",
+        "Lord Shiva temple Himalaya",
+    ]
+    for query in queries:
+        api_url = (
+            "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+            f"&gsrnamespace=6&gsrsearch={urllib.parse.quote(query)}&gsrlimit=8"
+            "&prop=imageinfo&iiprop=url|mime|size&format=json"
         )
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        pages = (data.get("query") or {}).get("pages") or {}
-        for page in pages.values():
-            infos = page.get("imageinfo") or []
-            if not infos:
-                continue
-            info = infos[0]
-            mime = (info.get("mime") or "").lower()
-            w = int(info.get("width") or 0)
-            h = int(info.get("height") or 0)
-            img_url = info.get("url")
-            if img_url and mime in ("image/jpeg", "image/png") and w >= 800 and h >= 500:
-                img_req = urllib.request.Request(
-                    img_url,
-                    headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
-                )
-                with urllib.request.urlopen(img_req, timeout=10) as img_resp:
-                    raw = img_resp.read()
-                with Image.open(io.BytesIO(raw)) as im:
-                    im.convert("RGB").save(output_path, format="PNG")
-                if _image_mean_brightness(output_path) >= 14.0:
-                    print(f"[wikimedia] Fetched heritage photo for '{query}': {output_path.name}")
-                    return True
-    except Exception as exc:
-        print(f"[warn] Wikimedia Commons fallback skipped ({exc})")
+        try:
+            req = urllib.request.Request(
+                api_url,
+                headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            pages = (data.get("query") or {}).get("pages") or {}
+            for page in pages.values():
+                infos = page.get("imageinfo") or []
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = (info.get("mime") or "").lower()
+                w = int(info.get("width") or 0)
+                h = int(info.get("height") or 0)
+                img_url = info.get("url")
+                if (
+                    img_url
+                    and img_url not in _USED_WIKIMEDIA_URLS
+                    and mime in ("image/jpeg", "image/png")
+                    and w >= 800
+                    and h >= 500
+                ):
+                    img_req = urllib.request.Request(
+                        img_url,
+                        headers={"User-Agent": "SanatanShastraGyanBot/1.0 (https://youtube.com)"},
+                    )
+                    with urllib.request.urlopen(img_req, timeout=10) as img_resp:
+                        raw = img_resp.read()
+                    with Image.open(io.BytesIO(raw)) as im:
+                        im.convert("RGB").save(output_path, format="PNG")
+                    if _image_mean_brightness(output_path) >= 14.0:
+                        _USED_WIKIMEDIA_URLS.add(img_url)
+                        print(f"[wikimedia] Fetched heritage photo for '{query}': {output_path.name}")
+                        return True
+        except Exception as exc:
+            print(f"[warn] Wikimedia Commons query '{query}' skipped ({exc})")
     return False
 
 
@@ -515,6 +537,9 @@ def try_generate_gemini_image(
     aspect_ratio: str = "16:9",
 ) -> bool:
     """Try generating an image via Gemini native image generation across configured keys."""
+    global _GEMINI_IMG_EXHAUSTED
+    if _GEMINI_IMG_EXHAUSTED:
+        return False
     for c_idx, active_client in enumerate(get_gemini_clients(client), start=1):
         try:
             cfg_kwargs: Dict[str, Any] = {"response_modalities": ["IMAGE"]}
@@ -537,6 +562,7 @@ def try_generate_gemini_image(
                             return True
         except Exception as exc:
             print(f"[info] Gemini image generation key#{c_idx} skipped ({exc})")
+    _GEMINI_IMG_EXHAUSTED = True
     return False
 
 
@@ -547,6 +573,9 @@ def try_generate_pollinations_image(
     seed: int = 42,
 ) -> bool:
     """Generate free subject-matched AI mythological artwork via Pollinations.ai."""
+    global _POLLINATIONS_EXHAUSTED
+    if _POLLINATIONS_EXHAUSTED:
+        return False
     w, h = (1280, 720) if aspect_ratio == "16:9" else (720, 1280)
     styled = f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, rich detail, no text, no watermark"
     url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled[:900])}?width={w}&height={h}&nologo=true&seed={seed}"
@@ -561,6 +590,10 @@ def try_generate_pollinations_image(
         if _image_mean_brightness(output_path) >= 14.0:
             print(f"[pollinations] Generated artwork ({w}x{h}): {output_path.name}")
             return True
+    except urllib.error.HTTPError as exc:
+        if exc.code == 402:
+            _POLLINATIONS_EXHAUSTED = True
+        print(f"[info] Pollinations image skipped (HTTP {exc.code})")
     except Exception as exc:
         print(f"[info] Pollinations image skipped ({exc})")
     return False
