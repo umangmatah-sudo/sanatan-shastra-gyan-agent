@@ -691,6 +691,38 @@ def assert_video_not_black(video_path: Path, work_dir: Path) -> None:
         raise RuntimeError(f"QA FAILED: video appears black ({brightness:.2f}/255)")
 
 
+def try_generate_veo_clip(
+    client: genai.Client,
+    prompt: str,
+    output_path: Path,
+    aspect_ratio: str = "16:9",
+) -> Optional[Path]:
+    """Generate a real motion video clip via Veo 3.1 when ENABLE_VEO=true; otherwise skip."""
+    if os.environ.get("ENABLE_VEO", "false").strip().lower() not in ("1", "true", "yes"):
+        return None
+    for c_idx, active_client in enumerate(get_gemini_clients(client), start=1):
+        try:
+            operation = active_client.models.generate_videos(
+                model="veo-3.1-generate-preview",
+                prompt=f"{prompt}. Cinematic epic Indian mythology, golden temple lighting, smooth camera motion.",
+                config=types.GenerateVideosConfig(
+                    aspect_ratio=aspect_ratio,
+                    number_of_videos=1,
+                ),
+            )
+            while not operation.done:
+                time.sleep(10)
+                operation = active_client.operations.get(operation)
+            generated_video = operation.response.generated_videos[0]
+            active_client.files.download(file=generated_video.video)
+            generated_video.video.save(str(output_path))
+            print(f"[veo] Generated motion clip (key#{c_idx}): {output_path.name}")
+            return output_path
+        except Exception as exc:
+            print(f"[info] Veo 3.1 key#{c_idx} unavailable ({exc})")
+    return None
+
+
 def _srt_time(seconds: float) -> str:
     ms = max(0, int(round(seconds * 1000)))
     hrs, rem = divmod(ms, 3600000)
@@ -836,16 +868,53 @@ def _boost_gtts_energy(audio_path: Path) -> None:
             tmp_path.unlink(missing_ok=True)
 
 
+def _synthesize_elevenlabs(text: str, audio_path: Path, api_key: str, voice_id: str) -> None:
+    """Synthesize expressive Hindi voiceover via ElevenLabs eleven_multilingual_v2."""
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+    payload = json.dumps(
+        {
+            "text": text,
+            "model_id": "eleven_multilingual_v2",
+            "voice_settings": {"stability": 0.45, "similarity_boost": 0.80, "style": 0.25},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "audio/mpeg",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        audio_bytes = resp.read()
+    if len(audio_bytes) < 1000:
+        raise RuntimeError("ElevenLabs returned empty audio")
+    audio_path.write_bytes(audio_bytes)
+
+
 def synthesize_voiceover(
     text: str,
     audio_path: Path,
     preferred_voice: str = "hi-IN-MadhurNeural",
     locked_voice: Optional[str] = None,
-    rate: str = "+10%",
-    pitch: str = "+2Hz",
+    rate: str = "+4%",
+    pitch: str = "+0Hz",
 ) -> Tuple[List[tuple[float, float, str]], str]:
-    """Synthesize energetic Hindi voiceover (hi-IN-MadhurNeural / hi-IN-SwaraNeural / brisk gTTS)."""
+    """Synthesize Hindi voiceover (ElevenLabs eleven_multilingual_v2 when configured, else edge-tts/gTTS)."""
+    el_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB").strip()
+
     if locked_voice is not None:
+        if locked_voice == "elevenlabs" and el_key:
+            try:
+                retry_call(lambda: _synthesize_elevenlabs(text, audio_path, el_key, el_voice), retries=2, base_delay=2.0)
+                return _estimate_word_timings(text, get_audio_duration(audio_path)), "elevenlabs"
+            except Exception as exc:
+                print(f"[warn] ElevenLabs TTS failed mid-video ({exc}); falling back to edge-tts.")
+                locked_voice = preferred_voice
         if locked_voice == "gtts":
             if gTTS is None:
                 raise RuntimeError("gTTS is not installed and primary TTS voices failed.")
@@ -862,6 +931,14 @@ def synthesize_voiceover(
         if not events:
             events = _estimate_word_timings(text, get_audio_duration(audio_path))
         return events, locked_voice
+
+    if el_key:
+        try:
+            retry_call(lambda: _synthesize_elevenlabs(text, audio_path, el_key, el_voice), retries=2, base_delay=2.0)
+            print("[tts] Using ElevenLabs (eleven_multilingual_v2) for Hindi narration.")
+            return _estimate_word_timings(text, get_audio_duration(audio_path)), "elevenlabs"
+        except Exception as exc:
+            print(f"[warn] ElevenLabs TTS failed ({exc}); falling back to edge-tts.")
 
     candidates = [preferred_voice]
     if "hi-IN-SwaraNeural" not in candidates:
@@ -1208,7 +1285,7 @@ def render_video(
 
             shot_motion_type = scene.visual_type
             shot_motion_data = dict(visual_data)
-            if s_idx == 1 and shot_motion_type == "cinematic_broll" and (idx == 1 or idx % 2 == 1):
+            if s_idx == 1 and shot_motion_type == "cinematic_broll" and idx > 1 and idx % 2 == 1:
                 sanatan_modes = ["sacred_mandala", "shloka_reveal", "cosmic_timeline"]
                 shot_motion_type = sanatan_modes[(idx - 1) % len(sanatan_modes)]
                 shot_motion_data = {
@@ -1235,8 +1312,19 @@ def render_video(
                 except Exception as exc:
                     print(f"[warn] Motion shot fallback to image ({exc})")
 
+            veo_clip = (
+                try_generate_veo_clip(
+                    client,
+                    shot_prompt,
+                    work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_veo.mp4",
+                    aspect_ratio=aspect_ratio,
+                )
+                if (idx == 1 and s_idx == 1)
+                else None
+            )
             pexels_clip = (
-                try_fetch_pexels_clip(
+                veo_clip
+                or try_fetch_pexels_clip(
                     shot_prompt,
                     work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
                     width,
