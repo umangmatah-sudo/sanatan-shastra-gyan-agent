@@ -266,6 +266,9 @@ def proofread_hindi_blueprint(
                 ),
             )
             fixed = YouTubeBlueprint.model_validate_json(resp.text)
+            if len(fixed.scenes) != len(blueprint.scenes):
+                print("[warn] Hindi proofread changed scene count; keeping sanitized original.")
+                return blueprint
             fixed.seo_title = sanitize_hindi_text(fixed.seo_title)
             fixed.alt_title = sanitize_hindi_text(fixed.alt_title)
             fixed.thumbnail_headline = sanitize_hindi_text(fixed.thumbnail_headline)
@@ -315,9 +318,12 @@ def generate_video_blueprint(
                         ),
                     )
                     bp = YouTubeBlueprint.model_validate_json(response.text)
-                return proofread_hindi_blueprint(active_client, bp)
+                    if bp.approved and len(bp.scenes) < 3:
+                        raise ValueError(f"Expected >= 3 scenes, got {len(bp.scenes)}")
+                    return bp
 
-                return retry_call(_call)
+                bp = retry_call(_call)
+                return proofread_hindi_blueprint(active_client, bp)
             except Exception as exc:
                 last_exc = exc
                 print(f"[warn] Key#{c_idx} model {model_name} failed ({exc}); trying next fallback.")
