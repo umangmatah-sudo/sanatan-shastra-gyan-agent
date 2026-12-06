@@ -78,16 +78,17 @@ class VideoScene(BaseModel):
     )
     visual_type: Literal[
         "cinematic_broll",
+        "shloka_card",
         "node_flow",
         "motion_counter",
         "bar_comparison",
     ] = Field(
         default="cinematic_broll",
-        description="Prefer cinematic_broll for mythological storytelling; use node_flow only for structured concepts (e.g. 4 Yugas, 7 Chakras)",
+        description="Prefer cinematic_broll for epic storytelling; use shloka_card when citing a Sanskrit verse/Granth; use node_flow for structured concepts (e.g. 4 Yugas, 7 Chakras)",
     )
     visual_data_json: str = Field(
         default="{}",
-        description="Compact JSON string if visual_type is node_flow/motion_counter/bar_comparison; otherwise '{}'",
+        description="Compact JSON string: shloka_card={'shloka':'...','source':'गीता 4.7','meaning':'...'}; otherwise '{}'",
     )
     shots: List[str] = Field(
         min_length=2,
@@ -150,8 +151,8 @@ You will receive XML-delimited inputs per run:
 2. **0:00-0:08 Pattern Interrupt + Open Loop:** Open Scene 1 mid-story with an intriguing Shastra mystery or dramatic question in natural spoken Hindi. Zero generic greetings ("नमस्कार दोस्तों, स्वागत है...").
 3. **Tension Bridges:** End every scene with a curiosity bridge ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...") leading into the next scene.
 4. **Format Pacing & Loops:**
-   - `long_form`: 8 scenes (~900-1,100 Hindi words), 3-4 vivid visual `shots` per scene. Use `cinematic_broll` for epic storytelling.
-   - `shorts`: 4 scenes (~115-135 Hindi words, ~45s), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of Scene 4 so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop).
+   - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
+   - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
 5. **Strictly Text-Free `shots`:** Write `shots` in English for the image generator. Never include text, letters, or watermarks. Describe cinematic ancient Indian temples, cosmic Vishnu/Shiva/Devi silhouettes, golden diya lighting, palm-leaf manuscripts, Kurukshetra battlefield mist, volumetric divine rays.
 6. **Clutter-Free Packaging:**
    - `seo_title` & `alt_title`: Under 65 chars, Hindi or Hinglish curiosity + mystery. Append `#Shorts` only if `shorts`.
@@ -479,6 +480,34 @@ def try_fetch_wikimedia_image(prompt: str, output_path: Path) -> bool:
     return False
 
 
+def try_generate_gemini_image(
+    client: genai.Client,
+    prompt: str,
+    output_path: Path,
+    aspect_ratio: str = "16:9",
+) -> bool:
+    """Try generating an image via Gemini native image generation before web/fallback."""
+    try:
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash-image",
+            contents=f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, no text, no watermarks.",
+            config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
+        )
+        for cand in getattr(resp, "candidates", None) or []:
+            content = getattr(cand, "content", None)
+            for part in getattr(content, "parts", None) or []:
+                inline = getattr(part, "inline_data", None)
+                if inline and getattr(inline, "data", None):
+                    with Image.open(io.BytesIO(inline.data)) as img:
+                        img.convert("RGB").save(output_path, format="PNG")
+                    if _image_mean_brightness(output_path) >= 14.0:
+                        print(f"[gemini-image] Generated artwork: {output_path.name}")
+                        return True
+    except Exception as exc:
+        print(f"[info] Gemini image generation skipped ({exc})")
+    return False
+
+
 def generate_image_asset(
     client: genai.Client,
     prompt: str,
@@ -487,6 +516,8 @@ def generate_image_asset(
     fallback_title: str = "",
 ) -> Path:
     if generate_image_cloudflare(prompt, str(output_path)):
+        return output_path
+    if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
         return output_path
     if try_fetch_wikimedia_image(prompt, output_path):
         return output_path
@@ -1099,11 +1130,11 @@ def render_video(
 
         is_short = aspect_ratio != "16:9"
         if is_short:
-            scene_rate = "+16%" if idx in (1, total_scenes) else "+12%"
-            scene_pitch = "+4Hz" if idx in (1, total_scenes) else "+2Hz"
+            scene_rate = "+6%" if idx in (1, total_scenes) else "+4%"
+            scene_pitch = "+1Hz" if idx in (1, total_scenes) else "+0Hz"
         else:
-            scene_rate = "+12%" if idx in (1, total_scenes) else "+8%"
-            scene_pitch = "+3Hz" if idx in (1, total_scenes) else "+1Hz"
+            scene_rate = "+4%" if idx in (1, total_scenes) else "+2%"
+            scene_pitch = "+0Hz" if idx in (1, total_scenes) else "-1Hz"
         word_events, locked_voice = synthesize_voiceover(
             scene.narration,
             aud_path,

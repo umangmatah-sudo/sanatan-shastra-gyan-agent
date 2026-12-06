@@ -504,10 +504,11 @@ def render_motion_shot(
         "terminal_proof": _render_terminal_proof,
         "sacred_mandala": _render_sacred_mandala,
         "shloka_reveal": _render_shloka_reveal,
+        "shloka_card": _render_shloka_reveal,
         "cosmic_timeline": _render_cosmic_timeline,
     }
     render_fn = renderer_map.get(shot_type, _render_sacred_mandala)
-    is_sanatan = shot_type in ("sacred_mandala", "shloka_reveal", "cosmic_timeline")
+    is_sanatan = shot_type in ("sacred_mandala", "shloka_reveal", "shloka_card", "cosmic_timeline")
     active_backdrop = _draw_cosmic_backdrop(width, height) if is_sanatan else backdrop
 
     try:

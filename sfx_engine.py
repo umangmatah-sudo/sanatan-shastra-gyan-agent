@@ -110,6 +110,35 @@ def _gen_riser(dur: float = 1.1) -> List[float]:
     return out
 
 
+def _gen_ghanta(dur: float = 1.4) -> List[float]:
+    """Warm resonant brass temple bell (ghanta) harmonic."""
+    n = int(SAMPLE_RATE * dur)
+    out = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = math.sin(min(1.0, t / 0.008) * math.pi / 2) * math.exp(-t * 2.8)
+        f1 = math.sin(2 * math.pi * 528.0 * t)
+        f2 = 0.45 * math.sin(2 * math.pi * 1056.0 * t) * math.exp(-t * 1.5)
+        f3 = 0.25 * math.sin(2 * math.pi * 1584.0 * t) * math.exp(-t * 2.5)
+        out.append((f1 + f2 + f3) * env * 0.42)
+    return out
+
+
+def _gen_shankh(dur: float = 1.2) -> List[float]:
+    """Deep sacred conch (shankh) swell."""
+    n = int(SAMPLE_RATE * dur)
+    out = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        frac = i / n
+        env = math.sin(math.pi * frac) ** 1.1
+        vib = 1.0 + 0.008 * math.sin(2 * math.pi * 5.0 * t)
+        f1 = math.sin(2 * math.pi * 220.0 * vib * t)
+        f2 = 0.35 * math.sin(2 * math.pi * 440.0 * vib * t)
+        out.append((f1 + f2) * env * 0.38)
+    return out
+
+
 def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
     """Ensure the CC0 synthesized SFX pack exists and return {name: Path}."""
     generators = {
@@ -119,6 +148,8 @@ def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
         "glitch": _gen_glitch,
         "bass_drop": _gen_bass_drop,
         "riser": _gen_riser,
+        "ghanta": _gen_ghanta,
+        "shankh": _gen_shankh,
     }
     paths: Dict[str, Path] = {}
     for name, fn in generators.items():
@@ -138,28 +169,28 @@ def detect_sfx_events(
     """Map WordBoundary events to contextual SFX timestamps (seconds, sfx_name)."""
     events: List[Tuple[float, str]] = []
     if scene_idx == 1:
-        events.append((0.02, "bass_drop"))
+        events.append((0.02, "ghanta"))
     else:
         events.append((0.02, "whoosh"))
 
-    cash_kw = ("$", "dollar", "cost", "save", "saving", "free", "price", "bill", "revenue", "profit")
-    glitch_kw = ("fail", "broke", "broken", "trap", "scam", "leak", "error", "crash", "stop", "never", "dead")
-    pop_kw = ("watch", "proof", "secret", "result", "actually", "exact", "instant", "winner")
+    sacred_kw = ("रहस्य", "अवतार", "मंदिर", "महादेव", "कृष्ण", "विष्णु", "श्लोक", "गीता", "पुराण", "वेद")
+    tension_kw = ("श्राप", "प्रलय", "कलयुग", "भयानक", "अंत", "क्रोध", "युद्ध", "असुर")
+    reveal_kw = ("सत्य", "चमत्कार", "वरदान", "अमर", "मोक्ष", "secret", "proof")
 
     last_t = 0.8
     for start, _end, word in word_events:
         if len(events) >= max_events:
             break
-        if start - last_t < 2.2:
+        if start - last_t < 2.6:
             continue
-        w = word.lower().strip(".,!?:;\"'")
-        if any(k in w for k in cash_kw) or (w.isdigit() and len(w) >= 2):
-            events.append((max(0.1, start), "cash"))
+        w = word.lower().strip(".,!?:;\"'।")
+        if any(k in w for k in sacred_kw):
+            events.append((max(0.1, start), "ghanta"))
             last_t = start
-        elif any(k in w for k in glitch_kw):
-            events.append((max(0.1, start), "glitch"))
+        elif any(k in w for k in tension_kw):
+            events.append((max(0.1, start), "shankh"))
             last_t = start
-        elif any(k in w for k in pop_kw):
+        elif any(k in w for k in reveal_kw):
             events.append((max(0.1, start), "pop"))
             last_t = start
 
@@ -178,25 +209,26 @@ def build_mastered_scene_audio(
     """Master voiceover (-14 LUFS) + 3-act dynamic music bed + timed SFX via FFmpeg."""
     sfx_events = detect_sfx_events(word_events, scene_idx, total_scenes)
 
-    # 3-act harmonic bed frequency shift
+    # 3-act Sacred Tanpura / Om harmonic drone (Sa-Pa-Sa')
     progress = scene_idx / max(1, total_scenes)
     if progress <= 0.30:
-        f1, f2 = 55, 82.4  # Act 1: investigative tension
+        f1, f2, f3 = 130.81, 196.00, 261.63  # C3 - G3 - C4 (mystic opening)
     elif progress <= 0.75:
-        f1, f2 = 65.4, 98.0  # Act 2: momentum build
+        f1, f2, f3 = 146.83, 220.00, 293.66  # D3 - A3 - D4 (storytelling build)
     else:
-        f1, f2 = 73.4, 110.0  # Act 3: payoff resolution
+        f1, f2, f3 = 130.81, 196.00, 261.63  # C3 - G3 - C4 (devotional resolution)
 
     cmd = ["ffmpeg", "-y", "-i", str(vo_path)]
     filter_parts = [
         "[0:a]aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=9[vo]",
         (
             f"sine=frequency={f1}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.045[b1];"
+            f"volume=0.028[b1];"
             f"sine=frequency={f2}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.030[b2];"
-            "anoisesrc=color=pink:r=44100:a=0.012,lowpass=f=210,volume=0.12[b3];"
-            "[b1][b2][b3]amix=inputs=3:duration=first,lowpass=f=260[bed]"
+            f"volume=0.022[b2];"
+            f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},"
+            f"volume=0.014[b3];"
+            "[b1][b2][b3]amix=inputs=3:duration=first,lowpass=f=360[bed]"
         ),
     ]
 
