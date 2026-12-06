@@ -517,10 +517,13 @@ def try_generate_gemini_image(
     """Try generating an image via Gemini native image generation across configured keys."""
     for c_idx, active_client in enumerate(get_gemini_clients(client), start=1):
         try:
+            cfg_kwargs: Dict[str, Any] = {"response_modalities": ["IMAGE"]}
+            if hasattr(types, "ImageConfig"):
+                cfg_kwargs["image_config"] = types.ImageConfig(aspect_ratio=aspect_ratio)
             resp = active_client.models.generate_content(
                 model="gemini-2.5-flash-image",
                 contents=f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, no text, no watermarks.",
-                config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
+                config=types.GenerateContentConfig(**cfg_kwargs),
             )
             for cand in getattr(resp, "candidates", None) or []:
                 content = getattr(cand, "content", None)
@@ -537,6 +540,32 @@ def try_generate_gemini_image(
     return False
 
 
+def try_generate_pollinations_image(
+    prompt: str,
+    output_path: Path,
+    aspect_ratio: str = "16:9",
+    seed: int = 42,
+) -> bool:
+    """Generate free subject-matched AI mythological artwork via Pollinations.ai."""
+    w, h = (1280, 720) if aspect_ratio == "16:9" else (720, 1280)
+    styled = f"{prompt}. Cinematic Indian mythological digital painting, golden temple lighting, rich detail, no text, no watermark"
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled[:900])}?width={w}&height={h}&nologo=true&seed={seed}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read()
+        if len(raw) < 5000:
+            return False
+        with Image.open(io.BytesIO(raw)) as img:
+            img.convert("RGB").save(output_path, format="PNG")
+        if _image_mean_brightness(output_path) >= 14.0:
+            print(f"[pollinations] Generated artwork ({w}x{h}): {output_path.name}")
+            return True
+    except Exception as exc:
+        print(f"[info] Pollinations image skipped ({exc})")
+    return False
+
+
 def generate_image_asset(
     client: genai.Client,
     prompt: str,
@@ -547,6 +576,8 @@ def generate_image_asset(
     if generate_image_cloudflare(prompt, str(output_path)):
         return output_path
     if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
+        return output_path
+    if try_generate_pollinations_image(prompt, output_path, aspect_ratio):
         return output_path
     if try_fetch_wikimedia_image(prompt, output_path):
         return output_path
@@ -1122,7 +1153,7 @@ def concat_shots_with_xfade(
         )
         return
 
-    transitions = ["slideleft", "wipeleft", "smoothup", "circleopen", "diagtl"]
+    transitions = ["fade", "dissolve", "fadeblack", "smoothleft", "smoothright"]
     inputs: List[str] = []
     for clip in shot_clips:
         inputs.extend(["-i", str(clip)])
@@ -1314,19 +1345,36 @@ def render_video(
                 if (idx == 1 and s_idx == 1)
                 else None
             )
+            img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
+            ai_art_ok = (
+                veo_clip is None
+                and (
+                    generate_image_cloudflare(shot_prompt, str(img_path))
+                    or try_generate_gemini_image(client, shot_prompt, img_path, aspect_ratio)
+                    or try_generate_pollinations_image(
+                        shot_prompt, img_path, aspect_ratio, seed=idx * 100 + s_idx
+                    )
+                )
+            )
             pexels_clip = (
                 veo_clip
-                or try_fetch_pexels_clip(
-                    shot_prompt,
-                    work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
-                    width,
-                    height,
-                )
-                or try_fetch_pixabay_clip(
-                    shot_prompt,
-                    work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pixabay.mp4",
-                    width,
-                    height,
+                or (
+                    None
+                    if ai_art_ok
+                    else (
+                        try_fetch_pexels_clip(
+                            shot_prompt,
+                            work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pexels.mp4",
+                            width,
+                            height,
+                        )
+                        or try_fetch_pixabay_clip(
+                            shot_prompt,
+                            work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_pixabay.mp4",
+                            width,
+                            height,
+                        )
+                    )
                 )
             )
             if pexels_clip is not None:
@@ -1343,14 +1391,13 @@ def render_video(
                     str(shot_clip),
                 ]
             else:
-                img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
-                generate_image_asset(
-                    client,
-                    shot_prompt,
-                    img_path,
-                    aspect_ratio,
-                    fallback_title=f"{scene.chapter_title}_{idx}_{s_idx}",
-                )
+                if not ai_art_ok:
+                    if not try_fetch_wikimedia_image(shot_prompt, img_path):
+                        _render_fallback_graphic(
+                            img_path,
+                            title=f"{scene.chapter_title}_{idx}_{s_idx}",
+                            aspect_ratio=aspect_ratio,
+                        )
                 vf = build_shot_motion_filter(
                     global_shot_idx, width, height, frames, fps, render_shot_duration
                 )
