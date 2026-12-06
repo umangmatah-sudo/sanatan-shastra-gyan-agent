@@ -85,6 +85,9 @@ def check_description_and_chapters() -> None:
         srt = agent.build_srt_subtitles([(0.0, 0.5, "नमस्ते"), (0.5, 1.0, "भारत")], tmp_dir / "c.srt")
         assert "00:00:00,000 --> 00:00:01,000" in srt.read_text(encoding="utf-8")
 
+        cleaned = agent.sanitize_hindi_text("पांडوों ने ३००० वर्षों,तबक्रोधित")
+        assert "و" not in cleaned and "3000" in cleaned and ", तबक्रोधित" in cleaned
+
     print("[PASS] Chapter formatting, Hindi description, Devanagari font, distinct thumbnails & SRT verified")
 
 

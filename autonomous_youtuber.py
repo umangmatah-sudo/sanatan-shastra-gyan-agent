@@ -215,6 +215,72 @@ def _load_optional_json(path: Path) -> str:
     return "{}"
 
 
+_DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def sanitize_hindi_text(text: str) -> str:
+    """Normalize Devanagari digits, strip stray foreign-script chars, and fix missing spaces."""
+    if not text:
+        return text
+    cleaned = text.translate(_DEVANAGARI_DIGITS)
+    # Remove stray Arabic/Urdu/Cyrillic/CJK characters accidentally injected inside Hindi text
+    cleaned = re.sub(r"[\u0600-\u06FF\u0750-\u077F\u0400-\u04FF]+", "", cleaned)
+    # Ensure space after punctuation when followed by a word character
+    cleaned = re.sub(r"([,।!?])([^\s\d\"'’”\)])", r"\1 \2", cleaned)
+    # Collapse repeated spaces
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
+def proofread_hindi_blueprint(
+    client: genai.Client, blueprint: YouTubeBlueprint
+) -> YouTubeBlueprint:
+    """Run a strict Hindi spelling, spacing, and script-purity pass before rendering."""
+    blueprint.seo_title = sanitize_hindi_text(blueprint.seo_title)
+    blueprint.alt_title = sanitize_hindi_text(blueprint.alt_title)
+    blueprint.thumbnail_headline = sanitize_hindi_text(blueprint.thumbnail_headline)
+    blueprint.thumbnail_headline_b = sanitize_hindi_text(blueprint.thumbnail_headline_b)
+    blueprint.seo_description_intro = sanitize_hindi_text(blueprint.seo_description_intro)
+    blueprint.key_takeaways = [sanitize_hindi_text(t) for t in blueprint.key_takeaways]
+    for sc in blueprint.scenes:
+        sc.chapter_title = sanitize_hindi_text(sc.chapter_title)
+        sc.narration = sanitize_hindi_text(sc.narration)
+
+    proof_prompt = (
+        "You are a strict Hindi (Devanagari) copy-editor. Fix ONLY spelling mistakes, "
+        "missing spaces between words (e.g. 'तबक्रोधित' -> 'तब क्रोधित'), matra errors, "
+        "and grammar slips in the JSON below. Keep the exact same structure, tone, length, "
+        "English `shots`, and `approved` flag. Return ONLY valid JSON matching the schema."
+    )
+    payload = blueprint.model_dump_json()
+    for active_client in get_gemini_clients(client):
+        try:
+            resp = active_client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=payload,
+                config=types.GenerateContentConfig(
+                    system_instruction=proof_prompt,
+                    temperature=0.1,
+                    response_mime_type="application/json",
+                    response_schema=YouTubeBlueprint,
+                ),
+            )
+            fixed = YouTubeBlueprint.model_validate_json(resp.text)
+            fixed.seo_title = sanitize_hindi_text(fixed.seo_title)
+            fixed.alt_title = sanitize_hindi_text(fixed.alt_title)
+            fixed.thumbnail_headline = sanitize_hindi_text(fixed.thumbnail_headline)
+            fixed.thumbnail_headline_b = sanitize_hindi_text(fixed.thumbnail_headline_b)
+            fixed.seo_description_intro = sanitize_hindi_text(fixed.seo_description_intro)
+            fixed.key_takeaways = [sanitize_hindi_text(t) for t in fixed.key_takeaways]
+            for sc in fixed.scenes:
+                sc.chapter_title = sanitize_hindi_text(sc.chapter_title)
+                sc.narration = sanitize_hindi_text(sc.narration)
+            print("[qa] Hindi spelling & spacing proofread pass completed.")
+            return fixed
+        except Exception as exc:
+            print(f"[warn] Hindi proofread pass skipped ({exc})")
+    return blueprint
+
+
 def generate_video_blueprint(
     client: genai.Client,
     channel_niche: str,
@@ -247,7 +313,8 @@ def generate_video_blueprint(
                             response_schema=YouTubeBlueprint,
                         ),
                     )
-                    return YouTubeBlueprint.model_validate_json(response.text)
+                    bp = YouTubeBlueprint.model_validate_json(response.text)
+                return proofread_hindi_blueprint(active_client, bp)
 
                 return retry_call(_call)
             except Exception as exc:
