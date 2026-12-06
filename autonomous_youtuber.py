@@ -148,15 +148,15 @@ You will receive XML-delimited inputs per run:
 
 # Step-by-Step Instructions
 1. **Policy & Respect Gate:** Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice. Stay faithful to authentic Puranas, Epics (*Mahabharata*, *Ramayana*), *Bhagavad Gita*, and *Upanishads*.
-2. **0:00-0:08 Pattern Interrupt + Open Loop:** Open Scene 1 mid-story with an intriguing Shastra mystery or dramatic question in natural spoken Hindi. Zero generic greetings ("नमस्कार दोस्तों, स्वागत है...").
+2. **0:00-0:05 Scroll-Stopping Clickbait Hook + Open Loop:** Open Scene 1 immediately with a shocking, high-stakes claim or challenge in punchy Hindi (e.g., "99% लोग नहीं जानते...", "आज का विज्ञान भी इस रहस्य के आगे हार गया!", "क्या आप यकीन करेंगे कि...") paired with an unanswered mystery revealed at the end. Zero greetings ("नमस्कार दोस्तों, स्वागत है...").
 3. **Seamless Narrative Flow:** Write all scenes as ONE continuous, unbroken documentary story. Each scene MUST flow naturally from the previous sentence with zero awkward pauses or abrupt topic jumps, using smooth tension bridges ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...").
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
 5. **Beat-by-Beat Visual Sync (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** (e.g., if speaking about Lord Jagannath's Rath Yatra, describe Lord Jagannath's idol or the grand Nandighosha chariot at Puri Temple; if speaking about Kailash, describe snow-capped Mount Kailash with Lord Shiva). Never use abstract backgrounds, plain gradients, text, letters, or watermarks.
-6. **Clutter-Free Packaging:**
-   - `seo_title` & `alt_title`: Under 65 chars, Hindi or Hinglish curiosity + mystery. Append `#Shorts` only if `shorts`.
-   - `thumbnail_headline`: 2-3 words MAX in Hindi (Devanagari). NEVER repeat the title.
+6. **High-CTR Clickbait Packaging (Respectful yet Irresistible):**
+   - `seo_title` & `alt_title`: Under 65 chars. Use bold viral curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?", "भूलकर भी...") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
+   - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
 
 # Output Specification
 Return ONLY valid JSON matching the enforced schema. No markdown fences."""
