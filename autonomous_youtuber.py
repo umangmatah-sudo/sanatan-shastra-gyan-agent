@@ -56,7 +56,7 @@ from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
 # 1. CHANNEL CONFIGURATION, MODELS & STRUCTURED OUTPUT SCHEMA
 # ==============================================================================
 
-TEXT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-4-hydrogen"]
+TEXT_MODELS = ["gemini-4-hydrogen", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
 
 DEFAULT_CHANNEL_NICHE = (
     "Channel: Sanatan Shastra Gyan (@SanatanShastraGyanHindi) | "
@@ -153,7 +153,7 @@ You will receive XML-delimited inputs per run:
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
-5. **Beat-by-Beat Visual Sync & Rich Color Variety (Strictly Text-Free `shots`):** Write `shots` in English for the image/video generator. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`**, AND vary the visual environment/palette across consecutive shots (e.g., golden sunrise temple, deep indigo cosmic night, emerald sacred forest, fiery Kurukshetra dusk, snow-capped Himalayas, underwater Dwarka). Never repeat the same mood, abstract gradients, text, letters, or watermarks.
+5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt: include camera framing (`low-angle heroic wide shot`, `dramatic close-up`, `aerial temple vista`), lighting (`volumetric golden god-rays`, `glowing diya embers`, `dramatic storm lightning`), art style (`hyper-detailed Indian mythological digital painting, Raja Ravi Varma meets cinematic 3D`), and vary the environment/color mood across consecutive shots (sunrise temple, cosmic indigo night, emerald forest, Kurukshetra dusk, Himalayas, underwater Dwarka). Never include text, letters, or watermarks.
 6. **High-CTR Clickbait Packaging & Dharmik SEO (Respectful yet Irresistible):**
    - `seo_title` & `alt_title`: Under 65 chars. Use bold viral curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?", "भूलकर भी...") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
    - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
@@ -232,6 +232,67 @@ def sanitize_hindi_text(text: str) -> str:
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
+class HookPolish(BaseModel):
+    seo_title: str = Field(max_length=70)
+    alt_title: str = Field(max_length=70)
+    thumbnail_headline: str
+    thumbnail_headline_b: str
+    scene_1_narration: str
+
+
+def sharpen_hook_and_title(
+    client: genai.Client, blueprint: YouTubeBlueprint
+) -> YouTubeBlueprint:
+    """2-step CTR & 0-3s retention polish on title, thumbnail hook, and Scene 1 opening."""
+    if not blueprint.approved or not blueprint.scenes:
+        return blueprint
+    is_short = "#short" in blueprint.seo_title.lower()
+    polish_prompt = (
+        "You are a viral Hindi YouTube CTR & retention editor. Given the current title, "
+        "thumbnail hooks, and Scene 1 narration, make them MORE scroll-stopping and curiosity-driven "
+        "while staying 100% respectful and faithful to Hindu Shastras. "
+        f"{'Keep #Shorts at the end of seo_title and alt_title.' if is_short else 'Do NOT add #Shorts.'} "
+        "Keep seo_title/alt_title under 65 chars, thumbnail_headline 2-3 punchy Hindi words, "
+        "and keep scene_1_narration roughly the same word count with an irresistible first sentence."
+    )
+    payload = json.dumps(
+        {
+            "seo_title": blueprint.seo_title,
+            "alt_title": blueprint.alt_title,
+            "thumbnail_headline": blueprint.thumbnail_headline,
+            "thumbnail_headline_b": blueprint.thumbnail_headline_b,
+            "scene_1_narration": blueprint.scenes[0].narration,
+        },
+        ensure_ascii=False,
+    )
+    clients = get_gemini_clients(client)
+    ordered_clients = list(reversed(clients)) if len(clients) > 1 else clients
+    for active_client in ordered_clients:
+        try:
+            resp = active_client.models.generate_content(
+                model="gemini-3.5-flash",
+                contents=payload,
+                config=types.GenerateContentConfig(
+                    system_instruction=polish_prompt,
+                    temperature=0.65,
+                    response_mime_type="application/json",
+                    response_schema=HookPolish,
+                ),
+            )
+            polished = HookPolish.model_validate_json(resp.text)
+            if polished.seo_title.strip() and polished.scene_1_narration.strip():
+                blueprint.seo_title = polished.seo_title.strip()
+                blueprint.alt_title = polished.alt_title.strip() or blueprint.alt_title
+                blueprint.thumbnail_headline = polished.thumbnail_headline.strip() or blueprint.thumbnail_headline
+                blueprint.thumbnail_headline_b = polished.thumbnail_headline_b.strip() or blueprint.thumbnail_headline_b
+                blueprint.scenes[0].narration = polished.scene_1_narration.strip()
+                print("[qa] 2-step CTR hook & Scene 1 retention polish applied.")
+            return blueprint
+        except Exception as exc:
+            print(f"[warn] Hook polish skipped ({exc})")
+    return blueprint
+
+
 def proofread_hindi_blueprint(
     client: genai.Client, blueprint: YouTubeBlueprint
 ) -> YouTubeBlueprint:
@@ -253,7 +314,10 @@ def proofread_hindi_blueprint(
         "English `shots`, and `approved` flag. Return ONLY valid JSON matching the schema."
     )
     payload = blueprint.model_dump_json()
-    for active_client in get_gemini_clients(client):
+    clients = get_gemini_clients(client)
+    # Load-balance proofread pass onto backup key first when multiple keys exist
+    ordered_clients = list(reversed(clients)) if len(clients) > 1 else clients
+    for active_client in ordered_clients:
         try:
             resp = active_client.models.generate_content(
                 model="gemini-3.5-flash-lite",
@@ -323,6 +387,7 @@ def generate_video_blueprint(
                     return bp
 
                 bp = retry_call(_call)
+                bp = sharpen_hook_and_title(active_client, bp)
                 return proofread_hindi_blueprint(active_client, bp)
             except Exception as exc:
                 last_exc = exc
