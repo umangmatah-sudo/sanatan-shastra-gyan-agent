@@ -49,6 +49,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
+from panchang_context import get_panchang_summary, is_off_season_topic
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
 
 
@@ -358,10 +359,26 @@ def generate_video_blueprint(
     past_titles: List[str],
     seed_topic: str,
 ) -> YouTubeBlueprint:
+    if is_off_season_topic(seed_topic):
+        return YouTubeBlueprint(
+            approved=False,
+            rejection_reason="Off-season festival topic blocked by Panchang guard",
+            seo_title="Skipped Off-Season Topic",
+            alt_title="Skipped Off-Season Topic",
+            seo_description_intro="Off-season topic skipped.",
+            key_takeaways=["Panchang", "Vaar", "Tithi"],
+            tags=["sanatan dharma", "panchang", "shastra", "puran", "hindi", "bhakti", "katha", "gyan", "vedas", "temple"],
+            thumbnail_headline="रद्द",
+            thumbnail_prompt="Ancient temple",
+            scenes=[],
+        )
+
     playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
     outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
+    panchang_ctx = json.dumps(get_panchang_summary(), ensure_ascii=False)
 
     payload = (
+        f"<today_panchang>{panchang_ctx}</today_panchang>\n"
         f"<channel_niche>{channel_niche}</channel_niche>\n"
         f"<past_titles>{json.dumps(past_titles, ensure_ascii=False)}</past_titles>\n"
         f"<winning_playbook>{playbook_ctx}</winning_playbook>\n"
@@ -2127,6 +2144,7 @@ def pop_next_topic(
         if topics_file.exists()
         else []
     )
+    queue = [it for it in queue if not is_off_season_topic(it.get("seed_topic", ""))]
     if not queue:
         keys = get_gemini_keys()
         if not keys:

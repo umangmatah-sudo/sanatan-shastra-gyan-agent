@@ -17,6 +17,8 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+from panchang_context import get_panchang_summary, is_off_season_topic
+
 RSS_QUERIES = [
     "Hindu festival temple India",
     "Mahabharata Ramayana Purana discovery",
@@ -87,24 +89,22 @@ def run_trend_watcher(
         print("[trend_watcher] GEMINI_API_KEY unset; skipping.")
         return None
 
+    panchang = get_panchang_summary()
+    today_date = panchang["ist_date"]
+
     stories: List[Dict] = []
     for q in RSS_QUERIES:
         try:
-            stories.extend(_fetch_rss_items(q))
+            for item in _fetch_rss_items(q):
+                if not is_off_season_topic(item["title"]):
+                    stories.extend([item])
         except Exception as exc:
             print(f"[trend_watcher] RSS fetch skipped for '{q}': {exc}")
-
-    if not stories:
-        print("[trend_watcher] No matching cultural/festival trends found right now.")
-        return None
 
     seen_urls: List[str] = (
         json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else []
     )
     fresh = [s for s in stories if s.get("url") and s["url"] not in seen_urls]
-    if not fresh:
-        print("[trend_watcher] All recent stories already processed.")
-        return None
 
     past_titles = (
         json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
@@ -112,19 +112,20 @@ def run_trend_watcher(
     queue = (
         json.loads(topics_file.read_text(encoding="utf-8")) if topics_file.exists() else []
     )
-    if any(q.get("source") == "trend_watcher" for q in queue[:2]):
-        print("[trend_watcher] Breaking trend topic already queued at top.")
+    if any(q.get("panchang_date") == today_date for q in queue[:2]):
+        print(f"[trend_watcher] Panchang-aligned topic already queued for {today_date}.")
         return None
 
     client = genai.Client(api_key=api_key)
     prompt = (
-        "You are the trend editor for Sanatan Shastra Gyan (Hindi Hindu mythology, Puranas, and Shastra storytelling channel). "
-        "Review these trending Indian cultural/festival/temple headlines and decide if ONE inspires a respectful, "
-        "mass-appeal Hindi mythology or Shastra video topic (NEVER political or controversial; focus purely on Puranic history, "
-        "Shastra significance, or spiritual meaning).\n"
-        f"Headlines: {json.dumps(fresh[:6], ensure_ascii=False)}\n"
-        f"Already published titles (do not repeat): {json.dumps(past_titles[-40:], ensure_ascii=False)}\n"
-        "If none fit cleanly, return should_queue=false. Otherwise return seed_topic in natural Hindi (Devanagari)."
+        "You are the trend & Panchang editor for Sanatan Shastra Gyan (Hindi Hindu mythology & Shastra channel). "
+        f"TODAY'S PANCHANG (IST): {json.dumps(panchang, ensure_ascii=False)}\n"
+        f"Recent non-seasonal India news headlines: {json.dumps(fresh[:5], ensure_ascii=False)}\n"
+        f"Already published titles (never repeat): {json.dumps(past_titles[-40:], ensure_ascii=False)}\n\n"
+        "TASK: Create ONE high-CTR, clickbait-yet-factual Hindi seed_topic aligned with TODAY'S Vaar/Deity/Tithi "
+        "(e.g., on Somwar/Chaturdashi -> Mahadev/Shiva Purana mystery; on Mangalwar -> Hanuman ji; on Ekadashi -> Vishnu/Ekadashi katha). "
+        "NEVER pick off-season festivals like Diwali or Holi unless today is actually that festival. "
+        "Set should_queue=true and return seed_topic in punchy natural Hindi (Devanagari)."
     )
 
     try:
@@ -145,8 +146,8 @@ def run_trend_watcher(
     seen_urls.extend(s["url"] for s in fresh[:6])
     state_file.write_text(json.dumps(seen_urls[-150:], indent=2), encoding="utf-8")
 
-    if not idea.should_queue or not idea.seed_topic.strip():
-        print("[trend_watcher] No suitable cultural trend topic queued this run.")
+    if not idea.should_queue or not idea.seed_topic.strip() or is_off_season_topic(idea.seed_topic):
+        print("[trend_watcher] No suitable in-season Panchang topic queued this run.")
         return None
 
     new_item = {
@@ -154,6 +155,7 @@ def run_trend_watcher(
         "cta_label": idea.cta_label.strip() or "सनातन शास्त्र ज्ञान से जुड़ने के लिए सब्सक्राइब करें",
         "cta_url": "https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "source": "trend_watcher",
+        "panchang_date": today_date,
     }
     queue.insert(0, new_item)
     topics_file.write_text(

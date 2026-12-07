@@ -69,6 +69,11 @@ def check_description_and_chapters() -> None:
     opt_tags = agent.optimize_dharmik_tags(dummy.tags, is_short=True)
     assert "dharmik shorts" in opt_tags and sum(len(t) for t in opt_tags) <= 500
     assert "Strict Content SOP" in agent.SYSTEM_PROMPT and "STRICTLY BAN" in agent.SYSTEM_PROMPT
+    from datetime import datetime
+    import panchang_context as pc
+    dec_dt = datetime(2026, 12, 7)
+    assert pc.is_off_season_topic("दिवाली पर सिर्फ 1 दीपक", dec_dt) is True
+    assert pc.is_off_season_topic("सोमवार चतुर्दशी शिव रहस्य", dec_dt) is False
     font = agent._load_bold_font(64)
     assert font is not None
 

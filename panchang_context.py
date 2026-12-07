@@ -1,0 +1,118 @@
+"""
+Hindu Panchang & Vaar (Weekday) Context Engine for Sanatan Shastra Gyan.
+Provides IST date, Vaar (weekday + presiding deity), live Tithi lookup,
+and an off-season festival guard so uploads stay 100% relevant to today's date.
+"""
+
+import json
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Optional
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+VAAR_MAP: Dict[int, Dict[str, str]] = {
+    0: {"vaar": "सोमवार (Somwar)", "deity": "भगवान शिव (Mahadev)", "texts": "शिव पुराण, लिंग पुराण, द्वादश ज्योतिर्लिंग"},
+    1: {"vaar": "मंगलवार (Mangalwar)", "deity": "भगवान हनुमान (Hanuman Ji)", "texts": "सुंदरकांड, वाल्मीकि रामायण, हनुमान चालीसा"},
+    2: {"vaar": "बुधवार (Budhwar)", "deity": "भगवान गणेश (Ganesh Ji)", "texts": "गणेश पुराण, मुद्गल पुराण, महाभारत लेखन कथा"},
+    3: {"vaar": "गुरुवार (Guruwar)", "deity": "भगवान विष्णु एवं बृहस्पति", "texts": "श्रीमद्भागवत पुराण, विष्णु पुराण, गरुड़ पुराण"},
+    4: {"vaar": "शुक्रवार (Shukrawar)", "deity": "माँ लक्ष्मी एवं माँ दुर्गा", "texts": "देवी भागवत पुराण, दुर्गा सप्तशती, शक्तिपीठ"},
+    5: {"vaar": "शनिवार (Shanivar)", "deity": "शनि देव एवं भगवान हनुमान", "texts": "स्कंद पुराण, सूर्य पुराण, कर्म फल सिद्धांत"},
+    6: {"vaar": "रविवार (Ravivar)", "deity": "सूर्य देव (Surya Dev)", "texts": "आदित्य हृदय स्तोत्र, भविष्य पुराण, कोणार्क"},
+}
+
+# Allowed IST month numbers per major seasonal festival
+SEASONAL_FESTIVAL_MONTHS: Dict[str, tuple[int, ...]] = {
+    "दिवाली": (10, 11),
+    "दीपावली": (10, 11),
+    "diwali": (10, 11),
+    "धनतेरस": (10, 11),
+    "होली": (2, 3),
+    "holi": (2, 3),
+    "रक्षाबंधन": (7, 8),
+    "raksha bandhan": (7, 8),
+    "जन्माष्टमी": (8, 9),
+    "janmashtami": (8, 9),
+    "महाशिवरात्रि": (2, 3),
+    "mahashivratri": (2, 3),
+    "गणेश चतुर्थी": (8, 9),
+    "राम नवमी": (3, 4),
+    "दशहरा": (9, 10),
+    "dussehra": (9, 10),
+}
+
+TITHI_KEYWORDS = [
+    "Ekadashi", "Chaturdashi", "Purnima", "Amavasya", "Pradosh",
+    "Chaturthi", "Ashtami", "Navami", "Trayodashi", "Dwadashi",
+    "Shivaratri", "Sankashti", "एकादशी", "चतुर्दशी", "पूर्णिमा",
+    "अमावस्या", "प्रदोष", "चतुर्थी", "अष्टमी", "त्रयोदशी",
+]
+
+
+def get_ist_now() -> datetime:
+    return datetime.now(IST)
+
+
+def fetch_today_tithi(ist_now: Optional[datetime] = None) -> str:
+    """Fetch today's Hindu Tithi / Vrat hint from live DrikPanchang title/tithi or India news."""
+    dt = ist_now or get_ist_now()
+    date_str = dt.strftime("%d %B %Y")
+    try:
+        dp_url = f"https://www.drikpanchang.com/panchang/day-panchang.html?date={dt.strftime('%d/%m/%Y')}"
+        req = urllib.request.Request(dp_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")[:60000]
+        # Extract only the Tithi row or <title>/<meta description> to avoid nav-menu false positives
+        m = re.search(r"Tithi\s*[:<][^A-Za-z0-9]{0,40}([A-Za-z\s]{4,40})", html, re.IGNORECASE)
+        snippet = m.group(1) if m else ""
+        if not snippet:
+            m_desc = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', html, re.IGNORECASE)
+            snippet = m_desc.group(1) if m_desc else ""
+        found = [kw for kw in TITHI_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", snippet, re.IGNORECASE)]
+        if found:
+            return ", ".join(dict.fromkeys(found[:2]))
+    except Exception:
+        pass
+
+    try:
+        q = urllib.parse.quote(f"panchang tithi {date_str} India")
+        rss_url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            root = ET.fromstring(resp.read())
+        titles = " ".join((it.findtext("title") or "") for it in root.findall(".//item")[:5])
+        found = [kw for kw in TITHI_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", titles, re.IGNORECASE)]
+        if found:
+            return ", ".join(dict.fromkeys(found[:2]))
+    except Exception:
+        pass
+
+    return ""
+
+
+def get_panchang_summary(ist_now: Optional[datetime] = None) -> Dict[str, str]:
+    """Return structured Panchang context for today's IST date."""
+    dt = ist_now or get_ist_now()
+    info = VAAR_MAP[dt.weekday()]
+    tithi = fetch_today_tithi(dt)
+    return {
+        "ist_date": dt.strftime("%Y-%m-%d"),
+        "ist_readable": dt.strftime("%A, %d %B %Y"),
+        "vaar": info["vaar"],
+        "presiding_deity": info["deity"],
+        "recommended_texts": info["texts"],
+        "tithi_hint": tithi or "Check today's Shukla/Krishna Paksha Tithi",
+    }
+
+
+def is_off_season_topic(text: str, ist_now: Optional[datetime] = None) -> bool:
+    """Return True if text refers to a seasonal festival outside its calendar window."""
+    dt = ist_now or get_ist_now()
+    low = (text or "").lower()
+    for fest, allowed_months in SEASONAL_FESTIVAL_MONTHS.items():
+        if fest in low and dt.month not in allowed_months:
+            return True
+    return False
