@@ -22,7 +22,7 @@ from panchang_context import get_panchang_summary, is_off_season_topic
 RSS_QUERIES = [
     "Hindu festival temple India",
     "Mahabharata Ramayana Purana discovery",
-    "Ekadashi Shivratri Navratri Gita India",
+    "Hindu Panchang Vrat Katha India",
 ]
 
 TREND_KEYWORDS = (
@@ -112,6 +112,9 @@ def run_trend_watcher(
     queue = (
         json.loads(topics_file.read_text(encoding="utf-8")) if topics_file.exists() else []
     )
+    if queue and isinstance(queue[0], dict) and "long_1" in queue[0]:
+        print("[trend_watcher] Cluster Pack queue active; skipping legacy topic prepend.")
+        return None
     if any(q.get("panchang_date") == today_date for q in queue[:2]):
         print(f"[trend_watcher] Panchang-aligned topic already queued for {today_date}.")
         return None
