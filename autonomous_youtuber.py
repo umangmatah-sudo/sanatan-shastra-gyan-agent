@@ -45,7 +45,7 @@ try:
     from gtts import gTTS
 except ImportError:
     gTTS = None
-from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
@@ -131,7 +131,7 @@ class YouTubeBlueprint(BaseModel):
         description="Alternative 2-3 word hook for Thumbnail Variant B",
     )
     thumbnail_prompt: str = Field(
-        description="Strictly text-free dramatic epic Indian mythological artwork with golden temple lighting, cosmic aura, and deep indigo/saffron contrast"
+        description="Strictly text-free bright, vibrant, high-saturation 3D Indian mythological artwork depicting the exact deity/temple/event of this video with radiant golden sunlight, vivid saffron/cyan/crimson glow, and rich detail"
     )
     scenes: List[VideoScene]
 
@@ -873,32 +873,37 @@ def create_branded_thumbnail(
     """Create a clutter-free 1280x720 high-CTR JPEG thumbnail (<1.9 MB) with HarfBuzz Devanagari shaping."""
     target_w, target_h = 1280, 720
     with Image.open(raw_image_path) as src:
-        base = ImageOps.fit(
+        fitted = ImageOps.fit(
             src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
-        ).convert("RGBA")
+        )
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.18)
+        fitted = ImageEnhance.Color(fitted).enhance(1.35)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
+        base = fitted.convert("RGBA")
 
     if center_safe and show_text:
-        # Center 9:16 safe-zone scrim (x=438..842) so Shorts shelf crop keeps full headline crisp
-        scrim = Image.new("RGBA", (target_w, target_h), (14, 8, 24, 95))
+        # Center 9:16 safe-zone bright-bordered card (leaves surrounding artwork 100% bright & vivid)
+        scrim = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
         s_draw = ImageDraw.Draw(scrim)
         s_draw.rounded_rectangle(
-            [452, 190, 828, 530],
+            [452, 200, 828, 520],
             radius=24,
-            fill=(14, 8, 24, 195),
-            outline=(*accent_rgb, 230),
-            width=4,
+            fill=(16, 8, 32, 165),
+            outline=(*accent_rgb, 255),
+            width=6,
         )
     else:
         scrim_strip = Image.new("RGBA", (target_w, 1))
         s_px = scrim_strip.load()
         for x in range(target_w):
             ratio = x / (target_w - 1)
-            alpha = int(215 * max(0.0, 1.0 - ratio * 1.2) + 15) if show_text else 35
-            s_px[x, 0] = (14, 8, 24, min(230, alpha))
+            alpha = int(175 * max(0.0, 1.0 - ratio * 1.45)) if show_text else 0
+            s_px[x, 0] = (14, 8, 28, min(180, alpha))
         scrim = scrim_strip.resize((target_w, target_h), Image.Resampling.BILINEAR)
 
     composed = Image.alpha_composite(base, scrim)
     draw = ImageDraw.Draw(composed)
+    draw.rectangle([0, 0, target_w, 8], fill=(*accent_rgb, 255))
     draw.rectangle([0, target_h - 10, target_w, target_h], fill=(*accent_rgb, 255))
 
     if show_text:
@@ -946,11 +951,15 @@ def create_shorts_hook_frame(
     """Create a 1080x1920 9:16 Shorts opening hook card with HarfBuzz-shaped Devanagari text."""
     target_w, target_h = 1080, 1920
     with Image.open(raw_image_path) as src:
-        base = ImageOps.fit(
+        fitted = ImageOps.fit(
             src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
-        ).convert("RGBA")
+        )
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.18)
+        fitted = ImageEnhance.Color(fitted).enhance(1.35)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
+        base = fitted.convert("RGBA")
 
-    scrim = Image.new("RGBA", (target_w, target_h), (14, 8, 24, 140))
+    scrim = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     composed = Image.alpha_composite(base, scrim)
     draw = ImageDraw.Draw(composed)
 
@@ -964,9 +973,9 @@ def create_shorts_hook_frame(
     draw.rounded_rectangle(
         [72, y_cursor - 44, target_w - 72, y_cursor + total_h + 44],
         radius=28,
-        fill=(18, 10, 28, 220),
-        outline=(*accent_rgb, 230),
-        width=4,
+        fill=(18, 10, 32, 165),
+        outline=(*accent_rgb, 255),
+        width=6,
     )
     if _render_ass_text_on_image(
         composed, lines, output_path, target_w, target_h,
@@ -1797,7 +1806,12 @@ def render_video(
         ffmpeg_inputs = ["-i", str(scene_vid_only), "-i", str(master_audio_path)]
         if idx == 1 and shorts_hook_path is not None and shorts_hook_path.exists():
             ffmpeg_inputs.extend(["-loop", "1", "-t", "0.65", "-i", str(shorts_hook_path)])
-            video_chain += "[pre_hook];[pre_hook][2:v]overlay=0:0:enable='between(t,0,0.65)'[vout]"
+            video_chain += (
+                "[pre_hook];"
+                f"[2:v]scale={width*2}:{height*2},zoompan=z='1.0+0.18*(on/20)':d=20:fps={fps}:"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}[hook_anim];"
+                "[pre_hook][hook_anim]overlay=0:0:enable='between(t,0,0.65)'[vout]"
+            )
         else:
             video_chain += "[vout]"
 
