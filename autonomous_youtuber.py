@@ -1885,9 +1885,16 @@ def build_final_description(
     opt_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
     keyword_line = ", ".join(opt_tags[:10])
     hashtags = build_dynamic_hashtags(opt_tags, is_short=is_short)
+    funnel_line = (
+        "📺 पूरी पौराणिक कथाएं और 5-8 मिनट के गहरे रहस्य हमारे चैनल पर देखें: "
+        "https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\n"
+        if is_short
+        else ""
+    )
     return (
         f"{blueprint.seo_description_intro.strip()}\n\n"
         f"🙏 {cta_label}: {cta_url}\n\n"
+        f"{funnel_line}"
         f"इस वीडियो के मुख्य बिंदु:\n{takeaway_lines}\n\n"
         f"Chapters:\n{chapter_lines}\n\n"
         f"Topics & Search Keywords: {keyword_line}\n\n"
@@ -2015,7 +2022,46 @@ def publish_to_youtube(
         except Exception as exc:
             print(f"[warn] Closed caption upload skipped ({exc})")
 
+    assign_video_to_series_playlist(youtube, video_id, blueprint.seo_title, seo_tags)
     return video_id
+
+
+def assign_video_to_series_playlist(
+    youtube, video_id: str, title: str, tags: List[str]
+) -> None:
+    """Group uploads into bingeable Sanatan series playlists."""
+    text = f"{title} {' '.join(tags)}".lower()
+    if any(k in text for k in ("शिव", "महादेव", "कैलाश", "ज्योतिर्लिंग", "shiv", "mahadev", "लिंग")):
+        pl_title = "शिव पुराण एवं महादेव रहस्य"
+    elif any(k in text for k in ("महाभारत", "कृष्ण", "गीता", "अश्वत्थामा", "पांडव", "krishna", "mahabharat")):
+        pl_title = "महाभारत एवं श्रीकृष्ण रहस्य"
+    elif any(k in text for k in ("रामायण", "राम", "हनुमान", "रावण", "अयोध्या", "ramayan", "hanuman")):
+        pl_title = "रामायण एवं हनुमान कथाएं"
+    elif any(k in text for k in ("मंदिर", "जगन्नाथ", "पद्मनाभ", "तीर्थ", "temple", "puri")):
+        pl_title = "भारत के रहस्यमयी मंदिर"
+    else:
+        pl_title = "सनातन शास्त्र ज्ञान एवं पुराण"
+
+    try:
+        pls = youtube.playlists().list(part="snippet", mine=True, maxResults=25).execute().get("items", [])
+        pl_id = next((p["id"] for p in pls if p["snippet"]["title"] == pl_title), None)
+        if not pl_id:
+            created = youtube.playlists().insert(
+                part="snippet,status",
+                body={
+                    "snippet": {"title": pl_title, "description": f"{pl_title} — Sanatan Shastra Gyan", "defaultLanguage": "hi"},
+                    "status": {"privacyStatus": "public"},
+                },
+            ).execute()
+            pl_id = created["id"]
+        youtube.playlistItems().insert(
+            part="snippet",
+            body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+        ).execute()
+        print(f"[ok] Added {video_id} to series playlist: {pl_title}")
+    except Exception as exc:
+        print(f"[warn] Series playlist assignment skipped ({exc})")
+
 
 
 def post_initial_comment(video_id: str, cta_label: str, cta_url: str) -> None:
