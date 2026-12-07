@@ -736,20 +736,41 @@ _POLLINATIONS_EXHAUSTED = False
 _USED_WIKIMEDIA_URLS: set[str] = set()
 
 
+_DEITY_WIKIMEDIA_MAP: List[tuple[tuple[str, ...], str]] = [
+    (("hanuman", "bajrangbali", "हनुमान", "अंजनेय", "बजरंगबली", "सुंदरकांड"), "Hanuman Ravi Varma painting"),
+    (("shiva", "mahadev", "kailash", "shiv", "शिव", "महादेव", "कैलाश", "ज्योतिर्लिंग"), "Lord Shiva Kailash painting"),
+    (("krishna", "gita", "dwarka", "कृष्ण", "गीता", "द्वारका"), "Krishna Ravi Varma painting"),
+    (("rama", "ramayan", "ayodhya", "ravana", "sita", "राम", "रामायण", "रावण", "सीता"), "Ramayana Ravi Varma painting"),
+    (("ashwatthama", "mahabharat", "arjuna", "karna", "अश्वत्थामा", "महाभारत", "अर्जुन", "कर्ण"), "Mahabharata Ravi Varma painting"),
+    (("vishnu", "narayana", "garuda", "विष्णु", "नारायण", "गरुड़"), "Lord Vishnu Lakshmi painting"),
+    (("durga", "kali", "lakshmi", "saraswati", "दुर्गा", "काली", "लक्ष्मी"), "Goddess Durga Ravi Varma painting"),
+    (("ganesh", "ganesha", "गणेश"), "Ganesha Ravi Varma painting"),
+]
+
+
 def try_fetch_wikimedia_image(prompt: str, output_path: Path) -> bool:
     """Fetch a unique public-domain/CC Indian temple or mythology painting from Wikimedia Commons."""
-    keywords = [w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split() if len(w) > 3][:4]
+    low_p = (prompt or "").lower()
+    subject_queries: List[str] = []
+    for tokens, wm_q in _DEITY_WIKIMEDIA_MAP:
+        if any(tok in low_p for tok in tokens):
+            subject_queries.append(wm_q)
+            subject_queries.append(wm_q.replace("Ravi Varma ", ""))
+
+    keywords = [
+        w for w in re.sub(r"[^a-zA-Z0-9\s]", " ", prompt).split()
+        if len(w) > 3 and w.lower() not in ("tight", "dramatic", "closeup", "close", "cinematic", "lighting", "background", "text", "golden", "painting", "digital")
+    ][:4]
     primary_q = " ".join(keywords) if keywords else "ancient Indian Hindu temple"
     if "temple" not in primary_q.lower() and "india" not in primary_q.lower():
-        primary_q = f"{primary_q} Hindu temple India"
+        primary_q = f"{primary_q} Hindu painting"
 
-    queries = [
+    queries = subject_queries + [
         primary_q,
-        f"{' '.join(keywords[:2])} Hindu painting" if keywords else "Mahabharata painting",
+        "Raja Ravi Varma Hindu painting",
         "Mahabharata painting",
         "Hindu deity painting",
         "ancient Indian Hindu temple architecture",
-        "Lord Shiva temple Himalaya",
     ]
     for query in queries:
         api_url = (
@@ -854,7 +875,12 @@ def try_generate_pollinations_image(
         if len(raw) < 5000:
             return False
         with Image.open(io.BytesIO(raw)) as img:
-            img.convert("RGB").save(output_path, format="PNG")
+            rgb = img.convert("RGB")
+            iw, ih = rgb.size
+            # Crop bottom 9% to remove any corner watermark (e.g. pollinations.ai)
+            cropped = rgb.crop((0, 0, iw, int(ih * 0.91)))
+            resized = cropped.resize((w, h), Image.Resampling.LANCZOS)
+            resized.save(output_path, format="PNG")
         if _image_mean_brightness(output_path) >= 14.0:
             print(f"[pollinations] Generated artwork ({w}x{h}): {output_path.name}")
             return True

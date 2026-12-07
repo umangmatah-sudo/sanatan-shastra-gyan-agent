@@ -210,17 +210,21 @@ def compose_thumbnail(
     is_short: bool = False,
 ) -> Path:
     """Compose a high-CTR, safe-zone-compliant JPEG thumbnail with Devanagari shaping."""
-    with Image.open(raw_image_path) as src:
-        fitted = ImageOps.fit(
-            src.convert("RGB"), (width, height), method=Image.Resampling.LANCZOS
-        )
-        fitted = ImageEnhance.Brightness(fitted).enhance(1.16)
-        fitted = ImageEnhance.Color(fitted).enhance(1.34)
-        fitted = ImageEnhance.Contrast(fitted).enhance(1.14)
-        base = fitted.convert("RGBA")
+    import math
+    from PIL import ImageFilter
 
-    # Style-specific framing / contrast scrim (keeping bottom-right 22%x18% clear)
+    with Image.open(raw_image_path) as src:
+        rgb_src = src.convert("RGB")
+        sw, sh = rgb_src.size
+        # Trim outer 3% margins to strip archival print borders / corner watermarks
+        trimmed = rgb_src.crop((int(sw * 0.03), int(sh * 0.02), int(sw * 0.97), int(sh * 0.93)))
+        trimmed = ImageEnhance.Brightness(trimmed).enhance(1.12)
+        trimmed = ImageEnhance.Color(trimmed).enhance(1.36)
+        trimmed = ImageEnhance.Contrast(trimmed).enhance(1.20)
+
     if is_short:
+        fitted = ImageOps.fit(trimmed, (width, height), method=Image.Resampling.LANCZOS)
+        base = fitted.convert("RGBA")
         scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         s_draw = ImageDraw.Draw(scrim)
         s_draw.rounded_rectangle(
@@ -230,20 +234,54 @@ def compose_thumbnail(
             outline=(*accent_rgb, 255),
             width=7,
         )
+        composed = Image.alpha_composite(base, scrim)
     else:
-        scrim_strip = Image.new("RGBA", (width, 1))
-        s_px = scrim_strip.load()
-        scrim_tint = (16, 8, 28) if style_mode != "C" else (28, 6, 12)
-        for x in range(width):
-            ratio = x / (width - 1)
-            alpha = int(195 * max(0.0, 1.0 - ratio * 1.48))
-            s_px[x, 0] = (*scrim_tint, min(200, alpha))
-        scrim = scrim_strip.resize((width, height), Image.Resampling.BILINEAR)
+        # High-CTR Hero-Right + Deep Radial Aura + Left Typography Zone
+        hero_w = int(trimmed.width * (height / max(1, trimmed.height)))
+        hero_w = max(int(width * 0.52), min(width, hero_w))
+        hero = ImageOps.fit(trimmed, (hero_w, height), method=Image.Resampling.LANCZOS).convert("RGBA")
 
-    composed = Image.alpha_composite(base, scrim)
+        bg_tint = (14, 6, 26) if style_mode != "C" else (26, 6, 14)
+        canvas = Image.new("RGBA", (width, height), (*bg_tint, 255))
+        c_draw = ImageDraw.Draw(canvas)
+        for r in range(500, 20, -15):
+            alpha = int(10 * (1 - r / 500))
+            c_draw.ellipse([930 - r, 350 - r, 930 + r, 350 + r], fill=(*accent_rgb, alpha))
+
+        mask = Image.new("L", (hero_w, height), 255)
+        m_px = mask.load()
+        fade_px = int(hero_w * 0.30)
+        for x in range(fade_px):
+            val = int(255 * (x / max(1, fade_px)) ** 1.45)
+            for y in range(height):
+                m_px[x, y] = val
+        canvas.paste(hero, (width - hero_w, 0), mask)
+
+        scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        s_px = scrim.load()
+        left_span = int(width * 0.58)
+        for x in range(left_span):
+            alpha = int(232 * (1.0 - (x / float(left_span)) ** 1.5))
+            for y in range(height):
+                s_px[x, y] = (*bg_tint, alpha)
+        composed = Image.alpha_composite(canvas, scrim)
+
+        # Subtle glowing energy orbs arcing around hero (staying clear of bottom-right 22%x18%)
+        orb_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        o_draw = ImageDraw.Draw(orb_layer)
+        for idx in range(6):
+            ang = math.radians(-150 + idx * 28)
+            ox = int(930 + 245 * math.cos(ang))
+            oy = int(350 + 245 * math.sin(ang))
+            if oy < int(height * 0.78) and ox < int(width * 0.95):
+                o_draw.ellipse([ox - 16, oy - 16, ox + 16, oy + 16], fill=(*accent_rgb, 110))
+                o_draw.ellipse([ox - 7, oy - 7, ox + 7, oy + 7], fill=(255, 250, 220, 230))
+        orb_layer = orb_layer.filter(ImageFilter.GaussianBlur(radius=3))
+        composed = Image.alpha_composite(composed, orb_layer)
+
     draw = ImageDraw.Draw(composed)
-    draw.rectangle([0, 0, width, 8], fill=(*accent_rgb, 255))
-    draw.rectangle([0, height - 10, width, height], fill=(*accent_rgb, 255))
+    draw.rectangle([0, 0, width, 9], fill=(*accent_rgb, 255))
+    draw.rectangle([0, height - 9, width, height], fill=(*accent_rgb, 255))
 
     clean = _clamp_headline(headline, max_words=3)
     if is_short:
