@@ -868,6 +868,7 @@ def create_branded_thumbnail(
     output_path: Path,
     accent_rgb: Tuple[int, int, int] = (255, 180, 40),
     show_text: bool = True,
+    center_safe: bool = False,
 ) -> Path:
     """Create a clutter-free 1280x720 high-CTR JPEG thumbnail (<1.9 MB) with HarfBuzz Devanagari shaping."""
     target_w, target_h = 1280, 720
@@ -876,35 +877,61 @@ def create_branded_thumbnail(
             src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
         ).convert("RGBA")
 
-    scrim_strip = Image.new("RGBA", (target_w, 1))
-    s_px = scrim_strip.load()
-    for x in range(target_w):
-        ratio = x / (target_w - 1)
-        alpha = int(215 * max(0.0, 1.0 - ratio * 1.2) + 15) if show_text else 35
-        s_px[x, 0] = (14, 8, 24, min(230, alpha))
-    scrim = scrim_strip.resize((target_w, target_h), Image.Resampling.BILINEAR)
+    if center_safe and show_text:
+        # Center 9:16 safe-zone scrim (x=438..842) so Shorts shelf crop keeps full headline crisp
+        scrim = Image.new("RGBA", (target_w, target_h), (14, 8, 24, 95))
+        s_draw = ImageDraw.Draw(scrim)
+        s_draw.rounded_rectangle(
+            [452, 190, 828, 530],
+            radius=24,
+            fill=(14, 8, 24, 195),
+            outline=(*accent_rgb, 230),
+            width=4,
+        )
+    else:
+        scrim_strip = Image.new("RGBA", (target_w, 1))
+        s_px = scrim_strip.load()
+        for x in range(target_w):
+            ratio = x / (target_w - 1)
+            alpha = int(215 * max(0.0, 1.0 - ratio * 1.2) + 15) if show_text else 35
+            s_px[x, 0] = (14, 8, 24, min(230, alpha))
+        scrim = scrim_strip.resize((target_w, target_h), Image.Resampling.BILINEAR)
+
     composed = Image.alpha_composite(base, scrim)
     draw = ImageDraw.Draw(composed)
     draw.rectangle([0, target_h - 10, target_w, target_h], fill=(*accent_rgb, 255))
 
     if show_text:
         clean = " ".join(headline.split()) or "असली रहस्य"
-        lines = textwrap.wrap(clean, width=12)[:2]
-        font_sz = 116 if len(lines) == 1 else 102
-        y_cursor = 220 if len(lines) == 1 else 160
-        line_spacing = 132
-        if _render_ass_text_on_image(
-            composed, lines, output_path, target_w, target_h,
-            font_sz, line_spacing, y_cursor, accent_rgb,
-            centered=False, x_pos=64, is_jpeg=True,
-        ):
-            return output_path
+        if center_safe:
+            lines = textwrap.wrap(clean, width=9)[:3]
+            font_sz = 66 if len(lines) <= 2 else 56
+            line_spacing = int(font_sz * 1.25)
+            y_cursor = (target_h - len(lines) * line_spacing) // 2
+            if _render_ass_text_on_image(
+                composed, lines, output_path, target_w, target_h,
+                font_sz, line_spacing, y_cursor, accent_rgb,
+                centered=True, is_jpeg=True,
+            ):
+                return output_path
+        else:
+            lines = textwrap.wrap(clean, width=12)[:2]
+            font_sz = 116 if len(lines) == 1 else 102
+            y_cursor = 220 if len(lines) == 1 else 160
+            line_spacing = 132
+            if _render_ass_text_on_image(
+                composed, lines, output_path, target_w, target_h,
+                font_sz, line_spacing, y_cursor, accent_rgb,
+                centered=False, x_pos=64, is_jpeg=True,
+            ):
+                return output_path
 
         head_font = _load_bold_font(font_sz)
         for idx, line in enumerate(lines):
-            fill_col = (*accent_rgb, 255) if idx == 1 or len(lines) == 1 else (255, 255, 255, 255)
-            draw.text((70, y_cursor + 8), line, font=head_font, fill=(0, 0, 0, 240))
-            draw.text((64, y_cursor), line, font=head_font, fill=fill_col)
+            fill_col = (*accent_rgb, 255) if idx == len(lines) - 1 else (255, 255, 255, 255)
+            tx = (target_w // 2 - 140) if center_safe else 64
+            draw.text((tx + 6, y_cursor + 6), line, font=head_font, fill=(0, 0, 0, 240))
+            draw.text((tx, y_cursor), line, font=head_font, fill=fill_col)
             y_cursor += line_spacing
 
     return _save_jpeg_under_limit(composed, output_path)
@@ -967,15 +994,19 @@ def create_thumbnail_variants(
     headline_a: str,
     headline_b: str,
     work_dir: Path,
+    center_safe: bool = False,
 ) -> Tuple[Path, Path, Path]:
     thumb_a = create_branded_thumbnail(
-        raw_image_path, headline_a, work_dir / "thumbnail_A.jpg", accent_rgb=(255, 180, 40), show_text=True
+        raw_image_path, headline_a, work_dir / "thumbnail_A.jpg",
+        accent_rgb=(255, 180, 40), show_text=True, center_safe=center_safe,
     )
     thumb_b = create_branded_thumbnail(
-        raw_image_path, headline_b, work_dir / "thumbnail_B.jpg", accent_rgb=(239, 68, 68), show_text=True
+        raw_image_path, headline_b, work_dir / "thumbnail_B.jpg",
+        accent_rgb=(239, 68, 68), show_text=True, center_safe=center_safe,
     )
     thumb_c = create_branded_thumbnail(
-        raw_image_path, "", work_dir / "thumbnail_C.jpg", accent_rgb=(255, 153, 51), show_text=False
+        raw_image_path, "", work_dir / "thumbnail_C.jpg",
+        accent_rgb=(255, 153, 51), show_text=False, center_safe=False,
     )
     return thumb_a, thumb_b, thumb_c
 
@@ -1529,6 +1560,7 @@ def render_video(
         blueprint.thumbnail_headline,
         blueprint.thumbnail_headline_b,
         work_dir,
+        center_safe=(aspect_ratio != "16:9"),
     )
     shorts_hook_path: Optional[Path] = None
     if aspect_ratio != "16:9":
@@ -1803,8 +1835,7 @@ def render_video(
     assert_video_not_black(final_video, work_dir)
     if all_srt_events:
         build_srt_subtitles(all_srt_events, work_dir / "captions.srt")
-    selected_thumb = thumb_a if aspect_ratio == "16:9" else _thumb_c
-    return final_video, selected_thumb, chapters
+    return final_video, thumb_a, chapters
 
 
 CORE_DHARMIK_TAGS = [
