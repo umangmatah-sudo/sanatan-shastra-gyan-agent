@@ -147,15 +147,18 @@ You will receive XML-delimited inputs per run:
 - `<seed_topic>`: Raw Puranic, epic, or Shastra topic.
 
 # Step-by-Step Instructions
-1. **Policy & Respect Gate:** Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice. Stay faithful to authentic Puranas, Epics (*Mahabharata*, *Ramayana*), *Bhagavad Gita*, and *Upanishads*.
+1. **Strict Content SOP (Factual, Insightful & Astonishing — Zero Generic Sermons):**
+   - Every script MUST include **at least 2 concrete, astonishing, verifiable Shastra facts** (exact Granth + Kanda/Parva/Skandha/Adhyay, exact numbers, names, places, boons, or scientific/architectural details—e.g., *Valmiki Ramayana Yuddha Kanda*, *Shrimad Bhagavatam Skandha 8*, *Nandighosha's 16 wheels*, *Brihadisvara temple's 80-ton capstone*).
+   - **STRICTLY BAN** generic motivational/philosophical filler (e.g., "यह हमारे मन के भीतर के संघर्ष का प्रतीक है", "हमें जीवन में अच्छा बनना चाहिए"). Keep the narrative gripping, factual, and astonishing from start to finish.
+   - Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice.
 2. **0:00-0:05 Scroll-Stopping Clickbait Hook + Open Loop:** Open Scene 1 immediately with a shocking, high-stakes claim or challenge in punchy Hindi (e.g., "99% लोग नहीं जानते...", "आज का विज्ञान भी इस रहस्य के आगे हार गया!", "क्या आप यकीन करेंगे कि...") paired with an unanswered mystery revealed at the end. Zero greetings ("नमस्कार दोस्तों, स्वागत है...").
 3. **Seamless Narrative Flow:** Write all scenes as ONE continuous, unbroken documentary story. Each scene MUST flow naturally from the previous sentence with zero awkward pauses or abrupt topic jumps, using smooth tension bridges ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...").
 4. **Format Pacing & Loops:**
    - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt: include camera framing (`low-angle heroic wide shot`, `dramatic close-up`, `aerial temple vista`), lighting (`volumetric golden god-rays`, `glowing diya embers`, `dramatic storm lightning`), art style (`hyper-detailed Indian mythological digital painting, Raja Ravi Varma meets cinematic 3D`), and vary the environment/color mood across consecutive shots (sunrise temple, cosmic indigo night, emerald forest, Kurukshetra dusk, Himalayas, underwater Dwarka). Never include text, letters, or watermarks.
-6. **High-CTR Clickbait Packaging & Dharmik SEO (Respectful yet Irresistible):**
-   - `seo_title` & `alt_title`: Under 65 chars. Use bold viral curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?", "भूलकर भी...") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
+6. **High-CTR Clickbait Packaging & Dharmik SEO (Natural Idiomatic Hindi):**
+   - `seo_title` & `alt_title`: Under 65 chars in **natural, idiomatic Hindi** (never awkward literal translations like "शास्त्र का गवाह"; use natural phrasing like "शास्त्रों का चौंकाने वाला सच!"). Use bold curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
    - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
    - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish (Roman Hindi) + English** phrases Dharmik viewers search (`"sanatan dharma"`, `"dharmik katha"`, `"bhakti"`, `"hindu mythology"`, plus topic-specific Hinglish keywords like `"ashwatthama rahasya"`, `"kalyug ka ant"`).
 
@@ -821,11 +824,10 @@ def _render_ass_text_on_image(
         bg_image.convert("RGB").save(bg_tmp, format="PNG")
         ass_tmp.write_text("".join(events), encoding="utf-8")
         escaped_ass = str(ass_tmp.resolve()).replace("\\", "/").replace(":", "\\:")
-        fonts_dir_opt = "" if platform.system() == "Windows" else ":fontsdir='/usr/share/fonts'"
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(bg_tmp),
-                "-vf", f"ass='{escaped_ass}'{fonts_dir_opt}",
+                "-vf", f"ass='{escaped_ass}'",
                 "-frames:v", "1", str(out_png),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -1728,18 +1730,20 @@ def render_video(
         video_chain = (
             f"[1:a]showwaves=s={wave_size}:mode=cline:colors=0xFF9933|0xFFD700:rate={fps},format=rgba[wave];"
             f"[0:v][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1,"
-            f"drawbox=x=0:y=0:w='iw*min(1,t/{max(0.5, scene_duration):.3f})':h=6:color=0xFF9933@0.95:t=fill,"
-            f"drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
-            f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
-            f"drawtext={font_arg}:text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
-            f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
+            f"drawbox=x=0:y=0:w='iw*min(1,t/{max(0.5, scene_duration):.3f})':h=6:color=0xFF9933@0.95:t=fill"
         )
+        if aspect_ratio == "16:9":
+            video_chain += (
+                f",drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
+                f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
+                f"drawtext={font_arg}:text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
+                f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
+            )
 
         if word_events:
             build_ass_subtitles(word_events, ass_path, width, height, words_per_chunk=4)
             escaped_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
-            fonts_dir_opt = "" if platform.system() == "Windows" else ":fontsdir='/usr/share/fonts'"
-            video_chain += f",ass='{escaped_ass}'{fonts_dir_opt}"
+            video_chain += f",ass='{escaped_ass}'"
 
         ffmpeg_inputs = ["-i", str(scene_vid_only), "-i", str(master_audio_path)]
         if idx == 1 and shorts_hook_path is not None and shorts_hook_path.exists():
@@ -1782,7 +1786,8 @@ def render_video(
     assert_video_not_black(final_video, work_dir)
     if all_srt_events:
         build_srt_subtitles(all_srt_events, work_dir / "captions.srt")
-    return final_video, thumb_a, chapters
+    selected_thumb = thumb_a if aspect_ratio == "16:9" else _thumb_c
+    return final_video, selected_thumb, chapters
 
 
 CORE_DHARMIK_TAGS = [

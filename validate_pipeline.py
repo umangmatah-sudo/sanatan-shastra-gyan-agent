@@ -68,6 +68,7 @@ def check_description_and_chapters() -> None:
     assert "#Shorts" in desc and "#DharmikKatha" in desc
     opt_tags = agent.optimize_dharmik_tags(dummy.tags, is_short=True)
     assert "dharmik shorts" in opt_tags and sum(len(t) for t in opt_tags) <= 500
+    assert "Strict Content SOP" in agent.SYSTEM_PROMPT and "STRICTLY BAN" in agent.SYSTEM_PROMPT
     font = agent._load_bold_font(64)
     assert font is not None
 

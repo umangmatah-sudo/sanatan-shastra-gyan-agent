@@ -4,8 +4,8 @@ on:
   schedule:
     # 2 Flagship Long-Form (16:9) daily: 07:00 UTC (12:30 PM IST) & 16:00 UTC (9:30 PM IST)
     - cron: "0 7,16 * * *"
-    # 3 Viral Shorts (9:16) daily: 02:00 UTC (7:30 AM IST), 12:00 UTC (5:30 PM IST), 21:00 UTC (2:30 AM IST)
-    - cron: "0 2,12,21 * * *"
+    # 3 Viral Shorts (9:16) daily: 02:00 UTC (7:30 AM IST), 12:00 UTC (5:30 PM IST), 15:00 UTC (8:30 PM IST)
+    - cron: "0 2,12,15 * * *"
   workflow_dispatch:
     inputs:
       privacy:
