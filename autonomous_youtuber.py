@@ -102,8 +102,8 @@ class YouTubeBlueprint(BaseModel):
     approved: bool
     rejection_reason: str = ""
     seo_title: str = Field(
-        max_length=70,
-        description="High-CTR Hindi or Hinglish curiosity title under 65 chars (never repeat thumbnail text)",
+        max_length=75,
+        description="High-CTR Search + Curiosity title (for long_form: '<Hindi Search Keyword> | <Hinglish/Curiosity Hook>' under 70 chars; for shorts: under 62 chars with #Shorts)",
     )
     alt_title: str = Field(
         max_length=70,
@@ -155,11 +155,11 @@ You will receive XML-delimited inputs per run:
 2. **0:00-0:05 Scroll-Stopping Clickbait Hook + Open Loop:** Open Scene 1 immediately with a shocking, high-stakes claim or challenge in punchy Hindi (e.g., "99% लोग नहीं जानते...", "आज का विज्ञान भी इस रहस्य के आगे हार गया!", "क्या आप यकीन करेंगे कि...") paired with an unanswered mystery revealed at the end. Zero greetings ("नमस्कार दोस्तों, स्वागत है...").
 3. **Seamless Narrative Flow:** Write all scenes as ONE continuous, unbroken documentary story. Each scene MUST flow naturally from the previous sentence with zero awkward pauses or abrupt topic jumps, using smooth tension bridges ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...").
 4. **Format Pacing & Loops:**
-   - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 3-4 vivid visual `shots` per scene. Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt.
+   - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 4-5 vivid visual `shots` per scene (and 5-6 rapid `shots` on Scene 1 & Scene 2 so the first 30 seconds cut every 2.5-3.5s). Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt AND a spoken next-video cliffhanger for End Screens ("अगर आप जानना चाहते हैं कि... तो स्क्रीन पर दिख रहे इस वीडियो को जरूर देखें").
    - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt: include camera framing (`low-angle heroic wide shot`, `dramatic close-up`, `aerial temple vista`), lighting (`volumetric golden god-rays`, `glowing diya embers`, `dramatic storm lightning`), art style (`hyper-detailed Indian mythological digital painting, Raja Ravi Varma meets cinematic 3D`), and vary the environment/color mood across consecutive shots (sunrise temple, cosmic indigo night, emerald forest, Kurukshetra dusk, Himalayas, underwater Dwarka). Never include text, letters, or watermarks.
 6. **High-CTR Clickbait Packaging & Dharmik SEO (Natural Idiomatic Hindi):**
-   - `seo_title` & `alt_title`: Under 65 chars in **natural, idiomatic Hindi** (never awkward literal translations like "शास्त्र का गवाह"; use natural phrasing like "शास्त्रों का चौंकाने वाला सच!"). Use bold curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!", "आज भी जिंदा?") + 1 punchy emoji (`😱`, `🤯`, `🔥`) on Shorts. Append `#Shorts` only if `shorts`.
+   - `seo_title` & `alt_title`: For `long_form`, use **Search + Curiosity** format (`<Exact Hindi Search Keyword> | <Hinglish or Curiosity Hook>` under 70 chars, e.g., `हनुमान जी की 8 सिद्धियां और 9 निधियां | Hanuman Chalisa Rahasya`). For `shorts`, under 62 chars in natural idiomatic Hindi with bold curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!") + 1 punchy emoji (`😱`, `🤯`, `🔥`) + `#Shorts`.
    - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
    - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish (Roman Hindi) + English** phrases Dharmik viewers search (`"sanatan dharma"`, `"dharmik katha"`, `"bhakti"`, `"hindu mythology"`, plus topic-specific Hinglish keywords like `"ashwatthama rahasya"`, `"kalyug ka ant"`).
 
@@ -1647,9 +1647,16 @@ def render_video(
             duration=scene_duration,
         )
 
-        shots = scene.shots or [
-            "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
-        ]
+        shots = list(
+            scene.shots
+            or [
+                "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
+            ]
+        )
+        # Fast visual cuts in the first 30-45s (Scene 1 & 2) to maximize 30s retention
+        if aspect_ratio == "16:9" and idx in (1, 2):
+            while len(shots) < 5:
+                shots.append(shots[len(shots) % len(scene.shots or shots)])
         shot_duration = scene_duration / len(shots)
         xfade_dur = 0.35
         render_shot_duration = shot_duration + (
@@ -2337,6 +2344,25 @@ def run_pipeline(
         json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     _record_published_metadata(video_id, blueprint)
+    if video_format == "long_form":
+        q_file = Path("topics_queue.json")
+        try:
+            queue = json.loads(q_file.read_text(encoding="utf-8")) if q_file.exists() else []
+            teaser_item = {
+                "seed_topic": (
+                    f"35-second cliffhanger Teaser Short for '{blueprint.seo_title}': "
+                    "Reveal the single most astonishing fact from this story and tell viewers "
+                    "'पूरा वीडियो हमारे चैनल पर देखें!'"
+                ),
+                "cta_label": f"पूरा वीडियो देखें ({blueprint.seo_title[:36]})",
+                "cta_url": f"https://www.youtube.com/watch?v={video_id}",
+                "source": "long_form_teaser",
+            }
+            queue.insert(0, teaser_item)
+            q_file.write_text(json.dumps(queue, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"[funnel] Queued Teaser Short at #1 linking to Long-Form {video_id}")
+        except Exception as exc:
+            print(f"[warn] Could not queue teaser short ({exc})")
     print(f"Published ({privacy_status}): https://www.youtube.com/watch?v={video_id}")
 
 
