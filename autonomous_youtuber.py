@@ -49,6 +49,7 @@ except ImportError:
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
+from google_trends import format_trends_for_prompt, get_google_trends_context
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
 from panchang_context import get_panchang_summary, is_off_season_topic
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
@@ -478,10 +479,12 @@ def generate_video_blueprint(
     playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
     outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
     panchang_ctx = json.dumps(get_panchang_summary(), ensure_ascii=False)
+    trends_ctx = format_trends_for_prompt(get_google_trends_context())
     is_short = "format: shorts" in channel_niche.lower()
 
     payload = (
         f"<today_panchang>{panchang_ctx}</today_panchang>\n"
+        f"<google_trends>{trends_ctx}</google_trends>\n"
         f"<channel_niche>{channel_niche}</channel_niche>\n"
         f"<scripture_sources>{scripture_sources}</scripture_sources>\n"
         f"<bridge_to_hook>{bridge_to_hook}</bridge_to_hook>\n"
@@ -2515,11 +2518,13 @@ def auto_refill_topics(
     playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
     outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
     perf_ctx = _load_optional_json(Path("performance_log.json"))
+    trends_ctx = format_trends_for_prompt(get_google_trends_context())
 
     prompt = (
         f"Generate {count} mass-appeal, curiosity-driven Hindi Hindu mythology & Shastra YouTube topics "
         "for Sanatan Shastra Gyan (Garuda Purana, Mahabharata, Ramayana, Shiv Purana, Bhagavad Gita, "
         "Upanishads, ancient temple mysteries). Write seed_topic and cta_label in natural Hindi (Devanagari). "
+        f"Prioritize topics aligned with live Google Trends India niche signals: {trends_ctx}. "
         f"None may repeat or overlap with: {json.dumps(past_titles[-60:], ensure_ascii=False)}. "
         f"Winning playbook: {playbook_ctx}. Outlier formulas: {outlier_ctx}. "
         f"Channel performance log: {perf_ctx}."
@@ -2757,14 +2762,16 @@ def _pack_to_seed_topic(pack: Dict[str, Any], item: Dict[str, Any], is_short: bo
 
 
 def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_file: Path) -> List[Dict[str, Any]]:
-    """Refill topics_queue.json with a fresh Cluster Pack informed by performance_log.json."""
+    """Refill topics_queue.json with a fresh Cluster Pack informed by Google Trends & performance_log.json."""
     past_titles = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
     perf_ctx = _load_optional_json(Path("performance_log.json"))
+    trends_ctx = format_trends_for_prompt(get_google_trends_context())
     prompt = (
         "Create 1 complete Hindi Sanatan Shastra Cluster Pack JSON object matching keys: "
         "cluster_id, sub_niche, playlist_title, status ('pending'), "
         "long_1 (topic, scripture_sources list, angle, bridge_to_title, bridge_to_hook), "
         "long_2 (same keys), shorts (list of 3 dicts with role short_1/short_2/short_3, target_long long_1/long_2, topic, hook, core_fact). "
+        f"Anchor the pack around currently trending Google Trends India niche keywords/queries: {trends_ctx}. "
         f"Prioritize high-performing themes from performance_log: {perf_ctx}. "
         f"Avoid repeating: {json.dumps(past_titles[-40:], ensure_ascii=False)}."
     )

@@ -46,6 +46,17 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install chromium --with-deps || true
 
+      - name: Sync Google Trends & Panchang Topic Queue
+        if: github.event.inputs.mode != 'dry_run'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: |
+          python3 -u google_trends.py --force || true
+          python3 -u trend_watcher.py || true
+
       - name: Run Cluster Pack Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -76,7 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add topics_queue.json published_titles.json published_metadata.json blueprints/ || true
+          git add topics_queue.json published_titles.json published_metadata.json blueprints/ google_trends_snapshot.json trend_state.json || true
           if [ -f performance_log.json ]; then git add performance_log.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: cluster pack run (${{ github.event.inputs.mode || 'full_cluster' }}) [skip ci]"
