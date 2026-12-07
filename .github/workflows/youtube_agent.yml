@@ -1,51 +1,32 @@
-name: Sanatan Shastra Gyan — Autonomous Hindi YouTube Agent (1 Long-Form + 3 Shorts/Day)
+name: Sanatan Shastra Gyan — Cluster Pack Pipeline
 
 on:
   schedule:
-    # 1 Flagship Long-Form (16:9) daily at peak IST evening: 14:00 UTC (7:30 PM IST)
-    - cron: "0 14 * * *"
-    # 3 Viral Shorts (9:16) daily: 02:00 UTC (7:30 AM IST), 12:00 UTC (5:30 PM IST), 15:00 UTC (8:30 PM IST)
-    - cron: "0 2,12,15 * * *"
+    # Run every 2 days at 02:30 UTC (08:00 AM IST) to stay 4h+ ahead of Day 1 12:30 PM IST slot
+    - cron: "30 2 */2 * *"
   workflow_dispatch:
     inputs:
-      privacy:
-        description: "Upload privacy status"
-        required: true
-        default: "public"
+      mode:
+        description: "Execution mode (dry_run, single_short, single_long, full_cluster)"
+        required: false
+        default: "full_cluster"
         type: choice
         options:
-          - public
-          - unlisted
-          - private
-      format:
-        description: "Video aspect ratio format"
-        required: true
-        default: "long_form"
-        type: choice
-        options:
-          - long_form
-          - shorts
+          - dry_run
+          - single_short
+          - single_long
+          - full_cluster
 
 permissions:
   contents: write
 
-concurrency:
-  group: sanatan-shastra-publish
-  cancel-in-progress: false
-
 jobs:
-  publish-video:
+  run-cluster-pack:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Install FFmpeg & Devanagari Fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-deva espeak-ng libraqm-dev
-          sudo apt-get install -y fonts-noto-devanagari || true
-          fc-cache -fv
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -53,73 +34,53 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Install system dependencies (FFmpeg + Devanagari HarfBuzz fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-lohit-deva espeak-ng libraqm-dev fonts-noto-devanagari
+          fc-cache -f -v
+
       - name: Install Python dependencies & Playwright Chromium
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
-          python3 -m playwright install chromium --with-deps || true
+          python -m playwright install chromium --with-deps || true
 
-      - name: Run Cultural & Festival Trend Watcher
-        continue-on-error: true
+      - name: Run Cluster Pack Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-        run: |
-          python3 trend_watcher.py
-
-      - name: Run Autonomous Hindi YouTube Agent
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          ENABLE_VEO: "true"
-        run: |
-          PRIVACY="${{ github.event.inputs.privacy || 'public' }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            FORMAT="${{ github.event.inputs.format || 'long_form' }}"
-          elif [ "${{ github.event.schedule }}" = "0 14 * * *" ]; then
-            FORMAT="long_form"
-          else
-            FORMAT="shorts"
-          fi
-          echo "Running format=$FORMAT privacy=$PRIVACY"
-          python3 autonomous_youtuber.py --format "$FORMAT" --privacy "$PRIVACY"
-
-      - name: Run Closed-Loop Analytics & Outlier Optimizer
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          ENABLE_VEO: "true"
         run: |
-          python3 analytics_loop.py
+          MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
+          echo "Running Cluster Pack mode=${MODE}"
+          python3 -u autonomous_youtuber.py --mode "${MODE}"
 
-      - name: Commit updated history, blueprints, queue, and analytics memory
+      - name: Upload Studio Handoff Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-handoff-bundle
+          path: |
+            studio_handoff.md
+            studio-handoff-*.zip
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Persist updated queue, history & analytics
+        if: github.event.inputs.mode != 'dry_run'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in published_titles.json topics_queue.json published_metadata.json performance_memory.json winning_playbook.json outlier_patterns.json trend_state.json; do
-            [ -f "$f" ] && git add "$f"
-          done
-          [ -d blueprints ] && git add blueprints
-          git diff --cached --quiet || git commit -m "chore: update published history, blueprints, queue, and analytics memory"
-          git pull --rebase
-          git push
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topics_queue.json published_titles.json published_metadata.json blueprints/ || true
+          if [ -f performance_log.json ]; then git add performance_log.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: cluster pack run (${{ github.event.inputs.mode || 'full_cluster' }}) [skip ci]"
+            git push
+          else
+            echo "No repository state changes to commit."
+          fi

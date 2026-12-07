@@ -34,22 +34,33 @@ def check_queue_integrity(queue_path: Path) -> None:
     data = json.loads(queue_path.read_text(encoding="utf-8"))
     assert isinstance(data, list) and len(data) > 0, "topics_queue.json must be a non-empty list"
     for idx, item in enumerate(data, start=1):
-        assert "seed_topic" in item and item["seed_topic"].strip(), f"Row {idx} missing seed_topic"
-        assert "cta_label" in item and "cta_url" in item, f"Row {idx} missing cta fields"
-    print(f"[PASS] topics_queue.json valid ({len(data)} Hindi topics queued)")
+        if "long_1" in item and "long_2" in item and "shorts" in item:
+            assert item.get("cluster_id"), f"Cluster {idx} missing cluster_id"
+            assert item.get("sub_niche"), f"Cluster {idx} missing sub_niche"
+            assert item.get("playlist_title"), f"Cluster {idx} missing playlist_title"
+            assert item.get("status") in ("pending", "completed"), f"Cluster {idx} invalid status"
+            assert len(item["shorts"]) == 3, f"Cluster {idx} must have exactly 3 shorts"
+        else:
+            assert "seed_topic" in item and item["seed_topic"].strip(), f"Row {idx} missing seed_topic"
+            assert "cta_label" in item and "cta_url" in item, f"Row {idx} missing cta fields"
+    print(f"[PASS] topics_queue.json valid ({len(data)} Cluster Packs / entries queued)")
 
 
 def check_description_and_chapters() -> None:
     import autonomous_youtuber as agent
+    import thumbnail_generator as tg
 
     dummy = agent.YouTubeBlueprint(
         approved=True,
         seo_title="गरुड़ पुराण के 5 अनसुने रहस्य",
         alt_title="मृत्यु के बाद क्या होता है? गरुड़ पुराण",
+        title_c="क्या आप जानते हैं गरुड़ पुराण का सच?",
         seo_description_intro="गरुड़ पुराण में जीवन और मृत्यु से जुड़े कई गूढ़ रहस्य बताए गए हैं।",
         key_takeaways=["कर्मों का फल", "आत्मा की यात्रा", "मोक्ष का मार्ग"],
         tags=["garuda purana", "hindu mythology", "shastra gyan", "hindi", "sanatan dharma", "puran", "katha", "vedas", "spirituality", "gyan"],
         thumbnail_headline="गरुड़ पुराण रहस्य",
+        thumbnail_headline_b="मृत्यु का सच",
+        thumbnail_headline_c="कर्मों का फल",
         thumbnail_prompt="Ancient golden palm leaf manuscript glowing in a temple",
         scenes=[],
     )
@@ -58,14 +69,29 @@ def check_description_and_chapters() -> None:
         (agent.format_timestamp(42.6), "गरुड़ पुराण का सत्य"),
         (agent.format_timestamp(125.2), "जीवन का अंतिम संदेश"),
     ]
-    desc = agent.build_final_description(
-        dummy, "सब्सक्राइब करें", "https://www.youtube.com/@SanatanShastraGyanHindi", chapters, is_short=True
+    desc_long = agent.build_final_description(
+        dummy, "सब्सक्राइब करें", "https://www.youtube.com/@SanatanShastraGyanHindi", chapters, is_short=False,
+        cross_link_line="👉 अगला भाग देखें: https://www.youtube.com/watch?v=TEST123"
     )
-    assert "00:00 रहस्य की शुरुआत" in desc
-    assert "00:43 गरुड़ पुराण का सत्य" in desc
-    assert "02:05 जीवन का अंतिम संदेश" in desc
-    assert "AI की सहायता" in desc
-    assert "#Shorts" in desc and "#DharmikKatha" in desc
+    assert "00:00 रहस्य की शुरुआत" in desc_long
+    assert "00:43 गरुड़ पुराण का सत्य" in desc_long
+    assert "02:05 जीवन का अंतिम संदेश" in desc_long
+    assert "TEST123" in desc_long.splitlines()[0]
+    assert "AI की सहायता" in desc_long
+
+    desc_short = agent.build_final_description(
+        dummy, "सब्सक्राइब करें", "https://www.youtube.com/@SanatanShastraGyanHindi", chapters, is_short=True,
+        cross_link_line="📺 पूरा वीडियो: https://www.youtube.com/watch?v=TEST123"
+    )
+    assert "Chapters:" not in desc_short
+    assert "#Shorts" in desc_short and "#DharmikKatha" in desc_short
+
+    cleaned_title = agent.validate_pure_hindi_title("हनुमान जी का गुप्त रहस्य | Hanuman Chalisa Rahasya")
+    assert "|" not in cleaned_title and len(cleaned_title) <= 55
+
+    slots = agent.compute_staggered_ist_slots()
+    assert set(slots.keys()) == {"short_1", "long_1", "short_2", "short_3", "long_2"}
+
     opt_tags = agent.optimize_dharmik_tags(dummy.tags, is_short=True)
     assert "dharmik shorts" in opt_tags and sum(len(t) for t in opt_tags) <= 500
     assert "Strict Content SOP" in agent.SYSTEM_PROMPT and "STRICTLY BAN" in agent.SYSTEM_PROMPT
@@ -83,13 +109,29 @@ def check_description_and_chapters() -> None:
         raw2 = agent._render_fallback_graphic(tmp_dir / "r2.png", title="कलयुग का अंत", aspect_ratio="16:9")
         assert raw1.read_bytes() != raw2.read_bytes(), "Fallback graphics should vary by title"
 
-        t16 = agent.create_branded_thumbnail(raw1, "इन्द्रप्रस्थ का रहस्य", tmp_dir / "t16.jpg")
-        with Image.open(t16) as im16:
-            assert im16.size == (1280, 720), f"Expected 1280x720, got {im16.size}"
+        ta, tb, tc = tg.generate_long_ab_thumbnails(
+            lambda p, out, ar: agent._render_fallback_graphic(out, title=p[:20], aspect_ratio=ar),
+            "हनुमान जी के गुप्त रहस्य",
+            "शक्ति का श्राप",
+            "8 महासिद्धियां",
+            "कलयुग का सच",
+            tmp_dir,
+            prefix="test_long",
+        )
+        for p in (ta, tb, tc):
+            assert p.exists() and p.stat().st_size < 2_000_000
+            with Image.open(p) as im:
+                assert im.size == (1280, 720)
 
-        t9 = agent.create_shorts_hook_frame(raw2, "कलयुग का सच", tmp_dir / "t9.png")
-        with Image.open(t9) as im9:
-            assert im9.size == (1080, 1920), f"Expected 1080x1920, got {im9.size}"
+        ts = tg.generate_short_thumbnail(
+            lambda p, out, ar: agent._render_fallback_graphic(out, title=p[:20], aspect_ratio=ar),
+            "अश्वत्थामा का रहस्य",
+            "आज भी जीवित?",
+            tmp_dir / "test_short.jpg",
+        )
+        assert ts.exists() and ts.stat().st_size < 2_000_000
+        with Image.open(ts) as ims:
+            assert ims.size == (1080, 1920)
 
         srt = agent.build_srt_subtitles([(0.0, 0.5, "नमस्ते"), (0.5, 1.0, "भारत")], tmp_dir / "c.srt")
         assert "00:00:00,000 --> 00:00:01,000" in srt.read_text(encoding="utf-8")
@@ -97,7 +139,7 @@ def check_description_and_chapters() -> None:
         cleaned = agent.sanitize_hindi_text("पांडوों ने ३००० वर्षों,तबक्रोधित")
         assert "و" not in cleaned and "3000" in cleaned and ", तबक्रोधित" in cleaned
 
-    print("[PASS] Chapter formatting, Hindi description, Devanagari font, distinct thumbnails & SRT verified")
+    print("[PASS] Cluster schema, chapters, pure-Hindi titles, IST slots, Devanagari A/B thumbnails & SRT verified")
 
 
 def check_ffmpeg_zoompan_and_concat() -> None:

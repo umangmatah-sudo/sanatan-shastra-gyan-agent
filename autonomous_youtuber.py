@@ -28,9 +28,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple
+import zipfile
 
 import edge_tts
 from google import genai
@@ -51,6 +52,11 @@ from pydantic import BaseModel, Field
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
 from panchang_context import get_panchang_summary, is_off_season_topic
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
+from thumbnail_generator import (
+    _render_ass_overlay,
+    generate_long_ab_thumbnails,
+    generate_short_thumbnail,
+)
 
 
 # ==============================================================================
@@ -103,11 +109,16 @@ class YouTubeBlueprint(BaseModel):
     rejection_reason: str = ""
     seo_title: str = Field(
         max_length=75,
-        description="High-CTR Search + Curiosity title (for long_form: '<Hindi Search Keyword> | <Hinglish/Curiosity Hook>' under 70 chars; for shorts: under 62 chars with #Shorts)",
+        description="Pure-Devanagari curiosity/mystery title <= 55 chars (NO trailing English pipe suffixes)",
     )
     alt_title: str = Field(
-        max_length=70,
-        description="Alternative high-CTR angle under 65 chars for 48h A/B rescue if initial velocity is flat",
+        max_length=75,
+        description="Title B (Hidden Warning/Twist) in pure Devanagari <= 55 chars",
+    )
+    title_c: str = Field(
+        default="",
+        max_length=75,
+        description="Title C (Direct Mystery Question) in pure Devanagari <= 55 chars",
     )
     seo_description_intro: str = Field(
         description="2 engaging Hindi sentences summarizing the Puranic story or Shastra mystery"
@@ -124,11 +135,15 @@ class YouTubeBlueprint(BaseModel):
     )
     category_id: str = Field(default="27", description="27 = Education")
     thumbnail_headline: str = Field(
-        description="2-3 ULTRA-SHORT punchy Hindi or Hinglish words (e.g., 'गरुड़ पुराण रहस्य' or 'असली सच!')"
+        description="2-3 ULTRA-SHORT punchy Hindi words for Variant A (never repeat the title)"
     )
     thumbnail_headline_b: str = Field(
         default="अनसुना रहस्य",
-        description="Alternative 2-3 word hook for Thumbnail Variant B",
+        description="Alternative 2-3 word Hindi hook for Variant B",
+    )
+    thumbnail_headline_c: str = Field(
+        default="99% अनजान!",
+        description="Alternative 2-3 word Hindi hook for Variant C",
     )
     thumbnail_prompt: str = Field(
         description="Strictly text-free bright, vibrant, high-saturation 3D Indian mythological artwork depicting the exact deity/temple/event of this video with radiant golden sunlight, vivid saffron/cyan/crimson glow, and rich detail"
@@ -152,16 +167,20 @@ You will receive XML-delimited inputs per run:
    - Every script MUST include **at least 2 concrete, astonishing, verifiable Shastra facts** (exact Granth + Kanda/Parva/Skandha/Adhyay, exact numbers, names, places, boons, or scientific/architectural details—e.g., *Valmiki Ramayana Yuddha Kanda*, *Shrimad Bhagavatam Skandha 8*, *Nandighosha's 16 wheels*, *Brihadisvara temple's 80-ton capstone*).
    - **STRICTLY BAN** generic motivational/philosophical filler (e.g., "यह हमारे मन के भीतर के संघर्ष का प्रतीक है", "हमें जीवन में अच्छा बनना चाहिए"). Keep the narrative gripping, factual, and astonishing from start to finish.
    - Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice.
-2. **0:00-0:05 Scroll-Stopping Clickbait Hook + Open Loop:** Open Scene 1 immediately with a shocking, high-stakes claim or challenge in punchy Hindi (e.g., "99% लोग नहीं जानते...", "आज का विज्ञान भी इस रहस्य के आगे हार गया!", "क्या आप यकीन करेंगे कि...") paired with an unanswered mystery revealed at the end. Zero greetings ("नमस्कार दोस्तों, स्वागत है...").
-3. **Seamless Narrative Flow:** Write all scenes as ONE continuous, unbroken documentary story. Each scene MUST flow naturally from the previous sentence with zero awkward pauses or abrupt topic jumps, using smooth tension bridges ("लेकिन असली रहस्य अभी बाकी था...", "परंतु श्रीकृष्ण ने जो कहा, उसने सब कुछ बदल दिया...").
-4. **Format Pacing & Loops:**
-   - `long_form`: 8-10 scenes (~800-1,000 Hindi words, ~5-7 min), 4-5 vivid visual `shots` per scene (and 5-6 rapid `shots` on Scene 1 & Scene 2 so the first 30 seconds cut every 2.5-3.5s). Include at least 2 `shloka_card` scenes with authentic Sanskrit verses and Granth references (`shloka`, `source`, `meaning`). End the final scene with a 1-line devotional/curiosity comment prompt AND a spoken next-video cliffhanger for End Screens ("अगर आप जानना चाहते हैं कि... तो स्क्रीन पर दिख रहे इस वीडियो को जरूर देखें").
-   - `shorts`: 3-4 scenes (~85-105 Hindi words, ~32-40s MAX), 3-4 rapid `shots` per scene. **CRITICAL:** Write the final 5 words of the last scene so they flow grammatically straight back into the first 5 words of Scene 1 (seamless loop), and include a quick comment trigger (e.g., "कमेंट में 'हर हर महादेव' लिखें").
-5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt: include camera framing (`low-angle heroic wide shot`, `dramatic close-up`, `aerial temple vista`), lighting (`volumetric golden god-rays`, `glowing diya embers`, `dramatic storm lightning`), art style (`hyper-detailed Indian mythological digital painting, Raja Ravi Varma meets cinematic 3D`), and vary the environment/color mood across consecutive shots (sunrise temple, cosmic indigo night, emerald forest, Kurukshetra dusk, Himalayas, underwater Dwarka). Never include text, letters, or watermarks.
-6. **High-CTR Clickbait Packaging & Dharmik SEO (Natural Idiomatic Hindi):**
-   - `seo_title` & `alt_title`: For `long_form`, use **Search + Curiosity** format (`<Exact Hindi Search Keyword> | <Hinglish or Curiosity Hook>` under 70 chars, e.g., `हनुमान जी की 8 सिद्धियां और 9 निधियां | Hanuman Chalisa Rahasya`). For `shorts`, under 62 chars in natural idiomatic Hindi with bold curiosity triggers ("99% लोग नहीं जानते...", "विज्ञान भी फेल!", "खौफनाक सच!") + 1 punchy emoji (`😱`, `🤯`, `🔥`) + `#Shorts`.
-   - `thumbnail_headline` & `thumbnail_headline_b`: 2-3 ULTRA-PUNCHY words in Hindi (e.g., "99% अनजान!", "विज्ञान फेल!", "खौफनाक सच!", "आज भी जिंदा?"). NEVER repeat the title.
-   - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish (Roman Hindi) + English** phrases Dharmik viewers search (`"sanatan dharma"`, `"dharmik katha"`, `"bhakti"`, `"hindu mythology"`, plus topic-specific Hinglish keywords like `"ashwatthama rahasya"`, `"kalyug ka ant"`).
+2. **0:00-0:25 Immediate Mystery Hook (NO Greetings):** Open Scene 1 immediately with a high-stakes mystery paying off the thumbnail. **STRICTLY BAN** greetings or filler ("नमस्कार", "स्वागत है", "आज के इस वीडियो में").
+3. **Seamless Narrative Flow & Mini Open Loops:** Write all scenes as ONE continuous documentary story with mini open-loop curiosity transitions every 60-90 seconds ("लेकिन असली रहस्य अभी बाकी था...", "परंतु शास्त्रों में जो आगे लिखा है...").
+4. **Format Pacing, Binge Bridge & Loops:**
+   - `long_form`: **1,150-1,450 Hindi words** (~7.5-9.5 minutes spoken audio) across 7-9 scenes:
+     * Scene 1 (`0:00-0:25`): Immediate mystery/stakes hook (5-6 rapid `shots`).
+     * Middle Scenes (`0:25-6:30`): 4-5 progressive chapters with mini open loops every 60-90s.
+     * Citation Scene (`6:30-7:40`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
+     * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
+   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX) across 3-4 scenes: 3s shock/question hook -> rapid core scripture fact -> 1-line pointer to the linked full mystery video.
+5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
+6. **Pure-Devanagari Titles (<= 55 Chars, NO English Pipe Suffixes) & Dharmik SEO:**
+   - `seo_title` (Title A: Curiosity/Scale), `alt_title` (Title B: Hidden Warning/Twist), and `title_c` (Title C: Direct Mystery Question): MUST be **<= 55 characters**, in **pure Hindi/Devanagari** (with optional `#Shorts` at the end ONLY if `shorts`). **NEVER** append English pipe suffixes like `| Hanuman Chalisa Rahasya` or `| Mahabharat History`.
+   - `thumbnail_headline`, `thumbnail_headline_b`, `thumbnail_headline_c`: 2-3 ULTRA-PUNCHY Hindi words each, never repeating the title verbatim.
+   - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish + English** phrases Dharmik viewers search.
 
 # Output Specification
 Return ONLY valid JSON matching the enforced schema. No markdown fences."""
@@ -353,11 +372,94 @@ def proofread_hindi_blueprint(
     return blueprint
 
 
+MIN_LONG_AUDIO_SEC = 390.0  # 6:30 minimum for Long-Form
+MAX_SHORT_AUDIO_SEC = 42.0  # 42s ceiling for Shorts
+
+
+def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
+    """Enforce <= 55 chars pure-Hindi title with zero trailing English pipe suffixes."""
+    cleaned = sanitize_hindi_text(title or "")
+    # Strip trailing English pipe suffixes like '| Hanuman Chalisa Rahasya'
+    cleaned = re.sub(r"\s*\|.*$", "", cleaned).strip()
+    if is_short:
+        cleaned = re.sub(r"\s*#shorts\b", "", cleaned, flags=re.IGNORECASE).strip()
+        suffix = " #Shorts"
+        max_base = 55 - len(suffix)
+        if len(cleaned) > max_base:
+            cleaned = cleaned[:max_base].rsplit(" ", 1)[0].strip()
+        return f"{cleaned}{suffix}".strip()
+    if len(cleaned) > 55:
+        cleaned = cleaned[:55].rsplit(" ", 1)[0].strip()
+    return cleaned
+
+
+def expand_long_form_blueprint(
+    client: genai.Client, blueprint: YouTubeBlueprint, current_sec: float
+) -> YouTubeBlueprint:
+    """Expand middle scenes so Long-Form audio clears the 390s (6:30) floor."""
+    prompt = (
+        f"The current Hindi script only runs {current_sec:.0f}s, which is under the 390s (6:30) minimum. "
+        "Expand the middle scenes (Scenes 2 to N-1) with deeper authentic Puranic storytelling, "
+        "exact scripture citations (Purana, Skandha, Adhyaya), and mini open-loop bridges so total "
+        "word count reaches 1,250-1,450 Hindi words. Keep the exact same titles, scene count, and JSON schema."
+    )
+    for active_client in get_gemini_clients(client):
+        for model_name in TEXT_MODELS:
+            try:
+                resp = active_client.models.generate_content(
+                    model=model_name,
+                    contents=blueprint.model_dump_json(),
+                    config=types.GenerateContentConfig(
+                        system_instruction=prompt,
+                        temperature=0.5,
+                        response_mime_type="application/json",
+                        response_schema=YouTubeBlueprint,
+                    ),
+                )
+                expanded = YouTubeBlueprint.model_validate_json(resp.text)
+                if len(expanded.scenes) >= 3:
+                    return proofread_hindi_blueprint(active_client, expanded)
+            except Exception as exc:
+                print(f"[warn] Long-form expansion skipped ({exc})")
+    return blueprint
+
+
+def trim_short_blueprint(
+    client: genai.Client, blueprint: YouTubeBlueprint, current_sec: float
+) -> YouTubeBlueprint:
+    """Tighten Short narration to 85-105 Hindi words so audio stays <= 42s."""
+    prompt = (
+        f"The current Short narration runs {current_sec:.1f}s (> 42s limit). "
+        "Tighten the narration across scenes to 85-105 punchy Hindi words total (32-38s spoken), "
+        "keeping the 3s hook, core scripture fact, and 1-line full-video pointer. Preserve JSON schema."
+    )
+    for active_client in get_gemini_clients(client):
+        try:
+            resp = active_client.models.generate_content(
+                model="gemini-3.5-flash",
+                contents=blueprint.model_dump_json(),
+                config=types.GenerateContentConfig(
+                    system_instruction=prompt,
+                    temperature=0.35,
+                    response_mime_type="application/json",
+                    response_schema=YouTubeBlueprint,
+                ),
+            )
+            trimmed = YouTubeBlueprint.model_validate_json(resp.text)
+            if len(trimmed.scenes) >= 3:
+                return proofread_hindi_blueprint(active_client, trimmed)
+        except Exception as exc:
+            print(f"[warn] Short trim skipped ({exc})")
+    return blueprint
+
+
 def generate_video_blueprint(
     client: genai.Client,
     channel_niche: str,
     past_titles: List[str],
     seed_topic: str,
+    scripture_sources: str = "",
+    bridge_to_hook: str = "",
 ) -> YouTubeBlueprint:
     if is_off_season_topic(seed_topic):
         return YouTubeBlueprint(
@@ -376,10 +478,13 @@ def generate_video_blueprint(
     playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
     outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
     panchang_ctx = json.dumps(get_panchang_summary(), ensure_ascii=False)
+    is_short = "format: shorts" in channel_niche.lower()
 
     payload = (
         f"<today_panchang>{panchang_ctx}</today_panchang>\n"
         f"<channel_niche>{channel_niche}</channel_niche>\n"
+        f"<scripture_sources>{scripture_sources}</scripture_sources>\n"
+        f"<bridge_to_hook>{bridge_to_hook}</bridge_to_hook>\n"
         f"<past_titles>{json.dumps(past_titles, ensure_ascii=False)}</past_titles>\n"
         f"<winning_playbook>{playbook_ctx}</winning_playbook>\n"
         f"<outlier_patterns>{outlier_ctx}</outlier_patterns>\n"
@@ -408,7 +513,11 @@ def generate_video_blueprint(
 
                 bp = retry_call(_call)
                 bp = sharpen_hook_and_title(active_client, bp)
-                return proofread_hindi_blueprint(active_client, bp)
+                bp = proofread_hindi_blueprint(active_client, bp)
+                bp.seo_title = validate_pure_hindi_title(bp.seo_title, is_short=is_short)
+                bp.alt_title = validate_pure_hindi_title(bp.alt_title, is_short=is_short)
+                bp.title_c = validate_pure_hindi_title(bp.title_c or bp.alt_title, is_short=is_short)
+                return bp
             except Exception as exc:
                 last_exc = exc
                 print(f"[warn] Key#{c_idx} model {model_name} failed ({exc}); trying next fallback.")
@@ -1546,50 +1655,137 @@ def _parse_visual_data(raw_json: str) -> Dict[str, Any]:
         return {}
 
 
+def _build_end_screen_slate(width: int, height: int, out_png: Path) -> Path:
+    """Create a transparent 1920x1080 End Screen overlay with right-side card border, arrow, and Hindi CTA."""
+    slate = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(slate)
+    # Subtle left-to-right dim vignette
+    draw.rectangle([0, 0, width, height], fill=(10, 5, 20, 125))
+    # YouTube standard right-side End Screen card slot (1280x720 scaled to 1920x1080: ~1160..1780, 290..640)
+    cx0, cy0 = int(width * 0.60), int(height * 0.27)
+    cx1, cy1 = int(width * 0.93), int(height * 0.60)
+    draw.rounded_rectangle(
+        [cx0, cy0, cx1, cy1],
+        radius=24,
+        fill=(18, 10, 32, 90),
+        outline=(255, 215, 0, 255),
+        width=8,
+    )
+    # Glowing pointing arrow from left CTA toward the End Screen card
+    ax0, ay0 = int(width * 0.44), int(height * 0.43)
+    ax1, ay1 = cx0 - 28, int(height * 0.43)
+    draw.line([(ax0, ay0), (ax1, ay1)], fill=(255, 215, 0, 255), width=10)
+    draw.polygon(
+        [(ax1 + 18, ay1), (ax1 - 22, ay1 - 20), (ax1 - 22, ay1 + 20)],
+        fill=(255, 215, 0, 255),
+    )
+
+    bg_tmp = out_png.with_suffix(".slate_bg.png")
+    slate.save(bg_tmp, format="PNG")
+    # Render HarfBuzz-shaped Hindi label on the left side of the card
+    if not _render_ass_overlay(
+        bg_tmp,
+        ["अगला रहस्य", "यहाँ देखें 👉"],
+        out_png,
+        width,
+        height,
+        font_size=76 if width >= 1920 else 54,
+        line_spacing=96,
+        y_start=int(height * 0.34),
+        x_pos=int(width * 0.10),
+        accent_rgb=(255, 215, 0),
+        centered=False,
+    ):
+        slate.save(out_png, format="PNG")
+    if bg_tmp.exists():
+        bg_tmp.unlink(missing_ok=True)
+    return out_png
+
+
 def render_video(
     client: genai.Client,
     blueprint: YouTubeBlueprint,
     work_dir: Path,
     aspect_ratio: str = "16:9",
     voice: str = "hi-IN-MadhurNeural",
+    thumb_prefix: str = "long",
 ) -> tuple[Path, Path, List[tuple[str, str]]]:
     work_dir.mkdir(parents=True, exist_ok=True)
     sfx_pack = ensure_sfx_pack(Path("assets/sfx"))
+    is_short = aspect_ratio != "16:9"
 
-    raw_thumb_path = work_dir / "thumbnail_raw.png"
-    generate_image_asset(
-        client,
-        blueprint.thumbnail_prompt,
-        raw_thumb_path,
-        aspect_ratio,
-        fallback_title=blueprint.seo_title,
-    )
-    thumb_a, _thumb_b, _thumb_c = create_thumbnail_variants(
-        raw_thumb_path,
-        blueprint.thumbnail_headline,
-        blueprint.thumbnail_headline_b,
-        work_dir,
-        center_safe=(aspect_ratio != "16:9"),
-    )
-    shorts_hook_path: Optional[Path] = None
-    if aspect_ratio != "16:9":
-        hook_accents = [
-            (255, 180, 40),   # Gold
-            (255, 102, 51),   # Saffron
-            (239, 68, 68),    # Crimson
-            (56, 189, 248),   # Celestial Blue
-            (16, 185, 129),   # Emerald
-        ]
-        hook_accent = hook_accents[sum(ord(c) for c in blueprint.seo_title) % len(hook_accents)]
-        shorts_hook_path = create_shorts_hook_frame(
-            raw_thumb_path,
-            blueprint.thumbnail_headline,
-            work_dir / "shorts_hook.png",
-            accent_rgb=hook_accent,
+    def _img_gen_cb(prompt_txt: str, out_p: Path, ratio: str) -> Path:
+        return generate_image_asset(
+            client, prompt_txt, out_p, ratio, fallback_title=blueprint.seo_title
         )
 
-    all_srt_events: List[tuple[float, float, str]] = []
+    if is_short:
+        thumb_a = generate_short_thumbnail(
+            _img_gen_cb,
+            blueprint.seo_title,
+            blueprint.thumbnail_headline,
+            work_dir / "short_thumb.jpg",
+        )
+        shorts_hook_path: Optional[Path] = create_shorts_hook_frame(
+            work_dir / "short_thumb.raw.png",
+            blueprint.thumbnail_headline,
+            work_dir / "shorts_hook.png",
+        )
+    else:
+        thumb_a, _thumb_b, _thumb_c = generate_long_ab_thumbnails(
+            _img_gen_cb,
+            blueprint.seo_title,
+            blueprint.thumbnail_headline,
+            blueprint.thumbnail_headline_b,
+            blueprint.thumbnail_headline_c or blueprint.thumbnail_headline_b,
+            work_dir,
+            prefix=thumb_prefix,
+        )
+        shorts_hook_path = None
 
+    # Phase 2: Pre-synthesize TTS across all scenes & enforce hard ffprobe duration guards
+    def _synth_all_scenes(bp: YouTubeBlueprint) -> Tuple[List[Dict[str, Any]], float]:
+        nonlocal voice
+        total_sc = max(1, len(bp.scenes))
+        locked_v: Optional[str] = None
+        items: List[Dict[str, Any]] = []
+        tot_sec = 0.0
+        for sc in bp.scenes:
+            idx = sc.scene_number
+            aud_p = work_dir / f"scene_{idx:02d}.mp3"
+            if is_short:
+                s_rate = "+6%" if idx in (1, total_sc) else "+4%"
+                s_pitch = "+1Hz" if idx in (1, total_sc) else "+0Hz"
+            else:
+                s_rate = "+4%" if idx in (1, total_sc) else "+2%"
+                s_pitch = "+0Hz" if idx in (1, total_sc) else "-1Hz"
+            w_events, locked_v = synthesize_voiceover(
+                sc.narration,
+                aud_p,
+                preferred_voice=voice,
+                locked_voice=locked_v,
+                rate=s_rate,
+                pitch=s_pitch,
+            )
+            tail = 0.04 if is_short else 0.08
+            s_dur = get_audio_duration(aud_p) + tail
+            tot_sec += s_dur
+            items.append({"scene": sc, "aud_path": aud_p, "word_events": w_events, "duration": s_dur})
+        return items, tot_sec
+
+    synth_items, total_audio_sec = _synth_all_scenes(blueprint)
+    if not is_short and total_audio_sec < MIN_LONG_AUDIO_SEC:
+        print(f"[guard] Long-Form audio {total_audio_sec:.1f}s < {MIN_LONG_AUDIO_SEC:.0f}s; expanding script...")
+        blueprint = expand_long_form_blueprint(client, blueprint, total_audio_sec)
+        synth_items, total_audio_sec = _synth_all_scenes(blueprint)
+        print(f"[guard] Post-expansion Long-Form audio: {total_audio_sec:.1f}s")
+    elif is_short and total_audio_sec > MAX_SHORT_AUDIO_SEC:
+        print(f"[guard] Short audio {total_audio_sec:.1f}s > {MAX_SHORT_AUDIO_SEC:.0f}s; trimming script...")
+        blueprint = trim_short_blueprint(client, blueprint, total_audio_sec)
+        synth_items, total_audio_sec = _synth_all_scenes(blueprint)
+        print(f"[guard] Post-trim Short audio: {total_audio_sec:.1f}s")
+
+    all_srt_events: List[tuple[float, float, str]] = []
     scene_segments: List[Path] = []
     chapters: List[tuple[str, str]] = []
     cumulative_seconds = 0.0
@@ -1602,36 +1798,21 @@ def render_video(
         print(f"[warn] Ember overlay generation skipped ({exc})")
         ember_loop_path = None
     global_shot_idx = 0
-    locked_voice: Optional[str] = None
     total_scenes = max(1, len(blueprint.scenes))
     font_arg = _drawtext_font_arg()
 
-    for scene in blueprint.scenes:
+    for item in synth_items:
+        scene = item["scene"]
         idx = scene.scene_number
-        aud_path = work_dir / f"scene_{idx:02d}.mp3"
+        aud_path = item["aud_path"]
+        word_events = item["word_events"]
+        scene_duration = item["duration"]
         master_audio_path = work_dir / f"scene_{idx:02d}_master.m4a"
         ass_path = work_dir / f"scene_{idx:02d}.ass"
         scene_vid_only = work_dir / f"scene_{idx:02d}_video.mp4"
         scene_final = work_dir / f"seg_{idx:02d}.mp4"
 
-        is_short = aspect_ratio != "16:9"
-        if is_short:
-            scene_rate = "+6%" if idx in (1, total_scenes) else "+4%"
-            scene_pitch = "+1Hz" if idx in (1, total_scenes) else "+0Hz"
-        else:
-            scene_rate = "+4%" if idx in (1, total_scenes) else "+2%"
-            scene_pitch = "+0Hz" if idx in (1, total_scenes) else "-1Hz"
-        word_events, locked_voice = synthesize_voiceover(
-            scene.narration,
-            aud_path,
-            preferred_voice=voice,
-            locked_voice=locked_voice,
-            rate=scene_rate,
-            pitch=scene_pitch,
-        )
         scene_start_sec = cumulative_seconds
-        tail_pad = 0.04 if is_short else 0.08
-        scene_duration = get_audio_duration(aud_path) + tail_pad
         chapters.append((format_timestamp(cumulative_seconds), scene.chapter_title))
         cumulative_seconds += scene_duration
         for w_start, w_end, w_text in word_events:
@@ -1653,10 +1834,12 @@ def render_video(
                 "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
             ]
         )
-        # Fast visual cuts in the first 30-45s (Scene 1 & 2) to maximize 30s retention
-        if aspect_ratio == "16:9" and idx in (1, 2):
-            while len(shots) < 5:
-                shots.append(shots[len(shots) % len(scene.shots or shots)])
+        # Phase 4: Enforce 5-8s visual pacing on Long-Form & rapid cuts in Scene 1-2
+        if not is_short:
+            target_shots = max(5 if idx in (1, 2) else 3, math.ceil(scene_duration / 7.5))
+            base_shots = list(shots)
+            while len(shots) < target_shots:
+                shots.append(base_shots[len(shots) % len(base_shots)])
         shot_duration = scene_duration / len(shots)
         xfade_dur = 0.35
         render_shot_duration = shot_duration + (
@@ -1805,7 +1988,7 @@ def render_video(
                 f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
             )
 
-        if word_events:
+        if word_events and is_short:
             build_ass_subtitles(word_events, ass_path, width, height, words_per_chunk=4)
             escaped_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
             video_chain += f",ass='{escaped_ass}'"
@@ -1853,6 +2036,26 @@ def render_video(
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
+    if not is_short:
+        total_dur = get_audio_duration(final_video)
+        slate_start = max(0.0, total_dur - 20.0)
+        slate_png = work_dir / "end_screen_slate.png"
+        _build_end_screen_slate(width, height, slate_png)
+        slated_video = work_dir / "final_upload_slated.mp4"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(final_video), "-loop", "1", "-i", str(slate_png),
+                "-filter_complex",
+                f"[0:v][1:v]overlay=0:0:enable='gte(t,{slate_start:.3f})':shortest=1[vout]",
+                "-map", "[vout]", "-map", "0:a:0",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(fps),
+                "-c:a", "copy", str(slated_video),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        slated_video.replace(final_video)
+        print(f"[render] Applied 20s End Screen visual slate from {slate_start:.1f}s to {total_dur:.1f}s")
+
     assert_video_not_black(final_video, work_dir)
     if all_srt_events:
         build_srt_subtitles(all_srt_events, work_dir / "captions.srt")
@@ -1931,24 +2134,28 @@ def build_final_description(
     cta_url: str,
     chapters: List[tuple[str, str]],
     is_short: bool = False,
+    cross_link_line: str = "",
 ) -> str:
     chapter_lines = "\n".join(f"{ts} {title}" for ts, title in chapters)
     takeaway_lines = "\n".join(f"• {point}" for point in blueprint.key_takeaways)
     opt_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
     keyword_line = ", ".join(opt_tags[:10])
     hashtags = build_dynamic_hashtags(opt_tags, is_short=is_short)
+    top_link = f"{cross_link_line.strip()}\n\n" if cross_link_line.strip() else ""
     funnel_line = (
-        "📺 पूरी पौराणिक कथाएं और 5-8 मिनट के गहरे रहस्य हमारे चैनल पर देखें: "
+        "📺 पूरी पौराणिक कथाएं और 7-9 मिनट के गहरे रहस्य हमारे चैनल पर देखें: "
         "https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\n"
-        if is_short
+        if is_short and not cross_link_line.strip()
         else ""
     )
+    chapters_block = "" if is_short or not chapter_lines else f"Chapters:\n{chapter_lines}\n\n"
     return (
+        f"{top_link}"
         f"{blueprint.seo_description_intro.strip()}\n\n"
         f"🙏 {cta_label}: {cta_url}\n\n"
         f"{funnel_line}"
         f"इस वीडियो के मुख्य बिंदु:\n{takeaway_lines}\n\n"
-        f"Chapters:\n{chapter_lines}\n\n"
+        f"{chapters_block}"
         f"Topics & Search Keywords: {keyword_line}\n\n"
         "सूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n"
         f"{hashtags}"
@@ -1997,40 +2204,61 @@ def publish_to_youtube(
     description: str,
     privacy_status: Literal["public", "unlisted", "private"] = "public",
     is_short: bool = False,
+    publish_at: Optional[str] = None,
+    playlist_title: Optional[str] = None,
+    playlist_id: Optional[str] = None,
+    playlist_state: Optional[Dict[str, Optional[str]]] = None,
 ) -> str:
     youtube = get_youtube_client()
     seo_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
-    body = {
+    effective_privacy = "private" if publish_at else privacy_status
+    status_obj: Dict[str, Any] = {
+        "privacyStatus": effective_privacy,
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": True,
+    }
+    if publish_at:
+        status_obj["publishAt"] = publish_at
+
+    body: Dict[str, Any] = {
         "snippet": {
             "title": blueprint.seo_title,
             "description": description,
             "tags": seo_tags,
-            "categoryId": blueprint.category_id,
+            "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
         },
-        "status": {
-            "privacyStatus": privacy_status,
-            "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
-        },
+        "status": status_obj,
+        "paidProductPlacementDetails": {"hasPaidProductPlacement": False},
     }
 
-    media = MediaFileUpload(
-        str(video_path),
-        chunksize=4 * 1024 * 1024,
-        resumable=True,
-        mimetype="video/mp4",
-    )
-    request = youtube.videos().insert(
-        part="snippet,status",
-        body=body,
-        media_body=media,
-    )
+    def _upload_with_parts(parts: str, upload_body: Dict[str, Any]) -> Dict[str, Any]:
+        media = MediaFileUpload(
+            str(video_path),
+            chunksize=4 * 1024 * 1024,
+            resumable=True,
+            mimetype="video/mp4",
+        )
+        request = youtube.videos().insert(
+            part=parts,
+            body=upload_body,
+            media_body=media,
+        )
+        resp = None
+        while resp is None:
+            _, resp = retry_call(request.next_chunk)
+        return resp
 
-    response = None
-    while response is None:
-        _, response = retry_call(request.next_chunk)
+    try:
+        response = _upload_with_parts("snippet,status,paidProductPlacementDetails", body)
+    except HttpError as exc:
+        if "paidProductPlacementDetails" in str(exc) or exc.resp.status == 400:
+            print(f"[warn] Retrying upload without paidProductPlacementDetails ({exc})")
+            fallback_body = {k: v for k, v in body.items() if k != "paidProductPlacementDetails"}
+            response = _upload_with_parts("snippet,status", fallback_body)
+        else:
+            raise
 
     video_id = response["id"]
     wait_for_processing(youtube, video_id)
@@ -2071,19 +2299,66 @@ def publish_to_youtube(
                 .execute()
             )
             print(f"[ok] Hindi closed captions uploaded for {video_id}")
+        except HttpError as exc:
+            if exc.resp.status == 403 or "insufficientPermissions" in str(exc):
+                print(
+                    f"[warn] Closed caption upload skipped for {video_id}: "
+                    "OAuth token lacks youtube.force-ssl scope."
+                )
+            else:
+                print(f"[warn] Closed caption upload skipped ({exc})")
         except Exception as exc:
             print(f"[warn] Closed caption upload skipped ({exc})")
 
-    assign_video_to_series_playlist(youtube, video_id, blueprint.seo_title, seo_tags)
+    resolved_pl_id = assign_video_to_series_playlist(
+        youtube,
+        video_id,
+        blueprint.seo_title,
+        seo_tags,
+        playlist_title=playlist_title,
+        playlist_id=playlist_id,
+    )
+    if playlist_state is not None and resolved_pl_id:
+        playlist_state["playlist_id"] = resolved_pl_id
     return video_id
 
 
+def update_video_description(video_id: str, new_description: str) -> None:
+    """Update a video's snippet.description safely without altering its title/tags."""
+    try:
+        youtube = get_youtube_client()
+        resp = retry_call(
+            lambda: youtube.videos().list(part="snippet", id=video_id).execute()
+        )
+        items = resp.get("items", [])
+        if not items:
+            print(f"[warn] Could not find {video_id} to cross-link description.")
+            return
+        snippet = items[0]["snippet"]
+        snippet["description"] = new_description
+        retry_call(
+            lambda: youtube.videos()
+            .update(part="snippet", body={"id": video_id, "snippet": snippet})
+            .execute()
+        )
+        print(f"[ok] Updated cross-linked description on {video_id}")
+    except Exception as exc:
+        print(f"[warn] Description cross-link update skipped for {video_id} ({exc})")
+
+
 def assign_video_to_series_playlist(
-    youtube, video_id: str, title: str, tags: List[str]
-) -> None:
+    youtube,
+    video_id: str,
+    title: str,
+    tags: List[str],
+    playlist_title: Optional[str] = None,
+    playlist_id: Optional[str] = None,
+) -> Optional[str]:
     """Group uploads into bingeable Sanatan series playlists."""
     text = f"{title} {' '.join(tags)}".lower()
-    if any(k in text for k in ("शिव", "महादेव", "कैलाश", "ज्योतिर्लिंग", "shiv", "mahadev", "लिंग")):
+    if playlist_title:
+        pl_title = playlist_title
+    elif any(k in text for k in ("शिव", "महादेव", "कैलाश", "ज्योतिर्लिंग", "shiv", "mahadev", "लिंग")):
         pl_title = "शिव पुराण एवं महादेव रहस्य"
     elif any(k in text for k in ("महाभारत", "कृष्ण", "गीता", "अश्वत्थामा", "पांडव", "krishna", "mahabharat")):
         pl_title = "महाभारत एवं श्रीकृष्ण रहस्य"
@@ -2095,47 +2370,74 @@ def assign_video_to_series_playlist(
         pl_title = "सनातन शास्त्र ज्ञान एवं पुराण"
 
     try:
-        pls = youtube.playlists().list(part="snippet", mine=True, maxResults=25).execute().get("items", [])
-        pl_id = next((p["id"] for p in pls if p["snippet"]["title"] == pl_title), None)
+        pl_id = playlist_id
         if not pl_id:
-            created = youtube.playlists().insert(
-                part="snippet,status",
-                body={
-                    "snippet": {"title": pl_title, "description": f"{pl_title} — Sanatan Shastra Gyan", "defaultLanguage": "hi"},
-                    "status": {"privacyStatus": "public"},
-                },
-            ).execute()
+            pls = retry_call(
+                lambda: youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+            ).get("items", [])
+            pl_id = next((p["id"] for p in pls if p["snippet"]["title"] == pl_title), None)
+        if not pl_id:
+            created = retry_call(
+                lambda: youtube.playlists().insert(
+                    part="snippet,status",
+                    body={
+                        "snippet": {"title": pl_title, "description": f"{pl_title} — Sanatan Shastra Gyan", "defaultLanguage": "hi"},
+                        "status": {"privacyStatus": "public"},
+                    },
+                ).execute()
+            )
             pl_id = created["id"]
-        youtube.playlistItems().insert(
-            part="snippet",
-            body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
-        ).execute()
-        print(f"[ok] Added {video_id} to series playlist: {pl_title}")
+        retry_call(
+            lambda: youtube.playlistItems().insert(
+                part="snippet",
+                body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+            ).execute()
+        )
+        print(f"[ok] Added {video_id} to series playlist: {pl_title} ({pl_id})")
+        return pl_id
     except Exception as exc:
         print(f"[warn] Series playlist assignment skipped ({exc})")
+        return playlist_id
 
 
-
-def post_initial_comment(video_id: str, cta_label: str, cta_url: str) -> None:
+def post_initial_comment(
+    video_id: str,
+    cta_label: str,
+    cta_url: str,
+    comment_text: Optional[str] = None,
+) -> bool:
     try:
         youtube = get_youtube_client()
-        comment_text = (
+        body_text = comment_text or (
             f"🙏 हर हर महादेव! जय श्री कृष्ण!\n\n"
-            f"आप अगली कथा किस पुराण या शास्त्र पर देखना चाहते हैं? कमेंट में जरूर बताएं!\n\n"
+            f"इस रहस्य का अगला भाग यहाँ देखें 👇\n"
             f"{cta_label}: {cta_url}"
         )
-        youtube.commentThreads().insert(
-            part="snippet",
-            body={
-                "snippet": {
-                    "videoId": video_id,
-                    "topLevelComment": {"snippet": {"textOriginal": comment_text}},
-                }
-            },
-        ).execute()
+        retry_call(
+            lambda: youtube.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "topLevelComment": {"snippet": {"textOriginal": body_text}},
+                    }
+                },
+            ).execute()
+        )
         print(f"[ok] Posted initial engagement comment on {video_id}")
+        return True
+    except HttpError as exc:
+        if exc.resp.status == 403 or "insufficientPermissions" in str(exc):
+            print(
+                f"[warn] Initial comment skipped for {video_id}: "
+                "OAuth token lacks youtube.force-ssl scope (copied to studio_handoff.md)."
+            )
+        else:
+            print(f"[warn] Initial comment skipped ({exc})")
+        return False
     except Exception as exc:
         print(f"[warn] Initial comment skipped ({exc})")
+        return False
 
 
 def export_blueprint_markdown(
@@ -2186,13 +2488,15 @@ def auto_refill_topics(
     )
     playbook_ctx = _load_optional_json(Path("winning_playbook.json"))
     outlier_ctx = _load_optional_json(Path("outlier_patterns.json"))
+    perf_ctx = _load_optional_json(Path("performance_log.json"))
 
     prompt = (
         f"Generate {count} mass-appeal, curiosity-driven Hindi Hindu mythology & Shastra YouTube topics "
         "for Sanatan Shastra Gyan (Garuda Purana, Mahabharata, Ramayana, Shiv Purana, Bhagavad Gita, "
         "Upanishads, ancient temple mysteries). Write seed_topic and cta_label in natural Hindi (Devanagari). "
         f"None may repeat or overlap with: {json.dumps(past_titles[-60:], ensure_ascii=False)}. "
-        f"Winning playbook: {playbook_ctx}. Outlier formulas: {outlier_ctx}."
+        f"Winning playbook: {playbook_ctx}. Outlier formulas: {outlier_ctx}. "
+        f"Channel performance log: {perf_ctx}."
     )
 
     last_exc: Optional[Exception] = None
@@ -2262,6 +2566,8 @@ def _record_published_metadata(
     video_id: str,
     blueprint: YouTubeBlueprint,
     metadata_log_file: Path = Path("published_metadata.json"),
+    cluster_id: Optional[str] = None,
+    role: Optional[str] = None,
 ) -> None:
     raw = (
         json.loads(metadata_log_file.read_text(encoding="utf-8"))
@@ -2269,20 +2575,419 @@ def _record_published_metadata(
         else []
     )
     meta = raw if isinstance(raw, list) else []
-    meta.append(
-        {
-            "video_id": video_id,
-            "title": blueprint.seo_title,
-            "alt_title": blueprint.alt_title,
-            "thumbnail_headline": blueprint.thumbnail_headline,
-            "thumbnail_headline_b": blueprint.thumbnail_headline_b,
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "rescued": False,
-        }
-    )
+    entry: Dict[str, Any] = {
+        "video_id": video_id,
+        "title": blueprint.seo_title,
+        "alt_title": blueprint.alt_title,
+        "title_c": getattr(blueprint, "title_c", ""),
+        "thumbnail_headline": blueprint.thumbnail_headline,
+        "thumbnail_headline_b": blueprint.thumbnail_headline_b,
+        "thumbnail_headline_c": getattr(blueprint, "thumbnail_headline_c", ""),
+        "published_at": datetime.now(timezone.utc).isoformat(),
+        "rescued": False,
+    }
+    if cluster_id:
+        entry["cluster_id"] = cluster_id
+    if role:
+        entry["role"] = role
+    meta.append(entry)
     metadata_log_file.write_text(
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+
+
+IST_TZ = timezone(timedelta(hours=5, minutes=30))
+
+
+def compute_staggered_ist_slots(
+    base_utc: Optional[datetime] = None,
+) -> Dict[str, Dict[str, str]]:
+    """Compute staggered Day 1 / Day 2 IST publish slots (>= 4h in future)."""
+    now_utc = base_utc or datetime.now(timezone.utc)
+    now_ist = now_utc.astimezone(IST_TZ)
+    min_ist = now_ist + timedelta(hours=4)
+
+    day1_date = now_ist.date()
+    first_slot_day1 = datetime(day1_date.year, day1_date.month, day1_date.day, 12, 30, tzinfo=IST_TZ)
+    if first_slot_day1 < min_ist:
+        day1_date = day1_date + timedelta(days=1)
+    day2_date = day1_date + timedelta(days=1)
+
+    raw_slots = {
+        "short_1": datetime(day1_date.year, day1_date.month, day1_date.day, 12, 30, tzinfo=IST_TZ),
+        "long_1": datetime(day1_date.year, day1_date.month, day1_date.day, 19, 0, tzinfo=IST_TZ),
+        "short_2": datetime(day1_date.year, day1_date.month, day1_date.day, 21, 0, tzinfo=IST_TZ),
+        "short_3": datetime(day2_date.year, day2_date.month, day2_date.day, 12, 30, tzinfo=IST_TZ),
+        "long_2": datetime(day2_date.year, day2_date.month, day2_date.day, 19, 0, tzinfo=IST_TZ),
+    }
+    return {
+        key: {
+            "publish_at_utc": dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "ist_label": dt.strftime("%Y-%m-%d %I:%M %p IST"),
+        }
+        for key, dt in raw_slots.items()
+    }
+
+
+def generate_studio_handoff(
+    pack: Dict[str, Any],
+    items_summary: List[Dict[str, Any]],
+    playlist_id: Optional[str],
+    output_md: Path = Path("studio_handoff.md"),
+) -> Path:
+    """Create studio_handoff.md + artifact zip and append to GITHUB_STEP_SUMMARY."""
+    cluster_id = pack.get("cluster_id", "cluster")
+    sub_niche = pack.get("sub_niche", "")
+    playlist_title = pack.get("playlist_title", "")
+    pl_link = f"https://www.youtube.com/playlist?list={playlist_id}" if playlist_id else "(Auto-create in Studio)"
+
+    lines: List[str] = [
+        f"# Studio Handoff — Cluster `{cluster_id}`",
+        "",
+        f"- **Sub-Niche:** {sub_niche}",
+        f"- **Series Playlist:** {playlist_title} — {pl_link}",
+        f"- **Generated (IST):** {datetime.now(IST_TZ).strftime('%Y-%m-%d %I:%M %p IST')}",
+        "",
+        "## Uploaded Videos & 1-Line Checklists",
+        "",
+    ]
+
+    zip_files: List[Path] = []
+    for entry in items_summary:
+        role = entry["role"]
+        vid = entry.get("video_id") or "DRY_RUN"
+        bp: YouTubeBlueprint = entry["blueprint"]
+        ist_label = entry.get("ist_label", "")
+        studio_url = f"https://studio.youtube.com/video/{vid}/edit" if vid != "DRY_RUN" else "(Dry Run — No Upload)"
+        lines.append(f"### {role.upper()} — {bp.seo_title}")
+        lines.append(f"- **Studio Edit:** {studio_url}")
+        lines.append(f"- **Scheduled Publish:** {ist_label}")
+        if role.startswith("long"):
+            lines.append(f"- **Title A (Live):** {bp.seo_title}")
+            lines.append(f"- **Title B (A/B):** {bp.alt_title}")
+            lines.append(f"- **Title C (A/B):** {getattr(bp, 'title_c', '')}")
+            lines.append(
+                f"- **1-Line Checklist:** Upload `thumb_B` & `thumb_C` for 3-way A/B test; "
+                f"snap End Screen Video card onto `अगला रहस्य यहाँ देखें` pointing to paired Long; pin companion comment."
+            )
+            for suffix in ("B", "C"):
+                cand = entry.get(f"thumb_{suffix.lower()}")
+                if cand and Path(cand).exists():
+                    zip_files.append(Path(cand))
+        else:
+            lines.append(f"- **1-Line Checklist:** Verify Related Video link points to `{entry.get('target_long_id', 'paired Long')}` and pin companion comment.")
+
+        comment_text = entry.get("companion_comment", "")
+        if comment_text:
+            lines.append(f"- **Ready-to-Pin Comment:** `{comment_text}`")
+        lines.append("")
+
+    lines.extend(
+        [
+            "## One-Time Legacy Rescue Block (Cluster 1 Compounding)",
+            "",
+            "1. **Hanuman 8 Siddhis (`_xvBxZ4RF14`)** — https://studio.youtube.com/video/_xvBxZ4RF14/edit",
+            "   - Suggested Title (<55 chars): `हनुमान जी की 8 चमत्कारी सिद्धियां जो कलयुग में भी जागृत हैं`",
+            "   - Action: Add top-line link to Cluster 1 Long 1 + add End Screen card to Long 1 + add to Cluster 1 Series Playlist.",
+            "2. **Ashwatthama Short (`-UtWtGWF7BQ`)** — https://studio.youtube.com/video/-UtWtGWF7BQ/edit",
+            "   - Action: Set **Related Video** to Cluster 1 Long 2 (`अश्वत्थामा आज भी जीवित हैं? 7 चिरंजीवियों का पूरा सच`) + pin companion comment with Long 2 link.",
+            "",
+        ]
+    )
+
+    output_md.write_text("\n".join(lines), encoding="utf-8")
+
+    zip_path = Path(f"studio-handoff-{cluster_id}.zip")
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.write(output_md, arcname=output_md.name)
+        for img_path in zip_files:
+            zf.write(img_path, arcname=img_path.name)
+
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        try:
+            with open(step_summary, "a", encoding="utf-8") as fh:
+                fh.write("\n" + output_md.read_text(encoding="utf-8") + "\n")
+        except Exception as exc:
+            print(f"[warn] Could not append GITHUB_STEP_SUMMARY ({exc})")
+
+    print(f"[ok] Studio handoff written: {output_md} & {zip_path}")
+    return zip_path
+
+
+def _pack_to_seed_topic(pack: Dict[str, Any], item: Dict[str, Any], is_short: bool) -> str:
+    sources = ", ".join(item.get("scripture_sources", []))
+    if not is_short:
+        return (
+            f"[Cluster: {pack.get('sub_niche', '')}] {item['topic']} | "
+            f"Angle: {item.get('angle', '')} | Sources: {sources} | "
+            f"Final 20s Binge Bridge to '{item.get('bridge_to_title', '')}': {item.get('bridge_to_hook', '')}"
+        )
+    return (
+        f"[Cluster Short: {pack.get('sub_niche', '')}] {item['topic']} | "
+        f"Hook: {item.get('hook', '')} | Core Fact: {item.get('core_fact', '')} | "
+        f"Final 1-line CTA pointing to full mystery video ({item.get('target_long', 'long_1')})."
+    )
+
+
+def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_file: Path) -> List[Dict[str, Any]]:
+    """Refill topics_queue.json with a fresh Cluster Pack informed by performance_log.json."""
+    past_titles = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+    perf_ctx = _load_optional_json(Path("performance_log.json"))
+    prompt = (
+        "Create 1 complete Hindi Sanatan Shastra Cluster Pack JSON object matching keys: "
+        "cluster_id, sub_niche, playlist_title, status ('pending'), "
+        "long_1 (topic, scripture_sources list, angle, bridge_to_title, bridge_to_hook), "
+        "long_2 (same keys), shorts (list of 3 dicts with role short_1/short_2/short_3, target_long long_1/long_2, topic, hook, core_fact). "
+        f"Prioritize high-performing themes from performance_log: {perf_ctx}. "
+        f"Avoid repeating: {json.dumps(past_titles[-40:], ensure_ascii=False)}."
+    )
+    for model_name in TEXT_MODELS:
+        try:
+            resp = retry_call(
+                lambda m=model_name: client.models.generate_content(
+                    model=m,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(temperature=0.75, response_mime_type="application/json"),
+                )
+            )
+            pack = json.loads(resp.text)
+            if isinstance(pack, dict) and "long_1" in pack and "shorts" in pack:
+                pack["status"] = "pending"
+                topics_file.write_text(json.dumps([pack], indent=2, ensure_ascii=False), encoding="utf-8")
+                return [pack]
+        except Exception as exc:
+            print(f"[warn] Cluster pack refill failed on {model_name}: {exc}")
+    return []
+
+
+def run_cluster_pack(
+    topics_file: Path,
+    mode: Literal["dry_run", "single_short", "single_long", "full_cluster"] = "full_cluster",
+    privacy_status: Literal["public", "unlisted", "private"] = "private",
+    history_file: Path = Path("published_titles.json"),
+) -> None:
+    keys = get_gemini_keys()
+    if not keys:
+        raise EnvironmentError("Set GEMINI_API_KEY (or GEMINI_API_KEY_2 / GEMINI_API_KEYS).")
+    client = genai.Client(api_key=keys[0])
+
+    raw_queue = json.loads(topics_file.read_text(encoding="utf-8")) if topics_file.exists() else []
+    if not isinstance(raw_queue, list):
+        raw_queue = []
+
+    # Backward compatibility: legacy flat topic list
+    if raw_queue and "long_1" not in raw_queue[0] and "seed_topic" in raw_queue[0]:
+        item = pop_next_topic(topics_file, history_file)
+        if item:
+            run_pipeline(
+                seed_topic=item["seed_topic"],
+                cta_label=item.get("cta_label", "सनातन शास्त्र ज्ञान से जुड़ें"),
+                cta_url=item.get("cta_url", "https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1"),
+                video_format="shorts" if mode == "single_short" else "long_form",
+                privacy_status=privacy_status,
+                dry_run=(mode == "dry_run"),
+            )
+        return
+
+    pack_idx = next((i for i, p in enumerate(raw_queue) if p.get("status", "pending") == "pending"), None)
+    if pack_idx is None:
+        raw_queue = _auto_refill_cluster_packs(client, topics_file, history_file)
+        pack_idx = 0 if raw_queue else None
+    if pack_idx is None:
+        print("No pending Cluster Packs available.")
+        return
+
+    pack = raw_queue[pack_idx]
+    slots = compute_staggered_ist_slots()
+    past_titles = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+    playlist_title = pack.get("playlist_title")
+    playlist_state: Dict[str, Optional[str]] = {"playlist_id": pack.get("playlist_id")}
+
+    roles_to_run: List[str]
+    if mode == "single_long":
+        roles_to_run = ["long_1"]
+    elif mode == "single_short":
+        roles_to_run = ["short_1"]
+    else:
+        roles_to_run = ["long_1", "long_2", "short_1", "short_2", "short_3"]
+
+    uploaded_ids: Dict[str, str] = {}
+    rendered_blueprints: Dict[str, YouTubeBlueprint] = {}
+    rendered_chapters: Dict[str, List[tuple[str, str]]] = {}
+    items_summary: List[Dict[str, Any]] = []
+    default_cta_url = "https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1"
+
+    # 1. Process Longs first so Shorts and Longs can cross-link by exact video_id
+    for long_role in ("long_1", "long_2"):
+        if long_role not in roles_to_run:
+            continue
+        item = pack[long_role]
+        seed = _pack_to_seed_topic(pack, item, is_short=False)
+        niche = DEFAULT_CHANNEL_NICHE.format(format="long_form", cta_url=default_cta_url)
+        bp = generate_video_blueprint(client, niche, past_titles, seed)
+        rendered_blueprints[long_role] = bp
+        if mode == "dry_run":
+            work_dir = Path("./build_artifacts") / pack["cluster_id"] / long_role
+            thumb_a, thumb_b, thumb_c = generate_long_ab_thumbnails(
+                lambda p, out, ar: generate_image_asset(client, p, out, ar, fallback_title=bp.seo_title),
+                bp.seo_title,
+                bp.thumbnail_headline,
+                bp.thumbnail_headline_b,
+                getattr(bp, "thumbnail_headline_c", bp.thumbnail_headline),
+                work_dir,
+                prefix=long_role,
+            )
+            items_summary.append({
+                "role": long_role,
+                "video_id": "DRY_RUN",
+                "blueprint": bp,
+                "ist_label": slots[long_role]["ist_label"],
+                "thumb_b": str(thumb_b),
+                "thumb_c": str(thumb_c),
+                "companion_comment": f"🙏 हर हर महादेव! अगला रहस्य ({item.get('bridge_to_title', '')}) यहाँ देखें।",
+            })
+            continue
+
+        work_dir = Path("./build_artifacts") / pack["cluster_id"] / long_role
+        video_file, thumb_a, chapters = render_video(
+            client, bp, work_dir, aspect_ratio="16:9", thumb_prefix=long_role
+        )
+        rendered_chapters[long_role] = chapters
+        desc = build_final_description(
+            bp,
+            cta_label=item.get("bridge_to_title", "अगला रहस्य"),
+            cta_url=default_cta_url,
+            chapters=chapters,
+            is_short=False,
+        )
+        vid = publish_to_youtube(
+            video_file,
+            thumb_a,
+            bp,
+            description=desc,
+            privacy_status="private",
+            is_short=False,
+            publish_at=slots[long_role]["publish_at_utc"],
+            playlist_title=playlist_title,
+            playlist_id=playlist_state.get("playlist_id"),
+            playlist_state=playlist_state,
+        )
+        uploaded_ids[long_role] = vid
+        past_titles.append(bp.seo_title)
+        _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=long_role)
+        export_blueprint_markdown(vid, bp, item.get("bridge_to_title", "अगला रहस्य"), default_cta_url, chapters)
+        comment_text = (
+            f"🙏 हर हर महादेव! इस रहस्य का अगला भाग यहाँ देखें 👇\n"
+            f"{item.get('bridge_to_title', 'अगला रहस्य')}: {default_cta_url}"
+        )
+        items_summary.append({
+            "role": long_role,
+            "video_id": vid,
+            "blueprint": bp,
+            "ist_label": slots[long_role]["ist_label"],
+            "thumb_b": str(work_dir / f"{long_role}_thumb_B.jpg"),
+            "thumb_c": str(work_dir / f"{long_role}_thumb_C.jpg"),
+            "companion_comment": comment_text,
+        })
+
+    # Cross-link Long 1 <-> Long 2 descriptions & comments
+    if mode != "dry_run" and "long_1" in uploaded_ids and "long_2" in uploaded_ids:
+        id1, id2 = uploaded_ids["long_1"], uploaded_ids["long_2"]
+        for src_role, dst_role, dst_id in (("long_1", "long_2", id2), ("long_2", "long_1", id1)):
+            dst_title = rendered_blueprints[dst_role].seo_title
+            cross_line = f"👉 इस रहस्य का अगला भाग ({dst_title}) यहाँ देखें: https://www.youtube.com/watch?v={dst_id}"
+            new_desc = build_final_description(
+                rendered_blueprints[src_role],
+                cta_label=dst_title,
+                cta_url=f"https://www.youtube.com/watch?v={dst_id}",
+                chapters=rendered_chapters[src_role],
+                is_short=False,
+                cross_link_line=cross_line,
+            )
+            update_video_description(uploaded_ids[src_role], new_desc)
+            post_initial_comment(
+                uploaded_ids[src_role],
+                dst_title,
+                f"https://www.youtube.com/watch?v={dst_id}",
+            )
+
+    # 2. Process 3 paired Shorts funneling into Long 1 & Long 2
+    for idx, short_item in enumerate(pack.get("shorts", []), start=1):
+        short_role = short_item.get("role", f"short_{idx}")
+        if short_role not in roles_to_run:
+            continue
+        target_long = short_item.get("target_long", "long_1")
+        target_id = uploaded_ids.get(target_long)
+        target_url = f"https://www.youtube.com/watch?v={target_id}" if target_id else default_cta_url
+        target_title = (
+            rendered_blueprints[target_long].seo_title
+            if target_long in rendered_blueprints
+            else pack.get(target_long, {}).get("topic", "पूरा रहस्य")[:40]
+        )
+
+        seed = _pack_to_seed_topic(pack, short_item, is_short=True)
+        niche = DEFAULT_CHANNEL_NICHE.format(format="shorts", cta_url=target_url)
+        bp = generate_video_blueprint(client, niche, past_titles, seed)
+        if mode == "dry_run":
+            items_summary.append({
+                "role": short_role,
+                "video_id": "DRY_RUN",
+                "blueprint": bp,
+                "ist_label": slots[short_role]["ist_label"],
+                "target_long_id": target_long,
+                "companion_comment": f"📺 पूरा रहस्य यहाँ देखें: {target_url}",
+            })
+            continue
+
+        work_dir = Path("./build_artifacts") / pack["cluster_id"] / short_role
+        video_file, thumb_file, chapters = render_video(
+            client, bp, work_dir, aspect_ratio="9:16", thumb_prefix=short_role
+        )
+        cross_line = f"📺 इस कहानी का पूरा रहस्य यहाँ देखें ({target_title}): {target_url}"
+        desc = build_final_description(
+            bp,
+            cta_label=f"पूरा वीडियो देखें ({target_title[:36]})",
+            cta_url=target_url,
+            chapters=chapters,
+            is_short=True,
+            cross_link_line=cross_line,
+        )
+        vid = publish_to_youtube(
+            video_file,
+            thumb_file,
+            bp,
+            description=desc,
+            privacy_status="private",
+            is_short=True,
+            publish_at=slots[short_role]["publish_at_utc"],
+            playlist_title=playlist_title,
+            playlist_id=playlist_state.get("playlist_id"),
+            playlist_state=playlist_state,
+        )
+        uploaded_ids[short_role] = vid
+        past_titles.append(bp.seo_title)
+        _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=short_role)
+        comment_text = f"📺 पूरा 8-मिनट का रहस्य यहाँ देखें 👇\n{target_title}: {target_url}"
+        post_initial_comment(vid, target_title, target_url, comment_text=comment_text)
+        items_summary.append({
+            "role": short_role,
+            "video_id": vid,
+            "blueprint": bp,
+            "ist_label": slots[short_role]["ist_label"],
+            "target_long_id": target_id or target_long,
+            "companion_comment": comment_text,
+        })
+
+    if mode != "dry_run":
+        history_file.write_text(json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8")
+        if playlist_state.get("playlist_id"):
+            raw_queue[pack_idx]["playlist_id"] = playlist_state["playlist_id"]
+        if mode == "full_cluster":
+            raw_queue[pack_idx]["status"] = "completed"
+        topics_file.write_text(json.dumps(raw_queue, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    generate_studio_handoff(pack, items_summary, playlist_state.get("playlist_id"))
 
 
 def run_pipeline(
@@ -2396,7 +3101,22 @@ def main() -> None:
         action="store_true",
         help="Validate blueprint JSON without rendering or uploading",
     )
+    parser.add_argument(
+        "--mode",
+        choices=["dry_run", "single_short", "single_long", "full_cluster"],
+        default=None,
+        help="Cluster Pack execution mode",
+    )
     args = parser.parse_args()
+
+    if args.mode and not args.topic:
+        effective_mode = "dry_run" if args.dry_run else args.mode
+        run_cluster_pack(
+            topics_file=args.topics_file,
+            mode=effective_mode,
+            privacy_status=args.privacy,
+        )
+        return
 
     if args.topic:
         seed_topic = args.topic

@@ -223,13 +223,13 @@ def build_mastered_scene_audio(
         "[0:a]aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=9[vo]",
         (
             f"sine=frequency={f1}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.028[b1];"
+            f"volume=0.35[b1];"
             f"sine=frequency={f2}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.022[b2];"
+            f"volume=0.25[b2];"
             f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.014[b3];"
-            f"[b1][b2][b3]amix=inputs=3:duration=first,lowpass=f=360,"
-            f"afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed]"
+            f"volume=0.18[b3];"
+            f"[b1][b2][b3]amix=inputs=3:duration=first:normalize=1,lowpass=f=360,"
+            f"volume=-26dB,afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed]"
         ),
     ]
 

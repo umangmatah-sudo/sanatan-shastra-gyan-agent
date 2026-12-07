@@ -1,0 +1,368 @@
+"""
+Dedicated Devanagari Thumbnail Engine for Sanatan Shastra Gyan.
+Generates:
+- 3 distinct 1280x720 Long-Form A/B/C variants (thumb_A.jpg, thumb_B.jpg, thumb_C.jpg)
+- 1080x1920 9:16 Shorts custom thumbnails (short_thumb.jpg)
+Uses Playwright Chromium HTML-to-PNG (when available) or FFmpeg libass (HarfBuzz)
+for flawless Devanagari ligature/matra shaping, enforces bottom-right safe zone,
+brightness/contrast validation, and <2 MB JPEG compression.
+"""
+
+import base64
+import html as html_lib
+import platform
+import subprocess
+import textwrap
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Tuple
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageOps, ImageStat
+
+MAX_THUMB_BYTES = 1_950_000
+
+
+def _ass_font_name() -> str:
+    if platform.system() == "Windows":
+        return "Nirmala UI"
+    try:
+        out = subprocess.check_output(
+            ["fc-list", ":lang=hi", "family"], text=True, stderr=subprocess.DEVNULL
+        )
+        families = [f.split(",")[0].strip() for f in out.splitlines() if f.strip()]
+        for preferred in ("Noto Sans Devanagari", "Khand", "Lohit Devanagari", "Noto Serif Devanagari"):
+            if preferred in families:
+                return preferred
+        if families:
+            return families[0]
+    except Exception:
+        pass
+    return "Noto Sans Devanagari"
+
+
+def _clamp_headline(headline: str, max_words: int = 3) -> str:
+    words = [w for w in str(headline or "").split() if w.strip()]
+    return " ".join(words[:max_words]) if words else "असली रहस्य!"
+
+
+def validate_thumbnail_quality(image_path: Path) -> Tuple[bool, float, float]:
+    """Validate brightness & contrast (reject pitch-black or washed-out thumbnails)."""
+    with Image.open(image_path) as img:
+        gray = img.convert("L")
+        stat = ImageStat.Stat(gray)
+        mean_b = float(stat.mean[0])
+        std_c = float(stat.stddev[0])
+    ok = (20.0 <= mean_b <= 238.0) and (std_c >= 16.0)
+    return ok, mean_b, std_c
+
+
+def _save_jpeg_under_limit(img: Image.Image, output_path: Path) -> Path:
+    rgb = img.convert("RGB")
+    for quality in (92, 86, 80, 72, 65):
+        rgb.save(output_path, format="JPEG", quality=quality, optimize=True)
+        if output_path.stat().st_size <= MAX_THUMB_BYTES:
+            break
+    return output_path
+
+
+def _render_html_overlay(
+    bg_path: Path,
+    lines: List[str],
+    output_png: Path,
+    width: int,
+    height: int,
+    font_size: int,
+    y_start: int,
+    x_pos: int,
+    accent_hex: str,
+    centered: bool = False,
+) -> bool:
+    """Render crisp Devanagari HTML-to-PNG via Playwright Chromium when installed."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return False
+
+    b64_bg = base64.b64encode(bg_path.read_bytes()).decode("ascii")
+    line_html = []
+    for idx, ln in enumerate(lines):
+        col = accent_hex if idx == len(lines) - 1 else "#FFFFFF"
+        line_html.append(
+            f'<div class="tline" style="color:{col}">{html_lib.escape(ln)}</div>'
+        )
+
+    # Strict safe-zone: keep bottom-right 22% width x 18% height clear on 16:9
+    if centered:
+        box_style = (
+            f"left:72px; right:72px; top:{y_start}px; text-align:center;"
+        )
+    else:
+        max_w = int(width * 0.72)  # strictly avoids bottom-right 22% safe zone
+        box_style = (
+            f"left:{x_pos}px; top:{y_start}px; max-width:{max_w}px; text-align:left;"
+        )
+
+    doc = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{
+  width:{width}px; height:{height}px; overflow:hidden; position:relative;
+  background:#000 url('data:image/png;base64,{b64_bg}') center/cover no-repeat;
+  font-family:'Noto Sans Devanagari','Khand','Nirmala UI','Lohit Devanagari',sans-serif;
+}}
+.tbox {{
+  position:absolute; {box_style}
+  line-height:1.18; font-weight:900; font-size:{font_size}px;
+}}
+.tline {{
+  -webkit-text-stroke: {max(4, font_size // 18)}px #05050A;
+  paint-order: stroke fill;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,1);
+}}
+</style></head><body>
+<div class="tbox">{"".join(line_html)}</div>
+</body></html>"""
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.set_content(doc, wait_until="load")
+            page.screenshot(path=str(output_png), type="png")
+            browser.close()
+        return output_png.exists() and output_png.stat().st_size > 5000
+    except Exception:
+        return False
+
+
+def _render_ass_overlay(
+    bg_path: Path,
+    lines: List[str],
+    output_png: Path,
+    width: int,
+    height: int,
+    font_size: int,
+    line_spacing: int,
+    y_start: int,
+    x_pos: int,
+    accent_rgb: Tuple[int, int, int],
+    centered: bool = False,
+) -> bool:
+    """Render HarfBuzz-shaped Devanagari text onto PNG via FFmpeg libass."""
+    font_name = _ass_font_name()
+    accent_ass = f"&H00{accent_rgb[2]:02X}{accent_rgb[1]:02X}{accent_rgb[0]:02X}&"
+    white_ass = "&H00FFFFFF&"
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        f"PlayResX: {width}\n"
+        f"PlayResY: {height}\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Head,{font_name},{font_size},&H00FFFFFF,&H00FFFFFF,&H0005050A,&HC0000000,"
+        "-1,0,0,0,100,100,0,0,1,6.0,4.0,7,20,20,20,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    events = [header]
+    # Enforce bottom-right 22% x 18% safe zone on 16:9
+    safe_y_limit = int(height * 0.80)
+    for idx, line in enumerate(lines):
+        clean_line = line.replace("{", "").replace("}", "").replace("\n", " ")
+        col = accent_ass if (idx == len(lines) - 1) else white_ass
+        y = min(safe_y_limit - line_spacing, y_start + idx * line_spacing)
+        if centered:
+            tag = f"{{\\an8\\pos({width // 2},{y})\\c{col}}}"
+        else:
+            tag = f"{{\\an7\\pos({x_pos},{y})\\c{col}}}"
+        events.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Head,,0,0,0,,{tag}{clean_line}\n")
+
+    ass_tmp = output_png.with_suffix(".thumb.ass")
+    try:
+        ass_tmp.write_text("".join(events), encoding="utf-8")
+        escaped_ass = str(ass_tmp.resolve()).replace("\\", "/").replace(":", "\\:")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(bg_path),
+                "-vf", f"ass='{escaped_ass}'",
+                "-frames:v", "1", str(output_png),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return output_png.exists() and output_png.stat().st_size > 5000
+    except Exception:
+        return False
+    finally:
+        if ass_tmp.exists():
+            ass_tmp.unlink(missing_ok=True)
+
+
+def compose_thumbnail(
+    raw_image_path: Path,
+    headline: str,
+    output_path: Path,
+    width: int = 1280,
+    height: int = 720,
+    accent_rgb: Tuple[int, int, int] = (255, 215, 0),
+    style_mode: str = "A",
+    is_short: bool = False,
+) -> Path:
+    """Compose a high-CTR, safe-zone-compliant JPEG thumbnail with Devanagari shaping."""
+    with Image.open(raw_image_path) as src:
+        fitted = ImageOps.fit(
+            src.convert("RGB"), (width, height), method=Image.Resampling.LANCZOS
+        )
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.16)
+        fitted = ImageEnhance.Color(fitted).enhance(1.34)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.14)
+        base = fitted.convert("RGBA")
+
+    # Style-specific framing / contrast scrim (keeping bottom-right 22%x18% clear)
+    if is_short:
+        scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        s_draw = ImageDraw.Draw(scrim)
+        s_draw.rounded_rectangle(
+            [68, int(height * 0.28), width - 68, int(height * 0.56)],
+            radius=28,
+            fill=(14, 8, 28, 175),
+            outline=(*accent_rgb, 255),
+            width=7,
+        )
+    else:
+        scrim_strip = Image.new("RGBA", (width, 1))
+        s_px = scrim_strip.load()
+        scrim_tint = (16, 8, 28) if style_mode != "C" else (28, 6, 12)
+        for x in range(width):
+            ratio = x / (width - 1)
+            alpha = int(195 * max(0.0, 1.0 - ratio * 1.48))
+            s_px[x, 0] = (*scrim_tint, min(200, alpha))
+        scrim = scrim_strip.resize((width, height), Image.Resampling.BILINEAR)
+
+    composed = Image.alpha_composite(base, scrim)
+    draw = ImageDraw.Draw(composed)
+    draw.rectangle([0, 0, width, 8], fill=(*accent_rgb, 255))
+    draw.rectangle([0, height - 10, width, height], fill=(*accent_rgb, 255))
+
+    clean = _clamp_headline(headline, max_words=3)
+    if is_short:
+        lines = textwrap.wrap(clean, width=10)[:3]
+        font_sz = 104 if len(lines) <= 2 else 88
+        line_spacing = int(font_sz * 1.24)
+        y_cursor = int(height * 0.31)
+        x_pos = width // 2
+        centered = True
+    else:
+        lines = textwrap.wrap(clean, width=11)[:2]
+        font_sz = 116 if len(lines) == 1 else 100
+        line_spacing = int(font_sz * 1.22)
+        y_cursor = 185 if len(lines) == 1 else 135
+        x_pos = 58
+        centered = False
+
+    bg_tmp = output_path.with_suffix(".bg_tmp.png")
+    out_tmp = output_path.with_suffix(".out_tmp.png")
+    composed.convert("RGB").save(bg_tmp, format="PNG")
+    accent_hex = f"#{accent_rgb[0]:02X}{accent_rgb[1]:02X}{accent_rgb[2]:02X}"
+
+    try:
+        rendered = _render_html_overlay(
+            bg_tmp, lines, out_tmp, width, height, font_sz, y_cursor, x_pos, accent_hex, centered=centered
+        )
+        if not rendered:
+            rendered = _render_ass_overlay(
+                bg_tmp, lines, out_tmp, width, height, font_sz, line_spacing, y_cursor, x_pos, accent_rgb, centered=centered
+            )
+        if rendered and out_tmp.exists():
+            with Image.open(out_tmp) as final_im:
+                _save_jpeg_under_limit(final_im, output_path)
+        else:
+            _save_jpeg_under_limit(composed, output_path)
+    finally:
+        for tmp in (bg_tmp, out_tmp):
+            if tmp.exists():
+                tmp.unlink(missing_ok=True)
+
+    return output_path
+
+
+def build_long_thumbnail_prompts(topic: str) -> Dict[str, str]:
+    """Return 3 distinct visual concept prompts (A: deity close-up, B: scale/mystery, C: warning/artifact)."""
+    return {
+        "A": (
+            f"Tight dramatic close-up of divine Indian mythological deity or hero representing {topic}, "
+            "dark cinematic temple background, intense golden and fire rim lighting, glowing eyes, "
+            "hyper-detailed 3D digital painting, no text"
+        ),
+        "B": (
+            f"Epic scale mystery contrast for {topic}: glowing ancient Sanskrit palm-leaf manuscript and golden "
+            "divine aura floating against a massive shadowed Himalayan temple canyon, volumetric sunbeams, "
+            "vivid saffron and cyan contrast, no text"
+        ),
+        "C": (
+            f"High-tension sacred warning focal object or divine weapon for {topic}, glowing crimson-red and "
+            "molten-gold energy aura, dramatic lightning sky, ultra-crisp mythological 3D art, no text"
+        ),
+    }
+
+
+def generate_long_ab_thumbnails(
+    image_gen_fn: Callable[[str, Path, str], Path],
+    topic: str,
+    headline_a: str,
+    headline_b: str,
+    headline_c: str,
+    work_dir: Path,
+    prefix: str = "long",
+) -> Tuple[Path, Path, Path]:
+    """Generate 3 distinct 1280x720 A/B/C thumbnail variants with quality validation."""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    prompts = build_long_thumbnail_prompts(topic)
+    specs = [
+        ("A", headline_a, (255, 215, 0)),    # Bright Gold
+        ("B", headline_b, (255, 145, 0)),    # Saffron Amber
+        ("C", headline_c, (255, 69, 58)),    # High-Tension Red-Gold
+    ]
+    outputs: List[Path] = []
+    for variant, hl, accent in specs:
+        raw_p = work_dir / f"{prefix}_thumb_{variant}_raw.png"
+        out_p = work_dir / f"{prefix}_thumb_{variant}.jpg"
+        image_gen_fn(prompts[variant], raw_p, "16:9")
+        compose_thumbnail(
+            raw_p, hl, out_p, width=1280, height=720,
+            accent_rgb=accent, style_mode=variant, is_short=False,
+        )
+        ok, mean_b, std_c = validate_thumbnail_quality(out_p)
+        if not ok:
+            with Image.open(out_p) as im:
+                boosted = ImageEnhance.Brightness(im).enhance(1.25 if mean_b < 25 else 0.9)
+                boosted = ImageEnhance.Contrast(boosted).enhance(1.25)
+                _save_jpeg_under_limit(boosted, out_p)
+        print(
+            f"[thumbnail] Variant {variant}: {out_p.name} "
+            f"({out_p.stat().st_size / 1024:.1f} KB, bright={mean_b:.1f}, contrast={std_c:.1f})"
+        )
+        outputs.append(out_p)
+    return outputs[0], outputs[1], outputs[2]
+
+
+def generate_short_thumbnail(
+    image_gen_fn: Callable[[str, Path, str], Path],
+    topic: str,
+    headline: str,
+    output_path: Path,
+    accent_rgb: Tuple[int, int, int] = (255, 215, 0),
+) -> Path:
+    """Generate a vertical 1080x1920 9:16 custom thumbnail for Shorts."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_p = output_path.with_suffix(".raw.png")
+    prompt = (
+        f"Bright vertical 9:16 epic Indian mythological artwork for {topic}, "
+        "vivid golden temple glow, dramatic hero framing, rich colors, no text"
+    )
+    image_gen_fn(prompt, raw_p, "9:16")
+    return compose_thumbnail(
+        raw_p, headline, output_path, width=1080, height=1920,
+        accent_rgb=accent_rgb, style_mode="A", is_short=True,
+    )
