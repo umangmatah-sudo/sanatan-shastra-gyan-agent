@@ -247,15 +247,23 @@ def compose_thumbnail(
 
     clean = _clamp_headline(headline, max_words=3)
     if is_short:
-        lines = textwrap.wrap(clean, width=10)[:3]
+        lines = textwrap.wrap(clean, width=12)[:3]
         font_sz = 104 if len(lines) <= 2 else 88
         line_spacing = int(font_sz * 1.24)
         y_cursor = int(height * 0.31)
         x_pos = width // 2
         centered = True
     else:
-        lines = textwrap.wrap(clean, width=11)[:2]
-        font_sz = 116 if len(lines) == 1 else 100
+        words = clean.split()
+        if len(words) <= 2 and len(clean) <= 13:
+            lines = [clean]
+        elif len(words) >= 2:
+            split_idx = max(1, len(words) // 2)
+            lines = [" ".join(words[:split_idx]), " ".join(words[split_idx:])]
+        else:
+            lines = textwrap.wrap(clean, width=14)[:2]
+        max_len = max(len(ln) for ln in lines) if lines else 10
+        font_sz = 114 if len(lines) == 1 else (98 if max_len <= 12 else 86)
         line_spacing = int(font_sz * 1.22)
         y_cursor = 185 if len(lines) == 1 else 135
         x_pos = 58
