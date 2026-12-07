@@ -2,99 +2,99 @@
   "top_outliers": [
     {
       "title": "Sita Haran: What Does Valmiki Actually Say? #SitaHaran #ValmikiRamayana #Ramayana #Ravana #Sita",
-      "views": 6475512,
-      "subs": 14700,
-      "outlier_ratio": 440.51
+      "views": 6484625,
+      "subs": 14800,
+      "outlier_ratio": 438.15
     },
     {
       "title": "अगर अभिमन्यु की जगह अर्जुन चक्रव्यूह में जाते तो? 😱 | महाभारत ने खुद दिया जवाब #mahabharat #shorts",
-      "views": 8440479,
+      "views": 8442567,
       "subs": 20200,
-      "outlier_ratio": 417.85
+      "outlier_ratio": 417.95
     },
     {
       "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? गरुड़ पुराण का रहस्यमयी वर्णन 😱 | Garuda Purana",
-      "views": 5593561,
+      "views": 5593577,
       "subs": 14400,
       "outlier_ratio": 388.44
     },
     {
       "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? गरुड़ पुराण का रहस्य !",
-      "views": 13882551,
+      "views": 13882564,
       "subs": 41500,
       "outlier_ratio": 334.52
     },
     {
       "title": "मृत्यु के बाद 13 दिनों तक कहाँ रहती है आत्मा? 😨 गरुड़ पुराण का रहस्य!",
-      "views": 17694462,
+      "views": 17702691,
       "subs": 64400,
-      "outlier_ratio": 274.76
+      "outlier_ratio": 274.89
     },
     {
       "title": "🌛 गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
-      "views": 4382842,
+      "views": 4385230,
       "subs": 16600,
-      "outlier_ratio": 264.03
+      "outlier_ratio": 264.17
     },
     {
       "title": "VAALI — Why Even Ravana Feared Him || The Untold Story Of Kishkindha || 100% AI Generated",
-      "views": 4556154,
+      "views": 4556813,
       "subs": 22300,
-      "outlier_ratio": 204.31
+      "outlier_ratio": 204.34
     },
     {
       "title": "गीता सुनो , गहरी नींद में सो जाओ | Geeta Saar | Krishna motivational speech | #krishnamotivation ",
-      "views": 2153491,
+      "views": 2158415,
       "subs": 11200,
-      "outlier_ratio": 192.28
+      "outlier_ratio": 192.72
     },
     {
       "title": "द्रोणाचार्य ने अर्जुन से ये विद्या क्यों छिपाई? 😱 | Mahabharata Mystery | #shorts",
-      "views": 2385707,
+      "views": 2387068,
       "subs": 14800,
-      "outlier_ratio": 161.2
+      "outlier_ratio": 161.29
     },
     {
       "title": "भगवान शिव की बारात में ऐसा क्या हुआ कि झुक गई पूरी पृथ्वी? 😱 | महादेव की अद्भुत बारात #vaishnavite",
-      "views": 6155206,
+      "views": 6156266,
       "subs": 41200,
-      "outlier_ratio": 149.4
+      "outlier_ratio": 149.42
     },
     {
       "title": "रोज गीता सुनो, शांति पाओ | Geeta Saar | Shree Krishna motivational speech | #krishnamotivation ",
-      "views": 2439806,
-      "subs": 17800,
-      "outlier_ratio": 137.07
+      "views": 2446087,
+      "subs": 17900,
+      "outlier_ratio": 136.65
     },
     {
       "title": "श्रीकृष्ण रथ से उतरे और अर्जुन का रथ जल गया! 😱 क्यों? | Mahabharat Katha #shorts",
-      "views": 11227017,
-      "subs": 86600,
-      "outlier_ratio": 129.64
+      "views": 11231345,
+      "subs": 86800,
+      "outlier_ratio": 129.39
     }
   ],
   "playbook": {
     "structural_hooks": [
-      "Counterfactual Hypotheses ('What If' Scenarios): Asking alternative epic outcomes (e.g., Arjun entering Chakravyuh instead of Abhimanyu) and resolving them using text quotes.",
-      "Scriptural Fact-Checking Hook: Challenging popular folklore against authentic source texts like Valmiki Ramayana or Mahabharata (e.g., 'What does Valmiki actually say?').",
-      "Morbid & Esoteric Curiosity Hook: Tapping into afterlife mysteries, death timeline details, and soul journeys anchored in specialized scriptures like Garuda Purana.",
-      "Shock Event Curiosity Gap Hook: Presenting an impossible or dramatic supernatural event (e.g., chariot burning instantly, earth tilting) followed by an urgent 'Why?'.",
-      "Functional & Therapeutic Utility Hook: Re-framing divine discourse (e.g., Geeta Saar) as functional bedtime/sleep aids or anti-anxiety background audio."
+      "Scriptural Reality Check: Hooking viewers by questioning widespread oral traditions and offering authentic answers from original texts like Valmiki Ramayana or Vyasa Mahabharata.",
+      "Hypothetical 'What-If' Counterfactuals: Posing dramatic alternative scenarios in epic battles and resolving them through textual lore.",
+      "Afterlife & Morbid Curiosity: Triggering deep human intrigue around death, soul journey, and 13-day rituals anchored in Garuda Purana mysteries.",
+      "Functional Spiritual Utility: Packaging Gita Saar and Krishna's teachings as daily practical sleep aids, stress relief, or meditation tracks.",
+      "Lesser-Known Character Power Scaling: Pitching ignored or underrated mythological figures against iconic powerhouses to reveal untold lore."
     ],
     "title_formulas": [
-      " अगर [Character A] की जगह [Character B] [Action] तो? 😱 | [Scripture Name] ने खुद दिया जवाब",
-      "[Taboo/Feared Event]: What Does [Authentic Scripture] Actually Say?",
-      "मृत्यु के बाद [Timeframe/Soul] के साथ क्या होता है? [Scripture Name] का रहस्य 😱",
-      "[Character Name] — Why Even [Top Powerhouse] Feared Him || The Untold Story",
-      "[Shocking Epic Incident] 😱 क्यों? | [Epic Name] Katha",
-      "[Scripture/God] सुनो, [Desired Benefit like गहरी नींद/शांति] | [Topic Tag]"
+      "अगर [Character A] की जगह [Character B] होते तो? 😱 | [Epic Name] ने खुद दिया जवाब",
+      "मृत्यु के बाद [Timeframe/Event] कहाँ रहती है आत्मा? 😨 [Purana Name] का रहस्य!",
+      "[Event/Story]: What Does [Author/Scripture] Actually Say?",
+      "[Character Name] — Why Even [Famous Hero/Villain] Feared Him || The Untold Story",
+      "[Shocking Incident Visual Description]! 😱 क्यों? | [Epic Name] Katha",
+      "[Action Verb] गीता सुनो , [Emotional/Physical State] | Geeta Saar | Krishna motivational speech"
     ],
     "thumbnail_concepts": [
-      "Hypothetical Warrior Showdown: Side-by-side glowing character cards (e.g., Abhimanyu vs Arjun) with dramatic split lightning, shocked face emojis, and large bold text 'महाभारत का जवाब'.",
-      "Eerie Afterlife Realm: Cinematic depiction of a luminous soul standing at a cosmic crossroad with a glowing Garuda Purana text hovering and bold yellow text 'मृत्यु के 13 दिन'.",
-      "Cosmic God Phenomenon: High-contrast 3D art of Lord Shiva's divine procession causing a tilted, glowing Earth surrounded by stunned rishis and celestial beings.",
-      "Textual Myth Debunking: Split visual showing popular screen depiction vs ancient palm-leaf manuscript with red highlight markers questioning 'Sita Haran Reality'.",
-      "Peaceful Bedtime Deity: Deep dark blue starry night background with a serene glowing visual of Shri Krishna playing flute, designed to evoke immediate calm."
+      "Split-screen comparison showing popular TV serial depiction vs authentic text description with bold Hindi text 'क्या है सच?'",
+      "Dark aesthetic showing a glowing soul leaving the human body accompanied by Yamadutas with vivid red/yellow text '13 दिनों का रहस्य'",
+      "Cinematic portrait of a lesser-known warrior towering over a famous character with intense glowing eyes and aura graphics",
+      "High-drama action scene showing a divine miracle (e.g., chariot bursting into flames as Krishna steps down) with intense yellow shock-point arrows",
+      "Serene night-sky illustration of Lord Krishna playing flute under moonlight with soothing blue/gold soft glowing typography"
     ]
   }
 }
