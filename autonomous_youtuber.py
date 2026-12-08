@@ -327,6 +327,48 @@ def sharpen_hook_and_title(
     return blueprint
 
 
+def call_nvidia_nim_text(
+    system_prompt: str,
+    user_content: str,
+    temperature: float = 0.2,
+    json_mode: bool = True,
+) -> Optional[str]:
+    """Call free NVIDIA NIM (google/gemma-3-12b-it) as a backup LLM when Gemini is overloaded."""
+    nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
+    if not nv_key:
+        return None
+    url = "https://integrate.api.nvidia.com/v1/chat/completions"
+    payload_dict: Dict[str, Any] = {
+        "model": "google/gemma-3-12b-it",
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_content},
+        ],
+        "temperature": temperature,
+        "max_tokens": 4096,
+    }
+    if json_mode:
+        payload_dict["response_format"] = {"type": "json_object"}
+    headers = {
+        "Authorization": f"Bearer {nv_key}",
+        "Content-Type": "application/json",
+    }
+    try:
+        req = urllib.request.Request(
+            url, data=json.dumps(payload_dict).encode("utf-8"), headers=headers, method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        # Strip optional markdown code fences if present
+        if content.startswith("```"):
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.DOTALL).strip()
+        return content or None
+    except Exception as exc:
+        print(f"[warn] NVIDIA NIM text fallback failed ({exc})")
+        return None
+
+
 def proofread_hindi_blueprint(
     client: genai.Client, blueprint: YouTubeBlueprint
 ) -> YouTubeBlueprint:
@@ -380,6 +422,16 @@ def proofread_hindi_blueprint(
             return fixed
         except Exception as exc:
             print(f"[warn] Hindi proofread pass skipped ({exc})")
+
+    nv_json = call_nvidia_nim_text(proof_prompt, payload, temperature=0.1, json_mode=True)
+    if nv_json:
+        try:
+            checked = YouTubeBlueprint.model_validate_json(nv_json)
+            if len(checked.scenes) == len(blueprint.scenes):
+                print("[qa] Hindi spelling & spacing proofread pass completed (NVIDIA NIM).")
+                return checked
+        except Exception as exc:
+            print(f"[warn] NVIDIA NIM proofread parse skipped ({exc})")
     return blueprint
 
 
@@ -540,6 +592,19 @@ def generate_video_blueprint(
             except Exception as exc:
                 last_exc = exc
                 print(f"[warn] Key#{c_idx} model {model_name} failed ({exc}); trying next fallback.")
+
+    nv_bp_json = call_nvidia_nim_text(SYSTEM_PROMPT, payload, temperature=0.55, json_mode=True)
+    if nv_bp_json:
+        try:
+            bp = YouTubeBlueprint.model_validate_json(nv_bp_json)
+            if bp.approved and len(bp.scenes) >= 3:
+                bp.seo_title = validate_pure_hindi_title(bp.seo_title, is_short=is_short)
+                bp.alt_title = validate_pure_hindi_title(bp.alt_title, is_short=is_short)
+                bp.title_c = validate_pure_hindi_title(bp.title_c or bp.alt_title, is_short=is_short)
+                print("[ok] Blueprint generated via NVIDIA NIM backup LLM (gemma-3-12b-it).")
+                return bp
+        except Exception as exc:
+            print(f"[warn] NVIDIA NIM blueprint parse failed ({exc})")
 
     raise RuntimeError(f"All Gemini keys/models failed: {last_exc}")
 
