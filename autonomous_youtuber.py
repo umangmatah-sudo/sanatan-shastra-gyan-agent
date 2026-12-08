@@ -397,6 +397,12 @@ def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
         max_base = 55 - len(suffix)
         if len(cleaned) > max_base:
             cleaned = cleaned[:max_base].rsplit(" ", 1)[0].strip()
+            # Avoid ending on a dangling Hindi postposition/conjunction after truncation
+            dangling = {"का", "की", "के", "में", "से", "को", "पर", "और", "एक", "था", "थी", "थे"}
+            parts = cleaned.split()
+            while len(parts) > 3 and parts[-1] in dangling:
+                parts.pop()
+            cleaned = " ".join(parts)
         return f"{cleaned}{suffix}".strip()
     if len(cleaned) > 55:
         cleaned = cleaned[:55].rsplit(" ", 1)[0].strip()
@@ -1760,7 +1766,7 @@ def render_video(
     if is_short:
         thumb_a = generate_short_thumbnail(
             _img_gen_cb,
-            blueprint.seo_title,
+            blueprint.thumbnail_prompt or blueprint.seo_title,
             blueprint.thumbnail_headline,
             work_dir / "short_thumb.jpg",
         )

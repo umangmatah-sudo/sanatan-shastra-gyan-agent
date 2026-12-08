@@ -1,4 +1,4 @@
-# क्यों 12वां ज्योतिर्लिंग मां के आंसुओं से #Shorts
+# मां के आंसुओं से प्रकट 12वां ज्योतिर्लिंग! #Shorts
 
 **Watch on YouTube:** https://www.youtube.com/watch?v=UxS_tMrcqFk
 

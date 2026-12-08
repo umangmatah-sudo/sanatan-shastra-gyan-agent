@@ -231,9 +231,9 @@ def compose_thumbnail(
         scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         s_draw = ImageDraw.Draw(scrim)
         s_draw.rounded_rectangle(
-            [68, int(height * 0.28), width - 68, int(height * 0.56)],
+            [64, int(height * 0.63), width - 64, int(height * 0.85)],
             radius=28,
-            fill=(14, 8, 28, 175),
+            fill=(14, 8, 28, 195),
             outline=(*accent_rgb, 255),
             width=7,
         )
@@ -286,12 +286,12 @@ def compose_thumbnail(
     draw.rectangle([0, 0, width, 9], fill=(*accent_rgb, 255))
     draw.rectangle([0, height - 9, width, height], fill=(*accent_rgb, 255))
 
-    clean = _clamp_headline(headline, max_words=3)
+    clean = _clamp_headline(headline, max_words=4)
     if is_short:
-        lines = textwrap.wrap(clean, width=12)[:3]
-        font_sz = 104 if len(lines) <= 2 else 88
+        lines = textwrap.wrap(clean, width=13)[:3]
+        font_sz = 92 if len(lines) <= 2 else 78
         line_spacing = int(font_sz * 1.24)
-        y_cursor = int(height * 0.31)
+        y_cursor = int(height * 0.66)
         x_pos = width // 2
         centered = True
     else:
@@ -406,9 +406,11 @@ def generate_short_thumbnail(
     """Generate a vertical 1080x1920 9:16 custom thumbnail for Shorts."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     raw_p = output_path.with_suffix(".raw.png")
+    safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip() or "sacred Hindu Shiva temple glowing Jyotirlinga"
     prompt = (
-        f"Bright vertical 9:16 epic Indian mythological artwork for {topic}, "
-        "vivid golden temple glow, dramatic hero framing, rich colors, no text"
+        f"Bright vertical 9:16 epic Indian mythological artwork of {safe_topic}, "
+        "vivid golden temple glow, dramatic hero framing, rich colors, "
+        "pure illustration with strictly NO text, NO letters, NO Devanagari, NO words, NO watermark"
     )
     image_gen_fn(prompt, raw_p, "9:16")
     return compose_thumbnail(
