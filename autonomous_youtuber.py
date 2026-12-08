@@ -276,8 +276,12 @@ def sharpen_hook_and_title(
         "You are a viral Hindi YouTube CTR & retention editor. Given the current title, "
         "thumbnail hooks, and Scene 1 narration, make them MORE scroll-stopping and curiosity-driven "
         "while staying 100% respectful and faithful to Hindu Shastras. "
+        "FORBIDDEN GENERIC PATTERNS: NEVER output textbook/documentary titles ending in "
+        "'की उत्पत्ति का रहस्यमयी सच', 'का इतिहास', 'की पूरी कहानी', or 'का महत्व'. "
+        "For long-form titles, ALWAYS use a sharp curiosity gap, specific conflict/question, or secret "
+        "(e.g. 'क्यों...?', 'क्या सच में...?', 'जब ... ने ... किया: गुप्त सच!'). "
         f"{'Keep #Shorts at the end of seo_title and alt_title.' if is_short else 'Do NOT add #Shorts.'} "
-        "Keep seo_title/alt_title under 65 chars, thumbnail_headline 2-3 punchy Hindi words, "
+        "Keep seo_title/alt_title under 62 chars, thumbnail_headline 2-3 punchy Hindi words, "
         "and keep scene_1_narration roughly the same word count with an irresistible first sentence."
     )
     payload = json.dumps(
