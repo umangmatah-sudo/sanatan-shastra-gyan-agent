@@ -1,9 +1,9 @@
 name: Sanatan Shastra Gyan — Cluster Pack Pipeline
 
 on:
-  # PAUSED temporarily while integrating new $0 quality tools (re-enable cron when ready)
-  # schedule:
-  #   - cron: "30 2 * * *"
+  schedule:
+    # Run daily at 02:30 UTC (08:00 AM IST) to stay 4h+ ahead of 1:00 PM IST slot
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       mode:
