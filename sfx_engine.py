@@ -139,8 +139,48 @@ def _gen_shankh(dur: float = 1.2) -> List[float]:
     return out
 
 
+def _gen_tanpura_loop(root_hz: float = 130.81, dur: float = 8.0) -> List[float]:
+    """Synthesize a warm 4-string Karplus-Strong Tanpura drone (Pa - Sa' - Sa' - Sa)."""
+    total_n = int(SAMPLE_RATE * dur)
+    out = [0.0] * total_n
+    rng = random.Random(int(root_hz * 10))
+    # 4-string cycle: Pa (1.5x), upper Sa (2x), upper Sa (2x), lower Sa (1x)
+    freqs = [root_hz * 1.5, root_hz * 2.0, root_hz * 2.0, root_hz]
+    pluck_interval = dur / 4.0
+
+    for s_idx, freq in enumerate(freqs):
+        start_sample = int(s_idx * pluck_interval * SAMPLE_RATE)
+        n_delay = max(8, int(round(SAMPLE_RATE / freq)))
+        buf = [rng.uniform(-0.85, 0.85) for _ in range(n_delay)]
+        prev = 0.0
+        cur_idx = 0
+        # Let each string ring for 5.5s with gentle jawari harmonic shimmer
+        ring_samples = int(5.5 * SAMPLE_RATE)
+        for j in range(ring_samples):
+            target = (start_sample + j) % total_n
+            sample = buf[cur_idx]
+            # Karplus-Strong averaging + slight asymmetric jawari buzz
+            nxt = 0.4985 * (sample + prev)
+            jawari = 0.012 * math.sin(2.0 * math.pi * (freq * 2.0) * (j / SAMPLE_RATE)) * math.exp(-j / (SAMPLE_RATE * 2.2))
+            buf[cur_idx] = nxt
+            prev = sample
+            cur_idx = (cur_idx + 1) % n_delay
+            fade_in = min(1.0, j / (SAMPLE_RATE * 0.04))
+            fade_out = min(1.0, (ring_samples - j) / (SAMPLE_RATE * 0.6))
+            out[target] += (nxt + jawari) * fade_in * fade_out * 0.28
+
+    # Gentle crossfade at loop seam + normalize
+    seam = int(SAMPLE_RATE * 0.12)
+    for k in range(seam):
+        w = k / seam
+        out[k] = out[k] * w + out[total_n - seam + k] * (1.0 - w)
+    peak = max((abs(x) for x in out), default=1.0) or 1.0
+    scale = 0.65 / peak
+    return [x * scale for x in out]
+
+
 def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
-    """Ensure the CC0 synthesized SFX pack exists and return {name: Path}."""
+    """Ensure the CC0 synthesized SFX & Tanpura pack exists and return {name: Path}."""
     generators = {
         "whoosh": _gen_whoosh,
         "pop": _gen_pop,
@@ -150,6 +190,8 @@ def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
         "riser": _gen_riser,
         "ghanta": _gen_ghanta,
         "shankh": _gen_shankh,
+        "tanpura_c3": lambda: _gen_tanpura_loop(130.81, 8.0),
+        "tanpura_d3": lambda: _gen_tanpura_loop(146.83, 8.0),
     }
     paths: Dict[str, Path] = {}
     for name, fn in generators.items():
@@ -158,6 +200,45 @@ def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
             _write_wav(p, fn())
         paths[name] = p
     return paths
+
+
+def ensure_cc0_music_bed(music_dir: Path = Path("assets/music")) -> Path | None:
+    """Optionally fetch and cache a verified CC0 Indian ambient track via Freesound APIv2."""
+    import json
+    import os
+    import urllib.parse
+    import urllib.request
+
+    music_dir.mkdir(parents=True, exist_ok=True)
+    cached = sorted(music_dir.glob("*.mp3")) + sorted(music_dir.glob("*.wav"))
+    if cached:
+        return cached[0]
+
+    api_key = os.environ.get("FREESOUND_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        q = urllib.parse.quote("tanpura OR sitar OR bansuri ambient")
+        filt = urllib.parse.quote('license:"Creative Commons 0" duration:[20 TO 300]')
+        url = (
+            f"https://freesound.org/apiv2/search/text/?query={q}&filter={filt}"
+            f"&fields=id,name,previews,license&page_size=5&token={urllib.parse.quote(api_key)}"
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "SanatanShastraGyan/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for item in data.get("results", []):
+            prev_url = (item.get("previews") or {}).get("preview-hq-mp3")
+            if not prev_url:
+                continue
+            out_p = music_dir / f"freesound_{item['id']}_cc0.mp3"
+            urllib.request.urlretrieve(prev_url, str(out_p))
+            if out_p.exists() and out_p.stat().st_size > 20_000:
+                print(f"[freesound] Cached CC0 music bed: {out_p.name}")
+                return out_p
+    except Exception as exc:
+        print(f"[info] Freesound CC0 fetch skipped ({exc}); using Karplus-Strong Tanpura.")
+    return None
 
 
 def detect_sfx_events(
@@ -206,46 +287,61 @@ def build_mastered_scene_audio(
     out_audio_path: Path,
     duration: float,
 ) -> Path:
-    """Master voiceover (-14 LUFS) + 3-act dynamic music bed + timed SFX via FFmpeg."""
+    """Master voiceover (-14 LUFS) + Karplus-Strong Tanpura bed with sidechain ducking + SFX."""
     sfx_events = detect_sfx_events(word_events, scene_idx, total_scenes)
 
-    # 3-act Sacred Tanpura / Om harmonic drone (Sa-Pa-Sa')
+    # 3-act Sacred Tanpura drone (C3 for opening/closing, D3 for storytelling build) or cached CC0 track
     progress = scene_idx / max(1, total_scenes)
-    if progress <= 0.30:
-        f1, f2, f3 = 130.81, 196.00, 261.63  # C3 - G3 - C4 (mystic opening)
-    elif progress <= 0.75:
-        f1, f2, f3 = 146.83, 220.00, 293.66  # D3 - A3 - D4 (storytelling build)
-    else:
-        f1, f2, f3 = 130.81, 196.00, 261.63  # C3 - G3 - C4 (devotional resolution)
+    tanpura_key = "tanpura_d3" if (0.30 < progress <= 0.75) else "tanpura_c3"
+    tanpura_path = ensure_cc0_music_bed() or sfx_pack.get(tanpura_key)
 
     cmd = ["ffmpeg", "-y", "-i", str(vo_path)]
+    next_input_idx = 1
     filter_parts = [
-        "[0:a]aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=9[vo]",
         (
-            f"sine=frequency={f1}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.35[b1];"
-            f"sine=frequency={f2}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.25[b2];"
-            f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},"
-            f"volume=0.18[b3];"
-            f"[b1][b2][b3]amix=inputs=3:duration=first:normalize=1,lowpass=f=360,"
-            f"volume=-26dB,afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed]"
-        ),
+            "[0:a]aresample=44100,aformat=channel_layouts=stereo,"
+            "equalizer=f=180:width_type=o:width=1.2:g=2.0,"
+            "equalizer=f=3200:width_type=o:width=1.5:g=1.5,"
+            "loudnorm=I=-14:TP=-1.5:LRA=9,asplit=2[vo][vo_sc]"
+        )
     ]
 
+    if tanpura_path and tanpura_path.exists():
+        cmd.extend(["-stream_loop", "-1", "-i", str(tanpura_path)])
+        bed_idx = next_input_idx
+        next_input_idx += 1
+        filter_parts.append(
+            f"[{bed_idx}:a]aresample=44100,aformat=channel_layouts=stereo,"
+            f"lowpass=f=1800,volume=-18dB,"
+            f"afade=t=in:st=0:d=0.06,afade=t=out:st={max(0.06, duration - 0.08):.3f}:d=0.08[bed_raw];"
+            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4:attack=30:release=250[bed]"
+        )
+    else:
+        f1, f2, f3 = (146.83, 220.00, 293.66) if tanpura_key == "tanpura_d3" else (130.81, 196.00, 261.63)
+        filter_parts.append(
+            f"sine=frequency={f1}:sample_rate=44100:duration={duration:.3f},volume=0.35[b1];"
+            f"sine=frequency={f2}:sample_rate=44100:duration={duration:.3f},volume=0.25[b2];"
+            f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},volume=0.18[b3];"
+            f"[b1][b2][b3]amix=inputs=3:duration=first:normalize=1,lowpass=f=360,"
+            f"volume=-24dB,afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed_raw];"
+            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4:attack=30:release=250[bed]"
+        )
+
     mix_inputs = ["[vo]", "[bed]"]
-    for idx, (ts, sfx_name) in enumerate(sfx_events, start=1):
+    for ts, sfx_name in sfx_events:
         sfx_file = sfx_pack.get(sfx_name)
         if not sfx_file or not sfx_file.exists():
             continue
         cmd.extend(["-i", str(sfx_file)])
+        sfx_idx = next_input_idx
+        next_input_idx += 1
         delay_ms = max(0, int(round(ts * 1000)))
         vol = 0.38 if sfx_name == "bass_drop" else 0.30
         filter_parts.append(
-            f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,"
-            f"adelay={delay_ms}|{delay_ms},volume={vol}[sfx{idx}]"
+            f"[{sfx_idx}:a]aresample=44100,aformat=channel_layouts=stereo,"
+            f"adelay={delay_ms}|{delay_ms},volume={vol}[sfx{sfx_idx}]"
         )
-        mix_inputs.append(f"[sfx{idx}]")
+        mix_inputs.append(f"[sfx{sfx_idx}]")
 
     n_mix = len(mix_inputs)
     filter_parts.append(

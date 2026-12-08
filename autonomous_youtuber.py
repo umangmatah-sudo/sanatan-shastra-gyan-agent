@@ -53,6 +53,7 @@ from google_trends import format_trends_for_prompt, get_google_trends_context
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
 from panchang_context import get_panchang_summary, is_off_season_topic
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
+from depth_parallax import render_25d_parallax_clip
 from studio_related_linker import (
     link_related_video_in_studio,
     pin_comment_in_studio,
@@ -687,9 +688,13 @@ def _render_fallback_graphic(
 
 
 def generate_image_cloudflare(
-    prompt: str, output_path: str, steps: int = 4, max_retries: int = 2
+    prompt: str,
+    output_path: str,
+    steps: int = 4,
+    max_retries: int = 2,
+    model: str = "@cf/black-forest-labs/flux-1-schnell",
 ) -> bool:
-    """Generate an image via Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell)."""
+    """Generate an image via Cloudflare Workers AI (flux-1-schnell or lucid-origin)."""
     cf_account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     cf_api_token = os.environ.get("CF_API_TOKEN", "").strip()
     if not cf_account_id or not cf_api_token:
@@ -697,10 +702,14 @@ def generate_image_cloudflare(
 
     url = (
         f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}"
-        "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+        f"/ai/run/{model}"
     )
-    clamped_steps = max(1, min(int(steps), 4))
-    payload = json.dumps({"prompt": prompt[:2048], "steps": clamped_steps}).encode("utf-8")
+    if "flux-1-schnell" in model:
+        clamped_steps = max(1, min(int(steps), 4))
+        payload_dict: Dict[str, Any] = {"prompt": prompt[:2048], "steps": clamped_steps}
+    else:
+        payload_dict = {"prompt": prompt[:2048]}
+    payload = json.dumps(payload_dict).encode("utf-8")
     headers = {
         "Authorization": f"Bearer {cf_api_token}",
         "Content-Type": "application/json",
@@ -746,6 +755,56 @@ def generate_image_cloudflare(
         if attempt < max_retries:
             time.sleep(2.0 * attempt)
 
+    return False
+
+
+def generate_image_cloudflare_hq(prompt: str, output_path: str) -> bool:
+    """Try high-detail Cloudflare lucid-origin for thumbnails/hooks, falling back to flux-1-schnell."""
+    if generate_image_cloudflare(
+        prompt, output_path, max_retries=1, model="@cf/leonardo/lucid-origin"
+    ):
+        return True
+    return generate_image_cloudflare(prompt, output_path)
+
+
+def try_generate_nvidia_image(
+    prompt: str, output_path: Path, aspect_ratio: str = "16:9"
+) -> bool:
+    """Generate an image via free NVIDIA NIM API when NVIDIA_API_KEY is set."""
+    nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
+    if not nv_key:
+        return False
+    w, h = (1280, 720) if aspect_ratio == "16:9" else (720, 1280)
+    url = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
+    payload = json.dumps(
+        {
+            "prompt": f"{prompt}. Cinematic Indian mythological artwork, golden lighting, no text.",
+            "width": w,
+            "height": h,
+            "steps": 25,
+            "seed": 42,
+        }
+    ).encode("utf-8")
+    headers = {
+        "Authorization": f"Bearer {nv_key}",
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
+    try:
+        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        b64_img = data.get("image") or ((data.get("artifacts") or [{}])[0].get("base64"))
+        if not b64_img:
+            return False
+        raw = base64.b64decode(b64_img)
+        with Image.open(io.BytesIO(raw)) as img:
+            img.convert("RGB").save(output_path, format="PNG")
+        if _image_mean_brightness(output_path) >= 14.0:
+            print(f"[nvidia-nim] Generated HQ artwork: {output_path.name}")
+            return True
+    except Exception as exc:
+        print(f"[info] NVIDIA NIM image skipped ({exc})")
     return False
 
 
@@ -917,8 +976,16 @@ def generate_image_asset(
     output_path: Path,
     aspect_ratio: str = "16:9",
     fallback_title: str = "",
+    high_quality: bool = False,
 ) -> Path:
-    if generate_image_cloudflare(prompt, str(output_path)):
+    cf_ok = (
+        generate_image_cloudflare_hq(prompt, str(output_path))
+        if high_quality
+        else generate_image_cloudflare(prompt, str(output_path))
+    )
+    if cf_ok:
+        return output_path
+    if try_generate_nvidia_image(prompt, output_path, aspect_ratio):
         return output_path
     if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
         return output_path
@@ -1270,11 +1337,14 @@ def build_ass_subtitles(
     height: int,
     words_per_chunk: int = 4,
 ) -> Path:
-    """Builds bold Devanagari-compatible ASS subtitles chunked 4 words at a time."""
-    font_size = 58 if width >= 1920 else 70
-    margin_v = 68 if width >= 1920 else 230
+    """Builds bold Devanagari ASS subtitles with word-by-word gold karaoke (\kf) highlight."""
+    is_landscape = width >= 1920
+    font_size = 44 if is_landscape else 70
+    margin_v = 48 if is_landscape else 230
     font_name = _ass_font_name()
 
+    # PrimaryColour = Gold (&H0000D7FF&), SecondaryColour = White (&H00FFFFFF&)
+    # With \kf tags, each word sweeps from White to bright Gold in sync with speech.
     header = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
@@ -1285,7 +1355,7 @@ def build_ass_subtitles(
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Default,{font_name},{font_size},&H00FFFFFF,&H0000D7FF,&H00120A1E,&H80000000,"
+        f"Style: Default,{font_name},{font_size},&H0000D7FF,&H00FFFFFF,&H00120A1E,&H88000000,"
         f"-1,0,0,0,100,100,0,0,1,4.0,1.8,2,80,80,{margin_v},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
@@ -1298,15 +1368,19 @@ def build_ass_subtitles(
             continue
         start = chunk[0][0]
         end = max(chunk[-1][1], start + 0.35)
-        text = (
-            " ".join(w[2] for w in chunk)
-            .replace("\n", " ")
-            .replace("{", "")
-            .replace("}", "")
-        )
-        lines.append(
-            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text}\n"
-        )
+        k_parts: List[str] = []
+        for w_idx, (ws, we, wt) in enumerate(chunk):
+            clean_w = wt.replace("\n", " ").replace("{", "").replace("}", "").strip()
+            if not clean_w:
+                continue
+            next_s = chunk[w_idx + 1][0] if (w_idx + 1 < len(chunk)) else end
+            dur_cs = max(8, int(round(max(we - ws, next_s - ws) * 100)))
+            k_parts.append(f"{{\\kf{dur_cs}}}{clean_w}")
+        text = " ".join(k_parts)
+        if text:
+            lines.append(
+                f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text}\n"
+            )
 
     ass_path.write_text("".join(lines), encoding="utf-8")
     return ass_path
@@ -1760,7 +1834,7 @@ def render_video(
 
     def _img_gen_cb(prompt_txt: str, out_p: Path, ratio: str) -> Path:
         return generate_image_asset(
-            client, prompt_txt, out_p, ratio, fallback_title=blueprint.seo_title
+            client, prompt_txt, out_p, ratio, fallback_title=blueprint.seo_title, high_quality=True
         )
 
     if is_short:
@@ -1929,10 +2003,17 @@ def render_video(
                 else None
             )
             img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
+            use_hq = idx <= 2 and s_idx <= 2
+            cf_hit = (
+                generate_image_cloudflare_hq(shot_prompt, str(img_path))
+                if use_hq
+                else generate_image_cloudflare(shot_prompt, str(img_path))
+            )
             ai_art_ok = (
                 veo_clip is None
                 and (
-                    generate_image_cloudflare(shot_prompt, str(img_path))
+                    cf_hit
+                    or try_generate_nvidia_image(shot_prompt, img_path, aspect_ratio)
                     or try_generate_gemini_image(client, shot_prompt, img_path, aspect_ratio)
                     or try_generate_pollinations_image(
                         shot_prompt, img_path, aspect_ratio, seed=idx * 100 + s_idx
@@ -1981,6 +2062,19 @@ def render_video(
                             title=f"{scene.chapter_title}_{idx}_{s_idx}",
                             aspect_ratio=aspect_ratio,
                         )
+                if render_25d_parallax_clip(
+                    img_path,
+                    shot_clip,
+                    width,
+                    height,
+                    render_shot_duration,
+                    fps=fps,
+                    shot_idx=global_shot_idx,
+                    ember_overlay_path=ember_loop_path,
+                ):
+                    shot_clips.append(shot_clip)
+                    global_shot_idx += 1
+                    continue
                 vf = build_shot_motion_filter(
                     global_shot_idx, width, height, frames, fps, render_shot_duration
                 )
@@ -2032,8 +2126,14 @@ def render_video(
                 f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
             )
 
-        if word_events and is_short:
-            build_ass_subtitles(word_events, ass_path, width, height, words_per_chunk=4)
+        if word_events:
+            build_ass_subtitles(
+                word_events,
+                ass_path,
+                width,
+                height,
+                words_per_chunk=4 if is_short else 6,
+            )
             escaped_ass = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
             video_chain += f",ass='{escaped_ass}'"
 
