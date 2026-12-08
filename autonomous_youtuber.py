@@ -767,12 +767,16 @@ def generate_image_cloudflare_hq(prompt: str, output_path: str) -> bool:
     return generate_image_cloudflare(prompt, output_path)
 
 
+_NVIDIA_IMG_EXHAUSTED = False
+
+
 def try_generate_nvidia_image(
     prompt: str, output_path: Path, aspect_ratio: str = "16:9"
 ) -> bool:
     """Generate an image via free NVIDIA NIM API when NVIDIA_API_KEY is set."""
+    global _NVIDIA_IMG_EXHAUSTED
     nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
-    if not nv_key:
+    if not nv_key or _NVIDIA_IMG_EXHAUSTED:
         return False
     w, h = (1280, 720) if aspect_ratio == "16:9" else (720, 1280)
     url = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
@@ -803,6 +807,10 @@ def try_generate_nvidia_image(
         if _image_mean_brightness(output_path) >= 14.0:
             print(f"[nvidia-nim] Generated HQ artwork: {output_path.name}")
             return True
+    except urllib.error.HTTPError as exc:
+        if exc.code in (402, 404):
+            _NVIDIA_IMG_EXHAUSTED = True
+        print(f"[info] NVIDIA NIM image skipped ({exc})")
     except Exception as exc:
         print(f"[info] NVIDIA NIM image skipped ({exc})")
     return False
