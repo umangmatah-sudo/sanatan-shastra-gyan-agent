@@ -1,0 +1,173 @@
+"""
+YouTube Studio Related Video Automation for Sanatan Shastra Gyan.
+YouTube Data API v3 does not expose the Shorts 'Related video' link field.
+This module automates attaching the paired Long-form video as a Short's
+Related Video in YouTube Studio via Playwright using a saved browser session
+(studio_auth_state.json or YOUTUBE_STUDIO_STORAGE_STATE env/secret).
+
+One-time login setup:
+    python studio_related_linker.py --login
+"""
+
+import argparse
+import base64
+import json
+import os
+from pathlib import Path
+from typing import Optional
+
+
+DEFAULT_STATE_PATH = Path("studio_auth_state.json")
+
+
+def resolve_studio_state(state_path: Path = DEFAULT_STATE_PATH) -> Optional[Path]:
+    """Return path to Playwright storage_state JSON if configured, else None."""
+    if state_path.exists():
+        return state_path
+
+    raw_env = (os.environ.get("YOUTUBE_STUDIO_STORAGE_STATE") or "").strip()
+    if not raw_env:
+        return None
+
+    try:
+        if raw_env.startswith("{"):
+            decoded = raw_env
+        else:
+            decoded = base64.b64decode(raw_env).decode("utf-8")
+        json.loads(decoded)
+        state_path.write_text(decoded, encoding="utf-8")
+        return state_path
+    except Exception as exc:
+        print(f"[studio_linker] Invalid YOUTUBE_STUDIO_STORAGE_STATE: {exc}")
+        return None
+
+
+def save_studio_login(state_path: Path = DEFAULT_STATE_PATH) -> Path:
+    """Open a visible browser for one-time YouTube Studio login and save session."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        context = browser.new_context()
+        page = context.new_page()
+        page.goto("https://studio.youtube.com", wait_until="domcontentloaded")
+        print(
+            "[studio_linker] Please log into your Sanatan Shastra Gyan Google account "
+            "in the opened browser window..."
+        )
+        # Wait until Studio dashboard loads (URL stays on studio.youtube.com/channel/...)
+        page.wait_for_url("**/studio.youtube.com/channel/**", timeout=300_000)
+        context.storage_state(path=str(state_path))
+        browser.close()
+
+    print(f"[studio_linker] Saved YouTube Studio session to {state_path}")
+    return state_path
+
+
+def link_related_video_in_studio(
+    short_id: str,
+    long_id: str,
+    long_title: str = "",
+    state_path: Path = DEFAULT_STATE_PATH,
+    headless: bool = True,
+) -> bool:
+    """Attach `long_id` as the Related Video on `short_id` in YouTube Studio."""
+    resolved = resolve_studio_state(state_path)
+    if not resolved:
+        print(
+            f"[studio_linker] No studio_auth_state.json / YOUTUBE_STUDIO_STORAGE_STATE "
+            f"found; skipping Related Video link for {short_id} -> {long_id}."
+        )
+        return False
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("[studio_linker] Playwright not installed; skipping Related Video link.")
+        return False
+
+    edit_url = f"https://studio.youtube.com/video/{short_id}/edit"
+    search_term = long_title.strip()[:45] if long_title.strip() else long_id
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=headless)
+            context = browser.new_context(storage_state=str(resolved))
+            page = context.new_page()
+            page.goto(edit_url, wait_until="domcontentloaded", timeout=45_000)
+            page.wait_for_timeout(3_000)
+
+            if "accounts.google.com" in page.url:
+                print(
+                    "[studio_linker] Saved Studio session expired. "
+                    "Re-run: python studio_related_linker.py --login"
+                )
+                browser.close()
+                return False
+
+            # Locate and open the Related video selector in the right-hand side panel
+            related_trigger = page.locator(
+                "ytcp-video-metadata-editor-sidepanel [aria-label*='Related video' i], "
+                "ytcp-video-metadata-editor-sidepanel :text-is('Related video'), "
+                "[id='related-video-container'] ytcp-dropdown-trigger, "
+                "ytcp-video-relationship-section ytcp-dropdown-trigger"
+            ).first
+            related_trigger.wait_for(state="visible", timeout=20_000)
+            related_trigger.click()
+            page.wait_for_timeout(1_500)
+
+            # Search inside the Related Video picker dialog
+            search_input = page.locator(
+                "ytcp-video-picker-dialog input, "
+                "tp-yt-paper-dialog input[type='text'], "
+                "tp-yt-paper-dialog input[placeholder*='Search' i]"
+            ).first
+            if search_input.is_visible(timeout=5_000):
+                search_input.fill(search_term)
+                page.wait_for_timeout(2_000)
+
+            # Click matching video row (by long_id href/data or title text, fallback first row)
+            target_row = page.locator(
+                f"ytcp-video-picker-dialog [href*='{long_id}'], "
+                f"ytcp-video-picker-dialog :text('{search_term[:25]}')"
+            ).first
+            if target_row.count() > 0 and target_row.is_visible(timeout=5_000):
+                target_row.click()
+            else:
+                page.locator("ytcp-video-picker-dialog ytcp-entity-card, tp-yt-paper-dialog ytcp-video-row").first.click()
+
+            page.wait_for_timeout(1_500)
+
+            # Save changes in Video Details
+            save_btn = page.locator("#save, ytcp-button#save").first
+            save_btn.wait_for(state="visible", timeout=10_000)
+            if save_btn.get_attribute("aria-disabled") != "true":
+                save_btn.click()
+                page.wait_for_timeout(3_000)
+
+            browser.close()
+            print(f"[ok] Linked Related Video in YouTube Studio: {short_id} -> {long_id}")
+            return True
+    except Exception as exc:
+        print(f"[studio_linker] Could not link Related Video in Studio ({exc})")
+        return False
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="YouTube Studio Related Video Linker")
+    parser.add_argument("--login", action="store_true", help="Save YouTube Studio login session")
+    parser.add_argument("--short-id", type=str, help="Shorts video ID")
+    parser.add_argument("--long-id", type=str, help="Paired Long-form video ID")
+    parser.add_argument("--long-title", type=str, default="", help="Long-form video title")
+    parser.add_argument("--headed", action="store_true", help="Show browser window")
+    args = parser.parse_args()
+
+    if args.login:
+        save_studio_login()
+    elif args.short_id and args.long_id:
+        ok = link_related_video_in_studio(
+            args.short_id, args.long_id, args.long_title, headless=not args.headed
+        )
+        raise SystemExit(0 if ok else 1)
+    else:
+        parser.print_help()

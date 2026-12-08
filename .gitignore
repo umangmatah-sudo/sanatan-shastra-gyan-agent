@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 *.mp4
 *.mp3
+studio_auth_state.json
