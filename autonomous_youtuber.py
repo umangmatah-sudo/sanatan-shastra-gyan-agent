@@ -752,6 +752,20 @@ def _render_fallback_graphic(
     return output_path
 
 
+_EXHAUSTED_CF_ACCOUNTS: set[str] = set()
+
+
+def get_cloudflare_accounts() -> List[Tuple[str, str]]:
+    """Return configured (account_id, api_token) pairs for Cloudflare Workers AI failover."""
+    pairs: List[Tuple[str, str]] = []
+    for idx in ("", "_2", "_3"):
+        acc = os.environ.get(f"CF_ACCOUNT_ID{idx}", "").strip()
+        tok = os.environ.get(f"CF_API_TOKEN{idx}", "").strip()
+        if acc and tok and acc not in _EXHAUSTED_CF_ACCOUNTS:
+            pairs.append((acc, tok))
+    return pairs
+
+
 def generate_image_cloudflare(
     prompt: str,
     output_path: str,
@@ -759,66 +773,68 @@ def generate_image_cloudflare(
     max_retries: int = 2,
     model: str = "@cf/black-forest-labs/flux-1-schnell",
 ) -> bool:
-    """Generate an image via Cloudflare Workers AI (flux-1-schnell or lucid-origin)."""
-    cf_account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    cf_api_token = os.environ.get("CF_API_TOKEN", "").strip()
-    if not cf_account_id or not cf_api_token:
+    """Generate an image via Cloudflare Workers AI with multi-account failover."""
+    accounts = get_cloudflare_accounts()
+    if not accounts:
         return False
 
-    url = (
-        f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}"
-        f"/ai/run/{model}"
-    )
     if "flux-1-schnell" in model:
         clamped_steps = max(1, min(int(steps), 4))
         payload_dict: Dict[str, Any] = {"prompt": prompt[:2048], "steps": clamped_steps}
     else:
         payload_dict = {"prompt": prompt[:2048]}
     payload = json.dumps(payload_dict).encode("utf-8")
-    headers = {
-        "Authorization": f"Bearer {cf_api_token}",
-        "Content-Type": "application/json",
-    }
 
     out_file = Path(output_path)
-    for attempt in range(1, max_retries + 1):
-        try:
-            req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                content_type = (resp.headers.get("Content-Type") or "").lower()
-                raw_body = resp.read()
+    for acc_idx, (cf_account_id, cf_api_token) in enumerate(accounts, start=1):
+        url = (
+            f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}"
+            f"/ai/run/{model}"
+        )
+        headers = {
+            "Authorization": f"Bearer {cf_api_token}",
+            "Content-Type": "application/json",
+        }
+        for attempt in range(1, max_retries + 1):
+            try:
+                req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    content_type = (resp.headers.get("Content-Type") or "").lower()
+                    raw_body = resp.read()
 
-            if "application/json" in content_type or raw_body.lstrip().startswith(b"{"):
-                data = json.loads(raw_body.decode("utf-8"))
-                b64_img = (data.get("result") or {}).get("image")
-                if not b64_img:
-                    raise RuntimeError(f"Cloudflare AI returned no image payload: {data.get('errors')}")
-                img_bytes = base64.b64decode(b64_img)
-            else:
-                img_bytes = raw_body
+                if "application/json" in content_type or raw_body.lstrip().startswith(b"{"):
+                    data = json.loads(raw_body.decode("utf-8"))
+                    b64_img = (data.get("result") or {}).get("image")
+                    if not b64_img:
+                        raise RuntimeError(f"Cloudflare AI returned no image payload: {data.get('errors')}")
+                    img_bytes = base64.b64decode(b64_img)
+                else:
+                    img_bytes = raw_body
 
-            if len(img_bytes) < 5000:
-                raise RuntimeError(f"Cloudflare image too small ({len(img_bytes)} bytes < 5000)")
+                if len(img_bytes) < 5000:
+                    raise RuntimeError(f"Cloudflare image too small ({len(img_bytes)} bytes < 5000)")
 
-            if out_file.suffix.lower() == ".png":
-                with Image.open(io.BytesIO(img_bytes)) as img:
-                    img.convert("RGB").save(out_file, format="PNG")
-            else:
-                out_file.write_bytes(img_bytes)
+                if out_file.suffix.lower() == ".png":
+                    with Image.open(io.BytesIO(img_bytes)) as img:
+                        img.convert("RGB").save(out_file, format="PNG")
+                else:
+                    out_file.write_bytes(img_bytes)
 
-            brightness = _image_mean_brightness(out_file)
-            if brightness < 14.0:
-                raise RuntimeError(f"Cloudflare image too dark ({brightness:.2f}/255 < 14.0)")
-            return True
-        except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                return False
-            print(f"[warn] Cloudflare AI HTTP {exc.code} (attempt {attempt}/{max_retries}): {exc}")
-        except Exception as exc:
-            print(f"[warn] Cloudflare AI error (attempt {attempt}/{max_retries}): {exc}")
+                brightness = _image_mean_brightness(out_file)
+                if brightness < 14.0:
+                    raise RuntimeError(f"Cloudflare image too dark ({brightness:.2f}/255 < 14.0)")
+                return True
+            except urllib.error.HTTPError as exc:
+                if exc.code in (402, 429):
+                    _EXHAUSTED_CF_ACCOUNTS.add(cf_account_id)
+                    print(f"[warn] Cloudflare account #{acc_idx} quota exhausted (HTTP {exc.code}); failing over.")
+                    break
+                print(f"[warn] Cloudflare AI #{acc_idx} HTTP {exc.code} (attempt {attempt}/{max_retries}): {exc}")
+            except Exception as exc:
+                print(f"[warn] Cloudflare AI #{acc_idx} error (attempt {attempt}/{max_retries}): {exc}")
 
-        if attempt < max_retries:
-            time.sleep(2.0 * attempt)
+            if attempt < max_retries:
+                time.sleep(2.0 * attempt)
 
     return False
 
