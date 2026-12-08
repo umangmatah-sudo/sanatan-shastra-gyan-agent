@@ -3234,7 +3234,13 @@ def run_cluster_pack(
     if mode != "dry_run" and "long_1" in uploaded_ids and "long_2" in uploaded_ids:
         id1, id2 = uploaded_ids["long_1"], uploaded_ids["long_2"]
         for src_role, dst_role, dst_id in (("long_1", "long_2", id2), ("long_2", "long_1", id1)):
-            dst_title = rendered_blueprints[dst_role].seo_title
+            if src_role not in rendered_blueprints or src_role not in rendered_chapters:
+                continue
+            dst_title = (
+                rendered_blueprints[dst_role].seo_title
+                if dst_role in rendered_blueprints
+                else pack.get(dst_role, {}).get("topic", "अगला रहस्य")
+            )
             cross_line = f"👉 इस रहस्य का अगला भाग ({dst_title}) यहाँ देखें: https://www.youtube.com/watch?v={dst_id}"
             new_desc = build_final_description(
                 rendered_blueprints[src_role],
@@ -3255,6 +3261,9 @@ def run_cluster_pack(
     for idx, short_item in enumerate(pack.get("shorts", []), start=1):
         short_role = short_item.get("role", f"short_{idx}")
         if short_role not in roles_to_run:
+            continue
+        if short_role in uploaded_ids and mode != "dry_run":
+            print(f"[sop] Reusing already-published {short_role}: https://www.youtube.com/watch?v={uploaded_ids[short_role]}")
             continue
         target_long = short_item.get("target_long", "long_1")
         target_id = uploaded_ids.get(target_long)
