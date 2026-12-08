@@ -42,12 +42,19 @@ def resolve_studio_state(state_path: Path = DEFAULT_STATE_PATH) -> Optional[Path
         return None
 
 
+def _launch_browser(p, headless: bool):
+    try:
+        return p.chromium.launch(channel="chrome", headless=headless)
+    except Exception:
+        return p.chromium.launch(headless=headless)
+
+
 def save_studio_login(state_path: Path = DEFAULT_STATE_PATH) -> Path:
-    """Open a visible browser for one-time YouTube Studio login and save session."""
+    """Open a visible Chrome window for one-time YouTube Studio login and save session."""
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = _launch_browser(p, headless=False)
         context = browser.new_context()
         page = context.new_page()
         page.goto("https://studio.youtube.com", wait_until="domcontentloaded")
@@ -91,7 +98,7 @@ def link_related_video_in_studio(
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=headless)
+            browser = _launch_browser(p, headless=headless)
             context = browser.new_context(storage_state=str(resolved))
             page = context.new_page()
             page.goto(edit_url, wait_until="domcontentloaded", timeout=45_000)
