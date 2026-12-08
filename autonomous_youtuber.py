@@ -3111,6 +3111,21 @@ def run_pipeline(
 
     export_blueprint_markdown(video_id, blueprint, cta_label, cta_url, chapters)
     post_initial_comment(video_id, cta_label, cta_url)
+    if not is_short:
+        ab_ok = upload_ab_thumbnails_in_studio(
+            video_id,
+            [
+                thumb_file,
+                work_dir / "long_thumb_B.jpg",
+                work_dir / "long_thumb_C.jpg",
+            ],
+        )
+        if not ab_ok:
+            print(
+                f"[SOP WARN] 3-way A/B thumbnail upload did not complete in Studio for {video_id}. "
+                "Ensure studio_auth_state.json / YOUTUBE_STUDIO_STORAGE_STATE is configured."
+            )
+    pin_comment_in_studio(video_id)
 
     past_titles.append(blueprint.seo_title)
     history_file.write_text(

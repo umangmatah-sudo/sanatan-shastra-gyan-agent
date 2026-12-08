@@ -103,6 +103,11 @@ def check_description_and_chapters() -> None:
     font = agent._load_bold_font(64)
     assert font is not None
 
+    agent_src = Path("autonomous_youtuber.py").read_text(encoding="utf-8")
+    assert agent_src.count("upload_ab_thumbnails_in_studio(") >= 2, (
+        "3-way A/B thumbnail upload SOP must be wired into both cluster and single-video long-form paths"
+    )
+
     with tempfile.TemporaryDirectory(prefix="yt_sanatan_test_") as tmp:
         tmp_dir = Path(tmp)
         raw1 = agent._render_fallback_graphic(tmp_dir / "r1.png", title="इन्द्रप्रस्थ का रहस्य", aspect_ratio="16:9")
