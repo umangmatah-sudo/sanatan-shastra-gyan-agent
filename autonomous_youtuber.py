@@ -333,13 +333,13 @@ def call_nvidia_nim_text(
     temperature: float = 0.2,
     json_mode: bool = True,
 ) -> Optional[str]:
-    """Call free NVIDIA NIM (google/gemma-3-12b-it) as a backup LLM when Gemini is overloaded."""
+    """Call free NVIDIA NIM (nvidia/nemotron-3.5-lightning-30b-a3b) as a backup LLM when Gemini is overloaded."""
     nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
     if not nv_key:
         return None
     url = "https://integrate.api.nvidia.com/v1/chat/completions"
     payload_dict: Dict[str, Any] = {
-        "model": "google/gemma-3-12b-it",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
