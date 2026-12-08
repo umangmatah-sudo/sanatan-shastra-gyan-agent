@@ -53,7 +53,11 @@ from google_trends import format_trends_for_prompt, get_google_trends_context
 from motion_renderer import render_ember_overlay, render_live_capture_shot, render_motion_shot
 from panchang_context import get_panchang_summary, is_off_season_topic
 from sfx_engine import build_mastered_scene_audio, ensure_sfx_pack
-from studio_related_linker import link_related_video_in_studio, upload_ab_thumbnails_in_studio
+from studio_related_linker import (
+    link_related_video_in_studio,
+    pin_comment_in_studio,
+    upload_ab_thumbnails_in_studio,
+)
 from thumbnail_generator import (
     _render_ass_overlay,
     generate_long_ab_thumbnails,
@@ -3029,6 +3033,7 @@ def run_cluster_pack(
         _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=short_role)
         comment_text = f"📺 पूरा 8-मिनट का रहस्य यहाँ देखें 👇\n{target_title}: {target_url}"
         post_initial_comment(vid, target_title, target_url, comment_text=comment_text)
+        pin_comment_in_studio(vid)
         if target_id:
             link_related_video_in_studio(short_id=vid, long_id=target_id, long_title=target_title)
         items_summary.append({

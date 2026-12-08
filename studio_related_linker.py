@@ -252,6 +252,63 @@ def upload_ab_thumbnails_in_studio(
         return False
 
 
+def pin_comment_in_studio(
+    video_id: str,
+    state_path: Path = DEFAULT_STATE_PATH,
+    headless: bool = True,
+) -> bool:
+    """Pin the channel's latest comment on `video_id` in YouTube Studio."""
+    resolved = resolve_studio_state(state_path)
+    if not resolved:
+        return False
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return False
+
+    comments_url = f"https://studio.youtube.com/video/{video_id}/comments"
+    try:
+        with sync_playwright() as p:
+            browser = _launch_browser(p, headless=headless)
+            context = browser.new_context(storage_state=str(resolved))
+            page = context.new_page()
+            page.goto(comments_url, wait_until="domcontentloaded", timeout=45_000)
+            page.wait_for_timeout(3_000)
+
+            if "accounts.google.com" in page.url:
+                browser.close()
+                return False
+
+            # Clear default 'Unresponded' filter chip if present so channel's own comment appears
+            clear_filter = page.locator("ytcp-chip-bar [aria-label*='Remove' i], ytcp-chip-bar #delete-icon").first
+            if clear_filter.count() > 0 and clear_filter.is_visible(timeout=3_000):
+                clear_filter.click()
+                page.wait_for_timeout(2_000)
+
+            action_menu = page.locator("ytcp-comment-thread [aria-label*='Action menu' i], ytcp-comment-thread ytcp-icon-button#action-menu-button").first
+            action_menu.wait_for(state="visible", timeout=15_000)
+            action_menu.click()
+            page.wait_for_timeout(1_000)
+
+            pin_item = page.locator("tp-yt-paper-item:has-text('Pin')").first
+            pin_item.wait_for(state="visible", timeout=8_000)
+            pin_item.click()
+            page.wait_for_timeout(1_000)
+
+            confirm_btn = page.locator("tp-yt-paper-dialog ytcp-button:has-text('Pin')").first
+            if confirm_btn.count() > 0 and confirm_btn.is_visible(timeout=5_000):
+                confirm_btn.click()
+                page.wait_for_timeout(2_000)
+
+            browser.close()
+            print(f"[ok] Pinned companion comment in YouTube Studio for {video_id}")
+            return True
+    except Exception as exc:
+        print(f"[studio_linker] Could not pin comment in Studio ({exc})")
+        return False
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="YouTube Studio Related Video & A/B Thumbnail Linker")
     parser.add_argument("--login", action="store_true", help="Save YouTube Studio login session")
