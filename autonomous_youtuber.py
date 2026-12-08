@@ -2648,16 +2648,16 @@ def compute_staggered_ist_slots(
     min_ist = now_ist + timedelta(hours=4)
 
     day1_date = now_ist.date()
-    first_slot_day1 = datetime(day1_date.year, day1_date.month, day1_date.day, 18, 0, tzinfo=IST_TZ)
+    first_slot_day1 = datetime(day1_date.year, day1_date.month, day1_date.day, 13, 0, tzinfo=IST_TZ)
     if first_slot_day1 < min_ist:
         day1_date = day1_date + timedelta(days=1)
 
     raw_slots = {
+        "short_3": datetime(day1_date.year, day1_date.month, day1_date.day, 13, 0, tzinfo=IST_TZ),
         "long_1": datetime(day1_date.year, day1_date.month, day1_date.day, 18, 0, tzinfo=IST_TZ),
         "short_1": datetime(day1_date.year, day1_date.month, day1_date.day, 19, 0, tzinfo=IST_TZ),
         "long_2": datetime(day1_date.year, day1_date.month, day1_date.day, 21, 0, tzinfo=IST_TZ),
         "short_2": datetime(day1_date.year, day1_date.month, day1_date.day, 22, 0, tzinfo=IST_TZ),
-        "short_3": datetime(day1_date.year, day1_date.month, day1_date.day, 23, 0, tzinfo=IST_TZ),
     }
     return {
         key: {

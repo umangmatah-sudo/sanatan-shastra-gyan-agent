@@ -27,12 +27,12 @@ This document consolidates all decisions, standard operating procedures (SOPs), 
 ## 4. Daily Full-Cluster Funnel SOP (`2 Longs + 2 Paired Shorts + 1 Additional Short`)
 - **Daily Automation (`youtube_agent.yml`):** Runs **every day at `08:00 AM IST` (`02:30 UTC`)** in `full_cluster` mode (`2 Longs + 3 Shorts = 5 videos/day`).
 - **No Isolated Long Videos:** Every Long video is paired with a Short that funnels viewers into it, plus 1 additional Short (`short_3`).
-- **Publish Order (Evening Pair + Night Pair + Late-Night Additional Short):**
+- **Publish Order (1 PM Additional Short + Evening Pair + Night Pair):**
+  - `short_3` (additional Short) at **01:00 PM IST**
   - `long_1` at **06:00 PM IST** (Evening)
   - `short_1` (paired to `long_1`) at **07:00 PM IST** (Evening)
   - `long_2` at **09:00 PM IST** (Night)
   - `short_2` (paired to `long_2`) at **10:00 PM IST** (Night)
-  - `short_3` (additional Short) at **11:00 PM IST** (Late Night)
 - **YouTube Studio Automation (`studio_related_linker.py`):**
   - Set Short **Related Video** to the paired Long video (`1c6f7e2`).
   - Upload **3-way A/B thumbnails** (`977766e`).
