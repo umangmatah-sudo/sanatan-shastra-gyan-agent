@@ -1,27 +1,41 @@
 {
-  "fetched_at_ist": "2026-12-08T00:54:07.896371+05:30",
+  "fetched_at_ist": "2026-12-08T09:49:04.527861+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 0.4,
-      "recent_24h_avg": 0.5,
-      "momentum": 0.1,
+      "keyword": "hanuman",
+      "avg_7d": 27.5,
+      "recent_24h_avg": 32.9,
+      "momentum": 6.3,
       "property": "youtube"
     },
     {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.1,
-      "momentum": 0.1,
+      "keyword": "hanuman chalisa",
+      "avg_7d": 25.0,
+      "recent_24h_avg": 29.5,
+      "momentum": 5.2,
       "property": "youtube"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 29.5,
+      "recent_24h_avg": 32.1,
+      "momentum": 3.0,
+      "property": "web"
     },
     {
       "keyword": "bhagavad gita",
       "avg_7d": 0.9,
-      "recent_24h_avg": 0.9,
-      "momentum": 0.0,
+      "recent_24h_avg": 1.0,
+      "momentum": 0.1,
       "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 0.4,
+      "recent_24h_avg": 0.4,
+      "momentum": 0.0,
+      "property": "youtube"
     },
     {
       "keyword": "shiv puran",
@@ -52,35 +66,21 @@
       "property": "web"
     },
     {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
       "keyword": "vishnu puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "garud puran",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -89,116 +89,104 @@
   ],
   "rising_queries": [
     {
-      "query": "shri mahakaleshwar jyotirlinga ujjain",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
+      "query": "the legend of hanuman episode 4",
+      "seed": "hanuman",
+      "growth": "+1,600%",
       "property": "web"
     },
     {
-      "query": "grishneshwar jyotirlinga timing",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
+      "query": "baba hanuman singh ji",
+      "seed": "hanuman",
+      "growth": "+800%",
       "property": "web"
     },
     {
-      "query": "grishneshwar jyotirlinga nearest railway station",
-      "seed": "jyotirlinga",
+      "query": "baba hanuman singh",
+      "seed": "hanuman",
+      "growth": "+650%",
+      "property": "web"
+    },
+    {
+      "query": "baba hanuman singh ji birthday 2026",
+      "seed": "hanuman",
+      "growth": "+650%",
+      "property": "web"
+    },
+    {
+      "query": "mukta sarkar hanuman chalisa",
+      "seed": "hanuman chalisa",
       "growth": "+50%",
       "property": "web"
     },
     {
-      "query": "shiv puran gita press gorakhpur pdf",
-      "seed": "shiv puran",
-      "growth": "+100%",
+      "query": "vedic cosmos bhagavad gita",
+      "seed": "bhagavad gita",
+      "growth": "+180%",
       "property": "web"
     },
     {
-      "query": "pradeep mishra ki shiv puran katha",
-      "seed": "shiv puran",
+      "query": "bhagavad gita chapter 8",
+      "seed": "bhagavad gita",
       "growth": "+80%",
       "property": "web"
     },
     {
-      "query": "pradeep mishra ki shiv puran",
-      "seed": "shiv puran",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "pradeep mishra ke shiv puran",
-      "seed": "shiv puran",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita quotes malayalam",
-      "seed": "bhagavad gita",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita slokas in telugu pdf with meaning",
-      "seed": "bhagavad gita",
-      "growth": "+300%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita chapter 12 slokas with meaning",
-      "seed": "bhagavad gita",
-      "growth": "+120%",
-      "property": "web"
-    },
-    {
-      "query": "how many shlokas are there in bhagavad gita",
+      "query": "how many shlokas in bhagavad gita",
       "seed": "bhagavad gita",
       "growth": "+60%",
+      "property": "web"
+    },
+    {
+      "query": "bhagavad gita as it is in hindi",
+      "seed": "bhagavad gita",
+      "growth": "+40%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "12 jyotirlinga",
-    "bhimashankar jyotirlinga",
-    "grishneshwar jyotirlinga",
-    "maharashtra jyotirlinga",
-    "shiv puran katha",
-    "shiv puran pradeep mishra",
-    "shiv puran ki katha",
-    "shiv puran pdf",
+    "hanuman chalisa",
+    "hanuman ansh",
+    "hanuman ji",
+    "hanuman movie",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa telugu",
+    "hanuman chalisa pdf",
+    "hanuman chalisa hindi",
     "bhagavad gita pdf",
     "the bhagavad gita",
     "bhagavad gita telugu",
     "bhagavad gita hindi"
   ],
   "youtube_hindi_suggestions": {
-    "jyotirlinga": [
-      "jyotirlinga in maharashtra tour",
-      "jyotirlinga 12 name",
-      "jyotirlinga movie",
-      "jyotirlinga 12 story",
-      "jyotirlinga bhajan",
-      "jyotirlinga name",
-      "jyotirlinga temples",
-      "jyotirlinga 12 song"
+    "hanuman": [
+      "hanuman chalisa",
+      "hanuman ansh movie",
+      "hanuman song",
+      "hanuman bhajan",
+      "hanuman",
+      "hanuman ansh song",
+      "hanuman movie",
+      "hanuman beniwal song"
     ],
-    "shiv puran": [
-      "shiv puran",
-      "shiv puran katha",
-      "shiv puran live",
-      "shiv puran katha live",
-      "shiv puran ki katha",
-      "shiv puran episode 1",
-      "shiv puran katha pradeep mishra",
-      "shiv puran prdeep mishra live"
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa song",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lofi",
+      "हनुमान चालीसा वीडियो",
+      "हनुमान चालीसा डीजे"
     ],
     "bhagavad gita": [
-      "bhagavad gita",
       "bhagavad gita song",
       "bhagavad gita daily",
       "bhagavad gita 15 adhyay",
       "bhagavad gita telugu",
       "bhagavad gita gyan",
       "bhagavad gita adhyay 1",
-      "bhagavad gita shlok"
+      "bhagavad gita shlok",
+      "bhagavad gita chapter 2"
     ]
   },
   "india_rss_matches": []
