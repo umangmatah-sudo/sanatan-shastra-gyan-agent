@@ -303,8 +303,9 @@ def build_mastered_scene_audio(
     filter_parts = [
         (
             "[0:a]aresample=44100,aformat=channel_layouts=stereo,"
-            "equalizer=f=180:width_type=o:width=1.2:g=2.0,"
-            "equalizer=f=3200:width_type=o:width=1.5:g=1.5,"
+            "equalizer=f=145:width_type=o:width=1.3:g=2.5,"
+            "equalizer=f=3100:width_type=o:width=1.4:g=1.8,"
+            "aecho=0.8:0.88:28:0.12,"
             "loudnorm=I=-14:TP=-1.5:LRA=9,asplit=2[vo][vo_sc]"
         )
     ]

@@ -1559,6 +1559,77 @@ def _synthesize_elevenlabs(text: str, audio_path: Path, api_key: str, voice_id: 
     audio_path.write_bytes(audio_bytes)
 
 
+def _classify_hindi_emotion(sentence: str, base_rate: str, base_pitch: str) -> Tuple[str, str, float]:
+    """Choose expressive rate, pitch, and post-sentence breath pause for Hindi storytelling."""
+    s = sentence.strip()
+    dark_kw = ("श्राप", "भयानक", "कलयुग", "प्रलय", "क्रोध", "मृत्यु", "अंधकार", "खून", "दंड", "वध", "असुर")
+    sacred_kw = ("ॐ", "श्लोक", "महादेव", "हनुमान", "श्रीराम", "भगवान", "वरदान", "मोक्ष", "पुराण", "मंत्र")
+    hook_kw = ("क्यों", "कैसे", "क्या आप", "सोचिए", "हैरान", "रहस्य", "आखिर")
+
+    if any(k in s for k in dark_kw):
+        return "-5%", "-5Hz", 0.34
+    if "?" in s or "!" in s or any(k in s for k in hook_kw):
+        return "+5%", "+3Hz", 0.26
+    if any(k in s for k in sacred_kw):
+        return "-2%", "-2Hz", 0.22
+    return base_rate, base_pitch, 0.18
+
+
+def _synthesize_emotional_edge(
+    text: str,
+    audio_path: Path,
+    voice: str,
+    base_rate: str = "+2%",
+    base_pitch: str = "+0Hz",
+) -> List[tuple[float, float, str]]:
+    """Synthesize Hindi narration beat-by-beat with emotional prosody & natural breath pauses."""
+    raw_parts = re.split(r"(?<=[।?!.])\s+", (text or "").strip())
+    sentences = [p.strip() for p in raw_parts if p.strip()]
+    if len(sentences) <= 1:
+        r, p, _ = _classify_hindi_emotion(text, base_rate, base_pitch)
+        return asyncio.run(_synthesize_with_timings(text, audio_path, voice, rate=r, pitch=p))
+
+    work_dir = audio_path.parent
+    stem = audio_path.stem
+    seg_files: List[Path] = []
+    all_events: List[tuple[float, float, str]] = []
+    cursor = 0.0
+    filter_inputs: List[str] = []
+    filter_parts: List[str] = []
+
+    try:
+        for idx, sent in enumerate(sentences):
+            seg_mp3 = work_dir / f"{stem}_beat_{idx:02d}.mp3"
+            r, p, pause_s = _classify_hindi_emotion(sent, base_rate, base_pitch)
+            ev = asyncio.run(_synthesize_with_timings(sent, seg_mp3, voice, rate=r, pitch=p))
+            seg_dur = get_audio_duration(seg_mp3)
+            if not ev:
+                ev = _estimate_word_timings(sent, seg_dur)
+            for ws, we, wt in ev:
+                all_events.append((cursor + ws, cursor + we, wt))
+            seg_files.append(seg_mp3)
+            filter_inputs.extend(["-i", str(seg_mp3)])
+            filter_parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur={pause_s:.2f}[s{idx}]")
+            cursor += seg_dur + pause_s
+
+        n_seg = len(seg_files)
+        concat_tags = "".join(f"[s{i}]" for i in range(n_seg))
+        filter_parts.append(f"{concat_tags}concat=n={n_seg}:v=0:a=1[outa]")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", *filter_inputs,
+                "-filter_complex", ";".join(filter_parts),
+                "-map", "[outa]", "-c:a", "libmp3lame", "-b:a", "192k", str(audio_path),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return all_events
+    finally:
+        for sf in seg_files:
+            if sf.exists():
+                sf.unlink(missing_ok=True)
+
+
 def synthesize_voiceover(
     text: str,
     audio_path: Path,
@@ -1586,8 +1657,8 @@ def synthesize_voiceover(
             _boost_gtts_energy(audio_path)
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
         events = retry_call(
-            lambda: asyncio.run(
-                _synthesize_with_timings(text, audio_path, locked_voice, rate=rate, pitch=pitch)
+            lambda: _synthesize_emotional_edge(
+                text, audio_path, locked_voice, base_rate=rate, base_pitch=pitch
             ),
             retries=3,
             base_delay=2.0,
@@ -1611,8 +1682,8 @@ def synthesize_voiceover(
     for candidate in candidates:
         try:
             events = retry_call(
-                lambda v=candidate: asyncio.run(
-                    _synthesize_with_timings(text, audio_path, v, rate=rate, pitch=pitch)
+                lambda v=candidate: _synthesize_emotional_edge(
+                    text, audio_path, v, base_rate=rate, base_pitch=pitch
                 ),
                 retries=3,
                 base_delay=2.0,
