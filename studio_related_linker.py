@@ -165,8 +165,9 @@ def upload_ab_thumbnails_in_studio(
     thumb_paths: List[Path],
     state_path: Path = DEFAULT_STATE_PATH,
     headless: bool = True,
+    titles: Optional[List[str]] = None,
 ) -> bool:
-    """Upload 3 A/B/C thumbnails into YouTube Studio's A/B Testing (Test & compare) modal."""
+    """Upload 3 A/B/C thumbnails (and optional 3 A/B/C titles) into YouTube Studio's Test & compare modal."""
     existing_thumbs = [Path(p) for p in thumb_paths if Path(p).exists()]
     if len(existing_thumbs) < 2:
         print(f"[studio_linker] Need at least 2 thumbnails for A/B test on {video_id}; skipping.")
@@ -229,6 +230,24 @@ def upload_ab_thumbnails_in_studio(
                     src_idx = idx + (len(existing_thumbs) - count) if count < len(existing_thumbs) else idx
                     file_inputs.nth(idx).set_input_files(str(existing_thumbs[src_idx]))
                     page.wait_for_timeout(2_000)
+
+            # Fill 3 A/B/C Titles if Studio's Test & compare modal exposes title inputs
+            clean_titles = [t.strip() for t in (titles or []) if t and t.strip()]
+            if len(clean_titles) >= 2:
+                title_inputs = page.locator(
+                    "tp-yt-paper-dialog #textbox[contenteditable='true'], "
+                    "tp-yt-paper-dialog input[type='text'], "
+                    "tp-yt-paper-dialog textarea"
+                )
+                t_count = title_inputs.count()
+                if t_count >= 2:
+                    for idx in range(min(t_count, len(clean_titles))):
+                        src_idx = idx + (len(clean_titles) - t_count) if t_count < len(clean_titles) else idx
+                        box = title_inputs.nth(idx)
+                        box.click()
+                        page.keyboard.press("Control+A")
+                        box.fill(clean_titles[src_idx]) if hasattr(box, "fill") else page.keyboard.type(clean_titles[src_idx])
+                        page.wait_for_timeout(500)
 
             set_btn = page.locator(
                 "tp-yt-paper-dialog ytcp-button:has-text('Set test'), "

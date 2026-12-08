@@ -2332,6 +2332,28 @@ def render_video(
         )
         scene_segments.append(scene_final)
 
+    if not is_short and scene_segments:
+        last_seg = scene_segments[-1]
+        last_dur = get_audio_duration(last_seg)
+        slate_start = max(0.0, last_dur - 20.0)
+        slate_png = work_dir / "end_screen_slate.png"
+        _build_end_screen_slate(width, height, slate_png)
+        slated_last = work_dir / "last_seg_slated.mp4"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(last_seg),
+                "-i", str(slate_png),
+                "-filter_complex",
+                f"[0:v][1:v]overlay=0:0:enable='gte(t,{slate_start:.3f})'[vout]",
+                "-map", "[vout]", "-map", "0:a:0",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(fps),
+                "-c:a", "copy", str(slated_last),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        slated_last.replace(last_seg)
+        print(f"[render] Applied 20s End Screen visual slate to {last_seg.name} (from {slate_start:.1f}s)")
+
     concat_list = work_dir / "concat.txt"
     concat_list.write_text("\n".join(f"file '{p.resolve()}'" for p in scene_segments))
 
@@ -2347,25 +2369,6 @@ def render_video(
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    if not is_short:
-        total_dur = get_audio_duration(final_video)
-        slate_start = max(0.0, total_dur - 20.0)
-        slate_png = work_dir / "end_screen_slate.png"
-        _build_end_screen_slate(width, height, slate_png)
-        slated_video = work_dir / "final_upload_slated.mp4"
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(final_video), "-loop", "1", "-i", str(slate_png),
-                "-filter_complex",
-                f"[0:v][1:v]overlay=0:0:enable='gte(t,{slate_start:.3f})':shortest=1[vout]",
-                "-map", "[vout]", "-map", "0:a:0",
-                "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(fps),
-                "-c:a", "copy", str(slated_video),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        slated_video.replace(final_video)
-        print(f"[render] Applied 20s End Screen visual slate from {slate_start:.1f}s to {total_dur:.1f}s")
 
     assert_video_not_black(final_video, work_dir)
     if all_srt_events:
@@ -3208,6 +3211,7 @@ def run_cluster_pack(
                 work_dir / f"{long_role}_thumb_B.jpg",
                 work_dir / f"{long_role}_thumb_C.jpg",
             ],
+            titles=[bp.seo_title, bp.alt_title, bp.title_c or bp.alt_title],
         )
         past_titles.append(bp.seo_title)
         _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=long_role)
@@ -3390,6 +3394,11 @@ def run_pipeline(
                 thumb_file,
                 work_dir / "long_thumb_B.jpg",
                 work_dir / "long_thumb_C.jpg",
+            ],
+            titles=[
+                blueprint.seo_title,
+                blueprint.alt_title,
+                blueprint.title_c or blueprint.alt_title,
             ],
         )
         if not ab_ok:
