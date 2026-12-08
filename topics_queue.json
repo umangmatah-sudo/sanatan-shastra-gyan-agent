@@ -55,7 +55,7 @@
     "cluster_id": "hanuman_chiranjeevi_01",
     "sub_niche": "Hanuman & 7 Chiranjeevi Secrets",
     "playlist_title": "हनुमान जी और 7 चिरंजीवी रहस्य",
-    "playlist_id": "",
+    "playlist_id": "PLNUJDLwFNXRU",
     "status": "pending",
     "long_1": {
       "topic": "हनुमान जी को मिला वो श्राप जिसके बाद वे अपनी शक्तियां भूल गए",
@@ -84,7 +84,11 @@
         "target_long": "long_1",
         "topic": "हनुमान जी और भगवान सूर्य के बीच हुए उस युद्ध का अनसुना रहस्य"
       }
-    ]
+    ],
+    "uploaded_ids": {
+      "short_1": "l9L37F0MXlo",
+      "long_1": "tYCd7eCLVdg"
+    }
   },
   {
     "cluster_id": "shiv_puran_kailash_02",
