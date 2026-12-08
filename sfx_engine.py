@@ -218,24 +218,27 @@ def ensure_cc0_music_bed(music_dir: Path = Path("assets/music")) -> Path | None:
     if not api_key:
         return None
     try:
-        q = urllib.parse.quote("tanpura OR sitar OR bansuri ambient")
-        filt = urllib.parse.quote('license:"Creative Commons 0" duration:[20 TO 300]')
-        url = (
-            f"https://freesound.org/apiv2/search/text/?query={q}&filter={filt}"
-            f"&fields=id,name,previews,license&page_size=5&token={urllib.parse.quote(api_key)}"
-        )
-        req = urllib.request.Request(url, headers={"User-Agent": "SanatanShastraGyan/1.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        for item in data.get("results", []):
-            prev_url = (item.get("previews") or {}).get("preview-hq-mp3")
-            if not prev_url:
-                continue
-            out_p = music_dir / f"freesound_{item['id']}_cc0.mp3"
-            urllib.request.urlretrieve(prev_url, str(out_p))
-            if out_p.exists() and out_p.stat().st_size > 20_000:
-                print(f"[freesound] Cached CC0 music bed: {out_p.name}")
-                return out_p
+        filt = urllib.parse.quote('license:"Creative Commons 0" duration:[15 TO 300]')
+        for query_str in ("tanpura", "indian flute", "sitar", "meditation drone", "temple ambient"):
+            q = urllib.parse.quote(query_str)
+            url = (
+                f"https://freesound.org/apiv2/search/text/?query={q}&filter={filt}"
+                f"&fields=id,name,previews,license&page_size=5&token={urllib.parse.quote(api_key)}"
+            )
+            req = urllib.request.Request(url, headers={"User-Agent": "SanatanShastraGyan/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for item in data.get("results", []):
+                prev_url = (item.get("previews") or {}).get("preview-hq-mp3")
+                if not prev_url:
+                    continue
+                out_p = music_dir / f"freesound_{item['id']}_cc0.mp3"
+                req_dl = urllib.request.Request(prev_url, headers={"User-Agent": "SanatanShastraGyan/1.0"})
+                with urllib.request.urlopen(req_dl, timeout=30) as dl_resp:
+                    out_p.write_bytes(dl_resp.read())
+                if out_p.exists() and out_p.stat().st_size > 20_000:
+                    print(f"[freesound] Cached CC0 music bed ({query_str}): {out_p.name}")
+                    return out_p
     except Exception as exc:
         print(f"[info] Freesound CC0 fetch skipped ({exc}); using Karplus-Strong Tanpura.")
     return None
