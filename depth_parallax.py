@@ -13,7 +13,12 @@ from typing import Optional
 _DEPTH_MODEL_URL = (
     "https://huggingface.co/onnx-community/depth-anything-v2-small-ONNX/resolve/main/onnx/model.onnx"
 )
-_DEPTH_CACHE_PATH = Path.home() / ".cache" / "sanatan_models" / "depth_anything_v2_vits.onnx"
+_DEPTH_DATA_URL = (
+    "https://huggingface.co/onnx-community/depth-anything-v2-small-ONNX/resolve/main/onnx/model.onnx_data"
+)
+_DEPTH_CACHE_DIR = Path.home() / ".cache" / "sanatan_models"
+_DEPTH_CACHE_PATH = _DEPTH_CACHE_DIR / "model.onnx"
+_DEPTH_DATA_PATH = _DEPTH_CACHE_DIR / "model.onnx_data"
 _ORT_SESSION = None
 
 
@@ -23,11 +28,15 @@ def _get_depth_session():
         return _ORT_SESSION
     import onnxruntime as ort
 
-    _DEPTH_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not _DEPTH_CACHE_PATH.exists() or _DEPTH_CACHE_PATH.stat().st_size < 1_000_000:
+    _DEPTH_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    if not _DEPTH_CACHE_PATH.exists() or _DEPTH_CACHE_PATH.stat().st_size < 100_000:
         req = urllib.request.Request(_DEPTH_MODEL_URL, headers={"User-Agent": "SanatanShastraGyan/1.0"})
         with urllib.request.urlopen(req, timeout=120) as resp:
             _DEPTH_CACHE_PATH.write_bytes(resp.read())
+    if not _DEPTH_DATA_PATH.exists() or _DEPTH_DATA_PATH.stat().st_size < 1_000_000:
+        req = urllib.request.Request(_DEPTH_DATA_URL, headers={"User-Agent": "SanatanShastraGyan/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            _DEPTH_DATA_PATH.write_bytes(resp.read())
 
     opts = ort.SessionOptions()
     opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
