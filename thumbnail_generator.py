@@ -39,9 +39,12 @@ def _ass_font_name() -> str:
     return "Noto Sans Devanagari"
 
 
-def _clamp_headline(headline: str, max_words: int = 3) -> str:
+def _clamp_headline(headline: str, max_words: int = 4) -> str:
     words = [w for w in str(headline or "").split() if w.strip()]
-    return " ".join(words[:max_words]) if words else "असली रहस्य!"
+    if not words:
+        return "असली रहस्य!"
+    # Keep complete 2-4 word phrases intact; only trim if longer than max_words
+    return " ".join(words[:max_words])
 
 
 def validate_thumbnail_quality(image_path: Path) -> Tuple[bool, float, float]:

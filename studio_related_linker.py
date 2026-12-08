@@ -14,7 +14,7 @@ import base64
 import json
 import os
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 
 DEFAULT_STATE_PATH = Path("studio_auth_state.json")
@@ -160,17 +160,116 @@ def link_related_video_in_studio(
         return False
 
 
+def upload_ab_thumbnails_in_studio(
+    video_id: str,
+    thumb_paths: List[Path],
+    state_path: Path = DEFAULT_STATE_PATH,
+    headless: bool = True,
+) -> bool:
+    """Upload 3 A/B/C thumbnails into YouTube Studio's A/B Testing (Test & compare) modal."""
+    existing_thumbs = [Path(p) for p in thumb_paths if Path(p).exists()]
+    if len(existing_thumbs) < 2:
+        print(f"[studio_linker] Need at least 2 thumbnails for A/B test on {video_id}; skipping.")
+        return False
+
+    resolved = resolve_studio_state(state_path)
+    if not resolved:
+        print(
+            f"[studio_linker] No studio_auth_state.json / YOUTUBE_STUDIO_STORAGE_STATE "
+            f"found; skipping 3-way A/B thumbnail upload for {video_id}."
+        )
+        return False
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("[studio_linker] Playwright not installed; skipping A/B thumbnail upload.")
+        return False
+
+    edit_url = f"https://studio.youtube.com/video/{video_id}/edit"
+    try:
+        with sync_playwright() as p:
+            browser = _launch_browser(p, headless=headless)
+            context = browser.new_context(storage_state=str(resolved))
+            page = context.new_page()
+            page.goto(edit_url, wait_until="domcontentloaded", timeout=45_000)
+            page.wait_for_timeout(3_000)
+
+            if "accounts.google.com" in page.url:
+                print(
+                    "[studio_linker] Saved Studio session expired. "
+                    "Re-run: python studio_related_linker.py --login"
+                )
+                browser.close()
+                return False
+
+            # Open Thumbnail Options menu -> A/B Testing / Test & compare
+            options_btn = page.locator(
+                "ytcp-thumbnail-editor [aria-label*='Options' i], "
+                "ytcp-thumbnail-editor ytcp-icon-button"
+            ).first
+            options_btn.wait_for(state="visible", timeout=20_000)
+            options_btn.click()
+            page.wait_for_timeout(1_000)
+
+            ab_item = page.locator(
+                "tp-yt-paper-item:has-text('A/B Testing'), "
+                "tp-yt-paper-item:has-text('Test & compare')"
+            ).first
+            ab_item.wait_for(state="visible", timeout=10_000)
+            ab_item.click()
+            page.wait_for_timeout(2_000)
+
+            # Upload Thumbnails (slot 0 already has thumb_A from API; upload B & C into remaining slots)
+            file_inputs = page.locator("tp-yt-paper-dialog input[type='file']")
+            count = file_inputs.count()
+            if count >= 2:
+                for idx in range(min(count, len(existing_thumbs))):
+                    # If 2 inputs (slots 2 & 3), map B -> 0, C -> 1; if 3 inputs, map A,B,C -> 0,1,2
+                    src_idx = idx + (len(existing_thumbs) - count) if count < len(existing_thumbs) else idx
+                    file_inputs.nth(idx).set_input_files(str(existing_thumbs[src_idx]))
+                    page.wait_for_timeout(2_000)
+
+            set_btn = page.locator(
+                "tp-yt-paper-dialog ytcp-button:has-text('Set test'), "
+                "tp-yt-paper-dialog ytcp-button:has-text('Done')"
+            ).first
+            set_btn.wait_for(state="visible", timeout=15_000)
+            set_btn.click()
+            page.wait_for_timeout(2_000)
+
+            save_btn = page.locator("#save, ytcp-button#save").first
+            save_btn.wait_for(state="visible", timeout=10_000)
+            if save_btn.get_attribute("aria-disabled") != "true":
+                save_btn.click()
+                page.wait_for_timeout(3_000)
+
+            browser.close()
+            print(f"[ok] Uploaded 3-way A/B thumbnails in YouTube Studio for {video_id}")
+            return True
+    except Exception as exc:
+        print(f"[studio_linker] Could not upload A/B thumbnails in Studio ({exc})")
+        return False
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="YouTube Studio Related Video Linker")
+    parser = argparse.ArgumentParser(description="YouTube Studio Related Video & A/B Thumbnail Linker")
     parser.add_argument("--login", action="store_true", help="Save YouTube Studio login session")
     parser.add_argument("--short-id", type=str, help="Shorts video ID")
     parser.add_argument("--long-id", type=str, help="Paired Long-form video ID")
     parser.add_argument("--long-title", type=str, default="", help="Long-form video title")
+    parser.add_argument("--ab-video-id", type=str, help="Long-form video ID for 3-way A/B thumbnail upload")
+    parser.add_argument("--thumbs", nargs="+", type=Path, help="Paths to A/B/C thumbnail JPEGs")
     parser.add_argument("--headed", action="store_true", help="Show browser window")
     args = parser.parse_args()
 
     if args.login:
         save_studio_login()
+    elif args.ab_video_id and args.thumbs:
+        ok = upload_ab_thumbnails_in_studio(
+            args.ab_video_id, args.thumbs, headless=not args.headed
+        )
+        raise SystemExit(0 if ok else 1)
     elif args.short_id and args.long_id:
         ok = link_related_video_in_studio(
             args.short_id, args.long_id, args.long_title, headless=not args.headed
