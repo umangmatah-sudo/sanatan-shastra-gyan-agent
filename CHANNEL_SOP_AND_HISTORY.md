@@ -24,11 +24,15 @@ This document consolidates all decisions, standard operating procedures (SOPs), 
   - Off-season festivals (e.g., Diwali/Holi when not in season) and monthly roundups are filtered out.
   - Trend snapshots and queue state are persisted in `google_trends_snapshot.json`, `trend_state.json`, and `topics_queue.json`.
 
-## 4. Paired 1-Short + 1-Long Funnel SOP (`cf4bfdb`)
-- **No Isolated Long Videos:** Every Long video is paired with a Short that funnels viewers into it.
-- **Publish Order:**
-  1. Create and publish the **Long video first**.
-  2. Create and publish the **paired Short**, linking it directly to the Long video.
+## 4. Daily Full-Cluster Funnel SOP (`2 Longs + 2 Paired Shorts + 1 Additional Short`)
+- **Daily Automation (`youtube_agent.yml`):** Runs **every day at `08:00 AM IST` (`02:30 UTC`)** in `full_cluster` mode (`2 Longs + 3 Shorts = 5 videos/day`).
+- **No Isolated Long Videos:** Every Long video is paired with a Short that funnels viewers into it, plus 1 additional Short (`short_3`).
+- **Publish Order (Long before Paired Short):**
+  - `long_1` at **12:30 PM IST**
+  - `short_1` (paired to `long_1`) at **02:00 PM IST**
+  - `long_2` at **06:00 PM IST**
+  - `short_2` (paired to `long_2`) at **07:30 PM IST**
+  - `short_3` (additional Short) at **09:30 PM IST**
 - **YouTube Studio Automation (`studio_related_linker.py`):**
   - Set Short **Related Video** to the paired Long video (`1c6f7e2`).
   - Upload **3-way A/B thumbnails** (`977766e`).

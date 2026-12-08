@@ -2,14 +2,14 @@ name: Sanatan Shastra Gyan — Cluster Pack Pipeline
 
 on:
   schedule:
-    # Run every 2 days at 02:30 UTC (08:00 AM IST) to stay 4h+ ahead of Day 1 12:30 PM IST slot
-    - cron: "30 2 */2 * *"
+    # Run daily at 02:30 UTC (08:00 AM IST) to stay 4h+ ahead of 12:30 PM IST slot
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Execution mode (paired_duo = 1 Long first + 1 paired Short SOP, dry_run, single_short, single_long, full_cluster)"
+        description: "Execution mode (full_cluster = 2 Longs + 2 paired Shorts + 1 additional Short daily, paired_duo, dry_run, single_short, single_long)"
         required: false
-        default: "paired_duo"
+        default: "full_cluster"
         type: choice
         options:
           - paired_duo
@@ -69,7 +69,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_STUDIO_STORAGE_STATE: ${{ secrets.YOUTUBE_STUDIO_STORAGE_STATE }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'paired_duo' }}"
+          MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
           echo "Running Cluster Pack mode=${MODE}"
           python3 -u autonomous_youtuber.py --mode "${MODE}"
 

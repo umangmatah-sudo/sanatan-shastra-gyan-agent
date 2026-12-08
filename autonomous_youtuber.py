@@ -2642,7 +2642,7 @@ IST_TZ = timezone(timedelta(hours=5, minutes=30))
 def compute_staggered_ist_slots(
     base_utc: Optional[datetime] = None,
 ) -> Dict[str, Dict[str, str]]:
-    """Compute staggered Day 1 / Day 2 IST publish slots (>= 4h in future)."""
+    """Compute same-day staggered IST publish slots (>= 4h in future, Longs before paired Shorts)."""
     now_utc = base_utc or datetime.now(timezone.utc)
     now_ist = now_utc.astimezone(IST_TZ)
     min_ist = now_ist + timedelta(hours=4)
@@ -2651,14 +2651,13 @@ def compute_staggered_ist_slots(
     first_slot_day1 = datetime(day1_date.year, day1_date.month, day1_date.day, 12, 30, tzinfo=IST_TZ)
     if first_slot_day1 < min_ist:
         day1_date = day1_date + timedelta(days=1)
-    day2_date = day1_date + timedelta(days=1)
 
     raw_slots = {
-        "short_1": datetime(day1_date.year, day1_date.month, day1_date.day, 12, 30, tzinfo=IST_TZ),
-        "long_1": datetime(day1_date.year, day1_date.month, day1_date.day, 19, 0, tzinfo=IST_TZ),
-        "short_2": datetime(day1_date.year, day1_date.month, day1_date.day, 21, 0, tzinfo=IST_TZ),
-        "short_3": datetime(day2_date.year, day2_date.month, day2_date.day, 12, 30, tzinfo=IST_TZ),
-        "long_2": datetime(day2_date.year, day2_date.month, day2_date.day, 19, 0, tzinfo=IST_TZ),
+        "long_1": datetime(day1_date.year, day1_date.month, day1_date.day, 12, 30, tzinfo=IST_TZ),
+        "short_1": datetime(day1_date.year, day1_date.month, day1_date.day, 14, 0, tzinfo=IST_TZ),
+        "long_2": datetime(day1_date.year, day1_date.month, day1_date.day, 18, 0, tzinfo=IST_TZ),
+        "short_2": datetime(day1_date.year, day1_date.month, day1_date.day, 19, 30, tzinfo=IST_TZ),
+        "short_3": datetime(day1_date.year, day1_date.month, day1_date.day, 21, 30, tzinfo=IST_TZ),
     }
     return {
         key: {
@@ -2808,7 +2807,7 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
 
 def run_cluster_pack(
     topics_file: Path,
-    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"] = "paired_duo",
+    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"] = "full_cluster",
     privacy_status: Literal["public", "unlisted", "private"] = "private",
     history_file: Path = Path("published_titles.json"),
 ) -> None:
@@ -3188,7 +3187,7 @@ def main() -> None:
         "--mode",
         choices=["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"],
         default=None,
-        help="Execution mode (default SOP: paired_duo = 1 Long published first + 1 paired Short)",
+        help="Execution mode (default SOP: full_cluster = 2 Longs + 2 paired Shorts + 1 additional Short daily)",
     )
     args = parser.parse_args()
 
