@@ -2003,12 +2003,8 @@ def render_video(
                 else None
             )
             img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
-            use_hq = idx <= 2 and s_idx <= 2
-            cf_hit = (
-                generate_image_cloudflare_hq(shot_prompt, str(img_path))
-                if use_hq
-                else generate_image_cloudflare(shot_prompt, str(img_path))
-            )
+            # Keep @cf/leonardo/lucid-origin reserved for thumbnails so 10k daily Neurons cover all 5 videos
+            cf_hit = generate_image_cloudflare(shot_prompt, str(img_path))
             ai_art_ok = (
                 veo_clip is None
                 and (
@@ -2057,11 +2053,22 @@ def render_video(
             else:
                 if not ai_art_ok:
                     if not try_fetch_wikimedia_image(shot_prompt, img_path):
-                        _render_fallback_graphic(
-                            img_path,
-                            title=f"{scene.chapter_title}_{idx}_{s_idx}",
-                            aspect_ratio=aspect_ratio,
-                        )
+                        # Reuse any existing AI/Wikimedia artwork in the cluster before falling back to geometric circles
+                        reused = False
+                        pool = [
+                            p for p in sorted(work_dir.parent.rglob("*.png"))
+                            if p != img_path and ("raw" in p.name or "shot_" in p.name) and p.stat().st_size > 20_000
+                        ] if work_dir.parent.exists() else []
+                        if pool:
+                            import shutil as _sh
+                            _sh.copy2(pool[global_shot_idx % len(pool)], img_path)
+                            reused = True
+                        if not reused:
+                            _render_fallback_graphic(
+                                img_path,
+                                title=f"{scene.chapter_title}_{idx}_{s_idx}",
+                                aspect_ratio=aspect_ratio,
+                            )
                 if render_25d_parallax_clip(
                     img_path,
                     shot_clip,
