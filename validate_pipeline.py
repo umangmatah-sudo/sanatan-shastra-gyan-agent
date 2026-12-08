@@ -34,12 +34,12 @@ def check_queue_integrity(queue_path: Path) -> None:
     data = json.loads(queue_path.read_text(encoding="utf-8"))
     assert isinstance(data, list) and len(data) > 0, "topics_queue.json must be a non-empty list"
     for idx, item in enumerate(data, start=1):
-        if "long_1" in item and "long_2" in item and "shorts" in item:
+        if "long_1" in item and "shorts" in item:
             assert item.get("cluster_id"), f"Cluster {idx} missing cluster_id"
             assert item.get("sub_niche"), f"Cluster {idx} missing sub_niche"
             assert item.get("playlist_title"), f"Cluster {idx} missing playlist_title"
             assert item.get("status") in ("pending", "completed"), f"Cluster {idx} invalid status"
-            assert len(item["shorts"]) == 3, f"Cluster {idx} must have exactly 3 shorts"
+            assert len(item["shorts"]) >= 1, f"Cluster {idx} must have at least 1 paired short"
         else:
             assert "seed_topic" in item and item["seed_topic"].strip(), f"Row {idx} missing seed_topic"
             assert "cta_label" in item and "cta_url" in item, f"Row {idx} missing cta fields"

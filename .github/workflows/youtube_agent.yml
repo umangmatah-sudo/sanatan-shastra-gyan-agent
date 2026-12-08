@@ -7,11 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Execution mode (dry_run, single_short, single_long, full_cluster)"
+        description: "Execution mode (paired_duo = 1 Long first + 1 paired Short SOP, dry_run, single_short, single_long, full_cluster)"
         required: false
-        default: "full_cluster"
+        default: "paired_duo"
         type: choice
         options:
+          - paired_duo
           - dry_run
           - single_short
           - single_long
@@ -67,7 +68,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
+          MODE="${{ github.event.inputs.mode || 'paired_duo' }}"
           echo "Running Cluster Pack mode=${MODE}"
           python3 -u autonomous_youtuber.py --mode "${MODE}"
 

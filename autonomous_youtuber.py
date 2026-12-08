@@ -2762,16 +2762,18 @@ def _pack_to_seed_topic(pack: Dict[str, Any], item: Dict[str, Any], is_short: bo
 
 
 def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_file: Path) -> List[Dict[str, Any]]:
-    """Refill topics_queue.json with a fresh Cluster Pack informed by Google Trends & performance_log.json."""
+    """Refill topics_queue.json with a Short-first 1-Short + 1-Long pack informed by Google Trends."""
     past_titles = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
     perf_ctx = _load_optional_json(Path("performance_log.json"))
     trends_ctx = format_trends_for_prompt(get_google_trends_context())
     prompt = (
-        "Create 1 complete Hindi Sanatan Shastra Cluster Pack JSON object matching keys: "
-        "cluster_id, sub_niche, playlist_title, status ('pending'), "
-        "long_1 (topic, scripture_sources list, angle, bridge_to_title, bridge_to_hook), "
-        "long_2 (same keys), shorts (list of 3 dicts with role short_1/short_2/short_3, target_long long_1/long_2, topic, hook, core_fact). "
-        f"Anchor the pack around currently trending Google Trends India niche keywords/queries: {trends_ctx}. "
+        "Create 1 complete Hindi Sanatan Shastra 1-Short + 1-Long Paired Pack JSON object.\n"
+        "SHORT-FIRST SOP: First select a high-CTR, viral Short topic from Google Trends India niche signals, "
+        "then design its deep-dive Long-form video (long_1) that viewers of the Short will be funneled into.\n"
+        "Required keys: cluster_id, sub_niche, playlist_title, status ('pending'), "
+        "long_1 (topic, scripture_sources, angle, bridge_to_title, bridge_to_hook), "
+        "shorts (list with short_1 targeting long_1: role='short_1', target_long='long_1', topic, hook, core_fact). "
+        f"Anchor around currently trending Google Trends India niche keywords/queries: {trends_ctx}. "
         f"Prioritize high-performing themes from performance_log: {perf_ctx}. "
         f"Avoid repeating: {json.dumps(past_titles[-40:], ensure_ascii=False)}."
     )
@@ -2787,6 +2789,7 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
             pack = json.loads(resp.text)
             if isinstance(pack, dict) and "long_1" in pack and "shorts" in pack:
                 pack["status"] = "pending"
+                pack["pack_type"] = "paired_duo"
                 topics_file.write_text(json.dumps([pack], indent=2, ensure_ascii=False), encoding="utf-8")
                 return [pack]
         except Exception as exc:
@@ -2796,7 +2799,7 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
 
 def run_cluster_pack(
     topics_file: Path,
-    mode: Literal["dry_run", "single_short", "single_long", "full_cluster"] = "full_cluster",
+    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"] = "paired_duo",
     privacy_status: Literal["public", "unlisted", "private"] = "private",
     history_file: Path = Path("published_titles.json"),
 ) -> None:
@@ -2837,15 +2840,22 @@ def run_cluster_pack(
     playlist_title = pack.get("playlist_title")
     playlist_state: Dict[str, Optional[str]] = {"playlist_id": pack.get("playlist_id")}
 
+    uploaded_ids: Dict[str, str] = dict(pack.get("uploaded_ids") or {})
+
     roles_to_run: List[str]
-    if mode == "single_long":
-        roles_to_run = ["long_1"]
+    if mode == "paired_duo":
+        # Standard Operating Procedure: 1 Long (published first) + 1 Short (funnels to that Long)
+        short_1_target = (pack.get("shorts") or [{}])[0].get("target_long", "long_1")
+        roles_to_run = [short_1_target, "short_1"]
+    elif mode == "single_long":
+        # No isolated Longs: always pair with short_1 so viewers are funneled in
+        roles_to_run = ["long_1", "short_1"]
     elif mode == "single_short":
-        roles_to_run = ["short_1"]
+        short_1_target = (pack.get("shorts") or [{}])[0].get("target_long", "long_1")
+        roles_to_run = ["short_1"] if short_1_target in uploaded_ids else [short_1_target, "short_1"]
     else:
         roles_to_run = ["long_1", "long_2", "short_1", "short_2", "short_3"]
 
-    uploaded_ids: Dict[str, str] = {}
     rendered_blueprints: Dict[str, YouTubeBlueprint] = {}
     rendered_chapters: Dict[str, List[tuple[str, str]]] = {}
     items_summary: List[Dict[str, Any]] = []
@@ -2853,7 +2863,10 @@ def run_cluster_pack(
 
     # 1. Process Longs first so Shorts and Longs can cross-link by exact video_id
     for long_role in ("long_1", "long_2"):
-        if long_role not in roles_to_run:
+        if long_role not in roles_to_run or long_role not in pack:
+            continue
+        if long_role in uploaded_ids and mode != "dry_run":
+            print(f"[sop] Reusing already-published {long_role}: https://www.youtube.com/watch?v={uploaded_ids[long_role]}")
             continue
         item = pack[long_role]
         seed = _pack_to_seed_topic(pack, item, is_short=False)
@@ -3016,7 +3029,9 @@ def run_cluster_pack(
         history_file.write_text(json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8")
         if playlist_state.get("playlist_id"):
             raw_queue[pack_idx]["playlist_id"] = playlist_state["playlist_id"]
-        if mode == "full_cluster":
+        if uploaded_ids:
+            raw_queue[pack_idx]["uploaded_ids"] = uploaded_ids
+        if mode in ("full_cluster", "paired_duo", "single_long", "single_short"):
             raw_queue[pack_idx]["status"] = "completed"
         topics_file.write_text(json.dumps(raw_queue, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -3136,9 +3151,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--mode",
-        choices=["dry_run", "single_short", "single_long", "full_cluster"],
+        choices=["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"],
         default=None,
-        help="Cluster Pack execution mode",
+        help="Execution mode (default SOP: paired_duo = 1 Long published first + 1 paired Short)",
     )
     args = parser.parse_args()
 

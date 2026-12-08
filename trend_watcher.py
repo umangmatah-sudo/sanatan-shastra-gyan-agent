@@ -192,15 +192,16 @@ def run_trend_watcher(
             f"Recent India news headlines: {json.dumps(fresh[:5], ensure_ascii=False)}\n"
             f"Already queued sub-niches (do not duplicate): {json.dumps(existing_sub_niches, ensure_ascii=False)}\n"
             f"Already published titles (never repeat): {json.dumps(past_titles[-40:], ensure_ascii=False)}\n\n"
-            "TASK: Using the Google Trends rising keywords, rising queries, YouTube Hindi suggestions, "
-            "and India RSS/news aligned with TODAY'S Panchang, design ONE complete Cluster Pack "
-            "(2 interconnected Hindi Long-Form videos + 3 Shorts) that revolves around what is "
-            "currently trending in the Sanatana niche in India.\n"
+            "TASK (1-SHORT + 1-LONG SHORT-FIRST SOP): Using the Google Trends rising keywords, rising queries, "
+            "YouTube Hindi suggestions, and India RSS/news aligned with TODAY'S Panchang:\n"
+            "1. FIRST select a high-CTR, viral Short topic (`shorts[0]` with role='short_1', target_long='long_1') "
+            "that hooks viewers around what is trending right now in the Sanatana niche.\n"
+            "2. THEN design its paired Long-form deep-dive (`long_1`) that the Short will funnel viewers into "
+            "(published BEFORE the Short).\n"
+            "- Leave `long_2` null/omitted and return exactly 1 item in `shorts` (role='short_1', target_long='long_1').\n"
             "- All titles, playlist_title, hooks, and topics must be in natural Devanagari Hindi.\n"
-            "- long_1.bridge_to_title must match long_2.topic and vice versa.\n"
-            "- shorts must have exactly 3 items (role: short_1, short_2, short_3) linking to long_1 or long_2.\n"
             "- NEVER pick off-season festivals (Diwali, Holi, etc.) unless today is actually that festival.\n"
-            "- Set should_queue=true only if you produced a strong, distinct, trend-driven Cluster Pack."
+            "- Set should_queue=true only if you produced a strong, distinct, trend-driven 1-Short + 1-Long pack."
         )
         try:
             resp = client.models.generate_content(
@@ -224,11 +225,10 @@ def run_trend_watcher(
         if (
             not pack_idea.should_queue
             or not pack_idea.long_1
-            or not pack_idea.long_2
-            or len(pack_idea.shorts) != 3
+            or len(pack_idea.shorts) < 1
             or _pack_has_off_season_text(pack_idea)
         ):
-            print("[trend_watcher] No suitable in-season Google Trends Cluster Pack queued this run.")
+            print("[trend_watcher] No suitable in-season Google Trends 1-Short+1-Long pack queued this run.")
             return None
 
         new_pack = {
@@ -237,13 +237,15 @@ def run_trend_watcher(
             "playlist_title": pack_idea.playlist_title.strip(),
             "playlist_id": "",
             "status": "pending",
+            "pack_type": "paired_duo",
             "source": "google_trends_watcher",
             "trend_driver": pack_idea.trend_driver.strip(),
             "panchang_date": today_date,
             "long_1": pack_idea.long_1.model_dump(),
-            "long_2": pack_idea.long_2.model_dump(),
-            "shorts": [s.model_dump() for s in pack_idea.shorts],
+            "shorts": [s.model_dump() for s in pack_idea.shorts[:1]],
         }
+        if pack_idea.long_2:
+            new_pack["long_2"] = pack_idea.long_2.model_dump()
         # Insert after any currently in-progress pack, or at #1 if index 0 is pending
         queue.insert(0, new_pack)
         topics_file.write_text(
