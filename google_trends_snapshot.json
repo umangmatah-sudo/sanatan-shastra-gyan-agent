@@ -1,32 +1,32 @@
 {
-  "fetched_at_ist": "2026-12-08T19:14:30.590743+05:30",
+  "fetched_at_ist": "2026-12-09T12:46:58.781241+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "hanuman",
-      "avg_7d": 28.2,
-      "recent_24h_avg": 36.1,
-      "momentum": 9.3,
+      "keyword": "ayodhya",
+      "avg_7d": 1.2,
+      "recent_24h_avg": 1.8,
+      "momentum": 0.7,
       "property": "youtube"
     },
     {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 28.8,
-      "recent_24h_avg": 36.5,
-      "momentum": 9.0,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman",
-      "avg_7d": 43.8,
-      "recent_24h_avg": 48.2,
-      "momentum": 5.2,
+      "keyword": "ayodhya",
+      "avg_7d": 13.9,
+      "recent_24h_avg": 14.4,
+      "momentum": 0.6,
       "property": "web"
     },
     {
       "keyword": "bhagavad gita",
-      "avg_7d": 1.0,
+      "avg_7d": 0.9,
       "recent_24h_avg": 1.0,
+      "momentum": 0.1,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 26.7,
+      "recent_24h_avg": 26.7,
       "momentum": 0.0,
       "property": "web"
     },
@@ -87,38 +87,106 @@
       "property": "youtube"
     }
   ],
-  "rising_queries": [],
-  "top_queries": [],
+  "rising_queries": [
+    {
+      "query": "akhilesh yadav ayodhya visit",
+      "seed": "ayodhya",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "akhilesh yadav ayodhya visit tensions",
+      "seed": "ayodhya",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "akhilesh yadav ayodhya",
+      "seed": "ayodhya",
+      "growth": "+3,600%",
+      "property": "web"
+    },
+    {
+      "query": "akhilesh yadav ayodhya protest visit",
+      "seed": "ayodhya",
+      "growth": "+3,200%",
+      "property": "web"
+    },
+    {
+      "query": "bhagavad gita telugu pdf with meaning",
+      "seed": "bhagavad gita",
+      "growth": "+150%",
+      "property": "web"
+    },
+    {
+      "query": "bhagavad gita slokas in telugu pdf with meaning",
+      "seed": "bhagavad gita",
+      "growth": "+130%",
+      "property": "web"
+    },
+    {
+      "query": "ghantasala bhagavad gita",
+      "seed": "bhagavad gita",
+      "growth": "+80%",
+      "property": "web"
+    },
+    {
+      "query": "vedic cosmos bhagavad gita",
+      "seed": "bhagavad gita",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "hanuman chalisa bhakti bharat",
+      "seed": "hanuman chalisa",
+      "growth": "+50%",
+      "property": "web"
+    }
+  ],
+  "top_queries": [
+    "ayodhya distance",
+    "ayodhya mandir",
+    "ayodhya ram mandir",
+    "ayodhya hotel",
+    "bhagavad gita pdf",
+    "the bhagavad gita",
+    "bhagavad gita telugu",
+    "bhagavad gita hindi",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa telugu",
+    "hanuman chalisa pdf",
+    "hanuman chalisa hindi"
+  ],
   "youtube_hindi_suggestions": {
-    "hanuman": [
-      "hanuman chalisa",
-      "hanuman ansh movie",
-      "hanuman song",
-      "hanuman bhajan",
-      "hanuman",
-      "hanuman ansh song",
-      "hanuman ji ke bhajan",
-      "hanuman beniwal song"
-    ],
-    "hanuman chalisa": [
-      "hanuman chalisa",
-      "hanuman chalisa dj",
-      "hanuman chalisa song",
-      "hanuman chalisa lofi",
-      "hanuman chalisa ringtone",
-      "hanuman chalisa lyrics",
-      "hanuman chalisa fast",
-      "हनुमान चालीसा वीडियो"
+    "ayodhya": [
+      "ayodhya",
+      "ayodhya ram mandir",
+      "ayodhya live",
+      "ayodhya news",
+      "ayodhya aaye mere ram",
+      "अयोध्या",
+      "अयोध्या का गाना",
+      "अयोध्या राम मंदिर"
     ],
     "bhagavad gita": [
-      "bhagavad gita",
       "bhagavad gita song",
       "bhagavad gita daily",
       "bhagavad gita 15 adhyay",
       "bhagavad gita telugu",
       "bhagavad gita gyan",
       "bhagavad gita adhyay 1",
-      "bhagavad gita chapter 1"
+      "bhagavad gita chapter 1",
+      "bhagavad gita shlok"
+    ],
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa song",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa superfast",
+      "hanuman chalisa new version"
     ]
   },
   "india_rss_matches": []

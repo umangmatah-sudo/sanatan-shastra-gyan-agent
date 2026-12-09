@@ -1,5 +1,36 @@
 [
   {
+    "cluster_id": "ganesh_mahabharat_lekhan_secrets",
+    "sub_niche": "गणेश पुराण एवं महाभारत लेखन रहस्य",
+    "playlist_title": "गणेश पुराण एवं महाभारत गुप्त रहस्य",
+    "playlist_id": "PLEVThNg3vFGw",
+    "status": "completed",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Wednesday Budhwar Deity Lord Ganesha & Mahabharata Writing Scriptural Secrets",
+    "panchang_date": "2026-12-09",
+    "long_1": {
+      "topic": "गणेश जी ने महाभारत लिखते समय अपना दाँत क्यों तोड़ा था?",
+      "scripture_sources": "गणेश पुराण, मुद्गल पुराण, महाभारत आदि पर्व",
+      "angle": "महर्षि वेदव्यास और गणेश जी के बीच हुई गुप्त शर्त और एकदंत अवतार का पौराणिक रहस्य",
+      "bridge_to_title": "गणेश जी ने अपना दाँत तोड़कर क्यों लिखा महाभारत? जानिए रहस्य!",
+      "bridge_to_hook": "क्या आप जानते हैं कि महाभारत लिखते समय जब गणेश जी की कलम टूट गई, तो उन्होंने एक पल भी बिना रुके क्या किया था?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गणेश जी के एकदंत होने का महाभारत से क्या संबंध है?",
+        "hook": "महाभारत लिखते समय जब गणेश जी की कलम टूट गई, तब क्या हुआ? 😱",
+        "core_fact": "वेदव्यास जी की शर्त के कारण लिखना रोकना मना था, इसीलिए गणेश जी ने तुरंत अपना दाँत तोड़कर उसे ही कलम बना लिया।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "3nocmVmwfco",
+      "short_1": "rLnpm-Uk408"
+    }
+  },
+  {
     "cluster_id": "jyotirlinga_rudra_mysteries_20261208",
     "sub_niche": "12 ज्योतिर्लिंग और एकादश रुद्र रहस्य",
     "playlist_title": "12 ज्योतिर्लिंग और हनुमान रुद्र अवतार का गुप्त रहस्य",
