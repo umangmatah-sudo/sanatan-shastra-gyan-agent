@@ -212,9 +212,15 @@ def _draw_character(char_dir: Path, archetype: str, force: bool = False) -> None
             dr.rounded_rectangle([68, 28, 212, 92], radius=24, fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
             dr.polygon([(124, 28), (140, 6), (156, 28)], fill=(220, 32, 48, 255), outline=OUTLINE, width=4)
 
-        # Sculpted face (rounded jaw, not plain circle)
-        dr.polygon([(66, 98), (214, 98), (206, 206), (162, 244), (118, 244), (74, 206)], fill=pal["skin"], outline=OUTLINE, width=OUTLINE_W)
-        # Cheek/jaw shading & nose bridge
+        # Sculpted cartoon head (smooth curved dome forehead + rounded jaw, never flat-top)
+        dr.ellipse([66, 62, 214, 182], fill=pal["skin"], outline=OUTLINE, width=OUTLINE_W)
+        dr.polygon([(70, 126), (210, 126), (202, 206), (160, 244), (120, 244), (78, 206)], fill=pal["skin"], outline=OUTLINE, width=OUTLINE_W)
+        # Re-fill inner face to hide the internal seam line cleanly
+        dr.ellipse([72, 68, 208, 182], fill=pal["skin"])
+        dr.polygon([(74, 126), (206, 126), (198, 204), (158, 238), (122, 238), (82, 204)], fill=pal["skin"])
+        # Warm cheek highlights & nose bridge
+        dr.ellipse([80, 158, 106, 176], fill=pal["skin_shade"])
+        dr.ellipse([174, 158, 200, 176], fill=pal["skin_shade"])
         dr.arc([128, 136, 152, 172], 290, 70, fill=pal["skin_shade"], width=5)
         # Tilak / Bindi
         if archetype == "queen":

@@ -146,6 +146,7 @@ def _build_puppet_frame(
     assets_root: Path,
     blink: bool = False,
     speaker_scale: float = 1.0,
+    rms_energy: float = 0.0,
 ) -> Image.Image:
     """Composite a 680x900 puppet rig with breathing bob, blink, head tilt, lip-sync & white outline."""
     shared = assets_root / "puppets" / "shared"
@@ -185,12 +186,12 @@ def _build_puppet_frame(
     torso_x, torso_y = 130, 310 + bob_y
     rig.alpha_composite(torso, (torso_x, torso_y))
 
-    # Smooth ease-out arm pose transition over first 0.35s + subtle idle sway
+    # Smooth ease-out arm pose transition + speech-reactive hand gestures
     ease = _ease_out(min(1.0, t_beat / 0.35))
-    sway = 3.0 * math.sin(t_beat * 2.0 * math.pi * 0.6)
+    sway = (3.5 + 14.0 * rms_energy) * math.sin(t_beat * 2.0 * math.pi * 1.15)
     tgt_l, tgt_r = POSE_ANGLES.get(pose, (8.0, -8.0))
     ang_l = 8.0 + (tgt_l - 8.0) * ease + sway
-    ang_r = -8.0 + (tgt_r + 8.0) * ease - sway
+    ang_r = -8.0 + (tgt_r + 8.0) * ease - sway * 0.85
 
     _rotate_around_pivot(arm_l, ang_l, (80, 36), (torso_x + 114, torso_y + 58), rig)
     _rotate_around_pivot(arm_r, ang_r, (80, 36), (torso_x + 306, torso_y + 58), rig)
@@ -249,7 +250,7 @@ def render_puppet_short(
         "-f", "rawvideo", "-vcodec", "rawvideo",
         "-s", f"{width}x{height}", "-pix_fmt", "rgb24", "-r", str(fps), "-i", "-",
         "-i", str(audio_m4a),
-        "-vf", f"ass='{escaped_ass}'",
+        "-vf", f"vignette=PI/5,ass='{escaped_ass}'",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
         "-c:a", "copy", "-shortest", str(output_mp4),
@@ -312,7 +313,7 @@ def render_puppet_short(
                     sp_scale = (1.04 if c_idx == 0 else 0.93) if len(chars) > 1 else 1.0
                     puppet = _build_puppet_frame(
                         arch, ch_cfg.pose, ch_cfg.expression, c_mouth, t_beat, pop_frame, assets_root,
-                        blink=is_blink, speaker_scale=sp_scale,
+                        blink=is_blink, speaker_scale=sp_scale, rms_energy=rms if c_mouth else 0.0,
                     )
                     if ch_cfg.position == "left":
                         px = int(width * 0.28) - puppet.width // 2
@@ -323,18 +324,27 @@ def render_puppet_short(
                     py = int(height * 0.78) - puppet.height
                     canvas.alpha_composite(puppet, (px, py))
 
-                # Layer 4: Top Callout (upper-left safe zone y=12%)
+                # Layer 4: Animated Pop-In Top Callout Badge (upper-left safe zone y=12%)
                 if beat.top_callout:
                     dr = ImageDraw.Draw(canvas)
+                    slide = _ease_out(min(1.0, f_idx / 8.0))
+                    cx_off = int((1.0 - slide) * -140)
                     cy = int(height * 0.12)
                     line1 = str(beat.top_callout[0])[:32] if len(beat.top_callout) >= 1 else ""
                     line2 = str(beat.top_callout[1])[:24] if len(beat.top_callout) >= 2 else ""
+                    dr.rounded_rectangle(
+                        [48 + cx_off, cy - 16, 680 + cx_off, cy + 148],
+                        radius=22,
+                        fill=(18, 10, 28, 210),
+                        outline=(255, 215, 0, 255),
+                        width=4,
+                    )
                     if line1:
-                        dr.text((74, cy + 3), line1, font=callout_font_sm, fill=(0, 0, 0, 230))
-                        dr.text((70, cy), line1, font=callout_font_sm, fill=(255, 255, 255, 255))
+                        dr.text((74 + cx_off, cy + 3), line1, font=callout_font_sm, fill=(0, 0, 0, 230))
+                        dr.text((70 + cx_off, cy), line1, font=callout_font_sm, fill=(255, 255, 255, 255))
                     if line2:
-                        dr.text((74, cy + 56), line2, font=callout_font_lg, fill=(0, 0, 0, 240))
-                        dr.text((70, cy + 52), line2, font=callout_font_lg, fill=(255, 215, 0, 255))
+                        dr.text((74 + cx_off, cy + 56), line2, font=callout_font_lg, fill=(0, 0, 0, 240))
+                        dr.text((70 + cx_off, cy + 52), line2, font=callout_font_lg, fill=(255, 215, 0, 255))
 
                 proc.stdin.write(canvas.convert("RGB").tobytes())
                 global_frame += 1
