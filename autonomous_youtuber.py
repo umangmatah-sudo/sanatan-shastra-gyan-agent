@@ -1566,6 +1566,8 @@ def _classify_hindi_emotion(sentence: str, base_rate: str, base_pitch: str) -> T
     sacred_kw = ("ॐ", "श्लोक", "महादेव", "हनुमान", "श्रीराम", "भगवान", "वरदान", "मोक्ष", "पुराण", "मंत्र")
     hook_kw = ("क्यों", "कैसे", "क्या आप", "सोचिए", "हैरान", "रहस्य", "आखिर")
 
+    if '"' in s or "“" in s or "”" in s:
+        return "+16%", "+4Hz", 0.22
     if any(k in s for k in dark_kw):
         return "-5%", "-5Hz", 0.34
     if "?" in s or "!" in s or any(k in s for k in hook_kw):
@@ -2032,11 +2034,11 @@ def render_video(
             idx = sc.scene_number
             aud_p = work_dir / f"scene_{idx:02d}.mp3"
             if is_short:
-                s_rate = "+6%" if idx in (1, total_sc) else "+4%"
-                s_pitch = "+1Hz" if idx in (1, total_sc) else "+0Hz"
+                s_rate = "+12%"
+                s_pitch = "-4Hz"
             else:
                 s_rate = "+4%" if idx in (1, total_sc) else "+2%"
-                s_pitch = "+0Hz" if idx in (1, total_sc) else "-1Hz"
+                s_pitch = "-2Hz" if idx in (1, total_sc) else "-3Hz"
             w_events, locked_v = synthesize_voiceover(
                 sc.narration,
                 aud_p,
