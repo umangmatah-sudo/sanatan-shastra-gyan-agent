@@ -3504,13 +3504,18 @@ def main() -> None:
             alt_title=validate_pure_hindi_title(sb.alt_title_hi or sb.title_hi, is_short=True),
             seo_description_intro=sb.description_hi,
             key_takeaways=[sb.beats[0].narration_hi[:80], sb.beats[-1].narration_hi[:80], "सनातन शास्त्र ज्ञान"],
-            tags=sb.tags or ["sanatan dharma", "hindu mythology", "shorts", "hindi", "katha", "puran", "gyan", "vedas", "dharmik", "bharat"],
+            tags=(list(sb.tags or []) + ["sanatan dharma", "hindu mythology", "shorts", "hindi", "katha", "puran", "gyan", "vedas", "dharmik", "bharat"])[:15],
             thumbnail_headline=sb.beats[-1].top_callout[-1] if sb.beats and sb.beats[-1].top_callout else "रहस्य!",
             thumbnail_prompt="2D cutout puppet style Indian mythology",
             scenes=[],
         )
+        puppet_thumb = out_mp4.with_suffix(".jpg")
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", "1.0", "-i", str(out_mp4), "-vframes", "1", "-q:v", "2", str(puppet_thumb)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
         vid = publish_to_youtube(
-            out_mp4, Path("assets/puppets/characters/rishi_guru/head.png"),
+            out_mp4, puppet_thumb,
             bp_stub, description=sb.description_hi, privacy_status=args.privacy, is_short=True,
         )
         print(f"Published puppet_story ({args.privacy}): https://www.youtube.com/watch?v={vid}")
