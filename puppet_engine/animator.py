@@ -95,9 +95,11 @@ def _load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     return ImageFont.load_default()
 
 
-def _ease_out(t: float) -> float:
+def _elastic_pop(t: float) -> float:
     t = max(0.0, min(1.0, t))
-    return 1.0 - (1.0 - t) ** 3
+    if t < 0.7:
+        return 0.84 + 0.23 * _ease_out(t / 0.7)
+    return 1.07 - 0.07 * ((t - 0.7) / 0.3)
 
 
 def _rotate_around_pivot(
@@ -129,6 +131,11 @@ def _add_white_sticker_outline(puppet_rgba: Image.Image, stroke_px: int = 5) -> 
     return outline
 
 
+def _ease_out(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return 1.0 - (1.0 - t) ** 3
+
+
 def _build_puppet_frame(
     archetype: str,
     pose: str,
@@ -137,8 +144,10 @@ def _build_puppet_frame(
     t_beat: float,
     frame_in_beat: int,
     assets_root: Path,
+    blink: bool = False,
+    speaker_scale: float = 1.0,
 ) -> Image.Image:
-    """Composite a 680x880 puppet rig with breathing bob, head tilt, lip-sync & white outline."""
+    """Composite a 680x900 puppet rig with breathing bob, blink, head tilt, lip-sync & white outline."""
     shared = assets_root / "puppets" / "shared"
     cdir = assets_root / "puppets" / "characters" / archetype
 
@@ -153,7 +162,8 @@ def _build_puppet_frame(
         "shocked": "expr_shocked.png",
         "closed_eyes": "expr_closed_eyes.png",
     }
-    head_p = cdir / expr_map.get(expression, "head.png")
+    eff_expr = "closed_eyes" if blink else expression
+    head_p = cdir / expr_map.get(eff_expr, "head.png")
     if not head_p.exists():
         head_p = cdir / "head.png"
     head = Image.open(head_p).convert("RGBA")
@@ -166,23 +176,24 @@ def _build_puppet_frame(
     arm_l = Image.open(shared / "arm_left.png").convert("RGBA")
     arm_r = Image.open(shared / "arm_right.png").convert("RGBA")
 
-    rig_w, rig_h = 680, 880
+    rig_w, rig_h = 680, 900
     rig = Image.new("RGBA", (rig_w, rig_h), (0, 0, 0, 0))
 
-    bob_y = int(round(3.0 * math.sin(t_beat * 2.0 * math.pi * 0.7)))
-    head_tilt = 2.0 * math.sin(t_beat * 2.0 * math.pi * 0.45)
+    bob_y = int(round(3.5 * math.sin(t_beat * 2.0 * math.pi * 0.75)))
+    head_tilt = 2.4 * math.sin(t_beat * 2.0 * math.pi * 0.45)
 
     torso_x, torso_y = 130, 310 + bob_y
     rig.alpha_composite(torso, (torso_x, torso_y))
 
-    # Smooth ease-out arm pose transition over first 0.35s
+    # Smooth ease-out arm pose transition over first 0.35s + subtle idle sway
     ease = _ease_out(min(1.0, t_beat / 0.35))
+    sway = 3.0 * math.sin(t_beat * 2.0 * math.pi * 0.6)
     tgt_l, tgt_r = POSE_ANGLES.get(pose, (8.0, -8.0))
-    ang_l = 8.0 + (tgt_l - 8.0) * ease
-    ang_r = -8.0 + (tgt_r + 8.0) * ease
+    ang_l = 8.0 + (tgt_l - 8.0) * ease + sway
+    ang_r = -8.0 + (tgt_r + 8.0) * ease - sway
 
-    _rotate_around_pivot(arm_l, ang_l, (80, 36), (torso_x + 108, torso_y + 52), rig)
-    _rotate_around_pivot(arm_r, ang_r, (80, 36), (torso_x + 312, torso_y + 52), rig)
+    _rotate_around_pivot(arm_l, ang_l, (80, 36), (torso_x + 114, torso_y + 58), rig)
+    _rotate_around_pivot(arm_r, ang_r, (80, 36), (torso_x + 306, torso_y + 58), rig)
 
     if pose == "hold_flag" and (shared / "prop_flag.png").exists():
         flag = Image.open(shared / "prop_flag.png").convert("RGBA")
@@ -193,10 +204,11 @@ def _build_puppet_frame(
 
     sticker = _add_white_sticker_outline(rig, stroke_px=5)
 
-    # Entry pop bounce (0.85 -> 1.0 over first 6 frames)
-    if frame_in_beat < 6:
-        s = 0.85 + 0.15 * _ease_out(frame_in_beat / 5.0)
-        nw, nh = max(1, int(rig_w * s)), max(1, int(rig_h * s))
+    # Elastic entry pop (0.84 -> 1.07 -> 1.0 over first 7 frames) * speaker_scale
+    pop_s = _elastic_pop(frame_in_beat / 6.0) if frame_in_beat < 7 else 1.0
+    total_s = pop_s * speaker_scale
+    if abs(total_s - 1.0) > 0.005:
+        nw, nh = max(1, int(rig_w * total_s)), max(1, int(rig_h * total_s))
         scaled = sticker.resize((nw, nh), Image.Resampling.BILINEAR)
         out = Image.new("RGBA", (rig_w, rig_h), (0, 0, 0, 0))
         out.alpha_composite(scaled, ((rig_w - nw) // 2, rig_h - nh))
@@ -258,14 +270,25 @@ def render_puppet_short(
                 t_beat = f_idx / fps
                 frac = f_idx / max(1, n_frames - 1)
 
-                # Layer 1: Blurred background + smooth Ken Burns zoom (1.00 -> 1.08)
+                # Layer 1: Blurred background + smooth Ken Burns zoom (1.00 -> 1.08) + reveal camera shake
                 zoom = 1.0 + 0.08 * frac
                 cw, ch = int(width / zoom), int(height / zoom)
-                x0, y0 = (width - cw) // 2, (height - ch) // 2
+                shake_x = int(round(8 * math.sin(f_idx * 1.9))) if (beat.sunburst and f_idx < 8) else 0
+                shake_y = int(round(6 * math.cos(f_idx * 2.3))) if (beat.sunburst and f_idx < 8) else 0
+                x0 = max(0, min(width - cw, (width - cw) // 2 + shake_x))
+                y0 = max(0, min(height - ch, (height - ch) // 2 + shake_y))
                 frame_rgb = bg_base.crop((x0, y0, x0 + cw, y0 + ch)).resize(
                     (width, height), Image.Resampling.BILINEAR
                 )
                 canvas = frame_rgb.convert("RGBA")
+
+                # Subtle floating golden dust motes
+                dr_fx = ImageDraw.Draw(canvas)
+                for p_i in range(14):
+                    px_f = int((p_i * 97 + global_frame * 2.2) % width)
+                    py_f = int((height - (p_i * 137 + global_frame * 3.1)) % height)
+                    pr = 3 + (p_i % 3)
+                    dr_fx.ellipse([px_f - pr, py_f - pr, px_f + pr, py_f + pr], fill=(255, 225, 130, 115))
 
                 # Layer 2: Rotating sunburst (12 deg/sec)
                 if beat.sunburst:
@@ -276,18 +299,20 @@ def render_puppet_short(
                     sb_y = int(height * 0.44) - sb_rot.height // 2
                     canvas.alpha_composite(sb_rot, (sb_x, sb_y))
 
-                # Layer 3: Puppet rig(s) with lip-sync + white sticker outline
+                # Layer 3: Puppet rig(s) with lip-sync, natural blink, active speaker focus & white outline
                 rms = rms_30fps[global_frame] if global_frame < len(rms_30fps) else 0.0
                 mouth_open = rms > 0.12
+                is_blink = (global_frame % 88) in (84, 85, 86)
                 chars = beat.characters or [PuppetCharacterPlacement(id="rishi_guru", position="center")]
                 for c_idx, ch_cfg in enumerate(chars[:2]):
                     arch = resolve_archetype(ch_cfg.id)
                     entering = ch_cfg.id not in prev_char_ids
                     pop_frame = f_idx if entering else 99
-                    # Only primary/first speaking character moves mouth on this beat
                     c_mouth = mouth_open and (c_idx == 0)
+                    sp_scale = (1.04 if c_idx == 0 else 0.93) if len(chars) > 1 else 1.0
                     puppet = _build_puppet_frame(
-                        arch, ch_cfg.pose, ch_cfg.expression, c_mouth, t_beat, pop_frame, assets_root
+                        arch, ch_cfg.pose, ch_cfg.expression, c_mouth, t_beat, pop_frame, assets_root,
+                        blink=is_blink, speaker_scale=sp_scale,
                     )
                     if ch_cfg.position == "left":
                         px = int(width * 0.28) - puppet.width // 2

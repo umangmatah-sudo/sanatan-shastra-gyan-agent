@@ -133,14 +133,24 @@ def synthesize_puppet_audio(
         clean_wav = work_dir / f"beat_{beat.beat_number:02d}_clean.wav"
         raw_events = asyncio.run(_synth_edge_beat(beat.narration_hi, raw_mp3, beat.speaker))
 
-        # Trim leading/trailing silence (0 ms loop cut) + apply warm storytelling EQ & compression
-        af = (
-            "aresample=44100,aformat=channel_layouts=mono,"
-            "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
-            "areverse,silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,areverse,"
-            "equalizer=f=120:width_type=h:width=100:g=3,"
-            "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
-        )
+        is_last = idx == len(beats) - 1
+        if is_last:
+            # Keep natural trailing tail + 0.22s pad so the final word never cuts abruptly
+            af = (
+                "aresample=44100,aformat=channel_layouts=mono,"
+                "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
+                "equalizer=f=120:width_type=h:width=100:g=3,"
+                "acompressor=threshold=-18dB:ratio=3:attack=5:release=50,"
+                "apad=pad_dur=0.22"
+            )
+        else:
+            af = (
+                "aresample=44100,aformat=channel_layouts=mono,"
+                "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
+                "areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,areverse,"
+                "equalizer=f=120:width_type=h:width=100:g=3,"
+                "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
+            )
         subprocess.run(
             ["ffmpeg", "-y", "-i", str(raw_mp3), "-af", af, "-ar", "44100", "-ac", "1", str(clean_wav)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -204,7 +214,10 @@ def synthesize_puppet_audio(
         mix_labels.append(f"[sfx{next_idx}]")
         next_idx += 1
 
-    filters.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,alimiter=limit=0.95[aout]")
+    filters.append(
+        f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
+        f"alimiter=limit=0.95,afade=t=out:st={max(0.1, total_dur - 0.16):.3f}:d=0.16[aout]"
+    )
     cmd.extend([
         "-filter_complex", ";".join(filters),
         "-map", "[aout]", "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",

@@ -1,8 +1,8 @@
 """
-Zero-API 2D Cutout Puppet Asset Bootstrapper.
+Zero-API 2D Cutout Puppet Asset Bootstrapper (v2 — High-Detail Cartoon Rigs).
 Generates clean, high-contrast SVG source files and renders modular transparent PNGs
-(torso/dhoti, left/right arms, heads, open/closed mouths, expressions, sunburst,
-and 6 flat 2D 1080x1920 backgrounds) using cairosvg when available or Pillow fallback.
+(torso/dhoti with legs & jewelry, hinged arms with hands, sculpted heads with ears/attire,
+open/closed mouths, eye-blink & expression layers, sunburst, and 6 rich 2D backgrounds).
 """
 
 from pathlib import Path
@@ -11,54 +11,66 @@ import math
 from PIL import Image, ImageDraw
 
 OUTLINE = (22, 14, 18, 255)
-OUTLINE_W = 8
+OUTLINE_W = 7
 
 ARCHETYPE_PALETTES: Dict[str, Dict[str, Tuple[int, int, int, int]]] = {
     "rishi_guru": {
-        "skin": (218, 165, 125, 255),
-        "robe": (244, 132, 34, 255),
+        "skin": (222, 168, 128, 255),
+        "skin_shade": (196, 140, 102, 255),
+        "robe": (244, 128, 30, 255),
+        "robe_shade": (204, 96, 18, 255),
         "accent": (255, 215, 70, 255),
-        "hair": (235, 235, 240, 255),
+        "hair": (236, 236, 242, 255),
     },
     "king": {
-        "skin": (212, 158, 118, 255),
-        "robe": (168, 32, 48, 255),
-        "accent": (255, 205, 55, 255),
-        "hair": (35, 24, 24, 255),
+        "skin": (214, 158, 120, 255),
+        "skin_shade": (188, 132, 96, 255),
+        "robe": (176, 28, 46, 255),
+        "robe_shade": (132, 18, 34, 255),
+        "accent": (255, 208, 58, 255),
+        "hair": (32, 22, 24, 255),
     },
     "queen": {
-        "skin": (228, 178, 142, 255),
-        "robe": (196, 36, 98, 255),
-        "accent": (255, 215, 80, 255),
+        "skin": (232, 182, 148, 255),
+        "skin_shade": (204, 154, 122, 255),
+        "robe": (202, 34, 98, 255),
+        "robe_shade": (154, 22, 74, 255),
+        "accent": (255, 215, 82, 255),
         "hair": (28, 20, 24, 255),
     },
     "cook_villager": {
-        "skin": (198, 145, 108, 255),
-        "robe": (232, 214, 178, 255),
-        "accent": (160, 96, 48, 255),
+        "skin": (200, 146, 108, 255),
+        "skin_shade": (174, 122, 86, 255),
+        "robe": (232, 212, 174, 255),
+        "robe_shade": (196, 176, 138, 255),
+        "accent": (168, 98, 44, 255),
         "hair": (42, 30, 24, 255),
     },
     "spy_villain": {
-        "skin": (178, 132, 106, 255),
-        "robe": (52, 38, 78, 255),
-        "accent": (210, 58, 72, 255),
-        "hair": (24, 20, 30, 255),
+        "skin": (182, 134, 108, 255),
+        "skin_shade": (154, 108, 84, 255),
+        "robe": (54, 36, 82, 255),
+        "robe_shade": (36, 22, 58, 255),
+        "accent": (214, 52, 68, 255),
+        "hair": (22, 18, 28, 255),
     },
     "warrior": {
-        "skin": (205, 148, 108, 255),
-        "robe": (48, 92, 148, 255),
-        "accent": (238, 182, 52, 255),
-        "hair": (30, 22, 20, 255),
+        "skin": (206, 150, 110, 255),
+        "skin_shade": (178, 124, 88, 255),
+        "robe": (44, 88, 152, 255),
+        "robe_shade": (28, 62, 118, 255),
+        "accent": (244, 188, 52, 255),
+        "hair": (28, 20, 20, 255),
     },
 }
 
 BACKGROUND_PALETTES: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = {
-    "palace": ((52, 24, 68), (118, 52, 84), (225, 168, 72)),
-    "kitchen": ((58, 36, 24), (114, 68, 38), (218, 138, 58)),
-    "battlefield": ((48, 18, 22), (124, 42, 28), (235, 128, 44)),
-    "court": ((26, 38, 72), (62, 82, 134), (232, 188, 78)),
-    "forest": ((18, 46, 36), (38, 86, 58), (142, 198, 96)),
-    "temple": ((42, 20, 56), (96, 46, 78), (255, 188, 64)),
+    "palace": ((52, 22, 68), (122, 48, 82), (242, 184, 74)),
+    "kitchen": ((56, 32, 22), (118, 64, 34), (235, 146, 56)),
+    "battlefield": ((48, 16, 22), (132, 42, 28), (244, 132, 48)),
+    "court": ((24, 36, 74), (62, 84, 138), (240, 194, 76)),
+    "forest": ((16, 44, 34), (36, 88, 56), (156, 212, 102)),
+    "temple": ((42, 18, 58), (98, 44, 78), (255, 194, 68)),
 }
 
 
@@ -72,130 +84,179 @@ def _try_render_svg(svg_text: str, out_png: Path, w: int, h: int) -> bool:
         return False
 
 
-def _draw_sunburst(out_png: Path, size: int = 1600) -> None:
-    if out_png.exists():
+def _draw_sunburst(out_png: Path, size: int = 1600, force: bool = False) -> None:
+    if out_png.exists() and not force:
         return
     svg_rays = []
     cx = cy = size // 2
     r = size // 2
-    for i in range(18):
-        a1 = math.radians(i * 20)
-        a2 = math.radians(i * 20 + 10)
+    for i in range(20):
+        a1 = math.radians(i * 18)
+        a2 = math.radians(i * 18 + 9)
         x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
         x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
-        svg_rays.append(f'<polygon points="{cx},{cy} {x1:.1f},{y1:.1f} {x2:.1f},{y2:.1f}" fill="#FFD54F" fill-opacity="0.34"/>')
+        svg_rays.append(f'<polygon points="{cx},{cy} {x1:.1f},{y1:.1f} {x2:.1f},{y2:.1f}" fill="#FFD54F" fill-opacity="0.32"/>')
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{"".join(svg_rays)}</svg>'
-    svg_path = out_png.with_suffix(".svg")
-    svg_path.write_text(svg, encoding="utf-8")
+    out_png.with_suffix(".svg").write_text(svg, encoding="utf-8")
     if _try_render_svg(svg, out_png, size, size):
         return
 
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    for i in range(18):
-        a1 = math.radians(i * 20)
-        a2 = math.radians(i * 20 + 10)
+    for i in range(20):
+        a1 = math.radians(i * 18)
+        a2 = math.radians(i * 18 + 9)
         p1 = (cx + int(r * math.cos(a1)), cy + int(r * math.sin(a1)))
         p2 = (cx + int(r * math.cos(a2)), cy + int(r * math.sin(a2)))
-        draw.polygon([(cx, cy), p1, p2], fill=(255, 215, 75, 92))
+        draw.polygon([(cx, cy), p1, p2], fill=(255, 215, 75, 86))
     img.save(out_png, format="PNG")
 
 
-def _draw_shared_parts(shared_dir: Path) -> None:
+def _draw_shared_parts(shared_dir: Path, force: bool = False) -> None:
     shared_dir.mkdir(parents=True, exist_ok=True)
-    _draw_sunburst(shared_dir / "sunburst.png")
+    _draw_sunburst(shared_dir / "sunburst.png", force=force)
 
-    # Base torso/dhoti (420x520)
     torso_p = shared_dir / "torso_dhoti.png"
-    if not torso_p.exists():
-        img = Image.new("RGBA", (420, 520), (0, 0, 0, 0))
+    if force or not torso_p.exists():
+        img = Image.new("RGBA", (420, 560), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        # Upper angavastra / tunic
-        d.rounded_rectangle([105, 30, 315, 260], radius=48, fill=(244, 132, 34, 255), outline=OUTLINE, width=OUTLINE_W)
-        # Sacred sash
-        d.polygon([(125, 34), (295, 245), (260, 260), (105, 65)], fill=(255, 215, 70, 255), outline=OUTLINE)
-        # Lower dhoti
-        d.polygon([(110, 245), (310, 245), (345, 495), (75, 495)], fill=(250, 242, 224, 255), outline=OUTLINE, width=OUTLINE_W)
-        d.line([(210, 250), (210, 490)], fill=OUTLINE, width=6)
+        d.polygon([(118, 38), (302, 38), (324, 248), (96, 248)], fill=(244, 128, 30, 255), outline=OUTLINE, width=OUTLINE_W)
+        d.polygon([(115, 244), (305, 244), (344, 480), (76, 480)], fill=(250, 242, 224, 255), outline=OUTLINE, width=OUTLINE_W)
+        d.ellipse([128, 476, 190, 524], fill=(222, 168, 128, 255), outline=OUTLINE, width=6)
+        d.ellipse([230, 476, 292, 524], fill=(222, 168, 128, 255), outline=OUTLINE, width=6)
         img.save(torso_p, format="PNG")
 
-    # Left & Right hinged arms (160x320, shoulder pivot near top-center (80, 36))
+    # Left & Right hinged arms with wrist cuffs & sculpted hand/thumb (160x320, pivot (80, 36))
     for side in ("arm_left.png", "arm_right.png"):
         ap = shared_dir / side
-        if not ap.exists():
+        if force or not ap.exists():
             img = Image.new("RGBA", (160, 320), (0, 0, 0, 0))
             d = ImageDraw.Draw(img)
-            d.rounded_rectangle([54, 18, 106, 235], radius=24, fill=(218, 165, 125, 255), outline=OUTLINE, width=OUTLINE_W)
-            d.ellipse([48, 220, 112, 285], fill=(218, 165, 125, 255), outline=OUTLINE, width=OUTLINE_W)
-            d.rectangle([50, 195, 110, 222], fill=(255, 205, 55, 255), outline=OUTLINE, width=5)
+            # Upper arm + forearm taper
+            d.polygon([(56, 26), (104, 26), (100, 140), (60, 140)], fill=(222, 168, 128, 255), outline=OUTLINE, width=OUTLINE_W)
+            d.polygon([(60, 134), (100, 134), (96, 226), (64, 226)], fill=(214, 160, 120, 255), outline=OUTLINE, width=OUTLINE_W)
+            # Gold armlet & wrist kada
+            d.rounded_rectangle([54, 82, 106, 102], radius=8, fill=(255, 208, 58, 255), outline=OUTLINE, width=5)
+            d.rounded_rectangle([58, 206, 102, 228], radius=8, fill=(255, 208, 58, 255), outline=OUTLINE, width=5)
+            # Sculpted palm + thumb
+            d.ellipse([54, 226, 106, 286], fill=(222, 168, 128, 255), outline=OUTLINE, width=OUTLINE_W)
+            thumb_x = 42 if side == "arm_left.png" else 96
+            d.ellipse([thumb_x, 236, thumb_x + 24, 264], fill=(222, 168, 128, 255), outline=OUTLINE, width=5)
             img.save(ap, format="PNG")
 
-    # Flag prop (140x360)
     flag_p = shared_dir / "prop_flag.png"
-    if not flag_p.exists():
-        img = Image.new("RGBA", (180, 360), (0, 0, 0, 0))
+    if force or not flag_p.exists():
+        img = Image.new("RGBA", (200, 380), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        d.rectangle([28, 20, 44, 345], fill=(138, 86, 38, 255), outline=OUTLINE, width=5)
-        d.polygon([(44, 24), (168, 72), (44, 124)], fill=(255, 128, 16, 255), outline=OUTLINE, width=6)
+        d.rectangle([28, 18, 44, 360], fill=(138, 86, 38, 255), outline=OUTLINE, width=5)
+        d.ellipse([24, 8, 48, 30], fill=(255, 215, 70, 255), outline=OUTLINE, width=4)
+        d.polygon([(44, 26), (186, 64), (146, 92), (186, 124), (44, 146)], fill=(255, 124, 18, 255), outline=OUTLINE, width=6)
         img.save(flag_p, format="PNG")
 
 
-def _draw_character(char_dir: Path, archetype: str) -> None:
+def _draw_character(char_dir: Path, archetype: str, force: bool = False) -> None:
     char_dir.mkdir(parents=True, exist_ok=True)
     pal = ARCHETYPE_PALETTES[archetype]
 
-    # Character-tinted torso override so each archetype has distinct clothes
+    # Detailed torso with shaded robes, waist belt, necklace/mala, and feet (420x560)
     torso_p = char_dir / "torso.png"
-    if not torso_p.exists():
-        img = Image.new("RGBA", (420, 520), (0, 0, 0, 0))
+    if force or not torso_p.exists():
+        img = Image.new("RGBA", (420, 560), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        d.rounded_rectangle([105, 30, 315, 260], radius=48, fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
-        d.polygon([(125, 34), (295, 245), (260, 260), (105, 65)], fill=pal["accent"], outline=OUTLINE)
-        d.polygon([(110, 245), (310, 245), (345, 495), (75, 495)], fill=(248, 240, 222, 255), outline=OUTLINE, width=OUTLINE_W)
-        d.line([(210, 250), (210, 490)], fill=OUTLINE, width=6)
+        # Neck
+        d.rectangle([182, 10, 238, 52], fill=pal["skin_shade"], outline=OUTLINE, width=6)
+        # Shoulders & tapered torso
+        d.polygon([(104, 42), (316, 42), (294, 246), (126, 246)], fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
+        # Shaded side fold
+        d.polygon([(238, 46), (312, 46), (290, 242), (224, 242)], fill=pal["robe_shade"])
+        # Angavastra sash / armor strap
+        d.polygon([(122, 42), (288, 242), (254, 246), (104, 72)], fill=pal["accent"], outline=OUTLINE, width=5)
+        # Rudraksha mala / royal necklace
+        for k in range(7):
+            ang = math.radians(25 + k * 21)
+            bx = 210 + int(58 * math.cos(ang))
+            by = 48 + int(42 * math.sin(ang))
+            d.ellipse([bx - 8, by - 8, bx + 8, by + 8], fill=pal["accent"], outline=OUTLINE, width=3)
+        # Waistband
+        d.rounded_rectangle([120, 226, 300, 254], radius=10, fill=pal["accent"], outline=OUTLINE, width=5)
+        # Dhoti / lower skirt with center pleat
+        d.polygon([(122, 252), (298, 252), (344, 484), (76, 484)], fill=(248, 240, 222, 255), outline=OUTLINE, width=OUTLINE_W)
+        d.polygon([(186, 254), (234, 254), (242, 480), (178, 480)], fill=(228, 218, 198, 255), outline=OUTLINE, width=4)
+        # Feet / Paduka sandals
+        d.ellipse([126, 480, 188, 524], fill=pal["skin_shade"], outline=OUTLINE, width=6)
+        d.ellipse([232, 480, 294, 524], fill=pal["skin_shade"], outline=OUTLINE, width=6)
         img.save(torso_p, format="PNG")
 
-    # Head base (280x280)
     def _base_head() -> Tuple[Image.Image, ImageDraw.ImageDraw]:
         im = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
         dr = ImageDraw.Draw(im)
-        # Hair / crown / turban
+        # Ears + gold kundal earrings
+        dr.ellipse([44, 134, 74, 174], fill=pal["skin_shade"], outline=OUTLINE, width=5)
+        dr.ellipse([206, 134, 236, 174], fill=pal["skin_shade"], outline=OUTLINE, width=5)
+        dr.ellipse([48, 168, 68, 188], fill=pal["accent"], outline=OUTLINE, width=4)
+        dr.ellipse([212, 168, 232, 188], fill=pal["accent"], outline=OUTLINE, width=4)
+
+        # Back hair / hood / crown base
         if archetype in ("king", "queen"):
-            dr.polygon([(70, 88), (95, 22), (140, 55), (185, 22), (210, 88)], fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
+            dr.polygon([(64, 96), (88, 24), (118, 60), (140, 12), (162, 60), (192, 24), (216, 96)], fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
+            dr.ellipse([132, 44, 148, 62], fill=(220, 32, 48, 255), outline=OUTLINE, width=3)
         elif archetype == "rishi_guru":
-            dr.ellipse([85, 18, 195, 105], fill=pal["hair"], outline=OUTLINE, width=OUTLINE_W)
+            dr.ellipse([86, 12, 194, 96], fill=pal["hair"], outline=OUTLINE, width=OUTLINE_W)
+            dr.ellipse([110, 4, 170, 50], fill=pal["hair"], outline=OUTLINE, width=6)
         elif archetype == "cook_villager":
-            dr.chord([62, 28, 218, 140], start=180, end=360, fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
+            dr.chord([58, 24, 222, 134], start=180, end=360, fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
+            dr.rounded_rectangle([58, 76, 222, 100], radius=10, fill=pal["accent"], outline=OUTLINE, width=5)
         elif archetype == "spy_villain":
-            dr.polygon([(55, 105), (140, 18), (225, 105)], fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
+            dr.polygon([(46, 124), (140, 12), (234, 124), (214, 236), (66, 236)], fill=pal["robe"], outline=OUTLINE, width=OUTLINE_W)
         else:
-            dr.rounded_rectangle([72, 34, 208, 94], radius=22, fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
-        # Face circle
-        dr.ellipse([60, 68, 220, 242], fill=pal["skin"], outline=OUTLINE, width=OUTLINE_W)
-        # Tilak
-        dr.rectangle([134, 92, 146, 124], fill=(220, 38, 38, 255))
-        # Beard for rishi/king
+            dr.rounded_rectangle([68, 28, 212, 92], radius=24, fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
+            dr.polygon([(124, 28), (140, 6), (156, 28)], fill=(220, 32, 48, 255), outline=OUTLINE, width=4)
+
+        # Sculpted face (rounded jaw, not plain circle)
+        dr.polygon([(66, 98), (214, 98), (206, 206), (162, 244), (118, 244), (74, 206)], fill=pal["skin"], outline=OUTLINE, width=OUTLINE_W)
+        # Cheek/jaw shading & nose bridge
+        dr.arc([128, 136, 152, 172], 290, 70, fill=pal["skin_shade"], width=5)
+        # Tilak / Bindi
+        if archetype == "queen":
+            dr.ellipse([132, 106, 148, 122], fill=(220, 28, 42, 255))
+        else:
+            dr.rectangle([134, 96, 146, 124], fill=(220, 36, 36, 255))
+            dr.rectangle([137, 98, 143, 122], fill=(255, 220, 80, 255))
+
+        # Mustache / Beard
         if archetype == "rishi_guru":
-            dr.polygon([(82, 196), (198, 196), (140, 274)], fill=pal["hair"], outline=OUTLINE, width=6)
+            dr.polygon([(82, 194), (198, 194), (174, 254), (140, 276), (106, 254)], fill=pal["hair"], outline=OUTLINE, width=6)
+        elif archetype in ("king", "warrior"):
+            dr.arc([94, 166, 140, 192], 180, 355, fill=pal["hair"], width=7)
+            dr.arc([140, 166, 186, 192], 185, 360, fill=pal["hair"], width=7)
         return im, dr
 
     def _draw_eyes(dr: ImageDraw.ImageDraw, expr: str) -> None:
         if expr == "closed_eyes":
-            dr.arc([88, 128, 126, 152], 0, 180, fill=OUTLINE, width=6)
-            dr.arc([154, 128, 192, 152], 0, 180, fill=OUTLINE, width=6)
+            dr.arc([88, 130, 126, 156], 0, 180, fill=OUTLINE, width=6)
+            dr.arc([154, 130, 192, 156], 0, 180, fill=OUTLINE, width=6)
+            dr.line([(86, 118), (126, 118)], fill=OUTLINE, width=6)
+            dr.line([(154, 118), (194, 118)], fill=OUTLINE, width=6)
         elif expr == "shocked":
-            dr.ellipse([86, 118, 126, 158], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
-            dr.ellipse([154, 118, 194, 158], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
-            dr.ellipse([101, 133, 113, 145], fill=OUTLINE)
-            dr.ellipse([169, 133, 181, 145], fill=OUTLINE)
+            dr.ellipse([84, 118, 126, 160], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
+            dr.ellipse([154, 118, 196, 160], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
+            dr.ellipse([100, 134, 112, 146], fill=OUTLINE)
+            dr.ellipse([168, 134, 180, 146], fill=OUTLINE)
+            dr.arc([82, 102, 128, 124], 190, 350, fill=OUTLINE, width=6)
+            dr.arc([152, 102, 198, 124], 190, 350, fill=OUTLINE, width=6)
         else:
-            dr.ellipse([90, 126, 124, 154], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
-            dr.ellipse([156, 126, 190, 154], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
-            dr.ellipse([102, 135, 114, 147], fill=OUTLINE)
-            dr.ellipse([168, 135, 180, 147], fill=OUTLINE)
-            if expr == "smirk":
-                dr.line([(86, 116), (126, 124)], fill=OUTLINE, width=6)
-                dr.line([(154, 124), (194, 114)], fill=OUTLINE, width=6)
+            dr.ellipse([88, 126, 126, 156], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
+            dr.ellipse([154, 126, 192, 156], fill=(255, 255, 255, 255), outline=OUTLINE, width=5)
+            dr.ellipse([101, 134, 115, 148], fill=OUTLINE)
+            dr.ellipse([165, 134, 179, 148], fill=OUTLINE)
+            dr.ellipse([104, 136, 109, 141], fill=(255, 255, 255, 255))
+            dr.ellipse([168, 136, 173, 141], fill=(255, 255, 255, 255))
+            if expr == "smirk" or archetype == "spy_villain":
+                dr.line([(86, 114), (126, 124)], fill=OUTLINE, width=6)
+                dr.line([(154, 124), (194, 112)], fill=OUTLINE, width=6)
+            else:
+                dr.arc([86, 112, 128, 130], 190, 350, fill=OUTLINE, width=6)
+                dr.arc([152, 112, 194, 130], 190, 350, fill=OUTLINE, width=6)
 
     for fname, expr in (
         ("head.png", "neutral"),
@@ -204,50 +265,33 @@ def _draw_character(char_dir: Path, archetype: str) -> None:
         ("expr_closed_eyes.png", "closed_eyes"),
     ):
         p = char_dir / fname
-        if not p.exists():
+        if force or not p.exists():
             im, dr = _base_head()
             _draw_eyes(dr, expr)
             im.save(p, format="PNG")
 
-    # Mouth overlays (120x80)
     m_closed = char_dir / "mouth_closed.png"
-    if not m_closed.exists():
+    if force or not m_closed.exists():
         im = Image.new("RGBA", (120, 80), (0, 0, 0, 0))
         dr = ImageDraw.Draw(im)
-        dr.arc([25, 22, 95, 56], 10, 170, fill=OUTLINE, width=7)
+        dr.arc([28, 22, 92, 54], 12, 168, fill=OUTLINE, width=7)
         im.save(m_closed, format="PNG")
 
     m_open = char_dir / "mouth_open.png"
-    if not m_open.exists():
+    if force or not m_open.exists():
         im = Image.new("RGBA", (120, 80), (0, 0, 0, 0))
         dr = ImageDraw.Draw(im)
-        dr.ellipse([32, 14, 88, 64], fill=(135, 24, 34, 255), outline=OUTLINE, width=7)
-        dr.chord([40, 38, 80, 62], 180, 360, fill=(235, 105, 115, 255))
+        dr.ellipse([34, 14, 86, 62], fill=(135, 24, 34, 255), outline=OUTLINE, width=7)
+        dr.chord([42, 38, 78, 60], 180, 360, fill=(235, 105, 115, 255))
         im.save(m_open, format="PNG")
 
 
-def _draw_background(bg_path: Path, name: str) -> None:
-    if bg_path.exists():
+def _draw_background(bg_path: Path, name: str, force: bool = False) -> None:
+    if bg_path.exists() and not force:
         return
     bg_path.parent.mkdir(parents=True, exist_ok=True)
     top_c, mid_c, acc_c = BACKGROUND_PALETTES.get(name, BACKGROUND_PALETTES["palace"])
     w, h = 1080, 1920
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">'
-        f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0%" stop-color="rgb{top_c}"/><stop offset="60%" stop-color="rgb{mid_c}"/>'
-        f'<stop offset="100%" stop-color="rgb(24,14,20)"/></linearGradient></defs>'
-        f'<rect width="{w}" height="{h}" fill="url(#g)"/>'
-        f'<circle cx="{w//2}" cy="520" r="240" fill="rgb{acc_c}" fill-opacity="0.28"/>'
-        f'<rect x="70" y="340" width="90" height="1180" fill="rgb{top_c}" stroke="#160E12" stroke-width="8"/>'
-        f'<rect x="{w-160}" y="340" width="90" height="1180" fill="rgb{top_c}" stroke="#160E12" stroke-width="8"/>'
-        f'<rect x="0" y="1480" width="{w}" height="440" fill="rgb(32,18,22)" stroke="#160E12" stroke-width="8"/>'
-        f'</svg>'
-    )
-    bg_path.with_suffix(".svg").write_text(svg, encoding="utf-8")
-    if _try_render_svg(svg, bg_path, w, h):
-        return
-
     img = Image.new("RGB", (w, h), top_c)
     d = ImageDraw.Draw(img)
     for y in range(h):
@@ -258,26 +302,36 @@ def _draw_background(bg_path: Path, name: str) -> None:
             int(top_c[2] * (1 - t) + mid_c[2] * t),
         )
         d.line([(0, y), (w, y)], fill=col)
-    # Architectural pillars / arch silhouette
-    d.ellipse([w // 2 - 260, 260, w // 2 + 260, 780], fill=acc_c)
-    d.rectangle([70, 340, 165, 1500], fill=top_c, outline=(22, 14, 18), width=8)
-    d.rectangle([w - 165, 340, w - 70, 1500], fill=top_c, outline=(22, 14, 18), width=8)
+
+    # Central glowing aura / arch
+    d.ellipse([w // 2 - 320, 210, w // 2 + 320, 850], fill=acc_c)
+    d.ellipse([w // 2 - 220, 310, w // 2 + 220, 750], fill=mid_c)
+    # Ornate side pillars + hanging golden lamps
+    for px in (64, w - 164):
+        d.rectangle([px, 280, px + 100, 1500], fill=top_c, outline=(22, 14, 18), width=8)
+        d.rectangle([px - 14, 260, px + 114, 310], fill=acc_c, outline=(22, 14, 18), width=6)
+        d.rectangle([px - 14, 1450, px + 114, 1500], fill=acc_c, outline=(22, 14, 18), width=6)
+    for lx in (280, w - 280):
+        d.line([(lx, 0), (lx, 360)], fill=(22, 14, 18), width=6)
+        d.ellipse([lx - 26, 350, lx + 26, 404], fill=acc_c, outline=(22, 14, 18), width=5)
+    # Floor & ground shadow
     d.rectangle([0, 1480, w, h], fill=(32, 18, 22), outline=(22, 14, 18), width=8)
+    d.ellipse([180, 1495, w - 180, 1565], fill=(18, 10, 14))
     img.save(bg_path, format="PNG")
 
 
-def bootstrap_puppet_assets(assets_root: Path = Path("assets")) -> None:
+def bootstrap_puppet_assets(assets_root: Path = Path("assets"), force: bool = False) -> None:
     """Ensure all 6 puppet archetypes, shared rig parts, and 6 flat 2D backgrounds exist locally."""
     puppets_dir = assets_root / "puppets"
-    _draw_shared_parts(puppets_dir / "shared")
+    _draw_shared_parts(puppets_dir / "shared", force=force)
     for archetype in ARCHETYPE_PALETTES:
-        _draw_character(puppets_dir / "characters" / archetype, archetype)
+        _draw_character(puppets_dir / "characters" / archetype, archetype, force=force)
 
     bg_dir = assets_root / "backgrounds"
     for bg_name in BACKGROUND_PALETTES:
-        _draw_background(bg_dir / f"{bg_name}.png", bg_name)
+        _draw_background(bg_dir / f"{bg_name}.png", bg_name, force=force)
 
 
 if __name__ == "__main__":
-    bootstrap_puppet_assets()
-    print("[ok] Bootstrapped 2D puppet archetypes and backgrounds under assets/")
+    bootstrap_puppet_assets(force=True)
+    print("[ok] Bootstrapped v2 2D puppet archetypes and backgrounds under assets/")
