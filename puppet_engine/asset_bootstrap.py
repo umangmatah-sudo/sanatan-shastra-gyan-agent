@@ -126,18 +126,19 @@ def _draw_shared_parts(shared_dir: Path, force: bool = False) -> None:
         d.ellipse([230, 476, 292, 524], fill=(222, 168, 128, 255), outline=OUTLINE, width=6)
         img.save(torso_p, format="PNG")
 
-    # Left & Right hinged arms with wrist cuffs & sculpted hand/thumb (160x320, pivot (80, 36))
+    # Left & Right hinged arms — single seamless capsule limb with cuffs & sculpted hand (160x320, pivot (80, 36))
     for side in ("arm_left.png", "arm_right.png"):
         ap = shared_dir / side
         if force or not ap.exists():
             img = Image.new("RGBA", (160, 320), (0, 0, 0, 0))
             d = ImageDraw.Draw(img)
-            # Upper arm + forearm taper
-            d.polygon([(56, 26), (104, 26), (100, 140), (60, 140)], fill=(222, 168, 128, 255), outline=OUTLINE, width=OUTLINE_W)
-            d.polygon([(60, 134), (100, 134), (96, 226), (64, 226)], fill=(214, 160, 120, 255), outline=OUTLINE, width=OUTLINE_W)
+            # Single seamless arm capsule (no mid-arm seam line)
+            d.rounded_rectangle([56, 20, 104, 234], radius=24, fill=(222, 168, 128, 255), outline=OUTLINE, width=OUTLINE_W)
+            # Subtle inner forearm shading
+            d.rounded_rectangle([78, 30, 98, 224], radius=10, fill=(204, 148, 110, 255))
             # Gold armlet & wrist kada
             d.rounded_rectangle([54, 82, 106, 102], radius=8, fill=(255, 208, 58, 255), outline=OUTLINE, width=5)
-            d.rounded_rectangle([58, 206, 102, 228], radius=8, fill=(255, 208, 58, 255), outline=OUTLINE, width=5)
+            d.rounded_rectangle([56, 206, 104, 228], radius=8, fill=(255, 208, 58, 255), outline=OUTLINE, width=5)
             # Sculpted palm + thumb
             d.ellipse([54, 226, 106, 286], fill=(222, 168, 128, 255), outline=OUTLINE, width=OUTLINE_W)
             thumb_x = 42 if side == "arm_left.png" else 96

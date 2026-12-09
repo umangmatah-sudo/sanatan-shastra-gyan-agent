@@ -260,11 +260,14 @@ def render_puppet_short(
 
     global_frame = 0
     prev_char_ids: set[str] = set()
+    prev_bg_key: Optional[str] = None
+    prev_frame_rgba: Optional[Image.Image] = None
     try:
         for beat, info in zip(beats, beat_infos):
             n_frames = max(1, int(round(info.duration_sec * fps)))
             bg_key = (beat.background or "palace").strip().lower()
             bg_base = bg_cache.get(bg_key) or next(iter(bg_cache.values()))
+            bg_changed = prev_bg_key is not None and bg_key != prev_bg_key
             cur_char_ids = {c.id for c in beat.characters}
 
             for f_idx in range(n_frames):
@@ -297,14 +300,17 @@ def render_puppet_short(
                         (global_frame / fps) * 12.0, resample=Image.Resampling.BILINEAR
                     )
                     sb_x = (width - sb_rot.width) // 2
-                    sb_y = int(height * 0.44) - sb_rot.height // 2
+                    sb_y = int(height * 0.40) - sb_rot.height // 2
                     canvas.alpha_composite(sb_rot, (sb_x, sb_y))
 
-                # Layer 3: Puppet rig(s) with lip-sync, natural blink, active speaker focus & white outline
+                # Layer 3: Puppet rig(s) standing cleanly above captions (feet at y=69%) + contact shadow
                 rms = rms_30fps[global_frame] if global_frame < len(rms_30fps) else 0.0
-                mouth_open = rms > 0.12
+                prev_rms = rms_30fps[global_frame - 1] if global_frame > 0 and global_frame - 1 < len(rms_30fps) else rms
+                smooth_rms = 0.7 * rms + 0.3 * prev_rms
+                mouth_open = smooth_rms > 0.11
                 is_blink = (global_frame % 88) in (84, 85, 86)
                 chars = beat.characters or [PuppetCharacterPlacement(id="rishi_guru", position="center")]
+                feet_y = int(height * 0.69)
                 for c_idx, ch_cfg in enumerate(chars[:2]):
                     arch = resolve_archetype(ch_cfg.id)
                     entering = ch_cfg.id not in prev_char_ids
@@ -313,15 +319,19 @@ def render_puppet_short(
                     sp_scale = (1.04 if c_idx == 0 else 0.93) if len(chars) > 1 else 1.0
                     puppet = _build_puppet_frame(
                         arch, ch_cfg.pose, ch_cfg.expression, c_mouth, t_beat, pop_frame, assets_root,
-                        blink=is_blink, speaker_scale=sp_scale, rms_energy=rms if c_mouth else 0.0,
+                        blink=is_blink, speaker_scale=sp_scale, rms_energy=smooth_rms if c_mouth else 0.0,
                     )
                     if ch_cfg.position == "left":
-                        px = int(width * 0.28) - puppet.width // 2
+                        cx_p = int(width * 0.28)
                     elif ch_cfg.position == "right":
-                        px = int(width * 0.72) - puppet.width // 2
+                        cx_p = int(width * 0.72)
                     else:
-                        px = (width - puppet.width) // 2
-                    py = int(height * 0.78) - puppet.height
+                        cx_p = width // 2
+                    px = cx_p - puppet.width // 2
+                    py = feet_y - puppet.height
+                    # Ground contact shadow under feet
+                    sh_dr = ImageDraw.Draw(canvas)
+                    sh_dr.ellipse([cx_p - 135, feet_y - 34, cx_p + 135, feet_y + 12], fill=(12, 8, 16, 125))
                     canvas.alpha_composite(puppet, (px, py))
 
                 # Layer 4: Animated Pop-In Top Callout Badge (upper-left safe zone y=12%)
@@ -346,9 +356,16 @@ def render_puppet_short(
                         dr.text((74 + cx_off, cy + 56), line2, font=callout_font_lg, fill=(0, 0, 0, 240))
                         dr.text((70 + cx_off, cy + 52), line2, font=callout_font_lg, fill=(255, 215, 0, 255))
 
-                proc.stdin.write(canvas.convert("RGB").tobytes())
+                # 4-frame smooth cross-dissolve when backdrop changes
+                out_frame = canvas
+                if bg_changed and prev_frame_rgba is not None and f_idx < 4:
+                    out_frame = Image.blend(prev_frame_rgba, canvas, (f_idx + 1) / 4.0)
+                prev_frame_rgba = canvas
+
+                proc.stdin.write(out_frame.convert("RGB").tobytes())
                 global_frame += 1
 
+            prev_bg_key = bg_key
             prev_char_ids = cur_char_ids
     finally:
         proc.stdin.close()

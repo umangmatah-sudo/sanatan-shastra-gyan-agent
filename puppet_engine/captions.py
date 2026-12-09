@@ -21,8 +21,8 @@ def build_hinglish_ass(
     height: int = 1920,
     words_per_chunk: int = 2,
 ) -> Path:
-    """Write 1-2 word ALL-CAPS white bold sans-serif ASS captions at y=72% with Outline=6."""
-    y_pos = int(height * 0.72)  # 1382 on 1920px
+    """Write 1-2 word ALL-CAPS white bold sans-serif ASS captions at y=76% (below puppet feet) with Outline=7."""
+    y_pos = int(height * 0.76)  # 1459 on 1920px: below puppet feet (69%), above Shorts UI (82%+)
     header = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
@@ -33,8 +33,8 @@ def build_hinglish_ass(
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        "Style: PuppetCap,Arial,88,&H00FFFFFF,&H0000D7FF,&H00000000,&H00000000,"
-        "-1,0,0,0,100,100,2,0,1,6,2,5,40,40,40,1\n\n"
+        "Style: PuppetCap,Arial,90,&H00FFFFFF,&H0000D7FF,&H00000000,&H90000000,"
+        "-1,0,0,0,100,100,2,0,1,7,3,5,40,40,40,1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
