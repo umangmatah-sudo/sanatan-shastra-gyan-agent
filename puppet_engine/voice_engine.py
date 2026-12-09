@@ -34,21 +34,30 @@ async def _synth_edge_beat(
 ) -> List[Tuple[float, float, str]]:
     rate = "+18%" if speaker == "character_alt" else "+12%"
     pitch = "+4Hz" if speaker == "character_alt" else "-4Hz"
-    comm = edge_tts.Communicate(
-        text, "hi-IN-MadhurNeural", rate=rate, pitch=pitch, volume="+10%"
-    )
-    events: List[Tuple[float, float, str]] = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in comm.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                st = chunk["offset"] / 10_000_000.0
-                dur = chunk["duration"] / 10_000_000.0
-                events.append((st, st + dur, chunk["text"]))
-    if not out_mp3.exists() or out_mp3.stat().st_size < 800:
-        raise RuntimeError(f"edge-tts produced empty audio for beat: {text[:30]}")
-    return events
+    for attempt in range(3):
+        try:
+            comm = edge_tts.Communicate(
+                text, "hi-IN-MadhurNeural", rate=rate, pitch=pitch, volume="+10%"
+            )
+            events: List[Tuple[float, float, str]] = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        st = chunk["offset"] / 10_000_000.0
+                        dur = chunk["duration"] / 10_000_000.0
+                        events.append((st, st + dur, chunk["text"]))
+            if out_mp3.exists() and out_mp3.stat().st_size >= 800:
+                return events
+        except Exception as exc:
+            if attempt == 2:
+                print(f"[puppet_voice] edge-tts failed ({exc}); falling back to gTTS.")
+            await asyncio.sleep(1.5 * (attempt + 1))
+
+    from gtts import gTTS
+    gTTS(text=text, lang="hi").save(str(out_mp3))
+    return []
 
 
 def _probe_duration(path: Path) -> float:

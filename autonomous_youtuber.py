@@ -1658,16 +1658,36 @@ def synthesize_voiceover(
             gTTS(text=text, lang="hi").save(str(audio_path))
             _boost_gtts_energy(audio_path)
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
-        events = retry_call(
-            lambda: _synthesize_emotional_edge(
-                text, audio_path, locked_voice, base_rate=rate, base_pitch=pitch
-            ),
-            retries=3,
-            base_delay=2.0,
-        )
-        if not events:
-            events = _estimate_word_timings(text, get_audio_duration(audio_path))
-        return events, locked_voice
+        try:
+            events = retry_call(
+                lambda: _synthesize_emotional_edge(
+                    text, audio_path, locked_voice, base_rate=rate, base_pitch=pitch
+                ),
+                retries=3,
+                base_delay=2.0,
+            )
+            if not events:
+                events = _estimate_word_timings(text, get_audio_duration(audio_path))
+            return events, locked_voice
+        except Exception as exc:
+            print(f"[warn] Locked voice {locked_voice} failed ({exc}); trying single-pass / gTTS fallback.")
+            try:
+                events = retry_call(
+                    lambda: asyncio.run(
+                        _synthesize_with_timings(text, audio_path, locked_voice, rate=rate, pitch=pitch)
+                    ),
+                    retries=2,
+                    base_delay=3.0,
+                )
+                if not events:
+                    events = _estimate_word_timings(text, get_audio_duration(audio_path))
+                return events, locked_voice
+            except Exception:
+                if gTTS is None:
+                    raise
+                gTTS(text=text, lang="hi").save(str(audio_path))
+                _boost_gtts_energy(audio_path)
+                return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
 
     if el_key:
         try:
