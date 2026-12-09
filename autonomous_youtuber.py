@@ -3477,12 +3477,44 @@ def main() -> None:
         help="Validate blueprint JSON without rendering or uploading",
     )
     parser.add_argument(
+        "--style",
+        choices=["cinematic", "puppet_story"],
+        default="cinematic",
+        help="Short rendering style (default: cinematic; puppet_story = 100% free 2D cutout puppet Shorts)",
+    )
+    parser.add_argument(
         "--mode",
         choices=["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"],
         default=None,
         help="Execution mode (default SOP: full_cluster = 2 Longs + 2 paired Shorts + 1 additional Short daily)",
     )
     args = parser.parse_args()
+
+    if args.style == "puppet_story" and args.format == "shorts":
+        from puppet_engine.build_short import build_puppet_short
+
+        seed_t = args.topic or (pop_next_topic(args.topics_file) or {}).get("seed_topic", "चाणक्य का रहस्य")
+        out_mp4, sb = build_puppet_short(topic=seed_t)
+        if args.dry_run:
+            print(f"[DRY RUN] Puppet Short ready: {out_mp4} ({sb.title_hi})")
+            return
+        bp_stub = YouTubeBlueprint(
+            approved=True,
+            seo_title=validate_pure_hindi_title(sb.title_hi, is_short=True),
+            alt_title=validate_pure_hindi_title(sb.alt_title_hi or sb.title_hi, is_short=True),
+            seo_description_intro=sb.description_hi,
+            key_takeaways=[sb.beats[0].narration_hi[:80], sb.beats[-1].narration_hi[:80], "सनातन शास्त्र ज्ञान"],
+            tags=sb.tags or ["sanatan dharma", "hindu mythology", "shorts", "hindi", "katha", "puran", "gyan", "vedas", "dharmik", "bharat"],
+            thumbnail_headline=sb.beats[-1].top_callout[-1] if sb.beats and sb.beats[-1].top_callout else "रहस्य!",
+            thumbnail_prompt="2D cutout puppet style Indian mythology",
+            scenes=[],
+        )
+        vid = publish_to_youtube(
+            out_mp4, Path("assets/puppets/characters/rishi_guru/head.png"),
+            bp_stub, description=sb.description_hi, privacy_status=args.privacy, is_short=True,
+        )
+        print(f"Published puppet_story ({args.privacy}): https://www.youtube.com/watch?v={vid}")
+        return
 
     if args.mode and not args.topic:
         effective_mode = "dry_run" if args.dry_run else args.mode
