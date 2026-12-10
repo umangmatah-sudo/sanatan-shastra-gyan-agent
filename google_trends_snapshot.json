@@ -1,34 +1,13 @@
 {
-  "fetched_at_ist": "2026-12-09T12:46:58.781241+05:30",
+  "fetched_at_ist": "2026-12-10T09:45:57.865253+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "ayodhya",
-      "avg_7d": 1.2,
-      "recent_24h_avg": 1.8,
-      "momentum": 0.7,
-      "property": "youtube"
-    },
-    {
-      "keyword": "ayodhya",
-      "avg_7d": 13.9,
-      "recent_24h_avg": 14.4,
-      "momentum": 0.6,
-      "property": "web"
-    },
-    {
       "keyword": "bhagavad gita",
-      "avg_7d": 0.9,
-      "recent_24h_avg": 1.0,
-      "momentum": 0.1,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 26.7,
-      "recent_24h_avg": 26.7,
+      "avg_7d": 0.8,
+      "recent_24h_avg": 0.8,
       "momentum": 0.0,
-      "property": "web"
+      "property": "youtube"
     },
     {
       "keyword": "shiv puran",
@@ -85,108 +64,141 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "youtube"
+    },
+    {
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "vishnu puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.2,
+      "recent_24h_avg": 1.1,
+      "momentum": -0.1,
+      "property": "youtube"
     }
   ],
   "rising_queries": [
     {
-      "query": "akhilesh yadav ayodhya visit",
-      "seed": "ayodhya",
-      "growth": "Breakout",
+      "query": "bhagavad gita slokas in telugu pdf with meaning",
+      "seed": "bhagavad gita",
+      "growth": "+550%",
       "property": "web"
     },
     {
-      "query": "akhilesh yadav ayodhya visit tensions",
-      "seed": "ayodhya",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "akhilesh yadav ayodhya",
-      "seed": "ayodhya",
-      "growth": "+3,600%",
-      "property": "web"
-    },
-    {
-      "query": "akhilesh yadav ayodhya protest visit",
-      "seed": "ayodhya",
-      "growth": "+3,200%",
+      "query": "bhagavad gita ghantasala telugu",
+      "seed": "bhagavad gita",
+      "growth": "+90%",
       "property": "web"
     },
     {
       "query": "bhagavad gita telugu pdf with meaning",
       "seed": "bhagavad gita",
-      "growth": "+150%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita slokas in telugu pdf with meaning",
-      "seed": "bhagavad gita",
-      "growth": "+130%",
-      "property": "web"
-    },
-    {
-      "query": "ghantasala bhagavad gita",
-      "seed": "bhagavad gita",
-      "growth": "+80%",
-      "property": "web"
-    },
-    {
-      "query": "vedic cosmos bhagavad gita",
-      "seed": "bhagavad gita",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "hanuman chalisa bhakti bharat",
-      "seed": "hanuman chalisa",
+      "query": "bhagavad gita original book",
+      "seed": "bhagavad gita",
       "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "shiv puran gita press gorakhpur pdf",
+      "seed": "shiv puran",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "pradeep mishra ki shiv puran katha",
+      "seed": "shiv puran",
+      "growth": "+120%",
+      "property": "web"
+    },
+    {
+      "query": "pradeep mishra ke shiv puran",
+      "seed": "shiv puran",
+      "growth": "+110%",
+      "property": "web"
+    },
+    {
+      "query": "who wrote shiv puran",
+      "seed": "shiv puran",
+      "growth": "+100%",
+      "property": "web"
+    },
+    {
+      "query": "garud puran adhyay 1",
+      "seed": "garud puran",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "who wrote garud puran",
+      "seed": "garud puran",
+      "growth": "+150%",
+      "property": "web"
+    },
+    {
+      "query": "garud puran ki katha",
+      "seed": "garud puran",
+      "growth": "+90%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "ayodhya distance",
-    "ayodhya mandir",
-    "ayodhya ram mandir",
-    "ayodhya hotel",
     "bhagavad gita pdf",
     "the bhagavad gita",
     "bhagavad gita telugu",
     "bhagavad gita hindi",
-    "hanuman chalisa lyrics",
-    "hanuman chalisa telugu",
-    "hanuman chalisa pdf",
-    "hanuman chalisa hindi"
+    "shiv puran katha",
+    "pradeep mishra shiv puran",
+    "shiv puran hindi",
+    "shiv puran ki katha",
+    "garud puran hindi",
+    "garud puran pdf",
+    "garud puran in hindi",
+    "garud puran adhyay"
   ],
   "youtube_hindi_suggestions": {
-    "ayodhya": [
-      "ayodhya",
-      "ayodhya ram mandir",
-      "ayodhya live",
-      "ayodhya news",
-      "ayodhya aaye mere ram",
-      "अयोध्या",
-      "अयोध्या का गाना",
-      "अयोध्या राम मंदिर"
-    ],
     "bhagavad gita": [
       "bhagavad gita song",
       "bhagavad gita daily",
       "bhagavad gita 15 adhyay",
-      "bhagavad gita telugu",
       "bhagavad gita gyan",
       "bhagavad gita adhyay 1",
-      "bhagavad gita chapter 1",
-      "bhagavad gita shlok"
+      "bhagavad gita shlok",
+      "bhagavad gita chapter 2",
+      "bhagavad gita 7 adhyay"
     ],
-    "hanuman chalisa": [
-      "hanuman chalisa",
-      "hanuman chalisa fast",
-      "hanuman chalisa dj",
-      "hanuman chalisa song",
-      "hanuman chalisa ringtone",
-      "hanuman chalisa lyrics",
-      "hanuman chalisa superfast",
-      "hanuman chalisa new version"
+    "shiv puran": [
+      "shiv puran",
+      "shiv puran katha",
+      "shiv puran ki katha",
+      "shiv puran katha live",
+      "shiv puran katha full in hindi",
+      "shiv puran bhajan",
+      "shiv puran pradeep mishra live",
+      "शिव पुराण"
+    ],
+    "garud puran": [
+      "garud puran",
+      "garud puran hindi full",
+      "गरुड़ पुराण की कथा",
+      "गरुड़ पुराण कथा",
+      "garud puran episode 1",
+      "garud puran ki katha",
+      "गरुड़ पुराण भाग 1",
+      "गरुड़ पुराण की कहानी"
     ]
   },
   "india_rss_matches": []

@@ -1,5 +1,36 @@
 [
   {
+    "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
+    "sub_niche": "गरुड़ पुराण एवं आत्मा की मृत्यु पश्चात यात्रा",
+    "playlist_title": "गरुड़ पुराण के गुप्त एवं परम सत्य",
+    "playlist_id": "PLLfym60kUv74",
+    "status": "completed",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Garud Puran queries breakout in Google Trends India (+150% search growth on who wrote Garud Puran and Adhyay 1) + Thursday Vishnu Deity alignment",
+    "panchang_date": "2026-12-10",
+    "long_1": {
+      "topic": "गरुड़ पुराण अध्याय 1: मृत्यु के बाद आत्मा की 47 दिनों की यमलोक यात्रा का खौफनाक सच",
+      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प), विष्णु पुराण",
+      "angle": "गरुड़ पुराण के पहले अध्याय के अनुसार शरीर छोड़ने के बाद आत्मा का 13 दिनों तक घर में रहना और यमलोक के मार्ग में पड़ने वाली वैतरणी नदी का प्रामाणिक विश्लेषण।",
+      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद 13 दिन आत्मा के साथ क्या होता है?",
+      "bridge_to_hook": "यमलोक के रास्ते में वैतरणी नदी पार करते समय जीवात्मा को किन कर्मों का फल भुगतना पड़ता है? जानिए गरुड़ पुराण का पूरा सच हमारे लंबे वीडियो में।"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद आत्मा 13 दिन तक घर में क्यों रुकती है?",
+        "hook": "क्या आप जानते हैं कि मृत्यु के तुरंत बाद आत्मा 13 दिनों तक अपने ही घर में क्यों भटकती रहती है?",
+        "core_fact": "गरुड़ पुराण के अनुसार 10 दिनों के पिंडदान से आत्मा के सूक्ष्म अंग बनते हैं और 13वें दिन मार्ग व्यय मिलने के बाद ही यमदूत उसे यमलोक ले जाते हैं।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "cngGNRDihp0",
+      "short_1": "giBBYacU7us"
+    }
+  },
+  {
     "cluster_id": "ganesh_mahabharat_lekhan_secrets",
     "sub_niche": "गणेश पुराण एवं महाभारत लेखन रहस्य",
     "playlist_title": "गणेश पुराण एवं महाभारत गुप्त रहस्य",
