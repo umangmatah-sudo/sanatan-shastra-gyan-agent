@@ -1,14 +1,7 @@
 {
-  "fetched_at_ist": "2026-12-10T09:45:57.865253+05:30",
+  "fetched_at_ist": "2026-12-11T09:39:06.376429+05:30",
   "geo": "IN",
   "top_niche_keywords": [
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 0.8,
-      "recent_24h_avg": 0.8,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
     {
       "keyword": "shiv puran",
       "avg_7d": 0.0,
@@ -32,6 +25,13 @@
     },
     {
       "keyword": "kalki avatar",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "sanatan dharma",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -80,42 +80,24 @@
       "property": "youtube"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 1.2,
-      "recent_24h_avg": 1.1,
+      "keyword": "shiv puran",
+      "avg_7d": 0.1,
+      "recent_24h_avg": 0.0,
       "momentum": -0.1,
       "property": "youtube"
     }
   ],
   "rising_queries": [
     {
-      "query": "bhagavad gita slokas in telugu pdf with meaning",
-      "seed": "bhagavad gita",
-      "growth": "+550%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita ghantasala telugu",
-      "seed": "bhagavad gita",
-      "growth": "+90%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita telugu pdf with meaning",
-      "seed": "bhagavad gita",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita original book",
-      "seed": "bhagavad gita",
-      "growth": "+50%",
+      "query": "what is shivling according to shiv puran",
+      "seed": "shiv puran",
+      "growth": "Breakout",
       "property": "web"
     },
     {
       "query": "shiv puran gita press gorakhpur pdf",
       "seed": "shiv puran",
-      "growth": "Breakout",
+      "growth": "+180%",
       "property": "web"
     },
     {
@@ -125,27 +107,15 @@
       "property": "web"
     },
     {
-      "query": "pradeep mishra ke shiv puran",
-      "seed": "shiv puran",
-      "growth": "+110%",
-      "property": "web"
-    },
-    {
-      "query": "who wrote shiv puran",
+      "query": "pradeep mishra ki shiv puran",
       "seed": "shiv puran",
       "growth": "+100%",
       "property": "web"
     },
     {
-      "query": "garud puran adhyay 1",
+      "query": "garud puran video",
       "seed": "garud puran",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "who wrote garud puran",
-      "seed": "garud puran",
-      "growth": "+150%",
+      "growth": "+100%",
       "property": "web"
     },
     {
@@ -153,52 +123,88 @@
       "seed": "garud puran",
       "growth": "+90%",
       "property": "web"
+    },
+    {
+      "query": "garud puran katha",
+      "seed": "garud puran",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "garud puran in gujarati",
+      "seed": "garud puran",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat kahan per sthit hai",
+      "seed": "kailash parvat",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat kis desh mein hai",
+      "seed": "kailash parvat",
+      "growth": "+250%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat kahan sthit hai",
+      "seed": "kailash parvat",
+      "growth": "+100%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat mystery",
+      "seed": "kailash parvat",
+      "growth": "+90%",
+      "property": "web"
     }
   ],
   "top_queries": [
-    "bhagavad gita pdf",
-    "the bhagavad gita",
-    "bhagavad gita telugu",
-    "bhagavad gita hindi",
     "shiv puran katha",
-    "pradeep mishra shiv puran",
+    "shiv puran pradeep mishra",
     "shiv puran hindi",
     "shiv puran ki katha",
+    "garud puran kya hai",
     "garud puran hindi",
     "garud puran pdf",
-    "garud puran in hindi",
-    "garud puran adhyay"
+    "garud puran adhyay",
+    "kailash parvat kahan hai",
+    "kailash parvat in india",
+    "kailash parvat height",
+    "where is kailash parvat"
   ],
   "youtube_hindi_suggestions": {
-    "bhagavad gita": [
-      "bhagavad gita song",
-      "bhagavad gita daily",
-      "bhagavad gita 15 adhyay",
-      "bhagavad gita gyan",
-      "bhagavad gita adhyay 1",
-      "bhagavad gita shlok",
-      "bhagavad gita chapter 2",
-      "bhagavad gita 7 adhyay"
-    ],
     "shiv puran": [
       "shiv puran",
       "shiv puran katha",
       "shiv puran ki katha",
-      "shiv puran katha live",
+      "shiv puran katha pradeep mishra",
       "shiv puran katha full in hindi",
       "shiv puran bhajan",
-      "shiv puran pradeep mishra live",
-      "शिव पुराण"
+      "शिव पुराण",
+      "शिव पुराण कथा"
     ],
     "garud puran": [
       "garud puran",
+      "गरुड़ पुराण",
       "garud puran hindi full",
       "गरुड़ पुराण की कथा",
-      "गरुड़ पुराण कथा",
       "garud puran episode 1",
       "garud puran ki katha",
       "गरुड़ पुराण भाग 1",
       "गरुड़ पुराण की कहानी"
+    ],
+    "kailash parvat": [
+      "kailash parvat",
+      "kailash parvat real video",
+      "kailash parvat yatra",
+      "kailash parvat kahan hai",
+      "कैलाश पर्वत",
+      "कैलाश पर्वत कहां पर है",
+      "kailash parvat ka rahasya",
+      "कैलाश पर्वत का रहस्य"
     ]
   },
   "india_rss_matches": []
