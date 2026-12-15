@@ -120,6 +120,19 @@ def run_analytics_loop(
         )
 
     records.sort(key=lambda r: r["engagement_score"], reverse=True)
+    perf_log_file = Path("performance_log.json")
+    if perf_log_file.exists():
+        try:
+            perf_data = json.loads(perf_log_file.read_text(encoding="utf-8"))
+            perf_by_id = {v["video_id"]: v for v in perf_data.get("videos", []) if isinstance(v, dict) and v.get("video_id")}
+            for rec in records:
+                p = perf_by_id.get(rec["video_id"], {})
+                rec["avg_view_percentage"] = p.get("avg_view_percentage", 0.0)
+                rec["avg_view_duration_sec"] = p.get("avg_view_duration_sec", 0.0)
+                rec["subscribers_gained"] = p.get("subscribers_gained", 0)
+                rec["duration_sec"] = p.get("duration_sec", 0.0)
+        except Exception:
+            pass
     memory_file.write_text(
         json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -151,32 +164,35 @@ def run_analytics_loop(
         )
 
     if gemini_client and len(records) >= 3:
-        try:
-            prompt = (
-                "Analyze this Hindi mythology & Shastra YouTube channel's video performance "
-                "and distill concise rules for our next scripts/titles:\n"
-                f"{json.dumps(records[:15], indent=2, ensure_ascii=False)}"
-            )
-            resp = gemini_client.models.generate_content(
-                model="gemini-3.5-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=0.3,
-                    response_mime_type="application/json",
-                    response_schema=WinningPlaybook,
-                ),
-            )
-            playbook_file.write_text(
-                json.dumps(
-                    WinningPlaybook.model_validate_json(resp.text).model_dump(),
-                    indent=2,
-                    ensure_ascii=False,
-                ),
-                encoding="utf-8",
-            )
-            print(f"[analytics] Distilled {playbook_file}")
-        except Exception as exc:
-            print(f"[analytics] Playbook distillation skipped: {exc}")
+        prompt = (
+            "Analyze this Hindi mythology & Shastra YouTube channel's video performance "
+            "(including views, likes, avg_view_percentage retention, duration_sec, and subscribers_gained) "
+            "and distill concise, actionable rules for our next scripts, durations, and titles:\n"
+            f"{json.dumps(records[:20], indent=2, ensure_ascii=False)}"
+        )
+        for model_name in ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"):
+            try:
+                resp = gemini_client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.3,
+                        response_mime_type="application/json",
+                        response_schema=WinningPlaybook,
+                    ),
+                )
+                playbook_file.write_text(
+                    json.dumps(
+                        WinningPlaybook.model_validate_json(resp.text).model_dump(),
+                        indent=2,
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                print(f"[analytics] Trained {playbook_file} using {model_name}.")
+                break
+            except Exception as exc:
+                print(f"[analytics] Playbook distillation failed on {model_name}: {exc}")
 
     if gemini_client and records:
         top_vid = records[0]["video_id"]

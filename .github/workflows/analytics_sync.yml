@@ -28,18 +28,21 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run batched YouTube analytics sync
+      - name: Run batched YouTube analytics sync & retrain playbook
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python3 -u analytics_sync.py
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 -u analytics_sync.py
+          python3 -u analytics_loop.py || true
 
-      - name: Commit performance_log.json
+      - name: Commit performance_log.json & trained playbook
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add performance_log.json
+          git add performance_log.json performance_memory.json winning_playbook.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: weekly YouTube analytics sync [skip ci]"
             git push
