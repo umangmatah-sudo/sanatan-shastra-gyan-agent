@@ -2,16 +2,26 @@ name: Sanatan Shastra Gyan — Cluster Pack Pipeline
 
 on:
   schedule:
-    # Run daily at 02:30 UTC (08:00 AM IST) to stay 4h+ ahead of 1:00 PM IST slot
+    # 08:00 AM IST: Generate & schedule Long 1 (18:00 IST) + Long 2 (21:00 IST)
     - cron: "30 2 * * *"
+    # 12:55 PM IST: Publish Additional Short (short_3) directly as public (~1:00 PM IST)
+    - cron: "25 7 * * *"
+    # 06:55 PM IST: Publish Evening Short (short_1) directly as public (~7:00 PM IST)
+    - cron: "25 13 * * *"
+    # 09:55 PM IST: Publish Night Short (short_2) directly as public (~10:00 PM IST)
+    - cron: "25 16 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Execution mode (full_cluster = 2 Longs + 2 paired Shorts + 1 additional Short daily, paired_duo, dry_run, single_short, single_long)"
+        description: "Execution mode (longs_only, short_3, short_1, short_2, full_cluster, paired_duo, dry_run, single_short, single_long)"
         required: false
         default: "full_cluster"
         type: choice
         options:
+          - longs_only
+          - short_3
+          - short_1
+          - short_2
           - paired_duo
           - dry_run
           - single_short
@@ -81,7 +91,17 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "30 2 * * *") MODE="longs_only" ;;
+              "25 7 * * *") MODE="short_3" ;;
+              "25 13 * * *") MODE="short_1" ;;
+              "25 16 * * *") MODE="short_2" ;;
+              *) MODE="full_cluster" ;;
+            esac
+          else
+            MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
+          fi
           echo "Running Cluster Pack mode=${MODE}"
           python3 -u autonomous_youtuber.py --mode "${MODE}"
 

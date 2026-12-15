@@ -436,12 +436,34 @@ def proofread_hindi_blueprint(
 
 
 MIN_LONG_AUDIO_SEC = 390.0  # 6:30 minimum for Long-Form
-MAX_SHORT_AUDIO_SEC = 42.0  # 42s ceiling for Shorts
+MAX_SHORT_AUDIO_SEC = 40.0  # 36-40s sweet spot for Shorts retention
+
+
+# Graphic/violent words that can trigger YouTube's automated Shorts safety classifier
+_UNSAFE_TITLE_REPLACEMENTS = (
+    ("सिर काटा", "शीश हरण किया"),
+    ("गला काटा", "अंत किया"),
+    ("टुकड़ों", "भागों"),
+    ("टुकड़े", "भाग"),
+    ("लाश", "देह"),
+    ("हत्या", "संहार"),
+    ("कत्ल", "संहार"),
+    ("खून", "रक्त"),
+    ("काटा", "अलग किया"),
+)
+
+
+def sanitize_safe_title(title: str) -> str:
+    """Replace graphic/violent keywords with Puranic equivalents to avoid Shorts feed suppression."""
+    cleaned = title
+    for bad, safe in _UNSAFE_TITLE_REPLACEMENTS:
+        cleaned = cleaned.replace(bad, safe)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
 def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
     """Enforce <= 55 chars pure-Hindi title with zero trailing English pipe suffixes."""
-    cleaned = sanitize_hindi_text(title or "")
+    cleaned = sanitize_safe_title(sanitize_hindi_text(title or ""))
     # Strip trailing English pipe suffixes like '| Hanuman Chalisa Rahasya'
     cleaned = re.sub(r"\s*\|.*$", "", cleaned).strip()
     if is_short:
@@ -3153,6 +3175,10 @@ def run_cluster_pack(
         # Standard Operating Procedure: 1 Long (published first) + 1 Short (funnels to that Long)
         short_1_target = (pack.get("shorts") or [{}])[0].get("target_long", "long_1")
         roles_to_run = [short_1_target, "short_1"]
+    elif mode == "longs_only":
+        roles_to_run = ["long_1", "long_2"]
+    elif mode in ("short_1", "short_2", "short_3"):
+        roles_to_run = [mode]
     elif mode == "single_long":
         # No isolated Longs: always pair with short_1 so viewers are funneled in
         roles_to_run = ["long_1", "short_1"]
@@ -3290,11 +3316,20 @@ def run_cluster_pack(
         target_long = short_item.get("target_long", "long_1")
         target_id = uploaded_ids.get(target_long)
         target_url = f"https://www.youtube.com/watch?v={target_id}" if target_id else default_cta_url
-        target_title = (
-            rendered_blueprints[target_long].seo_title
-            if target_long in rendered_blueprints
-            else pack.get(target_long, {}).get("topic", "पूरा रहस्य")[:40]
-        )
+        target_title = None
+        if target_long in rendered_blueprints:
+            target_title = rendered_blueprints[target_long].seo_title
+        elif target_id and Path("published_metadata.json").exists():
+            try:
+                _meta_list = json.loads(Path("published_metadata.json").read_text(encoding="utf-8"))
+                target_title = next(
+                    (m.get("title") for m in reversed(_meta_list) if m.get("video_id") == target_id and m.get("title")),
+                    None,
+                )
+            except Exception:
+                target_title = None
+        if not target_title:
+            target_title = pack.get(target_long, {}).get("topic", "पूरा रहस्य")[:40]
 
         seed = _pack_to_seed_topic(pack, short_item, is_short=True)
         niche = DEFAULT_CHANNEL_NICHE.format(format="shorts", cta_url=target_url)
@@ -3328,9 +3363,9 @@ def run_cluster_pack(
             thumb_file,
             bp,
             description=desc,
-            privacy_status="private",
+            privacy_status="public",
             is_short=True,
-            publish_at=slots[short_role]["publish_at_utc"],
+            publish_at=None,
             playlist_title=playlist_title,
             playlist_id=playlist_state.get("playlist_id"),
             playlist_state=playlist_state,
@@ -3358,7 +3393,12 @@ def run_cluster_pack(
             raw_queue[pack_idx]["playlist_id"] = playlist_state["playlist_id"]
         if uploaded_ids:
             raw_queue[pack_idx]["uploaded_ids"] = uploaded_ids
-        if mode in ("full_cluster", "paired_duo", "single_long", "single_short"):
+        expected_roles = [r for r in ("long_1", "long_2") if r in pack] + [
+            s.get("role", f"short_{i}") for i, s in enumerate(pack.get("shorts", []), start=1)
+        ]
+        if mode in ("full_cluster", "paired_duo", "single_long", "single_short") or (
+            expected_roles and all(r in uploaded_ids for r in expected_roles)
+        ):
             raw_queue[pack_idx]["status"] = "completed"
         topics_file.write_text(json.dumps(raw_queue, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -3504,7 +3544,17 @@ def main() -> None:
     )
     parser.add_argument(
         "--mode",
-        choices=["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"],
+        choices=[
+            "dry_run",
+            "paired_duo",
+            "single_short",
+            "single_long",
+            "full_cluster",
+            "longs_only",
+            "short_1",
+            "short_2",
+            "short_3",
+        ],
         default=None,
         help="Execution mode (default SOP: full_cluster = 2 Longs + 2 paired Shorts + 1 additional Short daily)",
     )
