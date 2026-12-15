@@ -182,7 +182,7 @@ You will receive XML-delimited inputs per run:
      * Middle Scenes (`0:25-6:30`): 4-5 progressive chapters with mini open loops every 60-90s.
      * Citation Scene (`6:30-7:40`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
-   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX) across 3-4 scenes: 3s shock/question hook -> rapid core scripture fact -> 1-line pointer to the linked full mystery video.
+   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes: 0-2s pattern-interrupt shock/question hook -> rapid core scripture fact + dramatic dialogue tension -> final line MUST end mid-thought on a Hindi connector ("क्योंकि...", "और यही कारण है कि...") or sharp 1-line bridge that loops seamlessly back into Scene 1!
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
 6. **Pure-Devanagari Titles (<= 55 Chars, NO English Pipe Suffixes) & Dharmik SEO:**
    - `seo_title` (Title A: Curiosity/Scale), `alt_title` (Title B: Hidden Warning/Twist), and `title_c` (Title C: Direct Mystery Question): MUST be **<= 55 characters**, in **pure Hindi/Devanagari** (with optional `#Shorts` at the end ONLY if `shorts`). **NEVER** append English pipe suffixes like `| Hanuman Chalisa Rahasya` or `| Mahabharat History`.
@@ -436,7 +436,7 @@ def proofread_hindi_blueprint(
 
 
 MIN_LONG_AUDIO_SEC = 390.0  # 6:30 minimum for Long-Form
-MAX_SHORT_AUDIO_SEC = 40.0  # 36-40s sweet spot for Shorts retention
+MAX_SHORT_AUDIO_SEC = 38.0  # 35-38s sweet spot for Shorts retention & >100% loop views
 
 
 # Graphic/violent words that can trigger YouTube's automated Shorts safety classifier
@@ -2080,10 +2080,10 @@ def render_video(
             idx = sc.scene_number
             aud_p = work_dir / f"scene_{idx:02d}.mp3"
             if is_short:
-                s_rate = "+12%"
+                s_rate = "+25%"
                 s_pitch = "-4Hz"
             else:
-                s_rate = "+4%" if idx in (1, total_sc) else "+2%"
+                s_rate = "+25%"
                 s_pitch = "-2Hz" if idx in (1, total_sc) else "-3Hz"
             w_events, locked_v = synthesize_voiceover(
                 sc.narration,
@@ -2160,8 +2160,13 @@ def render_video(
                 "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
             ]
         )
-        # Phase 4: Enforce 5-8s visual pacing on Long-Form & rapid cuts in Scene 1-2
-        if not is_short:
+        # Phase 4: Enforce 5-8s visual pacing on Long-Form & 2.5-2.8s rapid cuts on Shorts
+        if is_short:
+            target_shots = max(3, math.ceil(scene_duration / 2.8))
+            base_shots = list(shots)
+            while len(shots) < target_shots:
+                shots.append(base_shots[len(shots) % len(base_shots)])
+        else:
             target_shots = max(5 if idx in (1, 2) else 3, math.ceil(scene_duration / 7.5))
             base_shots = list(shots)
             while len(shots) < target_shots:
@@ -3105,6 +3110,8 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
         "Create 1 complete Hindi Sanatan Shastra 1-Short + 1-Long Paired Pack JSON object.\n"
         "SHORT-FIRST SOP: First select a high-CTR, viral Short topic from Google Trends India niche signals, "
         "then design its deep-dive Long-form video (long_1) that viewers of the Short will be funneled into.\n"
+        "VIRAL TOPIC BIAS: Prioritize unexplained temple/ritual mysteries, hidden Mahabharata/Ramayana boons & curses, "
+        "and Chanakya-style twists over generic calendar/tithi date explainers.\n"
         "Required keys: cluster_id, sub_niche, playlist_title, status ('pending'), "
         "long_1 (topic, scripture_sources, angle, bridge_to_title, bridge_to_hook), "
         "shorts (list with short_1 targeting long_1: role='short_1', target_long='long_1', topic, hook, core_fact). "
@@ -3134,9 +3141,10 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
 
 def run_cluster_pack(
     topics_file: Path,
-    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster"] = "full_cluster",
+    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster", "longs_only", "short_1", "short_2", "short_3"] = "full_cluster",
     privacy_status: Literal["public", "unlisted", "private"] = "private",
     history_file: Path = Path("published_titles.json"),
+    short_style: str = "cinematic",
 ) -> None:
     keys = get_gemini_keys()
     if not keys:
@@ -3353,9 +3361,46 @@ def run_cluster_pack(
             continue
 
         work_dir = Path("./build_artifacts") / pack["cluster_id"] / short_role
-        video_file, thumb_file, chapters = render_video(
-            client, bp, work_dir, aspect_ratio="9:16", thumb_prefix=short_role
-        )
+        if short_style == "puppet_story":
+            from puppet_engine.build_short import build_puppet_short
+
+            video_file, sb = build_puppet_short(
+                topic=short_item.get("topic", seed),
+                output_mp4=work_dir / f"{short_role}_puppet.mp4",
+            )
+            clean_title = validate_pure_hindi_title(sb.title_hi, is_short=True)
+            bp = YouTubeBlueprint(
+                approved=True,
+                seo_title=clean_title,
+                alt_title=validate_pure_hindi_title(sb.alt_title_hi or sb.title_hi, is_short=True),
+                seo_description_intro=sb.description_hi,
+                key_takeaways=[sb.beats[0].narration_hi[:80], sb.beats[-1].narration_hi[:80], "सनातन शास्त्र ज्ञान"],
+                tags=(list(sb.tags or []) + ["sanatan dharma", "hindu mythology", "shorts", "hindi", "katha", "puran", "gyan"])[:15],
+                thumbnail_headline=re.sub(r"\s*#shorts\b", "", clean_title, flags=re.IGNORECASE).strip(),
+                thumbnail_prompt="2D cutout puppet style Indian mythology",
+                scenes=[],
+            )
+            raw_frame = work_dir / f"{short_role}_frame.png"
+            thumb_file = work_dir / f"{short_role}_thumb.jpg"
+            subprocess.run(
+                ["ffmpeg", "-y", "-ss", "1.0", "-i", str(video_file), "-vframes", "1", str(raw_frame)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            from thumbnail_generator import compose_thumbnail
+
+            compose_thumbnail(
+                raw_frame,
+                bp.thumbnail_headline,
+                thumb_file,
+                width=1080,
+                height=1920,
+                is_short=True,
+            )
+            chapters = []
+        else:
+            video_file, thumb_file, chapters = render_video(
+                client, bp, work_dir, aspect_ratio="9:16", thumb_prefix=short_role
+            )
         cross_line = f"📺 इस कहानी का पूरा रहस्य यहाँ देखें ({target_title}): {target_url}"
         desc = build_final_description(
             bp,
@@ -3604,6 +3649,7 @@ def main() -> None:
             topics_file=args.topics_file,
             mode=effective_mode,
             privacy_status=args.privacy,
+            short_style=args.style,
         )
         return
 

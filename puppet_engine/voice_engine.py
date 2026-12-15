@@ -32,7 +32,7 @@ async def _synth_edge_beat(
     out_mp3: Path,
     speaker: str,
 ) -> List[Tuple[float, float, str]]:
-    rate = "+18%" if speaker == "character_alt" else "+12%"
+    rate = "+30%" if speaker == "character_alt" else "+25%"
     pitch = "+4Hz" if speaker == "character_alt" else "-4Hz"
     for attempt in range(3):
         try:

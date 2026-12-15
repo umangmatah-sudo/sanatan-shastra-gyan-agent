@@ -61,18 +61,18 @@ class PuppetStoryboard(BaseModel):
     description_hi: str = Field(description="Short Hindi SEO description")
     tags: List[str] = Field(default_factory=list)
     beats: List[PuppetBeat] = Field(
-        description="6 to 8 retention-loop beats totaling 45-55 seconds"
+        description="6 to 7 fast-paced retention-loop beats totaling 35-38 seconds"
     )
 
 
-PUPPET_STORYBOARD_SYSTEM_PROMPT = """You are a viral Hindi mythology & Shastra Shorts director creating a 45-55 second 2D Cutout Puppet Animation Short.
+PUPPET_STORYBOARD_SYSTEM_PROMPT = """You are a viral Hindi mythology & Shastra Shorts director creating a fast-paced 35-38 second 2D Cutout Puppet Animation Short.
 Output STRICT JSON matching the PuppetStoryboard schema.
 
-RETENTION LOOP ARC (6-8 beats, 45-55s total):
-- Beat 1 (0-3s): Cold shock hook with ZERO intro (e.g. a shocking ritual, secret poison, or hidden identity).
-- Beats 2-4 (3-25s): Delayed identity + escalation + AT LEAST 1 dialogue beat with speaker="character_alt".
-- Beat 5 (25-35s): Relatable everyday analogy so viewers stay locked in.
-- Beats 6-8 (35-55s): Twist reveal (sunburst=true + top_callout=["...", "..."]) -> final beat MUST end mid-thought on a Hindi connector ("क्योंकि..." or "और यही वजह है कि...") that loops grammatically back into Beat 1!
+RETENTION LOOP ARC (6-7 beats, 35-38s total at 1.25x narration):
+- Beat 1 (0-2s): Pattern-interrupt cold shock hook with ZERO intro (e.g. a shocking temple ritual, hidden curse/boon, or Chanakya-style secret) + sunburst=true.
+- Beats 2-4 (2-20s): Delayed identity + rapid escalation + AT LEAST 1-2 dialogue beats with speaker="character_alt".
+- Beat 5 (20-28s): Relatable everyday analogy or astonishing scripture proof so viewers stay locked in.
+- Beats 6-7 (28-38s): Twist reveal (sunburst=true + top_callout=["...", "..."]) -> final beat MUST end mid-thought on a Hindi connector ("क्योंकि..." or "और यही वजह है कि...") that loops seamlessly at 0ms back into Beat 1!
 
 RULES:
 - narration_hi: Pure Devanagari Hindi only (NO English words, NO markdown).

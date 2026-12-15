@@ -91,19 +91,20 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
+          SHORT_STYLE="cinematic"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
               "30 2 * * *") MODE="longs_only" ;;
-              "25 7 * * *") MODE="short_3" ;;
-              "25 13 * * *") MODE="short_1" ;;
-              "25 16 * * *") MODE="short_2" ;;
+              "25 7 * * *") MODE="short_3"; SHORT_STYLE="puppet_story" ;;
+              "25 13 * * *") MODE="short_1"; SHORT_STYLE="cinematic" ;;
+              "25 16 * * *") MODE="short_2"; SHORT_STYLE="puppet_story" ;;
               *) MODE="full_cluster" ;;
             esac
           else
             MODE="${{ github.event.inputs.mode || 'full_cluster' }}"
           fi
-          echo "Running Cluster Pack mode=${MODE}"
-          python3 -u autonomous_youtuber.py --mode "${MODE}"
+          echo "Running Cluster Pack mode=${MODE} style=${SHORT_STYLE}"
+          python3 -u autonomous_youtuber.py --mode "${MODE}" --style "${SHORT_STYLE}"
 
       - name: Upload Studio Handoff Artifact
         if: always()
