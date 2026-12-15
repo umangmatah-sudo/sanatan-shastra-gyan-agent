@@ -10,6 +10,10 @@ PUPPET_ARCHETYPES = (
     "cook_villager",
     "spy_villain",
     "warrior",
+    "krishna",
+    "shiva",
+    "hanuman",
+    "devi",
 )
 
 PUPPET_BACKGROUNDS = (

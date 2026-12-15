@@ -177,10 +177,10 @@ You will receive XML-delimited inputs per run:
 2. **0:00-0:25 Immediate Mystery Hook (NO Greetings):** Open Scene 1 immediately with a high-stakes mystery paying off the thumbnail. **STRICTLY BAN** greetings or filler ("नमस्कार", "स्वागत है", "आज के इस वीडियो में").
 3. **Seamless Narrative Flow & Mini Open Loops:** Write all scenes as ONE continuous documentary story with mini open-loop curiosity transitions every 60-90 seconds ("लेकिन असली रहस्य अभी बाकी था...", "परंतु शास्त्रों में जो आगे लिखा है...").
 4. **Format Pacing, Binge Bridge & Loops:**
-   - `long_form`: **1,150-1,450 Hindi words** (~7.5-9.5 minutes spoken audio) across 7-9 scenes:
-     * Scene 1 (`0:00-0:25`): Immediate mystery/stakes hook (5-6 rapid `shots`).
-     * Middle Scenes (`0:25-6:30`): 4-5 progressive chapters with mini open loops every 60-90s.
-     * Citation Scene (`6:30-7:40`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
+   - `long_form`: **950-1,100 Hindi words** (~6.5-7.5 minutes spoken audio at 1.25x pace) across 6-8 tight scenes:
+     * Scene 1 (`0:00-0:15`): High-stakes 15s cold open hook (5-6 rapid `shots`).
+     * Middle Scenes (`0:15-5:30`): 3-4 progressive chapters with mini open loops every 60-90s (zero slow filler).
+     * Citation Scene (`5:30-6:30`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
    - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes: 0-2s pattern-interrupt shock/question hook -> rapid core scripture fact + dramatic dialogue tension -> final line MUST end mid-thought on a Hindi connector ("क्योंकि...", "और यही कारण है कि...") or sharp 1-line bridge that loops seamlessly back into Scene 1!
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
@@ -492,7 +492,7 @@ def expand_long_form_blueprint(
         f"The current Hindi script only runs {current_sec:.0f}s, which is under the 390s (6:30) minimum. "
         "Expand the middle scenes (Scenes 2 to N-1) with deeper authentic Puranic storytelling, "
         "exact scripture citations (Purana, Skandha, Adhyaya), and mini open-loop bridges so total "
-        "word count reaches 1,250-1,450 Hindi words. Keep the exact same titles, scene count, and JSON schema."
+        "word count reaches 950-1,100 Hindi words (~6.5-7.5 min at 1.25x). Keep the exact same titles, scene count, and JSON schema."
     )
     for active_client in get_gemini_clients(client):
         for model_name in TEXT_MODELS:
@@ -2423,6 +2423,34 @@ def render_video(
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
+    if is_short:
+        try:
+            from puppet_engine.asset_bootstrap import bootstrap_puppet_assets
+
+            bootstrap_puppet_assets()
+            drone_wav = Path("assets/sfx/suspense_drone.wav")
+            whoosh_wav = Path("assets/sfx/whoosh.wav")
+            if drone_wav.exists() and whoosh_wav.exists():
+                sfx_video = work_dir / "final_upload_sfx.mp4"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y",
+                        "-i", str(final_video),
+                        "-stream_loop", "-1", "-i", str(drone_wav),
+                        "-i", str(whoosh_wav),
+                        "-filter_complex",
+                        "[1:a]volume=0.10[bg];[2:a]volume=0.35[hit];"
+                        "[0:a][bg][hit]amix=inputs=3:duration=first:dropout_transition=1,aresample=async=1[aout]",
+                        "-map", "0:v", "-map", "[aout]",
+                        "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
+                        str(sfx_video),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+                sfx_video.replace(final_video)
+        except Exception as exc:
+            print(f"[warn] Shorts SFX/drone bed skipped: {exc}")
+
     assert_video_not_black(final_video, work_dir)
     if all_srt_events:
         build_srt_subtitles(all_srt_events, work_dir / "captions.srt")
@@ -3012,12 +3040,16 @@ def generate_studio_handoff(
     playlist_title = pack.get("playlist_title", "")
     pl_link = f"https://www.youtube.com/playlist?list={playlist_id}" if playlist_id else "(Auto-create in Studio)"
 
+    studio_auth_ok = bool(os.environ.get("YOUTUBE_STUDIO_STORAGE_STATE", "").strip()) or Path("studio_auth_state.json").exists()
+    studio_status = "OK (configured)" if studio_auth_ok else "WARNING: Missing YOUTUBE_STUDIO_STORAGE_STATE / studio_auth_state.json (A/B thumbnails & Related Video links skipped)"
+
     lines: List[str] = [
         f"# Studio Handoff — Cluster `{cluster_id}`",
         "",
         f"- **Sub-Niche:** {sub_niche}",
         f"- **Series Playlist:** {playlist_title} — {pl_link}",
         f"- **Generated (IST):** {datetime.now(IST_TZ).strftime('%Y-%m-%d %I:%M %p IST')}",
+        f"- **Studio Session Auth:** {studio_status}",
         "",
         "## Uploaded Videos & 1-Line Checklists",
         "",

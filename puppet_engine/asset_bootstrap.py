@@ -62,6 +62,38 @@ ARCHETYPE_PALETTES: Dict[str, Dict[str, Tuple[int, int, int, int]]] = {
         "accent": (244, 188, 52, 255),
         "hair": (28, 20, 20, 255),
     },
+    "krishna": {
+        "skin": (118, 178, 232, 255),
+        "skin_shade": (88, 146, 204, 255),
+        "robe": (246, 194, 42, 255),
+        "robe_shade": (212, 154, 24, 255),
+        "accent": (255, 224, 72, 255),
+        "hair": (24, 22, 34, 255),
+    },
+    "shiva": {
+        "skin": (182, 204, 224, 255),
+        "skin_shade": (148, 172, 196, 255),
+        "robe": (224, 122, 36, 255),
+        "robe_shade": (178, 86, 22, 255),
+        "accent": (242, 246, 255, 255),
+        "hair": (38, 30, 32, 255),
+    },
+    "hanuman": {
+        "skin": (236, 146, 68, 255),
+        "skin_shade": (204, 116, 48, 255),
+        "robe": (228, 64, 34, 255),
+        "robe_shade": (182, 42, 22, 255),
+        "accent": (255, 212, 56, 255),
+        "hair": (64, 34, 20, 255),
+    },
+    "devi": {
+        "skin": (244, 206, 174, 255),
+        "skin_shade": (222, 176, 142, 255),
+        "robe": (212, 28, 58, 255),
+        "robe_shade": (166, 18, 42, 255),
+        "accent": (255, 215, 70, 255),
+        "hair": (26, 20, 24, 255),
+    },
 }
 
 BACKGROUND_PALETTES: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = {
@@ -198,9 +230,19 @@ def _draw_character(char_dir: Path, archetype: str, force: bool = False) -> None
         dr.ellipse([212, 168, 232, 188], fill=pal["accent"], outline=OUTLINE, width=4)
 
         # Back hair / hood / crown base
-        if archetype in ("king", "queen"):
+        if archetype in ("king", "queen", "devi", "hanuman"):
             dr.polygon([(64, 96), (88, 24), (118, 60), (140, 12), (162, 60), (192, 24), (216, 96)], fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
             dr.ellipse([132, 44, 148, 62], fill=(220, 32, 48, 255), outline=OUTLINE, width=3)
+        elif archetype == "krishna":
+            dr.polygon([(68, 96), (92, 30), (120, 62), (140, 18), (160, 62), (188, 30), (212, 96)], fill=pal["accent"], outline=OUTLINE, width=OUTLINE_W)
+            # Peacock feather crest
+            dr.ellipse([122, 0, 158, 34], fill=(24, 156, 112, 255), outline=OUTLINE, width=4)
+            dr.ellipse([132, 8, 148, 24], fill=(28, 68, 196, 255))
+        elif archetype == "shiva":
+            dr.ellipse([86, 12, 194, 96], fill=pal["hair"], outline=OUTLINE, width=OUTLINE_W)
+            dr.ellipse([110, 4, 170, 50], fill=pal["hair"], outline=OUTLINE, width=6)
+            # Crescent moon on jata
+            dr.arc([152, 14, 184, 44], 290, 120, fill=(245, 248, 255, 255), width=6)
         elif archetype == "rishi_guru":
             dr.ellipse([86, 12, 194, 96], fill=pal["hair"], outline=OUTLINE, width=OUTLINE_W)
             dr.ellipse([110, 4, 170, 50], fill=pal["hair"], outline=OUTLINE, width=6)
@@ -224,8 +266,12 @@ def _draw_character(char_dir: Path, archetype: str, force: bool = False) -> None
         dr.ellipse([174, 158, 200, 176], fill=pal["skin_shade"])
         dr.arc([128, 136, 152, 172], 290, 70, fill=pal["skin_shade"], width=5)
         # Tilak / Bindi
-        if archetype == "queen":
+        if archetype in ("queen", "devi"):
             dr.ellipse([132, 106, 148, 122], fill=(220, 28, 42, 255))
+        elif archetype == "shiva":
+            for ty in (100, 108, 116):
+                dr.line([(122, ty), (158, ty)], fill=(246, 248, 255, 255), width=4)
+            dr.ellipse([135, 104, 145, 114], fill=(220, 36, 36, 255))
         else:
             dr.rectangle([134, 96, 146, 124], fill=(220, 36, 36, 255))
             dr.rectangle([137, 98, 143, 122], fill=(255, 220, 80, 255))

@@ -68,6 +68,7 @@ def run_analytics_loop(
         if not items:
             print("[analytics] No channel found for OAuth token.")
             return
+        own_channel_id = items[0].get("id", "")
         uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         pl_resp = (
             youtube.playlistItems()
@@ -202,6 +203,34 @@ def run_analytics_loop(
                 .list(part="snippet", videoId=top_vid, maxResults=15, order="relevance")
                 .execute()
             )
+            replied_count = 0
+            for it in c_resp.get("items", []):
+                sn = it.get("snippet", {})
+                top_c = sn.get("topLevelComment", {})
+                top_sn = top_c.get("snippet", {})
+                author_id = (top_sn.get("authorChannelId") or {}).get("value", "")
+                txt = top_sn.get("textDisplay", "")
+                if (
+                    replied_count < 3
+                    and sn.get("totalReplyCount", 0) == 0
+                    and author_id != own_channel_id
+                    and "http" not in txt.lower()
+                ):
+                    try:
+                        youtube.comments().insert(
+                            part="snippet",
+                            body={
+                                "snippet": {
+                                    "parentId": top_c["id"],
+                                    "textOriginal": "🙏 हर हर महादेव! जुड़ने के लिए धन्यवाद — चैनल पर पूरा शास्त्र रहस्य ज़रूर देखें।",
+                                }
+                            },
+                        ).execute()
+                        replied_count += 1
+                    except Exception:
+                        pass
+            if replied_count:
+                print(f"[analytics] Auto-replied to {replied_count} viewer comment(s) on {top_vid}.")
             comments_txt = [
                 it["snippet"]["topLevelComment"]["snippet"]["textDisplay"]
                 for it in c_resp.get("items", [])
