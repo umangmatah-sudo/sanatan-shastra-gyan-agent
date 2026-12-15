@@ -359,7 +359,7 @@ def call_nvidia_nim_text(
             req = urllib.request.Request(
                 url, data=json.dumps(payload_dict).encode("utf-8"), headers=headers, method="POST"
             )
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=35) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             content = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
             # Strip optional markdown code fences if present
@@ -369,6 +369,38 @@ def call_nvidia_nim_text(
                 return content
         except Exception as exc:
             print(f"[warn] NVIDIA NIM ({model_id}) fallback failed ({exc})")
+    # Final free fallback: Cloudflare Workers AI Llama-3.3-70B-Fast across configured CF accounts
+    for suffix in ("", "_2", "_3"):
+        cf_acc = os.environ.get(f"CF_ACCOUNT_ID{suffix}", "").strip()
+        cf_tok = os.environ.get(f"CF_API_TOKEN{suffix}", "").strip()
+        if not cf_acc or not cf_tok:
+            continue
+        try:
+            cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+            cf_body = {
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_content},
+                ],
+                "temperature": temperature,
+                "max_tokens": 4096,
+            }
+            cf_req = urllib.request.Request(
+                cf_url,
+                data=json.dumps(cf_body).encode("utf-8"),
+                headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(cf_req, timeout=60) as cf_resp:
+                cf_data = json.loads(cf_resp.read().decode("utf-8"))
+            cf_text = str((cf_data.get("result") or {}).get("response") or "").strip()
+            if cf_text.startswith("```"):
+                cf_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", cf_text, flags=re.DOTALL).strip()
+            if cf_text:
+                print(f"[llm] Used Cloudflare Workers AI fallback (account{suffix or '_1'}).")
+                return cf_text
+        except Exception as exc:
+            print(f"[warn] Cloudflare text fallback{suffix or '_1'} failed ({exc})")
     return None
 
 
