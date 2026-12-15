@@ -130,6 +130,10 @@ def fetch_today_tithi(ist_now: Optional[datetime] = None) -> str:
             f"{dt.strftime('%B').lower()} {dt.day}",
         }
         # Only trust headlines explicitly matching today's date (excluding monthly roundups)
+        date_matched = [
+            t for t in raw_titles
+            if "monthly" not in t.lower() and any(tok and tok in t.lower() for tok in day_tokens)
+        ]
         for t in date_matched:
             found = _extract_canonical_tithis(t)
             if found:
