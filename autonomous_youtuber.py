@@ -219,7 +219,7 @@ def get_gemini_clients(primary: Optional[genai.Client] = None) -> List[genai.Cli
     if primary is not None:
         clients.append(primary)
     for k in get_gemini_keys():
-        c = genai.Client(api_key=k)
+        c = genai.Client(api_key=k, http_options=types.HttpOptions(timeout=45_000))
         if primary is None or getattr(c, "_api_client", None) != getattr(primary, "_api_client", None):
             clients.append(c)
     return clients
@@ -230,7 +230,8 @@ def retry_call(fn, *args, retries: int = 3, base_delay: float = 3.0, **kwargs):
         try:
             return fn(*args, **kwargs)
         except Exception as exc:
-            if attempt == retries:
+            msg = str(exc)
+            if attempt == retries or "RESOURCE_EXHAUSTED" in msg or "429" in msg:
                 raise
             wait = base_delay * (2 ** (attempt - 1))
             print(f"[retry {attempt}/{retries}] {exc} — retrying in {wait:.1f}s")
@@ -2951,7 +2952,7 @@ def pop_next_topic(
         keys = get_gemini_keys()
         if not keys:
             return None
-        client = genai.Client(api_key=keys[0])
+        client = genai.Client(api_key=keys[0], http_options=types.HttpOptions(timeout=45_000))
         queue = auto_refill_topics(client, topics_file, history_file)
     if not queue:
         return None
@@ -3181,7 +3182,7 @@ def run_cluster_pack(
     keys = get_gemini_keys()
     if not keys:
         raise EnvironmentError("Set GEMINI_API_KEY (or GEMINI_API_KEY_2 / GEMINI_API_KEYS).")
-    client = genai.Client(api_key=keys[0])
+    client = genai.Client(api_key=keys[0], http_options=types.HttpOptions(timeout=45_000))
 
     raw_queue = json.loads(topics_file.read_text(encoding="utf-8")) if topics_file.exists() else []
     if not isinstance(raw_queue, list):
@@ -3501,7 +3502,7 @@ def run_pipeline(
     keys = get_gemini_keys()
     if not keys:
         raise EnvironmentError("Set GEMINI_API_KEY (or GEMINI_API_KEY_2 / GEMINI_API_KEYS).")
-    client = genai.Client(api_key=keys[0])
+    client = genai.Client(api_key=keys[0], http_options=types.HttpOptions(timeout=45_000))
     past_titles = (
         json.loads(history_file.read_text(encoding="utf-8"))
         if history_file.exists()
