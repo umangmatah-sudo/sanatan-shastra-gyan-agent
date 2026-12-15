@@ -1,55 +1,48 @@
 {
-  "fetched_at_ist": "2026-12-15T18:50:59.179150+05:30",
+  "fetched_at_ist": "2026-12-15T23:18:30.460422+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 35.1,
-      "recent_24h_avg": 48.7,
-      "momentum": 15.8,
+      "avg_7d": 35.6,
+      "recent_24h_avg": 49.6,
+      "momentum": 16.3,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 39.5,
-      "recent_24h_avg": 48.8,
+      "avg_7d": 40.6,
+      "recent_24h_avg": 50.7,
+      "momentum": 11.8,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 31.7,
+      "recent_24h_avg": 41.0,
       "momentum": 10.8,
       "property": "web"
     },
     {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 32.3,
-      "recent_24h_avg": 39.7,
-      "momentum": 8.6,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman",
-      "avg_7d": 28.5,
-      "recent_24h_avg": 35.0,
-      "momentum": 7.6,
-      "property": "youtube"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 25.0,
-      "recent_24h_avg": 31.2,
-      "momentum": 7.3,
-      "property": "youtube"
-    },
-    {
       "keyword": "hanuman",
       "avg_7d": 43.0,
-      "recent_24h_avg": 48.8,
-      "momentum": 6.7,
+      "recent_24h_avg": 50.2,
+      "momentum": 8.4,
       "property": "web"
     },
     {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
+      "keyword": "hanuman",
+      "avg_7d": 28.4,
+      "recent_24h_avg": 35.4,
+      "momentum": 8.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 25.7,
+      "recent_24h_avg": 32.4,
+      "momentum": 7.8,
+      "property": "youtube"
     },
     {
       "keyword": "garud puran",
@@ -64,6 +57,13 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
     },
     {
       "keyword": "garud puran",
@@ -91,7 +91,7 @@
     {
       "query": "mokshada ekadashi kab hai",
       "seed": "ekadashi",
-      "growth": "+650%",
+      "growth": "+800%",
       "property": "web"
     },
     {
@@ -101,27 +101,27 @@
       "property": "web"
     },
     {
-      "query": "mukkoti ekadashi 2026",
+      "query": "when is vaikuntha ekadashi in 2026",
       "seed": "ekadashi",
       "growth": "+500%",
       "property": "web"
     },
     {
-      "query": "when is vaikuntha ekadashi in 2026",
+      "query": "mokshada ekadashi",
       "seed": "ekadashi",
       "growth": "+450%",
       "property": "web"
     },
     {
-      "query": "shree hanuman chalisa",
-      "seed": "hanuman",
+      "query": "hanuman chalisa lyrics original",
+      "seed": "hanuman chalisa",
       "growth": "+40%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "december ekadashi",
+    "ekadashi december",
     "ekadashi 2026 december",
     "ekadashi kab hai",
     "hanuman chalisa lyrics",
@@ -130,8 +130,7 @@
     "hanuman chalisa hindi",
     "hanuman chalisa",
     "hanuman ji",
-    "hanuman ansh",
-    "hanuman mandir"
+    "hanuman ansh"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -156,13 +155,13 @@
     ],
     "hanuman": [
       "hanuman chalisa",
+      "hanuman ansh movie",
       "hanuman song",
       "hanuman bhajan",
-      "hanuman ansh movie",
+      "hanuman",
       "hanuman ansh song",
       "hanuman ji ke bhajan",
-      "hanuman beniwal song",
-      "hanuman ansh full movie"
+      "hanuman beniwal song"
     ]
   },
   "india_rss_matches": []
