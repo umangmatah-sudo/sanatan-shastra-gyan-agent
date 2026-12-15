@@ -172,7 +172,7 @@ You will receive XML-delimited inputs per run:
 # Step-by-Step Instructions
 1. **Strict Content SOP (Factual, Insightful & Astonishing — Zero Generic Sermons):**
    - Every script MUST include **at least 2 concrete, astonishing, verifiable Shastra facts** (exact Granth + Kanda/Parva/Skandha/Adhyay, exact numbers, names, places, boons, or scientific/architectural details—e.g., *Valmiki Ramayana Yuddha Kanda*, *Shrimad Bhagavatam Skandha 8*, *Nandighosha's 16 wheels*, *Brihadisvara temple's 80-ton capstone*).
-   - **STRICTLY BAN** generic motivational/philosophical filler (e.g., "यह हमारे मन के भीतर के संघर्ष का प्रतीक है", "हमें जीवन में अच्छा बनना चाहिए"). Keep the narrative gripping, factual, and astonishing from start to finish.
+   - **STRICTLY BAN** generic motivational/philosophical filler AND boring Wikipedia/textbook summaries (NEVER use words/chapters like `महत्व`, `महिमा`, `परिचय`, `आइए जानते हैं`, `कहानी सुनें`, `इतिहास जानें`, "यह हमारे मन के भीतर के संघर्ष का प्रतीक है", "हमें जीवन में अच्छा बनना चाहिए"). Every scene MUST reveal a **hidden secret, shocking conflict, curse/boon, or unexpected twist** that 99% of viewers do not know.
    - Reject (`approved: false`) only if it duplicates `<past_titles>` or promotes hate, political controversy, or medical/financial advice.
 2. **0:00-0:25 Immediate Mystery Hook (NO Greetings):** Open Scene 1 immediately with a high-stakes mystery paying off the thumbnail. **STRICTLY BAN** greetings or filler ("नमस्कार", "स्वागत है", "आज के इस वीडियो में").
 3. **Seamless Narrative Flow & Mini Open Loops:** Write all scenes as ONE continuous documentary story with mini open-loop curiosity transitions every 60-90 seconds ("लेकिन असली रहस्य अभी बाकी था...", "परंतु शास्त्रों में जो आगे लिखा है...").
@@ -182,7 +182,11 @@ You will receive XML-delimited inputs per run:
      * Middle Scenes (`0:15-5:30`): 3-4 progressive chapters with mini open loops every 60-90s (zero slow filler).
      * Citation Scene (`5:30-6:30`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
-   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes: 0-2s pattern-interrupt shock/question hook -> rapid core scripture fact + dramatic tension -> complete, satisfying 1-line climax & CTA/question ending (NEVER end mid-sentence or abruptly cut off).
+   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes using the **4-Beat Secret-Twist Formula**:
+     * Scene 1 (`0-3s`): **Shocking Paradox / Conflict Hook** — drop straight into an unbelievable hidden curse, punishment, or mystery mid-action (e.g. "जब महादेव ने क्रोध में ब्रह्मा का पाँचवाँ सिर काट दिया..." — ZERO intro, ZERO "जानिए").
+     * Scene 2 (`3-16s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
+     * Scene 3 (`16-28s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
+     * Scene 4 (`28-36s`): **Jaw-Dropping Climax** — complete, punchy closing revelation (NEVER end mid-sentence or with generic "महिमा" filler).
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
 6. **Pure-Devanagari Titles (<= 55 Chars, NO English Pipe Suffixes) & Dharmik SEO:**
    - `seo_title` (Title A: Curiosity/Scale), `alt_title` (Title B: Hidden Warning/Twist), and `title_c` (Title C: Direct Mystery Question): MUST be **<= 55 characters**, in **pure Hindi/Devanagari** (with optional `#Shorts` at the end ONLY if `shorts`). **NEVER** append English pipe suffixes like `| Hanuman Chalisa Rahasya` or `| Mahabharat History`.
@@ -325,6 +329,25 @@ def sharpen_hook_and_title(
             return blueprint
         except Exception as exc:
             print(f"[warn] Hook polish skipped ({exc})")
+
+    nv_polish = call_nvidia_nim_text(
+        f"{polish_prompt}\nReturn ONLY valid JSON with keys: seo_title, alt_title, thumbnail_headline, thumbnail_headline_b, scene_1_narration.",
+        payload,
+        temperature=0.65,
+        json_mode=True,
+    )
+    if nv_polish:
+        try:
+            polished = HookPolish.model_validate_json(nv_polish)
+            if polished.seo_title.strip() and polished.scene_1_narration.strip():
+                blueprint.seo_title = polished.seo_title.strip()
+                blueprint.alt_title = polished.alt_title.strip() or blueprint.alt_title
+                blueprint.thumbnail_headline = polished.thumbnail_headline.strip() or blueprint.thumbnail_headline
+                blueprint.thumbnail_headline_b = polished.thumbnail_headline_b.strip() or blueprint.thumbnail_headline_b
+                blueprint.scenes[0].narration = polished.scene_1_narration.strip()
+                print("[qa] 2-step CTR hook & Scene 1 retention polish applied via backup LLM.")
+        except Exception as exc:
+            print(f"[warn] Backup hook polish skipped ({exc})")
     return blueprint
 
 
@@ -660,6 +683,7 @@ def generate_video_blueprint(
         try:
             bp = YouTubeBlueprint.model_validate_json(nv_bp_json)
             if bp.approved and len(bp.scenes) >= 3:
+                bp = sharpen_hook_and_title(client, bp)
                 bp.seo_title = validate_pure_hindi_title(bp.seo_title, is_short=is_short)
                 bp.alt_title = validate_pure_hindi_title(bp.alt_title, is_short=is_short)
                 bp.title_c = validate_pure_hindi_title(bp.title_c or bp.alt_title, is_short=is_short)
