@@ -334,40 +334,42 @@ def call_nvidia_nim_text(
     temperature: float = 0.2,
     json_mode: bool = True,
 ) -> Optional[str]:
-    """Call free NVIDIA NIM (nvidia/nemotron-3.5-lightning-30b-a3b) as a backup LLM when Gemini is overloaded."""
+    """Call free NVIDIA NIM (Llama-3.3-70B -> Nemotron-3.5) as a backup LLM when Gemini is overloaded."""
     nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
     if not nv_key:
         return None
     url = "https://integrate.api.nvidia.com/v1/chat/completions"
-    payload_dict: Dict[str, Any] = {
-        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_content},
-        ],
-        "temperature": temperature,
-        "max_tokens": 4096,
-    }
-    if json_mode:
-        payload_dict["response_format"] = {"type": "json_object"}
     headers = {
         "Authorization": f"Bearer {nv_key}",
         "Content-Type": "application/json",
     }
-    try:
-        req = urllib.request.Request(
-            url, data=json.dumps(payload_dict).encode("utf-8"), headers=headers, method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        content = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
-        # Strip optional markdown code fences if present
-        if content.startswith("```"):
-            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.DOTALL).strip()
-        return content or None
-    except Exception as exc:
-        print(f"[warn] NVIDIA NIM text fallback failed ({exc})")
-        return None
+    for model_id in ("nvidia/nemotron-3.5-lightning-30b-a3b",):
+        payload_dict: Dict[str, Any] = {
+            "model": model_id,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            "temperature": temperature,
+            "max_tokens": 4096,
+        }
+        if json_mode:
+            payload_dict["response_format"] = {"type": "json_object"}
+        try:
+            req = urllib.request.Request(
+                url, data=json.dumps(payload_dict).encode("utf-8"), headers=headers, method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            content = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+            # Strip optional markdown code fences if present
+            if content.startswith("```"):
+                content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.DOTALL).strip()
+            if content:
+                return content
+        except Exception as exc:
+            print(f"[warn] NVIDIA NIM ({model_id}) fallback failed ({exc})")
+    return None
 
 
 def proofread_hindi_blueprint(
