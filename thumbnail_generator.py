@@ -228,14 +228,36 @@ def compose_thumbnail(
     if is_short:
         fitted = ImageOps.fit(trimmed, (width, height), method=Image.Resampling.LANCZOS)
         base = fitted.convert("RGBA")
+        # Bright golden outer border + vibrant saffron-crimson gradient banner (never dark/gloomy)
         scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         s_draw = ImageDraw.Draw(scrim)
         s_draw.rounded_rectangle(
-            [64, int(height * 0.63), width - 64, int(height * 0.85)],
-            radius=28,
-            fill=(14, 8, 28, 195),
-            outline=(*accent_rgb, 255),
-            width=7,
+            [16, 16, width - 16, height - 16],
+            radius=32,
+            outline=(255, 215, 0, 255),
+            width=10,
+        )
+        bx1, by1, bx2, by2 = 36, int(height * 0.72), width - 36, int(height * 0.94)
+        banner_h = max(1, by2 - by1)
+        grad = Image.new("RGBA", (bx2 - bx1, banner_h), (0, 0, 0, 0))
+        g_px = grad.load()
+        for gy in range(banner_h):
+            t = gy / float(banner_h)
+            r_col = int(255 * (1 - t) + 220 * t)
+            g_col = int(95 * (1 - t) + 15 * t)
+            b_col = int(0 * (1 - t) + 75 * t)
+            for gx in range(bx2 - bx1):
+                g_px[gx, gy] = (r_col, g_col, b_col, 245)
+        mask_b = Image.new("L", (bx2 - bx1, banner_h), 0)
+        ImageDraw.Draw(mask_b).rounded_rectangle(
+            [0, 0, bx2 - bx1 - 1, banner_h - 1], radius=40, fill=255
+        )
+        scrim.paste(grad, (bx1, by1), mask_b)
+        s_draw.rounded_rectangle(
+            [bx1, by1, bx2, by2],
+            radius=40,
+            outline=(255, 232, 77, 255),
+            width=8,
         )
         composed = Image.alpha_composite(base, scrim)
     else:
@@ -286,12 +308,12 @@ def compose_thumbnail(
     draw.rectangle([0, 0, width, 9], fill=(*accent_rgb, 255))
     draw.rectangle([0, height - 9, width, height], fill=(*accent_rgb, 255))
 
-    clean = _clamp_headline(headline, max_words=4)
+    clean = _clamp_headline(headline, max_words=7 if is_short else 4)
     if is_short:
-        lines = textwrap.wrap(clean, width=13)[:3]
-        font_sz = 92 if len(lines) <= 2 else 78
-        line_spacing = int(font_sz * 1.24)
-        y_cursor = int(height * 0.66)
+        lines = textwrap.wrap(clean, width=15)[:3]
+        font_sz = 104 if len(lines) <= 2 else 84
+        line_spacing = int(font_sz * 1.18)
+        y_cursor = int(height * 0.75) if len(lines) <= 2 else int(height * 0.735)
         x_pos = width // 2
         centered = True
     else:
@@ -408,8 +430,8 @@ def generate_short_thumbnail(
     raw_p = output_path.with_suffix(".raw.png")
     safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip() or "sacred Hindu Shiva temple glowing Jyotirlinga"
     prompt = (
-        f"Bright vertical 9:16 epic Indian mythological artwork of {safe_topic}, "
-        "vivid golden temple glow, dramatic hero framing, rich colors, "
+        f"Bright sunlit colourful vertical 9:16 Raja Ravi Varma style Indian mythological artwork of {safe_topic}, "
+        "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows, "
         "pure illustration with strictly NO text, NO letters, NO Devanagari, NO words, NO watermark"
     )
     image_gen_fn(prompt, raw_p, "9:16")

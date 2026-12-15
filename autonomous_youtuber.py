@@ -2042,15 +2042,19 @@ def render_video(
         )
 
     if is_short:
+        short_thumb_title = (
+            re.sub(r"\s*#shorts\b", "", blueprint.seo_title or "", flags=re.IGNORECASE).strip()
+            or blueprint.thumbnail_headline
+        )
         thumb_a = generate_short_thumbnail(
             _img_gen_cb,
             blueprint.thumbnail_prompt or blueprint.seo_title,
-            blueprint.thumbnail_headline,
+            short_thumb_title,
             work_dir / "short_thumb.jpg",
         )
         shorts_hook_path: Optional[Path] = create_shorts_hook_frame(
             work_dir / "short_thumb.raw.png",
-            blueprint.thumbnail_headline,
+            short_thumb_title,
             work_dir / "shorts_hook.png",
         )
     else:
@@ -2569,6 +2573,9 @@ def publish_to_youtube(
 ) -> str:
     youtube = get_youtube_client()
     seo_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
+    if is_short and publish_at:
+        print(f"[guard] Ignoring publish_at={publish_at} for Short; publishing directly as {privacy_status}.")
+        publish_at = None
     effective_privacy = "private" if publish_at else privacy_status
     status_obj: Dict[str, Any] = {
         "privacyStatus": effective_privacy,
