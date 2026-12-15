@@ -1,65 +1,37 @@
 {
-  "fetched_at_ist": "2026-12-11T09:39:06.376429+05:30",
+  "fetched_at_ist": "2026-12-15T18:23:18.743615+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "vishnu puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
+      "keyword": "ekadashi",
+      "avg_7d": 34.8,
+      "recent_24h_avg": 48.1,
+      "momentum": 15.5,
       "property": "youtube"
     },
     {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
+      "keyword": "ekadashi",
+      "avg_7d": 39.8,
+      "recent_24h_avg": 49.3,
+      "momentum": 11.1,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman",
+      "avg_7d": 28.5,
+      "recent_24h_avg": 34.4,
+      "momentum": 6.9,
       "property": "youtube"
     },
     {
-      "keyword": "kalki avatar",
+      "keyword": "hanuman chalisa",
+      "avg_7d": 25.0,
+      "recent_24h_avg": 30.8,
+      "momentum": 6.7,
+      "property": "youtube"
+    },
+    {
+      "keyword": "garud puran",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -80,131 +52,110 @@
       "property": "youtube"
     },
     {
+      "keyword": "kalki avatar",
+      "avg_7d": 0.2,
+      "recent_24h_avg": 0.1,
+      "momentum": -0.1,
+      "property": "web"
+    },
+    {
       "keyword": "shiv puran",
-      "avg_7d": 0.1,
+      "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": -0.1,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.3,
+      "recent_24h_avg": 1.1,
+      "momentum": -0.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 1.5,
+      "recent_24h_avg": 1.2,
+      "momentum": -0.3,
+      "property": "web"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 2.2,
+      "recent_24h_avg": 1.8,
+      "momentum": -0.4,
       "property": "youtube"
     }
   ],
   "rising_queries": [
     {
-      "query": "what is shivling according to shiv puran",
-      "seed": "shiv puran",
-      "growth": "Breakout",
+      "query": "mokshada ekadashi kab hai",
+      "seed": "ekadashi",
+      "growth": "+750%",
       "property": "web"
     },
     {
-      "query": "shiv puran gita press gorakhpur pdf",
-      "seed": "shiv puran",
-      "growth": "+180%",
+      "query": "mukkoti ekadashi",
+      "seed": "ekadashi",
+      "growth": "+500%",
       "property": "web"
     },
     {
-      "query": "pradeep mishra ki shiv puran katha",
-      "seed": "shiv puran",
-      "growth": "+120%",
+      "query": "mukkoti ekadashi 2026",
+      "seed": "ekadashi",
+      "growth": "+500%",
       "property": "web"
     },
     {
-      "query": "pradeep mishra ki shiv puran",
-      "seed": "shiv puran",
-      "growth": "+100%",
-      "property": "web"
-    },
-    {
-      "query": "garud puran video",
-      "seed": "garud puran",
-      "growth": "+100%",
-      "property": "web"
-    },
-    {
-      "query": "garud puran ki katha",
-      "seed": "garud puran",
-      "growth": "+90%",
-      "property": "web"
-    },
-    {
-      "query": "garud puran katha",
-      "seed": "garud puran",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "garud puran in gujarati",
-      "seed": "garud puran",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "kailash parvat kahan per sthit hai",
-      "seed": "kailash parvat",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "kailash parvat kis desh mein hai",
-      "seed": "kailash parvat",
-      "growth": "+250%",
-      "property": "web"
-    },
-    {
-      "query": "kailash parvat kahan sthit hai",
-      "seed": "kailash parvat",
-      "growth": "+100%",
-      "property": "web"
-    },
-    {
-      "query": "kailash parvat mystery",
-      "seed": "kailash parvat",
-      "growth": "+90%",
+      "query": "when is vaikuntha ekadashi in 2026",
+      "seed": "ekadashi",
+      "growth": "+500%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "shiv puran katha",
-    "shiv puran pradeep mishra",
-    "shiv puran hindi",
-    "shiv puran ki katha",
-    "garud puran kya hai",
-    "garud puran hindi",
-    "garud puran pdf",
-    "garud puran adhyay",
-    "kailash parvat kahan hai",
-    "kailash parvat in india",
-    "kailash parvat height",
-    "where is kailash parvat"
+    "ekadashi 2026",
+    "ekadashi december",
+    "ekadashi december 2026",
+    "ekadashi kab hai",
+    "hanuman chalisa",
+    "hanuman ji",
+    "hanuman ansh",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa telugu",
+    "hanuman chalisa pdf",
+    "hanuman chalisa hindi"
   ],
   "youtube_hindi_suggestions": {
-    "shiv puran": [
-      "shiv puran",
-      "shiv puran katha",
-      "shiv puran ki katha",
-      "shiv puran katha pradeep mishra",
-      "shiv puran katha full in hindi",
-      "shiv puran bhajan",
-      "शिव पुराण",
-      "शिव पुराण कथा"
+    "ekadashi": [
+      "ekadashi kab hai",
+      "ekadashi vrat katha",
+      "ekadashi bhajan",
+      "एकादशी की कथा",
+      "एकादशी व्रत कथा",
+      "एकादशी की कहानी",
+      "एकादशी की आरती",
+      "एकादशी के भजन"
     ],
-    "garud puran": [
-      "garud puran",
-      "गरुड़ पुराण",
-      "garud puran hindi full",
-      "गरुड़ पुराण की कथा",
-      "garud puran episode 1",
-      "garud puran ki katha",
-      "गरुड़ पुराण भाग 1",
-      "गरुड़ पुराण की कहानी"
+    "hanuman": [
+      "hanuman chalisa",
+      "hanuman song",
+      "hanuman bhajan",
+      "hanuman ansh movie",
+      "hanuman",
+      "hanuman ansh song",
+      "hanuman ji ke bhajan",
+      "hanuman beniwal song"
     ],
-    "kailash parvat": [
-      "kailash parvat",
-      "kailash parvat real video",
-      "kailash parvat yatra",
-      "kailash parvat kahan hai",
-      "कैलाश पर्वत",
-      "कैलाश पर्वत कहां पर है",
-      "kailash parvat ka rahasya",
-      "कैलाश पर्वत का रहस्य"
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa lofi",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa new version",
+      "हनुमान चालीसा वीडियो"
     ]
   },
   "india_rss_matches": []
