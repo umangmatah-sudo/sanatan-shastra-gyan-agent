@@ -428,7 +428,23 @@ def generate_short_thumbnail(
     """Generate a vertical 1080x1920 9:16 custom thumbnail for Shorts."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     raw_p = output_path.with_suffix(".raw.png")
-    safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip() or "sacred Hindu Shiva temple glowing Jyotirlinga"
+    combined_ctx = f"{topic or ''} {headline or ''}".lower()
+    deity_prefix = ""
+    for tokens, desc in (
+        (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with trident trishul and crescent moon"),
+        (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with golden gada mace"),
+        (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with peacock feather and flute"),
+        (("राम", "रामायण", "अयोध्या", "rama", "ramayan"), "Hindu God Lord Shri Ram with golden bow"),
+        (("विष्णु", "नारायण", "एकादशी", "vishnu", "narayana", "ekadashi"), "Hindu God Lord Vishnu with Sudarshana Chakra and conch"),
+        (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha"),
+        (("दुर्गा", "काली", "लक्ष्मी", "सती", "शक्तिपीठ", "durga", "kali", "lakshmi", "devi"), "Hindu Goddess Maa Devi in crimson and gold saree"),
+    ):
+        if any(tok in combined_ctx for tok in tokens):
+            deity_prefix = desc
+            break
+    safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip() or "sacred Hindu temple"
+    if deity_prefix and deity_prefix.split()[2].lower() not in safe_topic.lower():
+        safe_topic = f"{deity_prefix}, {safe_topic}"
     prompt = (
         f"Bright sunlit colourful vertical 9:16 Raja Ravi Varma style Indian mythological artwork of {safe_topic}, "
         "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows, "
