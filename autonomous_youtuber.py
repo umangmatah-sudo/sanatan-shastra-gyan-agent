@@ -70,7 +70,7 @@ from thumbnail_generator import (
 # 1. CHANNEL CONFIGURATION, MODELS & STRUCTURED OUTPUT SCHEMA
 # ==============================================================================
 
-TEXT_MODELS = ["gemini-4-hydrogen", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+TEXT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash"]
 
 DEFAULT_CHANNEL_NICHE = (
     "Channel: Sanatan Shastra Gyan (@SanatanShastraGyanHindi) | "
@@ -396,7 +396,7 @@ def proofread_hindi_blueprint(
     for active_client in ordered_clients:
         try:
             resp = active_client.models.generate_content(
-                model="gemini-3.5-flash-lite",
+                model="gemini-3.8-flash",
                 contents=payload,
                 config=types.GenerateContentConfig(
                     system_instruction=proof_prompt,
