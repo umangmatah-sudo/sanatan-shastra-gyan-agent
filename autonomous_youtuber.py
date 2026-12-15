@@ -3663,10 +3663,21 @@ def main() -> None:
             thumbnail_prompt="2D cutout puppet style Indian mythology",
             scenes=[],
         )
+        puppet_raw = out_mp4.with_suffix(".raw.png")
         puppet_thumb = out_mp4.with_suffix(".jpg")
         subprocess.run(
-            ["ffmpeg", "-y", "-ss", "1.0", "-i", str(out_mp4), "-vframes", "1", "-q:v", "2", str(puppet_thumb)],
+            ["ffmpeg", "-y", "-ss", "1.0", "-i", str(out_mp4), "-vframes", "1", str(puppet_raw)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        from thumbnail_generator import compose_thumbnail
+
+        compose_thumbnail(
+            puppet_raw,
+            re.sub(r"\s*#shorts\b", "", bp_stub.seo_title, flags=re.IGNORECASE).strip(),
+            puppet_thumb,
+            width=1080,
+            height=1920,
+            is_short=True,
         )
         vid = publish_to_youtube(
             out_mp4, puppet_thumb,
