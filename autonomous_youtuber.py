@@ -182,7 +182,7 @@ You will receive XML-delimited inputs per run:
      * Middle Scenes (`0:15-5:30`): 3-4 progressive chapters with mini open loops every 60-90s (zero slow filler).
      * Citation Scene (`5:30-6:30`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
-   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes: 0-2s pattern-interrupt shock/question hook -> rapid core scripture fact + dramatic dialogue tension -> final line MUST end mid-thought on a Hindi connector ("क्योंकि...", "और यही कारण है कि...") or sharp 1-line bridge that loops seamlessly back into Scene 1!
+   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes: 0-2s pattern-interrupt shock/question hook -> rapid core scripture fact + dramatic tension -> complete, satisfying 1-line climax & CTA/question ending (NEVER end mid-sentence or abruptly cut off).
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
 6. **Pure-Devanagari Titles (<= 55 Chars, NO English Pipe Suffixes) & Dharmik SEO:**
    - `seo_title` (Title A: Curiosity/Scale), `alt_title` (Title B: Hidden Warning/Twist), and `title_c` (Title C: Direct Mystery Question): MUST be **<= 55 characters**, in **pure Hindi/Devanagari** (with optional `#Shorts` at the end ONLY if `shorts`). **NEVER** append English pipe suffixes like `| Hanuman Chalisa Rahasya` or `| Mahabharat History`.
@@ -2093,7 +2093,7 @@ def render_video(
                 rate=s_rate,
                 pitch=s_pitch,
             )
-            tail = 0.04 if is_short else 0.08
+            tail = 0.35 if (is_short and idx == total_sc) else (0.04 if is_short else 0.08)
             s_dur = get_audio_duration(aud_p) + tail
             tot_sec += s_dur
             items.append({"scene": sc, "aud_path": aud_p, "word_events": w_events, "duration": s_dur})

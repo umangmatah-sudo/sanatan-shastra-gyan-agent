@@ -144,13 +144,13 @@ def synthesize_puppet_audio(
 
         is_last = idx == len(beats) - 1
         if is_last:
-            # Keep natural trailing tail + 0.22s pad so the final word never cuts abruptly
+            # Keep natural trailing tail + 0.35s pad so the final word never cuts abruptly
             af = (
                 "aresample=44100,aformat=channel_layouts=mono,"
                 "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
                 "equalizer=f=120:width_type=h:width=100:g=3,"
                 "acompressor=threshold=-18dB:ratio=3:attack=5:release=50,"
-                "apad=pad_dur=0.22"
+                "apad=pad_dur=0.35"
             )
         else:
             af = (

@@ -76,7 +76,7 @@ RETENTION LOOP ARC (6-7 beats, 35-38s total at 1.25x narration):
 - Beat 1 (0-2s): Pattern-interrupt cold shock hook with ZERO intro (e.g. a shocking temple ritual, hidden curse/boon, or Chanakya-style secret) + sunburst=true.
 - Beats 2-4 (2-20s): Delayed identity + rapid escalation + AT LEAST 1-2 dialogue beats with speaker="character_alt".
 - Beat 5 (20-28s): Relatable everyday analogy or astonishing scripture proof so viewers stay locked in.
-- Beats 6-7 (28-38s): Twist reveal (sunburst=true + top_callout=["...", "..."]) -> final beat MUST end mid-thought on a Hindi connector ("क्योंकि..." or "और यही वजह है कि...") that loops seamlessly at 0ms back into Beat 1!
+- Beats 6-7 (28-38s): Twist reveal (sunburst=true + top_callout=["...", "..."]) -> complete, punchy closing sentence or intriguing question (NEVER end mid-sentence).
 
 RULES:
 - narration_hi: Pure Devanagari Hindi only (NO English words, NO markdown).

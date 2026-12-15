@@ -95,9 +95,9 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
               "30 2 * * *") MODE="longs_only" ;;
-              "25 7 * * *") MODE="short_3"; SHORT_STYLE="puppet_story" ;;
-              "25 13 * * *") MODE="short_1"; SHORT_STYLE="cinematic" ;;
-              "25 16 * * *") MODE="short_2"; SHORT_STYLE="puppet_story" ;;
+              "25 7 * * *") MODE="short_3" ;;
+              "25 13 * * *") MODE="short_1" ;;
+              "25 16 * * *") MODE="short_2" ;;
               *) MODE="full_cluster" ;;
             esac
           else
