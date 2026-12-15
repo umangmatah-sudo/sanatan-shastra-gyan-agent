@@ -639,7 +639,7 @@ def generate_video_blueprint(
                         raise ValueError(f"Expected >= 3 scenes, got {len(bp.scenes)}")
                     return bp
 
-                bp = retry_call(_call)
+                bp = retry_call(_call, retries=2)
                 bp = sharpen_hook_and_title(active_client, bp)
                 bp = proofread_hindi_blueprint(active_client, bp)
                 bp.seo_title = validate_pure_hindi_title(bp.seo_title, is_short=is_short)
@@ -650,7 +650,12 @@ def generate_video_blueprint(
                 last_exc = exc
                 print(f"[warn] Key#{c_idx} model {model_name} failed ({exc}); trying next fallback.")
 
-    nv_bp_json = call_nvidia_nim_text(SYSTEM_PROMPT, payload, temperature=0.55, json_mode=True)
+    schema_hint = (
+        f"{SYSTEM_PROMPT}\n\nSTRICT JSON SCHEMA (return ONLY valid JSON matching ALL required fields, "
+        f"including >= 10 tags, key_takeaways, thumbnail_prompt, and >= 3 scenes):\n"
+        f"{json.dumps(YouTubeBlueprint.model_json_schema(), ensure_ascii=False)}"
+    )
+    nv_bp_json = call_nvidia_nim_text(schema_hint, payload, temperature=0.55, json_mode=True)
     if nv_bp_json:
         try:
             bp = YouTubeBlueprint.model_validate_json(nv_bp_json)
