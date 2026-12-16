@@ -1,51 +1,51 @@
 {
-  "fetched_at_ist": "2026-12-15T23:18:30.460422+05:30",
+  "fetched_at_ist": "2026-12-16T08:43:34.987072+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 35.6,
-      "recent_24h_avg": 49.6,
-      "momentum": 16.3,
-      "property": "youtube"
+      "avg_7d": 34.8,
+      "recent_24h_avg": 44.8,
+      "momentum": 11.6,
+      "property": "web"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 40.6,
-      "recent_24h_avg": 50.7,
-      "momentum": 11.8,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 31.7,
-      "recent_24h_avg": 41.0,
-      "momentum": 10.8,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman",
-      "avg_7d": 43.0,
-      "recent_24h_avg": 50.2,
-      "momentum": 8.4,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman",
-      "avg_7d": 28.4,
-      "recent_24h_avg": 35.4,
-      "momentum": 8.2,
+      "avg_7d": 30.4,
+      "recent_24h_avg": 39.8,
+      "momentum": 11.0,
       "property": "youtube"
     },
     {
       "keyword": "hanuman chalisa",
-      "avg_7d": 25.7,
-      "recent_24h_avg": 32.4,
-      "momentum": 7.8,
-      "property": "youtube"
+      "avg_7d": 27.1,
+      "recent_24h_avg": 29.6,
+      "momentum": 2.9,
+      "property": "web"
+    },
+    {
+      "keyword": "kalki avatar",
+      "avg_7d": 0.1,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
     },
     {
       "keyword": "garud puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "sanatan dharma",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -91,7 +91,7 @@
     {
       "query": "mokshada ekadashi kab hai",
       "seed": "ekadashi",
-      "growth": "+800%",
+      "growth": "+750%",
       "property": "web"
     },
     {
@@ -101,36 +101,49 @@
       "property": "web"
     },
     {
-      "query": "when is vaikuntha ekadashi in 2026",
-      "seed": "ekadashi",
-      "growth": "+500%",
-      "property": "web"
-    },
-    {
-      "query": "mokshada ekadashi",
+      "query": "mukkoti ekadashi 2026",
       "seed": "ekadashi",
       "growth": "+450%",
       "property": "web"
     },
     {
+      "query": "mokshada ekadashi",
+      "seed": "ekadashi",
+      "growth": "+400%",
+      "property": "web"
+    },
+    {
       "query": "hanuman chalisa lyrics original",
       "seed": "hanuman chalisa",
-      "growth": "+40%",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "kalki avatar images",
+      "seed": "kalki avatar",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "kalki avatar image",
+      "seed": "kalki avatar",
+      "growth": "+130%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "ekadashi december",
+    "december ekadashi",
     "ekadashi 2026 december",
     "ekadashi kab hai",
     "hanuman chalisa lyrics",
-    "hanuman chalisa pdf",
     "hanuman chalisa telugu",
+    "hanuman chalisa pdf",
     "hanuman chalisa hindi",
-    "hanuman chalisa",
-    "hanuman ji",
-    "hanuman ansh"
+    "kalki avatar of vishnu",
+    "kalki avatar kab hoga",
+    "is kalki avatar born",
+    "kalki avatar photo"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -140,8 +153,8 @@
       "एकादशी की कथा",
       "एकादशी व्रत कथा",
       "एकादशी की कहानी",
-      "एकादशी की आरती",
-      "एकादशी के भजन"
+      "एकादशी के भजन",
+      "एकादशी की आरती"
     ],
     "hanuman chalisa": [
       "hanuman chalisa",
@@ -151,17 +164,17 @@
       "hanuman chalisa lofi",
       "hanuman chalisa lyrics",
       "hanuman chalisa new version",
-      "हनुमान चालीसा वीडियो"
+      "हनुमान चालीसा रिंगटोन"
     ],
-    "hanuman": [
-      "hanuman chalisa",
-      "hanuman ansh movie",
-      "hanuman song",
-      "hanuman bhajan",
-      "hanuman",
-      "hanuman ansh song",
-      "hanuman ji ke bhajan",
-      "hanuman beniwal song"
+    "kalki avatar": [
+      "kalki avatar song",
+      "kalki avatar movie",
+      "kalki avatar chapter 4",
+      "kalki avatar premanand ji maharaj",
+      "kalki avatar kon hai",
+      "kalki avatar pandit kashinath mishra",
+      "kalki avatar chapter 4 gajendra verma",
+      "kalki avatar katha"
     ]
   },
   "india_rss_matches": []
