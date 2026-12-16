@@ -2656,6 +2656,55 @@ def wait_for_processing(youtube, video_id: str, timeout_sec: int = 300) -> None:
     print(f"[warn] Timed out waiting for processing on {video_id}; attempting thumbnail upload anyway.")
 
 
+def pre_upload_seo_qa_gate(
+    video_path: Path,
+    thumbnail_path: Path,
+    blueprint: YouTubeBlueprint,
+    description: str,
+    is_short: bool,
+) -> tuple[str, str, List[str]]:
+    """Inspect video/thumbnail integrity and enforce heavy viral SEO before YouTube upload."""
+    if not video_path.exists() or video_path.stat().st_size < 100_000:
+        raise RuntimeError(f"Pre-upload QA failed: video missing or too small ({video_path})")
+    if not thumbnail_path.exists() or thumbnail_path.stat().st_size < 5_000:
+        raise RuntimeError(f"Pre-upload QA failed: thumbnail missing or too small ({thumbnail_path})")
+
+    dur_sec = get_audio_duration(video_path)
+    if dur_sec < 3.0:
+        raise RuntimeError(f"Pre-upload QA failed: video duration {dur_sec:.1f}s is too short")
+    if is_short and dur_sec > 59.5:
+        print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 59.5s")
+
+    clean_title = validate_pure_hindi_title(blueprint.seo_title, is_short=is_short)
+    blueprint.seo_title = clean_title
+
+    # Merge optimized Dharmik tags with top live Google Trends keywords (<= 480 chars total)
+    base_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
+    trend_snap = get_google_trends_context()
+    for kw in (trend_snap.get("top_niche_keywords") or []):
+        if isinstance(kw, dict) and kw.get("keyword"):
+            k_str = str(kw["keyword"]).strip()
+            if k_str and k_str.lower() not in {t.lower() for t in base_tags}:
+                base_tags.append(k_str)
+    final_tags: List[str] = []
+    char_budget = 0
+    for tag in base_tags:
+        if char_budget + len(tag) + 1 <= 460:
+            final_tags.append(tag)
+            char_budget += len(tag) + 1
+
+    final_desc = description.strip()
+    if is_short and "#shorts" not in final_desc.lower():
+        final_desc = f"{final_desc}\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan"
+
+    print(
+        f"[qa-gate] Verified {video_path.name} ({dur_sec:.1f}s, {video_path.stat().st_size // 1024}KB), "
+        f"thumb={thumbnail_path.name} ({thumbnail_path.stat().st_size // 1024}KB), "
+        f"title='{clean_title}', tags={len(final_tags)}"
+    )
+    return clean_title, final_desc, final_tags
+
+
 def publish_to_youtube(
     video_path: Path,
     thumbnail_path: Path,
@@ -2668,8 +2717,10 @@ def publish_to_youtube(
     playlist_id: Optional[str] = None,
     playlist_state: Optional[Dict[str, Optional[str]]] = None,
 ) -> str:
+    clean_title, description, seo_tags = pre_upload_seo_qa_gate(
+        video_path, thumbnail_path, blueprint, description, is_short=is_short
+    )
     youtube = get_youtube_client()
-    seo_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
     if is_short and publish_at:
         print(f"[guard] Ignoring publish_at={publish_at} for Short; publishing directly as {privacy_status}.")
         publish_at = None
@@ -2684,7 +2735,7 @@ def publish_to_youtube(
 
     body: Dict[str, Any] = {
         "snippet": {
-            "title": blueprint.seo_title,
+            "title": clean_title,
             "description": description,
             "tags": seo_tags,
             "categoryId": "27",
@@ -3417,10 +3468,12 @@ def run_cluster_pack(
             )
 
     # 2. Process 3 paired Shorts funneling into Long 1 & Long 2
+    ran_short_roles: List[str] = []
     for idx, short_item in enumerate(pack.get("shorts", []), start=1):
         short_role = short_item.get("role", f"short_{idx}")
         if short_role not in roles_to_run:
             continue
+        ran_short_roles.append(short_role)
         if short_role in uploaded_ids and mode != "dry_run":
             print(f"[sop] Reusing already-published {short_role}: https://www.youtube.com/watch?v={uploaded_ids[short_role]}")
             continue
@@ -3534,6 +3587,24 @@ def run_cluster_pack(
             "target_long_id": target_id or target_long,
             "companion_comment": comment_text,
         })
+
+    if mode in ("short_2", "short_3") and not ran_short_roles and mode != "dry_run":
+        fallback_seed = (
+            f"{pack.get('sub_niche', 'सनातन शास्त्र रहस्य')}: "
+            "महादेव, हनुमान या महाभारत का एक अनसुना गुप्त रहस्य और चौंकाने वाला मोड़"
+        )
+        long_id = uploaded_ids.get("long_1")
+        cta_u = f"https://www.youtube.com/watch?v={long_id}" if long_id else default_cta_url
+        print(f"[sop] {mode} not present in paired_duo pack; running trending viral Short fallback.")
+        run_pipeline(
+            seed_topic=fallback_seed,
+            cta_label="पूरा रहस्य यहाँ देखें",
+            cta_url=cta_u,
+            video_format="shorts",
+            privacy_status="public",
+            history_file=history_file,
+            dry_run=False,
+        )
 
     if mode != "dry_run":
         history_file.write_text(json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8")
