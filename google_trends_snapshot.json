@@ -1,39 +1,192 @@
 {
-  "fetched_at_ist": "2026-12-17T08:46:46.025141+05:30",
+  "fetched_at_ist": "2026-12-17T22:31:06.349691+05:30",
   "geo": "IN",
-  "top_niche_keywords": [],
-  "rising_queries": [],
-  "top_queries": [],
+  "top_niche_keywords": [
+    {
+      "keyword": "ekadashi",
+      "avg_7d": 33.9,
+      "recent_24h_avg": 50.5,
+      "momentum": 19.3,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ekadashi",
+      "avg_7d": 35.2,
+      "recent_24h_avg": 48.8,
+      "momentum": 15.9,
+      "property": "web"
+    },
+    {
+      "keyword": "ramayan",
+      "avg_7d": 8.6,
+      "recent_24h_avg": 11.1,
+      "momentum": 2.9,
+      "property": "web"
+    },
+    {
+      "keyword": "kalki avatar",
+      "avg_7d": 1.0,
+      "recent_24h_avg": 1.1,
+      "momentum": 0.1,
+      "property": "youtube"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "garud puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "vishnu puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "garud puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "vishnu puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    }
+  ],
+  "rising_queries": [
+    {
+      "query": "ekadashi december 2026 date and time in hindi",
+      "seed": "ekadashi",
+      "growth": "+800%",
+      "property": "web"
+    },
+    {
+      "query": "mokshada ekadashi kab hai",
+      "seed": "ekadashi",
+      "growth": "+500%",
+      "property": "web"
+    },
+    {
+      "query": "mukkoti ekadashi 2026",
+      "seed": "ekadashi",
+      "growth": "+350%",
+      "property": "web"
+    },
+    {
+      "query": "when is mukkoti ekadashi in 2026",
+      "seed": "ekadashi",
+      "growth": "+350%",
+      "property": "web"
+    },
+    {
+      "query": "ramayan extended version",
+      "seed": "ramayan",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "ramayan coupon code hotstar",
+      "seed": "ramayan",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "ramayan movie collection day 41",
+      "seed": "ramayan",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "who is marich in ramayan",
+      "seed": "ramayan",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "kalki avatar kaha hoga",
+      "seed": "kalki avatar",
+      "growth": "+70%",
+      "property": "web"
+    }
+  ],
+  "top_queries": [
+    "ekadashi 2026",
+    "december ekadashi",
+    "ekadashi december 2026",
+    "ekadashi kab hai",
+    "ramayan movie",
+    "ramayan collection",
+    "ramayan movie collection",
+    "ramayan ott",
+    "kalki avatar of vishnu",
+    "kalki avatar kab hoga",
+    "kalki avatar photo",
+    "kalki avatar kaha hoga"
+  ],
   "youtube_hindi_suggestions": {
-    "shiv puran": [
-      "shiv puran",
-      "shiv puran katha",
-      "shiv puran live",
-      "shiv puran ki katha",
-      "shiv puran katha pradeep mishra",
-      "shiv puran bhajan",
-      "shiv puran pradeep mishra live",
-      "shiv puran video"
+    "ekadashi": [
+      "ekadashi kab hai",
+      "ekadashi vrat katha",
+      "ekadashi bhajan",
+      "एकादशी की कथा",
+      "एकादशी व्रत कथा",
+      "एकादशी की कहानी",
+      "एकादशी की आरती",
+      "एकादशी के भजन"
     ],
-    "garud puran": [
-      "garud puran",
-      "garud puran ki kahani",
-      "गरुड़ पुराण",
-      "गरुड़ पुराण की कथा",
-      "garud puran katha in hindi",
-      "garud puran episode 1",
-      "garud puran ki katha",
-      "गरुड़ पुराण की कहानी"
+    "ramayan": [
+      "ramayan",
+      "ramayan movie",
+      "ramayan song",
+      "ramayan trailer",
+      "ramayan chaupai",
+      "ramayan ramayan",
+      "ramayan episode 1",
+      "ramayan ka saar"
     ],
-    "hanuman": [
-      "hanuman chalisa",
-      "hanuman ansh movie",
-      "hanuman song",
-      "hanuman bhajan",
-      "hanuman",
-      "hanuman ansh song",
-      "hanuman ji ke bhajan",
-      "hanuman ansh full movie"
+    "kalki avatar": [
+      "kalki avatar",
+      "kalki avatar kab hoga",
+      "kalki avatar movie",
+      "kalki avatar chapter 4",
+      "kalki avatar premanand ji maharaj",
+      "kalki avatar kon hai",
+      "kalki avatar story in hindi",
+      "kalki avatar pandit kashinath mishra"
     ]
   },
   "india_rss_matches": []
