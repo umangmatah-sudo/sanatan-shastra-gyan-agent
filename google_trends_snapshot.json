@@ -1,180 +1,39 @@
 {
-  "fetched_at_ist": "2026-12-16T08:43:34.987072+05:30",
+  "fetched_at_ist": "2026-12-17T08:46:46.025141+05:30",
   "geo": "IN",
-  "top_niche_keywords": [
-    {
-      "keyword": "ekadashi",
-      "avg_7d": 34.8,
-      "recent_24h_avg": 44.8,
-      "momentum": 11.6,
-      "property": "web"
-    },
-    {
-      "keyword": "ekadashi",
-      "avg_7d": 30.4,
-      "recent_24h_avg": 39.8,
-      "momentum": 11.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 27.1,
-      "recent_24h_avg": 29.6,
-      "momentum": 2.9,
-      "property": "web"
-    },
-    {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.1,
-      "recent_24h_avg": 0.1,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "vishnu puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "vishnu puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    }
-  ],
-  "rising_queries": [
-    {
-      "query": "mokshada ekadashi kab hai",
-      "seed": "ekadashi",
-      "growth": "+750%",
-      "property": "web"
-    },
-    {
-      "query": "mukkoti ekadashi",
-      "seed": "ekadashi",
-      "growth": "+500%",
-      "property": "web"
-    },
-    {
-      "query": "mukkoti ekadashi 2026",
-      "seed": "ekadashi",
-      "growth": "+450%",
-      "property": "web"
-    },
-    {
-      "query": "mokshada ekadashi",
-      "seed": "ekadashi",
-      "growth": "+400%",
-      "property": "web"
-    },
-    {
-      "query": "hanuman chalisa lyrics original",
-      "seed": "hanuman chalisa",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "kalki avatar images",
-      "seed": "kalki avatar",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "kalki avatar image",
-      "seed": "kalki avatar",
-      "growth": "+130%",
-      "property": "web"
-    }
-  ],
-  "top_queries": [
-    "ekadashi 2026",
-    "december ekadashi",
-    "ekadashi 2026 december",
-    "ekadashi kab hai",
-    "hanuman chalisa lyrics",
-    "hanuman chalisa telugu",
-    "hanuman chalisa pdf",
-    "hanuman chalisa hindi",
-    "kalki avatar of vishnu",
-    "kalki avatar kab hoga",
-    "is kalki avatar born",
-    "kalki avatar photo"
-  ],
+  "top_niche_keywords": [],
+  "rising_queries": [],
+  "top_queries": [],
   "youtube_hindi_suggestions": {
-    "ekadashi": [
-      "ekadashi kab hai",
-      "ekadashi vrat katha",
-      "ekadashi bhajan",
-      "एकादशी की कथा",
-      "एकादशी व्रत कथा",
-      "एकादशी की कहानी",
-      "एकादशी के भजन",
-      "एकादशी की आरती"
+    "shiv puran": [
+      "shiv puran",
+      "shiv puran katha",
+      "shiv puran live",
+      "shiv puran ki katha",
+      "shiv puran katha pradeep mishra",
+      "shiv puran bhajan",
+      "shiv puran pradeep mishra live",
+      "shiv puran video"
     ],
-    "hanuman chalisa": [
+    "garud puran": [
+      "garud puran",
+      "garud puran ki kahani",
+      "गरुड़ पुराण",
+      "गरुड़ पुराण की कथा",
+      "garud puran katha in hindi",
+      "garud puran episode 1",
+      "garud puran ki katha",
+      "गरुड़ पुराण की कहानी"
+    ],
+    "hanuman": [
       "hanuman chalisa",
-      "hanuman chalisa fast",
-      "hanuman chalisa dj",
-      "hanuman chalisa ringtone",
-      "hanuman chalisa lofi",
-      "hanuman chalisa lyrics",
-      "hanuman chalisa new version",
-      "हनुमान चालीसा रिंगटोन"
-    ],
-    "kalki avatar": [
-      "kalki avatar song",
-      "kalki avatar movie",
-      "kalki avatar chapter 4",
-      "kalki avatar premanand ji maharaj",
-      "kalki avatar kon hai",
-      "kalki avatar pandit kashinath mishra",
-      "kalki avatar chapter 4 gajendra verma",
-      "kalki avatar katha"
+      "hanuman ansh movie",
+      "hanuman song",
+      "hanuman bhajan",
+      "hanuman",
+      "hanuman ansh song",
+      "hanuman ji ke bhajan",
+      "hanuman ansh full movie"
     ]
   },
   "india_rss_matches": []
