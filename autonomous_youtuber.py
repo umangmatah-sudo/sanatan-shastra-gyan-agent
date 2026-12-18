@@ -520,26 +520,40 @@ def sanitize_safe_title(title: str) -> str:
 
 
 def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
-    """Enforce <= 55 chars pure-Hindi title with zero trailing English pipe suffixes."""
+    """Enforce complete, non-truncated pure-Hindi title (<= 88 chars) with zero English pipe suffixes."""
     cleaned = sanitize_safe_title(sanitize_hindi_text(title or ""))
     # Strip trailing English pipe suffixes like '| Hanuman Chalisa Rahasya'
     cleaned = re.sub(r"\s*\|.*$", "", cleaned).strip()
+    dangling = {
+        "का", "की", "के", "में", "से", "को", "पर", "और", "एक", "था", "थी", "थे",
+        "वो", "जो", "कौन", "सा", "सी", "गुप्त", "असली", "या", "तो", "ही", "भी",
+    }
+
+    def _smart_trim(text: str, limit: int) -> str:
+        t = text.strip()
+        if len(t) <= limit:
+            return t
+        # Prefer keeping the complete first question/clause rather than chopping mid-phrase
+        for sep in ("? ", "! ", "। ", ": ", " — ", " - "):
+            if sep in t:
+                head = t.split(sep, 1)[0].strip()
+                if sep in ("? ", "! "):
+                    head += sep.strip()
+                if 18 <= len(head) <= limit:
+                    return head
+        t = t[:limit].rsplit(" ", 1)[0].strip()
+        parts = t.split()
+        while len(parts) > 3 and parts[-1].rstrip("?!।,:-") in dangling:
+            parts.pop()
+        return " ".join(parts).strip()
+
     if is_short:
         cleaned = re.sub(r"\s*#shorts\b", "", cleaned, flags=re.IGNORECASE).strip()
         suffix = " #Shorts"
-        max_base = 55 - len(suffix)
-        if len(cleaned) > max_base:
-            cleaned = cleaned[:max_base].rsplit(" ", 1)[0].strip()
-            # Avoid ending on a dangling Hindi postposition/conjunction after truncation
-            dangling = {"का", "की", "के", "में", "से", "को", "पर", "और", "एक", "था", "थी", "थे"}
-            parts = cleaned.split()
-            while len(parts) > 3 and parts[-1] in dangling:
-                parts.pop()
-            cleaned = " ".join(parts)
+        max_base = 88 - len(suffix)  # 80 chars base (prevents mid-sentence chops)
+        cleaned = _smart_trim(cleaned, max_base)
         return f"{cleaned}{suffix}".strip()
-    if len(cleaned) > 55:
-        cleaned = cleaned[:55].rsplit(" ", 1)[0].strip()
-    return cleaned
+    return _smart_trim(cleaned, 88)
 
 
 def expand_long_form_blueprint(
@@ -2656,6 +2670,32 @@ def wait_for_processing(youtube, video_id: str, timeout_sec: int = 300) -> None:
     print(f"[warn] Timed out waiting for processing on {video_id}; attempting thumbnail upload anyway.")
 
 
+def _title_tokens(title: str) -> set[str]:
+    stop = {"का", "की", "के", "में", "से", "को", "पर", "और", "एक", "है", "हैं", "था", "थी", "थे", "ने", "यह", "वो", "क्यों", "क्या", "कैसे", "shorts", "जी"}
+    words = re.findall(r"[\w\u0900-\u097F]+", (title or "").lower())
+    return {w for w in words if len(w) >= 2 and w not in stop}
+
+
+def _is_recent_duplicate_title(candidate: str, history_file: Path = Path("published_titles.json")) -> Optional[str]:
+    if not history_file.exists():
+        return None
+    try:
+        recent = json.loads(history_file.read_text(encoding="utf-8"))[-14:]
+    except Exception:
+        return None
+    cand_toks = _title_tokens(candidate)
+    if len(cand_toks) < 3:
+        return None
+    for prev in recent:
+        prev_toks = _title_tokens(str(prev))
+        if not prev_toks:
+            continue
+        overlap = len(cand_toks & prev_toks) / max(1, min(len(cand_toks), len(prev_toks)))
+        if overlap >= 0.65:
+            return str(prev)
+    return None
+
+
 def pre_upload_seo_qa_gate(
     video_path: Path,
     thumbnail_path: Path,
@@ -2663,7 +2703,7 @@ def pre_upload_seo_qa_gate(
     description: str,
     is_short: bool,
 ) -> tuple[str, str, List[str]]:
-    """Inspect video/thumbnail integrity and enforce heavy viral SEO before YouTube upload."""
+    """Inspect video/thumbnail integrity, duration floors, anti-fluff, uniqueness & SEO before upload."""
     if not video_path.exists() or video_path.stat().st_size < 100_000:
         raise RuntimeError(f"Pre-upload QA failed: video missing or too small ({video_path})")
     if not thumbnail_path.exists() or thumbnail_path.stat().st_size < 5_000:
@@ -2672,13 +2712,36 @@ def pre_upload_seo_qa_gate(
     dur_sec = get_audio_duration(video_path)
     if dur_sec < 3.0:
         raise RuntimeError(f"Pre-upload QA failed: video duration {dur_sec:.1f}s is too short")
-    if is_short and dur_sec > 59.5:
-        print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 59.5s")
+    if is_short:
+        if dur_sec < 24.0:
+            raise RuntimeError(f"Pre-upload QA failed: Short duration {dur_sec:.1f}s < 24s minimum")
+        if dur_sec > 59.5:
+            raise RuntimeError(f"Pre-upload QA failed: Short duration {dur_sec:.1f}s > 59.5s limit")
+        if dur_sec > 46.0:
+            print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 46s sweet spot (winners average 39s)")
+    else:
+        if dur_sec < 360.0:
+            raise RuntimeError(f"Pre-upload QA failed: Long-form duration {dur_sec:.1f}s < 360s (6:00) floor")
+
+    # Anti-fluff specificity check
+    banned_fluff = (
+        "एक गुप्त संदेश का उल्लेख है",
+        "अनसुनी बातें",
+        "चौंकाने वाला मोड़ को समझें",
+        "महादेव, हनुमान या महाभारत का एक अनसुना गुप्त रहस्य",
+    )
+    desc_check = description or ""
+    for phrase in banned_fluff:
+        if phrase in desc_check:
+            raise RuntimeError(f"Pre-upload QA failed: generic circular fluff detected ('{phrase}')")
 
     clean_title = validate_pure_hindi_title(blueprint.seo_title, is_short=is_short)
+    dup = _is_recent_duplicate_title(clean_title)
+    if dup:
+        print(f"[qa-gate WARN] Title overlaps heavily with recent upload: '{dup}'")
     blueprint.seo_title = clean_title
 
-    # Merge optimized Dharmik tags with top live Google Trends keywords (<= 480 chars total)
+    # Merge optimized Dharmik tags with top live Google Trends keywords (strict <= 400 chars budget)
     base_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
     trend_snap = get_google_trends_context()
     for kw in (trend_snap.get("top_niche_keywords") or []):
@@ -2687,11 +2750,18 @@ def pre_upload_seo_qa_gate(
             if k_str and k_str.lower() not in {t.lower() for t in base_tags}:
                 base_tags.append(k_str)
     final_tags: List[str] = []
+    seen_tags: set[str] = set()
     char_budget = 0
     for tag in base_tags:
-        if char_budget + len(tag) + 1 <= 460:
-            final_tags.append(tag)
-            char_budget += len(tag) + 1
+        clean_tag = re.sub(r"[<>#\"',\r\n\t]+", " ", str(tag))
+        clean_tag = re.sub(r"\s+", " ", clean_tag).strip()
+        if not clean_tag or len(clean_tag) < 2 or len(clean_tag) > 60 or clean_tag.lower() in seen_tags:
+            continue
+        cost = len(clean_tag) + (2 if " " in clean_tag else 0) + (1 if final_tags else 0)
+        if char_budget + cost <= 400:
+            final_tags.append(clean_tag)
+            seen_tags.add(clean_tag.lower())
+            char_budget += cost
 
     final_desc = description.strip()
     if is_short and "#shorts" not in final_desc.lower():
@@ -3589,22 +3659,35 @@ def run_cluster_pack(
         })
 
     if mode in ("short_2", "short_3") and not ran_short_roles and mode != "dry_run":
-        fallback_seed = (
-            f"{pack.get('sub_niche', 'सनातन शास्त्र रहस्य')}: "
-            "महादेव, हनुमान या महाभारत का एक अनसुना गुप्त रहस्य और चौंकाने वाला मोड़"
-        )
-        long_id = uploaded_ids.get("long_1")
-        cta_u = f"https://www.youtube.com/watch?v={long_id}" if long_id else default_cta_url
-        print(f"[sop] {mode} not present in paired_duo pack; running trending viral Short fallback.")
-        run_pipeline(
-            seed_topic=fallback_seed,
-            cta_label="पूरा रहस्य यहाँ देखें",
-            cta_url=cta_u,
-            video_format="shorts",
-            privacy_status="public",
-            history_file=history_file,
-            dry_run=False,
-        )
+        # Never reuse a generic duplicate fallback prompt against the same cluster.
+        # Only run a Short if there is a genuinely unique pending topic queued.
+        alt_idx = None
+        for idx_q, q_item in enumerate(raw_queue):
+            if idx_q == pack_idx or not isinstance(q_item, dict) or q_item.get("status") != "pending":
+                continue
+            q_shorts = q_item.get("shorts") or []
+            if q_shorts and isinstance(q_shorts[0], dict) and q_shorts[0].get("topic"):
+                cand = str(q_shorts[0]["topic"])
+                if not _is_recent_duplicate_title(cand, history_file):
+                    alt_idx = idx_q
+                    break
+        if alt_idx is None:
+            print(f"[sop] {mode} skipped cleanly — no unique pending Short topic available (prevents duplicates).")
+        else:
+            alt_pack = raw_queue[alt_idx]
+            alt_short = alt_pack["shorts"][0]
+            alt_seed = f"{alt_short['topic']} — {alt_short.get('hook', '')} {alt_short.get('core_fact', '')}".strip()
+            print(f"[sop] {mode} pulling unique pending Short from cluster '{alt_pack.get('cluster_id')}'.")
+            run_pipeline(
+                seed_topic=alt_seed,
+                cta_label="पूरा रहस्य यहाँ देखें",
+                cta_url=default_cta_url,
+                video_format="shorts",
+                privacy_status="public",
+                history_file=history_file,
+                dry_run=False,
+            )
+            alt_pack["status"] = "completed"
 
     if mode != "dry_run":
         history_file.write_text(json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8")
