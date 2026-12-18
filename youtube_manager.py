@@ -175,15 +175,19 @@ def _get_youtube_clients() -> Tuple[Optional[Any], Optional[Any]]:
         return None, None
 
 
-def _trim_tags_budget(tags: List[str], max_chars: int = 460) -> List[str]:
+def _trim_tags_budget(tags: List[str], max_chars: int = 400) -> List[str]:
+    """Strictly sanitize YouTube tags to prevent HTTP 400 invalidTags errors."""
     seen = set()
     out: List[str] = []
     used = 0
     for raw in tags:
-        t = str(raw).strip()
-        if not t or t.lower() in seen:
+        # Remove angle brackets, hashes, quotes, commas, and control chars disallowed by YouTube
+        t = re.sub(r"[<>#\"',\r\n\t]+", " ", str(raw))
+        t = re.sub(r"\s+", " ", t).strip()
+        if not t or len(t) < 2 or len(t) > 60 or t.lower() in seen:
             continue
-        cost = len(t) + (1 if out else 0)
+        # YouTube counts 2 extra quote chars for tags containing spaces
+        cost = len(t) + (2 if " " in t else 0) + (1 if out else 0)
         if used + cost > max_chars:
             continue
         out.append(t)

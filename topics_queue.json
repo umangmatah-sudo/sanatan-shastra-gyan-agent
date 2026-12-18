@@ -1,5 +1,243 @@
 [
   {
+    "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
+    "sub_niche": "पद्म पुराण एवं मोक्षदा एकादशी वैकुंठ रहस्य",
+    "playlist_title": "मोक्षदा एकादशी और वैकुंठ द्वार गुप्त रहस्य",
+    "playlist_id": "PLLGDB1EWsdKQ",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Google Trends query 'mokshada ekadashi kab hai' (+800% growth) and 'vaikuntha ekadashi' (+500% growth) driving peak seasonal search intent.",
+    "panchang_date": "2026-12-15",
+    "long_1": {
+      "topic": "मोक्षदा एकादशी पर क्यों खुलता है वैकुंठ का द्वार? पद्म पुराण का गुप्त सच",
+      "scripture_sources": "पद्म पुराण (उत्तराखंड), ब्रह्मांड पुराण एवं श्रीमद्भगवद्गीता",
+      "angle": "मोक्षदा एकादशी को वैकुंठ एकादशी क्यों कहा जाता है और इस दिन व्रत रखने से पितरों की नरक से मुक्ति का पौराणिक रहस्य क्या है।",
+      "bridge_to_title": "मोक्षदा एकादशी पर क्यों खुलता है वैकुंठ का द्वार? पद्म पुराण का गुप्त सच",
+      "bridge_to_hook": "क्या आप जानते हैं कि साल की केवल इसी एकादशी पर वैकुंठ धाम का मुख्य द्वार खुलता है? जानिए पद्म पुराण की वो गुप्त कथा जिससे पितरों को सीधा मोक्ष मिलता है!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मोक्षदा एकादशी का वो रहस्य जिससे पितरों को तुरंत मिलता है मोक्ष! #Shorts",
+        "hook": "क्या आप जानते हैं कि साल की केवल एक एकादशी पर स्वर्ग का वैकुंठ द्वार अपने आप खुल जाता है? 😱",
+        "core_fact": "पद्म पुराण के अनुसार मोक्षदा एकादशी के दिन व्रत रखकर दान करने से नरक में यातना भोग रहे पितरों की आत्मा को भी तुरंत मोक्ष की प्राप्ति होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "bKDqPiFjkWI"
+    },
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "mahabharat_weapons_curses_03",
+    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
+    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
+      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
+      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
+    },
+    "long_2": {
+      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
+      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
+      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 0
+      },
+      {
+        "target_long": "long_2",
+        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
+      }
+    ],
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "mahakal_ritual_secret_20261218_mgr",
+    "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
+    "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Matches top-performing Mahakal/Shiva ritual mystery pattern (1900+ views, 65% retention).",
+    "long_1": {
+      "topic": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "scripture_sources": "शिव पुराण एवं महाकाल रहस्य",
+      "angle": "शिव पुराण के अनुसार भस्म आरती का ऐतिहासिक और आध्यात्मिक रहस्य।",
+      "bridge_to_title": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "bridge_to_hook": "क्या आप जानते हैं कि महाकाल को आरती में केवल ताज़ी भस्म ही क्यों चढ़ाई जाती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "महाकाल को सुबह सबसे पहले भस्म क्यों चढ़ती है? #Shorts",
+        "hook": "क्या आप जानते हैं कि महाकाल की भस्म आरती के वक्त महिलाएं घूंघट क्यों करती हैं? 😱",
+        "core_fact": "पौराणिक मान्यता के अनुसार उस क्षण महादेव निराकार से साकार रूप में आते हैं, जिसे देखने की विशेष मर्यादा होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 97.0
+  },
+  {
+    "cluster_id": "hanuman_boon_mystery_20261218_mgr",
+    "sub_niche": "वाल्मीकि रामायण एवं हनुमान रहस्य",
+    "playlist_title": "हनुमान जी और चिरंजीवियों के अनसुने रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Hanuman Ji cluster is #2 performer on the channel (7.5% like ratio).",
+    "long_1": {
+      "topic": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
+      "scripture_sources": "वाल्मीकि रामायण एवं हनुमान रहस्य",
+      "angle": "चिरंजीवी हनुमान जी को देवताओं से मिले अद्भुत वरदानों की प्रामाणिक कथा।",
+      "bridge_to_title": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
+      "bridge_to_hook": "क्या आप जानते हैं कि कलियुग में भी हनुमान जी आज धरती पर कहाँ निवास करते हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "हनुमान जी को सिंदूर क्यों चढ़ाया जाता है? असली सच #Shorts",
+        "hook": "एक दिन माता सीता की मांग में सिंदूर देखकर हनुमान जी ने क्या कर दिया? 😱",
+        "core_fact": "श्रीराम की लंबी आयु के लिए हनुमान जी ने पूरे शरीर पर सिंदूर लगा लिया था, तभी से यह परंपरा शुरू हुई।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 91.0
+  },
+  {
+    "cluster_id": "hanuman_chiranjeevi_01",
+    "sub_niche": "Hanuman & 7 Chiranjeevi Secrets",
+    "playlist_title": "हनुमान जी और 7 चिरंजीवी रहस्य",
+    "playlist_id": "PLNUJDLwFNXRU",
+    "status": "pending",
+    "long_1": {
+      "topic": "हनुमान जी को मिला वो श्राप जिसके बाद वे अपनी शक्तियां भूल गए",
+      "scripture_sources": "Valmiki Ramayana Kishkindha Kanda Sarga 66, Uttara Kanda Sarga 36, Ananda Ramayana",
+      "angle": "Why Bal Hanuman lost memory of his infinite powers due to the Rishis' curse, and how Jambavan awakened him at Mahendragiri",
+      "bridge_to_title": "अश्वत्थामा आज भी जीवित हैं? 7 चिरंजीवियों का पूरा सच",
+      "bridge_to_hook": "क्या आप जानते हैं कि हनुमान जी के अलावा 6 और अमर योद्धा आज भी इस धरती पर मौजूद हैं, जिनमें से एक के माथे से आज भी खून बहता है?"
+    },
+    "long_2": {
+      "topic": "अश्वत्थामा आज भी जीवित हैं? 7 चिरंजीवियों का पूरा सच",
+      "scripture_sources": "Mahabharata Sauptika Parva, Vishnu Purana, Skanda Purana, Bhagavata Purana Skandha 1",
+      "angle": "Deep scriptural breakdown of all 7 Chiranjeevis (Ashwatthama, Bali, Vyasa, Hanuman, Vibhishana, Kripa, Parashurama) and their Kalki Avatar mission",
+      "bridge_to_title": "हनुमान जी को मिला वो श्राप जिसके बाद वे अपनी शक्तियां भूल गए",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि इन 7 अमर योद्धाओं में सबसे शक्तिशाली हनुमान जी खुद अपनी शक्तियां कैसे भूल गए थे?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "हनुमान जी बचपन में अपनी सारी शक्तियां क्यों भूल गए थे? ऋषियों के उस श्राप का सच",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 0
+      },
+      {
+        "target_long": "long_2",
+        "topic": "7 चिरंजीवी आज भी कहाँ छिपे हैं और कल्कि अवतार में क्या करेंगे?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "हनुमान जी और भगवान सूर्य के बीच हुए उस युद्ध का अनसुना रहस्य"
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "l9L37F0MXlo",
+      "long_1": "tYCd7eCLVdg"
+    },
+    "priority_score": 89.0
+  },
+  {
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 0
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 71.0
+  },
+  {
+    "cluster_id": "vishnu_puran_sudarshan_chakra_secrets",
+    "sub_niche": "विष्णु पुराण एवं सुदर्शन चक्र की उत्पत्ति का गुप्त रहस्य",
+    "playlist_title": "विष्णु पुराण और श्रीहरि विष्णु के रहस्य",
+    "playlist_id": "PLbaUJRaIgdpQ",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "गुरुवार (Thursday) भगवान विष्णु पूजन एवं विष्णु पुराण कथा रुझान",
+    "panchang_date": "2026-12-17",
+    "long_1": {
+      "topic": "भगवान विष्णु को कैसे प्राप्त हुआ अजेय सुदर्शन चक्र? विष्णु पुराण की गुप्त कथा",
+      "scripture_sources": "विष्णु पुराण, शिव पुराण (कोटिरुद्र संहिता)",
+      "angle": "दैत्यों के अत्याचार से देवलोक को बचाने के लिए श्रीहरि द्वारा शिवजी की 1,000 कमल पुष्पों से कठिन पूजा और नेत्र दान का त्याग जिससे प्रसन्न होकर महादेव ने चक्र प्रदान किया।",
+      "bridge_to_title": "सुदर्शन चक्र की उत्पत्ति का वो रहस्य जो हर सनातनी को जानना चाहिए!",
+      "bridge_to_hook": "क्या आप जानते हैं श्रीहरि का सबसे घातक अस्त्र सुदर्शन चक्र असल में महादेव का वरदान था?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "भगवान विष्णु को सुदर्शन चक्र कैसे मिला?",
+        "hook": "क्या आप जानते हैं श्रीहरि का सुदर्शन चक्र वास्तव में महादेव ने दिया था? 😱",
+        "core_fact": "दैत्यों के संहार हेतु श्रीहरि ने महादेव को 1,000 कमल अर्पित किए, एक कमल कम पड़ने पर अपनी आंख अर्पित कर दी, जिससे प्रसन्न होकर शिवजी ने उन्हें सुदर्शन चक्र दिया।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "-whpftm0Knw"
+    },
+    "priority_score": 65.0
+  },
+  {
     "cluster_id": "gita_chapter_15_secrets",
     "sub_niche": "श्रीमद्भगवद्गीता एवं ब्रह्मांडीय सूक्ष्म रहस्य",
     "playlist_title": "भगवद्गीता के गुप्त रहस्य और जीवन सूत्र",
@@ -28,66 +266,6 @@
     "uploaded_ids": {
       "long_1": "hyqYdmOfSIE",
       "short_1": "9hAiSEhiIP0"
-    }
-  },
-  {
-    "cluster_id": "vishnu_puran_sudarshan_chakra_secrets",
-    "sub_niche": "विष्णु पुराण एवं सुदर्शन चक्र की उत्पत्ति का गुप्त रहस्य",
-    "playlist_title": "विष्णु पुराण और श्रीहरि विष्णु के रहस्य",
-    "playlist_id": "PLbaUJRaIgdpQ",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "गुरुवार (Thursday) भगवान विष्णु पूजन एवं विष्णु पुराण कथा रुझान",
-    "panchang_date": "2026-12-17",
-    "long_1": {
-      "topic": "भगवान विष्णु को कैसे प्राप्त हुआ अजेय सुदर्शन चक्र? विष्णु पुराण की गुप्त कथा",
-      "scripture_sources": "विष्णु पुराण, शिव पुराण (कोटिरुद्र संहिता)",
-      "angle": "दैत्यों के अत्याचार से देवलोक को बचाने के लिए श्रीहरि द्वारा शिवजी की 1,000 कमल पुष्पों से कठिन पूजा और नेत्र दान का त्याग जिससे प्रसन्न होकर महादेव ने चक्र प्रदान किया।",
-      "bridge_to_title": "सुदर्शन चक्र की उत्पत्ति का वो रहस्य जो हर सनातनी को जानना चाहिए!",
-      "bridge_to_hook": "क्या आप जानते हैं श्रीहरि का सबसे घातक अस्त्र सुदर्शन चक्र असल में महादेव का वरदान था?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "भगवान विष्णु को सुदर्शन चक्र कैसे मिला?",
-        "hook": "क्या आप जानते हैं श्रीहरि का सुदर्शन चक्र वास्तव में महादेव ने दिया था? 😱",
-        "core_fact": "दैत्यों के संहार हेतु श्रीहरि ने महादेव को 1,000 कमल अर्पित किए, एक कमल कम पड़ने पर अपनी आंख अर्पित कर दी, जिससे प्रसन्न होकर शिवजी ने उन्हें सुदर्शन चक्र दिया।"
-      }
-    ],
-    "uploaded_ids": {
-      "long_1": "-whpftm0Knw"
-    }
-  },
-  {
-    "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
-    "sub_niche": "पद्म पुराण एवं मोक्षदा एकादशी वैकुंठ रहस्य",
-    "playlist_title": "मोक्षदा एकादशी और वैकुंठ द्वार गुप्त रहस्य",
-    "playlist_id": "PLLGDB1EWsdKQ",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Google Trends query 'mokshada ekadashi kab hai' (+800% growth) and 'vaikuntha ekadashi' (+500% growth) driving peak seasonal search intent.",
-    "panchang_date": "2026-12-15",
-    "long_1": {
-      "topic": "मोक्षदा एकादशी पर क्यों खुलता है वैकुंठ का द्वार? पद्म पुराण का गुप्त सच",
-      "scripture_sources": "पद्म पुराण (उत्तराखंड), ब्रह्मांड पुराण एवं श्रीमद्भगवद्गीता",
-      "angle": "मोक्षदा एकादशी को वैकुंठ एकादशी क्यों कहा जाता है और इस दिन व्रत रखने से पितरों की नरक से मुक्ति का पौराणिक रहस्य क्या है।",
-      "bridge_to_title": "मोक्षदा एकादशी पर क्यों खुलता है वैकुंठ का द्वार? पद्म पुराण का गुप्त सच",
-      "bridge_to_hook": "क्या आप जानते हैं कि साल की केवल इसी एकादशी पर वैकुंठ धाम का मुख्य द्वार खुलता है? जानिए पद्म पुराण की वो गुप्त कथा जिससे पितरों को सीधा मोक्ष मिलता है!"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मोक्षदा एकादशी का वो रहस्य जिससे पितरों को तुरंत मिलता है मोक्ष! #Shorts",
-        "hook": "क्या आप जानते हैं कि साल की केवल एक एकादशी पर स्वर्ग का वैकुंठ द्वार अपने आप खुल जाता है? 😱",
-        "core_fact": "पद्म पुराण के अनुसार मोक्षदा एकादशी के दिन व्रत रखकर दान करने से नरक में यातना भोग रहे पितरों की आत्मा को भी तुरंत मोक्ष की प्राप्ति होती है।"
-      }
-    ],
-    "uploaded_ids": {
-      "long_1": "bKDqPiFjkWI"
     }
   },
   {
@@ -232,115 +410,6 @@
         "topic": "घृष्णेश्वर ज्योतिर्लिंग का पौराणिक रहस्य",
         "hook": "12 ज्योतिर्लिंगों में से अंतिम घृष्णेश्वर मंदिर का क्या रहस्य है? 😱",
         "core_fact": "शिव पुराण के अनुसार घृष्णेश्वर 12वां ज्योतिर्लिंग है, जो घुश्मा नामक अनन्य शिवभक्त नारी की भक्ति से प्रसन्न होकर प्रकट हुआ था।"
-      }
-    ]
-  },
-  {
-    "cluster_id": "hanuman_chiranjeevi_01",
-    "sub_niche": "Hanuman & 7 Chiranjeevi Secrets",
-    "playlist_title": "हनुमान जी और 7 चिरंजीवी रहस्य",
-    "playlist_id": "PLNUJDLwFNXRU",
-    "status": "pending",
-    "long_1": {
-      "topic": "हनुमान जी को मिला वो श्राप जिसके बाद वे अपनी शक्तियां भूल गए",
-      "scripture_sources": "Valmiki Ramayana Kishkindha Kanda Sarga 66, Uttara Kanda Sarga 36, Ananda Ramayana",
-      "angle": "Why Bal Hanuman lost memory of his infinite powers due to the Rishis' curse, and how Jambavan awakened him at Mahendragiri",
-      "bridge_to_title": "अश्वत्थामा आज भी जीवित हैं? 7 चिरंजीवियों का पूरा सच",
-      "bridge_to_hook": "क्या आप जानते हैं कि हनुमान जी के अलावा 6 और अमर योद्धा आज भी इस धरती पर मौजूद हैं, जिनमें से एक के माथे से आज भी खून बहता है?"
-    },
-    "long_2": {
-      "topic": "अश्वत्थामा आज भी जीवित हैं? 7 चिरंजीवियों का पूरा सच",
-      "scripture_sources": "Mahabharata Sauptika Parva, Vishnu Purana, Skanda Purana, Bhagavata Purana Skandha 1",
-      "angle": "Deep scriptural breakdown of all 7 Chiranjeevis (Ashwatthama, Bali, Vyasa, Hanuman, Vibhishana, Kripa, Parashurama) and their Kalki Avatar mission",
-      "bridge_to_title": "हनुमान जी को मिला वो श्राप जिसके बाद वे अपनी शक्तियां भूल गए",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि इन 7 अमर योद्धाओं में सबसे शक्तिशाली हनुमान जी खुद अपनी शक्तियां कैसे भूल गए थे?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "हनुमान जी बचपन में अपनी सारी शक्तियां क्यों भूल गए थे? ऋषियों के उस श्राप का सच"
-      },
-      {
-        "target_long": "long_2",
-        "topic": "7 चिरंजीवी आज भी कहाँ छिपे हैं और कल्कि अवतार में क्या करेंगे?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "हनुमान जी और भगवान सूर्य के बीच हुए उस युद्ध का अनसुना रहस्य"
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "l9L37F0MXlo",
-      "long_1": "tYCd7eCLVdg"
-    }
-  },
-  {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप"
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
-      }
-    ]
-  },
-  {
-    "cluster_id": "mahabharat_weapons_curses_03",
-    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
-    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
-      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
-      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
-    },
-    "long_2": {
-      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
-      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
-      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?"
-      },
-      {
-        "target_long": "long_2",
-        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
       }
     ]
   }

@@ -172,9 +172,21 @@
     "thumbnail_headline_b": "ऋषियों का श्राप!",
     "thumbnail_headline_c": "ऋषियों का क्रोध!",
     "published_at": "2026-12-08T15:52:15.718200+00:00",
-    "rescued": false,
+    "rescued": true,
     "cluster_id": "hanuman_chiranjeevi_01",
-    "role": "short_1"
+    "role": "short_1",
+    "manager_edited_at": "2026-12-18T17:28:50.317233+00:00",
+    "ab_history": [
+      {
+        "variant": "B_1",
+        "before_title": "हनुमान जी की शक्तियां ऋषियों ने क्यों छीनीं? 😱 #Shorts",
+        "after_title": "हनुमान जी की शक्तियां ऋषियों ने क्यों छीनीं? 😱 #Shorts",
+        "before_views": 687,
+        "before_views_per_day": 68.25,
+        "edited_at": "2026-12-18T17:28:50.315234+00:00",
+        "status": "ACTIVE"
+      }
+    ]
   },
   {
     "video_id": "tYCd7eCLVdg",
@@ -185,9 +197,21 @@
     "thumbnail_headline_b": "क्यों भूले बल?",
     "thumbnail_headline_c": "जाम्बवंत का रहस्य",
     "published_at": "2026-12-08T18:43:36.495750+00:00",
-    "rescued": false,
+    "rescued": true,
     "cluster_id": "hanuman_chiranjeevi_01",
-    "role": "long_1"
+    "role": "long_1",
+    "manager_edited_at": "2026-12-18T17:28:47.494444+00:00",
+    "ab_history": [
+      {
+        "variant": "B_1",
+        "before_title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? गुप्त सच!",
+        "after_title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? गुप्त सच!",
+        "before_views": 5,
+        "before_views_per_day": 0.5,
+        "edited_at": "2026-12-18T17:28:47.493503+00:00",
+        "status": "ACTIVE"
+      }
+    ]
   },
   {
     "video_id": "yN7AXQoezQo",
@@ -198,7 +222,20 @@
     "thumbnail_headline_b": "अनसुना रहस्य",
     "thumbnail_headline_c": "99% अनजान!",
     "published_at": "2026-12-09T06:38:21.225665+00:00",
-    "rescued": false
+    "rescued": true,
+    "manager_edited_at": "2026-12-18T17:28:40.459010+00:00",
+    "ab_history": [
+      {
+        "variant": "B_1",
+        "before_title": "राजा की थाली में रोज़ ज़हर! चाणक्य का रहस्य 😱 #Shorts",
+        "after_title": "राजा की थाली में रोज़ ज़हर! चाणक्य का रहस्य 😱 #Shorts",
+        "before_views": 1136,
+        "before_views_per_day": 120.21,
+        "edited_at": "2026-12-18T17:28:40.459010+00:00",
+        "status": "ACTIVE"
+      }
+    ],
+    "funnel_comment_id": "UgyTEO0sOm3yiPfeoah4AaABAg"
   },
   {
     "video_id": "3nocmVmwfco",
@@ -248,9 +285,21 @@
     "thumbnail_headline_b": "आत्मा का सच!",
     "thumbnail_headline_c": "पिंडदान का रहस्य",
     "published_at": "2026-12-10T05:30:38.165453+00:00",
-    "rescued": false,
+    "rescued": true,
     "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
-    "role": "short_1"
+    "role": "short_1",
+    "manager_edited_at": "2026-12-18T17:28:30.122083+00:00",
+    "ab_history": [
+      {
+        "variant": "B_1",
+        "before_title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
+        "after_title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
+        "before_views": 55,
+        "before_views_per_day": 7.67,
+        "edited_at": "2026-12-18T17:28:30.122083+00:00",
+        "status": "ACTIVE"
+      }
+    ]
   },
   {
     "video_id": "HE8wzTeFwZs",
@@ -298,7 +347,8 @@
     "thumbnail_headline_b": "सोमनाथ ज्योतिर्लिंग",
     "thumbnail_headline_c": "पहला ज्योतिर्लिंग",
     "published_at": "2026-12-15T16:56:37.510654+00:00",
-    "rescued": false
+    "rescued": false,
+    "funnel_comment_id": "UgwrRC3a4QVVZ0RX1Hd4AaABAg"
   },
   {
     "video_id": "bKDqPiFjkWI",
@@ -384,5 +434,22 @@
     "thumbnail_headline_c": "शिव का उपहार!",
     "published_at": "2026-12-18T17:12:21.614243+00:00",
     "rescued": false
+  },
+  {
+    "video_id": "_GYSEkG43w8",
+    "title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts",
+    "ab_history": [
+      {
+        "variant": "B_1",
+        "before_title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts",
+        "after_title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts",
+        "before_views": 10,
+        "before_views_per_day": 4.62,
+        "edited_at": "2026-12-18T17:28:17.595162+00:00",
+        "status": "ACTIVE"
+      }
+    ],
+    "rescued": true,
+    "manager_edited_at": "2026-12-18T17:28:17.595905+00:00"
   }
 ]
