@@ -439,32 +439,234 @@ def generate_long_ab_thumbnails(
     theme_idx = sum(ord(c) for c in f"{topic}{headline_a}") % len(_LONG_PALETTE_THEMES)
     _, accent_a = _LONG_PALETTE_THEMES[theme_idx]
     specs = [
-        ("A", headline_a, accent_a),         # Rotated vivid accent per video
-        ("B", headline_b, (255, 145, 0)),    # Saffron Amber
-        ("C", headline_c, (255, 69, 58)),    # High-Tension Red-Gold
+        ("A", headline_a, headline_b, "#FFE600", "HERO_LEFT"),
+        ("B", headline_b, headline_c, "#FFBE0B", "TOP_LEFT_STORY"),
+        ("C", headline_c, headline_a, "#FF5A36", "HERO_RIGHT_BADGE"),
     ]
+    badge_guess = ""
+    low_t = f"{topic or ''} {headline_a or ''}".lower()
+    for tokens, bname in (
+        (("गरुड़", "garud", "मृत्यु"), "गरुड़ पुराण"),
+        (("शिव", "महादेव", "महाकाल", "कैलाश", "ज्योतिर्लिंग", "shiva", "kailash"), "शिव पुराण"),
+        (("गीता", "gita"), "श्रीमद्भगवद्गीता"),
+        (("महाभारत", "अर्जुन", "कर्ण", "अश्वत्थामा", "इन्द्रप्रस्थ", "mahabharat"), "महाभारत"),
+        (("हनुमान", "रामायण", "अयोध्या", "राम", "hanuman", "ramayan"), "वाल्मीकि रामायण"),
+        (("विष्णु", "एकादशी", "सुदर्शन", "vishnu", "ekadashi"), "विष्णु पुराण"),
+        (("गणेश", "वेदव्यास", "ganesh"), "गणेश पुराण"),
+        (("जगन्नाथ", "jagannath"), "स्कंद पुराण"),
+    ):
+        if any(tok in low_t for tok in tokens):
+            badge_guess = bname
+            break
+
     outputs: List[Path] = []
-    for variant, hl, accent in specs:
+    for variant, hl_pri, hl_sec, pri_hex, arch in specs:
         raw_p = work_dir / f"{prefix}_thumb_{variant}_raw.png"
         out_p = work_dir / f"{prefix}_thumb_{variant}.jpg"
         image_gen_fn(prompts[variant], raw_p, "16:9")
-        compose_thumbnail(
-            raw_p, hl, out_p, width=1280, height=720,
-            accent_rgb=accent, style_mode=variant, is_short=False,
+        render_viral_long_thumbnail(
+            raw_p,
+            primary_hook=hl_pri,
+            secondary_question=hl_sec if hl_sec != hl_pri else "",
+            output_path=out_p,
+            scripture_badge=badge_guess,
+            accent_pill="असली सच!" if variant == "C" else "",
+            archetype=arch,
+            width=1280,
+            height=720,
+            primary_hex=pri_hex,
         )
         ok, mean_b, std_c = validate_thumbnail_quality(out_p)
-        if not ok or mean_b < 48.0 or std_c < 35.0:
+        if not ok or mean_b < 42.0 or std_c < 35.0:
             with Image.open(out_p) as im:
-                boost = 1.32 if mean_b < 40 else (1.18 if mean_b < 48 else 0.94)
+                boost = 1.24 if mean_b < 42 else 0.96
                 boosted = ImageEnhance.Brightness(im).enhance(boost)
-                boosted = ImageEnhance.Contrast(boosted).enhance(1.22)
+                boosted = ImageEnhance.Contrast(boosted).enhance(1.16)
                 _save_jpeg_under_limit(boosted, out_p)
         print(
-            f"[thumbnail] Variant {variant}: {out_p.name} "
+            f"[thumbnail] Variant {variant} ({arch}): {out_p.name} "
             f"({out_p.stat().st_size / 1024:.1f} KB, bright={mean_b:.1f}, contrast={std_c:.1f})"
         )
         outputs.append(out_p)
     return outputs[0], outputs[1], outputs[2]
+
+
+def render_viral_long_thumbnail(
+    bg_path: Path,
+    primary_hook: str,
+    secondary_question: str,
+    output_path: Path,
+    scripture_badge: str = "",
+    accent_pill: str = "",
+    archetype: str = "HERO_LEFT",
+    width: int = 1280,
+    height: int = 720,
+    primary_hex: str = "#FFE600",
+    pill_bg_hex: str = "#C81D25",
+    crop_anchor: str = "center",
+) -> Path:
+    """
+    High-CTR YouTube mythology thumbnail compositor modeled on top viral channels
+    (The Divine Tales / Hyper Quest):
+    - Real cinematic artwork cropped to fill 16:9 cleanly.
+    - Localized soft dark gradient scrim strictly behind text (never muddies hero art).
+    - 2-tier Devanagari typography: HUGE electric yellow hook + crisp white question.
+    - Compact scripture authority badge (e.g. 'गरुड़ पुराण', 'शिव पुराण').
+    - Optional tilted curiosity pill badge (e.g. '99% नहीं जानते!').
+    - 4 layout archetypes: HERO_LEFT, TOP_LEFT_STORY, HERO_RIGHT_BADGE, CENTER_CINEMATIC.
+    """
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(bg_path) as raw:
+        im = ImageOps.exif_transpose(raw).convert("RGB")
+        # Smart focal crop to exact 16:9 keeping hero face/subject framed
+        centering = {
+            "top": (0.5, 0.22),
+            "bottom": (0.5, 0.78),
+            "left": (0.28, 0.45),
+            "right": (0.72, 0.45),
+            "center": (0.5, 0.38),
+        }.get(crop_anchor, (0.5, 0.38))
+        fitted = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS, centering=centering)
+        fitted = ImageEnhance.Color(fitted).enhance(1.18)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.10)
+        fitted = ImageEnhance.Sharpness(fitted).enhance(1.12)
+        bg_tmp = output_path.with_suffix(".viral_bg.png")
+        fitted.save(bg_tmp, format="PNG")
+
+    b64_bg = base64.b64encode(bg_tmp.read_bytes()).decode("ascii")
+    p_txt = html_lib.escape((primary_hook or "").strip())
+    s_txt = html_lib.escape((secondary_question or "").strip())
+    b_txt = html_lib.escape((scripture_badge or "").strip())
+    a_txt = html_lib.escape((accent_pill or "").strip())
+
+    # Dynamic font sizing so Hindi matras stay huge yet never overflow
+    p_len = len((primary_hook or "").strip())
+    s_len = len((secondary_question or "").strip())
+    p_size = 114 if p_len <= 11 else (98 if p_len <= 15 else (84 if p_len <= 20 else 72))
+    s_size = 58 if s_len <= 20 else (50 if s_len <= 26 else 44)
+
+    if archetype == "HERO_LEFT":
+        scrim = "linear-gradient(270deg, rgba(4,4,10,0.88) 0%, rgba(4,4,10,0.68) 46%, rgba(4,4,10,0.0) 76%)"
+        box_css = "right:52px; top:112px; width:650px; text-align:right;"
+        badge_css = "right:52px; top:42px;"
+        pill_css = "right:56px; top:445px; transform:rotate(-3deg);"
+    elif archetype == "TOP_LEFT_STORY":
+        scrim = "radial-gradient(ellipse 72% 68% at 24% 26%, rgba(4,4,10,0.84) 0%, rgba(4,4,10,0.45) 58%, rgba(4,4,10,0.0) 88%)"
+        box_css = "left:54px; top:48px; width:760px; text-align:left;"
+        badge_css = "right:48px; top:40px;"
+        pill_css = "left:58px; top:325px; transform:rotate(-2deg);"
+    elif archetype == "HERO_RIGHT_BADGE":
+        scrim = "linear-gradient(90deg, rgba(4,4,10,0.90) 0%, rgba(4,4,10,0.68) 46%, rgba(4,4,10,0.0) 78%)"
+        box_css = "left:54px; bottom:92px; width:660px; text-align:left;"
+        badge_css = "left:54px; top:44px;"
+        pill_css = "left:56px; top:158px; transform:rotate(-4deg);"
+    else:  # CENTER_CINEMATIC
+        scrim = "linear-gradient(180deg, rgba(4,4,10,0.88) 0%, rgba(4,4,10,0.52) 42%, rgba(4,4,10,0.0) 68%)"
+        box_css = "left:64px; right:64px; top:38px; text-align:center;"
+        badge_css = "left:50%; transform:translateX(-50%); bottom:40px;"
+        pill_css = "left:54px; top:42px; transform:rotate(-4deg);"
+
+    badge_html = (
+        f'<div class="badge" style="{badge_css}">{b_txt}</div>' if b_txt else ""
+    )
+    pill_html = (
+        f'<div class="pill" style="{pill_css}">{a_txt}</div>' if a_txt else ""
+    )
+    sec_html = f'<div class="sec">{s_txt}</div>' if s_txt else ""
+
+    doc = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{
+  width:{width}px; height:{height}px; overflow:hidden; position:relative;
+  background:#05050a url('data:image/png;base64,{b64_bg}') center/cover no-repeat;
+  font-family:'Noto Sans Devanagari','Nirmala UI','Khand','Lohit Devanagari',sans-serif;
+}}
+.scrim {{
+  position:absolute; inset:0;
+  background:{scrim};
+}}
+.frame {{
+  position:absolute; inset:0;
+  box-shadow: inset 0 0 90px rgba(0,0,0,0.45);
+}}
+.tbox {{
+  position:absolute; {box_css}
+  z-index:4;
+}}
+.pri {{
+  font-size:{p_size}px; font-weight:900; line-height:1.12;
+  color:{primary_hex};
+  -webkit-text-stroke: {max(8, p_size // 12)}px #05050A;
+  paint-order: stroke fill;
+  text-shadow: 0 10px 24px rgba(0,0,0,0.96), 0 4px 8px rgba(0,0,0,1);
+  letter-spacing:-0.5px;
+}}
+.sec {{
+  margin-top:12px;
+  font-size:{s_size}px; font-weight:800; line-height:1.18;
+  color:#FFFFFF;
+  -webkit-text-stroke: {max(6, s_size // 10)}px #05050A;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 20px rgba(0,0,0,0.95), 0 3px 6px rgba(0,0,0,1);
+}}
+.badge {{
+  position:absolute; z-index:5;
+  padding:8px 22px; border-radius:10px;
+  background:rgba(12,10,18,0.86);
+  border:3px solid {primary_hex};
+  color:{primary_hex};
+  font-size:30px; font-weight:800;
+  box-shadow:0 6px 16px rgba(0,0,0,0.85);
+  white-space:nowrap;
+}}
+.pill {{
+  position:absolute; z-index:6;
+  padding:10px 24px; border-radius:12px;
+  background:{pill_bg_hex};
+  border:3px solid #FFFFFF;
+  color:#FFFFFF;
+  font-size:32px; font-weight:900;
+  box-shadow:0 8px 22px rgba(0,0,0,0.9);
+  white-space:nowrap;
+}}
+</style></head><body>
+<div class="scrim"></div>
+<div class="frame"></div>
+{badge_html}
+<div class="tbox">
+  <div class="pri">{p_txt}</div>
+  {sec_html}
+</div>
+{pill_html}
+</body></html>"""
+
+    out_tmp = output_path.with_suffix(".viral_out.png")
+    rendered = False
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.set_content(doc, wait_until="load")
+            page.screenshot(path=str(out_tmp), type="png")
+            browser.close()
+        rendered = out_tmp.exists() and out_tmp.stat().st_size > 10_000
+    except Exception as exc:
+        print(f"[thumbnail] Playwright viral render fallback: {exc}")
+
+    try:
+        if rendered:
+            with Image.open(out_tmp) as final_im:
+                _save_jpeg_under_limit(final_im, output_path)
+        else:
+            # Clean FFmpeg libass fallback if Playwright unavailable
+            compose_thumbnail(bg_tmp, f"{primary_hook} {secondary_question}".strip(), output_path, width=width, height=height, is_short=False)
+    finally:
+        for tmp in (bg_tmp, out_tmp):
+            if tmp.exists():
+                tmp.unlink(missing_ok=True)
+    return output_path
 
 
 def generate_short_thumbnail(
