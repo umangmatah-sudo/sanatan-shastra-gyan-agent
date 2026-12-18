@@ -902,6 +902,7 @@ def run_manager(
     metadata_file = Path("published_metadata.json")
     topics_file = Path("topics_queue.json")
     meta_list = _load_json(metadata_file, [])
+    meta_by_id = {m["video_id"]: m for m in meta_list if isinstance(m, dict) and m.get("video_id")} if isinstance(meta_list, list) else {}
     if not isinstance(meta_list, list):
         meta_list = []
     meta_by_id = {m["video_id"]: m for m in meta_list if isinstance(m, dict) and m.get("video_id")}
@@ -961,6 +962,9 @@ def run_manager(
                 if apply_video_edit(youtube, v, edit):
                     edit_applied = True
                     applied_count += 1
+                    if v["video_id"] in meta_by_id:
+                        meta_by_id[v["video_id"]]["rescued"] = True
+                        meta_by_id[v["video_id"]]["manager_edited_at"] = datetime.now(timezone.utc).isoformat()
                     entry = meta_by_id.get(v["video_id"])
                     if entry is None:
                         entry = {"video_id": v["video_id"], "title": v.get("title", "")}
