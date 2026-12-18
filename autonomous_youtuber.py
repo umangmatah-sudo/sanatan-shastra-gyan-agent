@@ -1140,6 +1140,54 @@ def try_generate_pollinations_image(
     return False
 
 
+def _try_local_hero_art_fallback(prompt: str, fallback_title: str, output_path: Path, aspect_ratio: str) -> bool:
+    """Reuse topic-matched high-res local mythological paintings instead of flat mandala placeholders."""
+    blob = f"{prompt or ''} {fallback_title or ''}".lower()
+    lt = Path("build_artifacts/viral_long_thumbs")
+    jy = Path("build_artifacts/jyotirlinga_rudra_mysteries_20261208/short_1/scene_01_shot_01.png")
+    candidates: List[tuple[tuple[str, ...], Path]] = [
+        (("गरुड़", "यमराज", "मृत्यु", "आत्मा", "garud"), lt / "cngGNRDihp0_raw.png"),
+        (("शिव", "महादेव", "महाकाल", "तांडव", "क्रोध", "shiva", "mahadev"), lt / "HE8wzTeFwZs_raw.png"),
+        (("कैलाश", "केदारनाथ", "पर्वत", "kailash", "kedarnath"), lt / "wwZ88l6mj2c_raw.png"),
+        (("ज्योतिर्लिंग", "शिवलिंग", "मंदिर", "jyotirlinga", "temple"), jy),
+        (("सुदर्शन", "विष्णु", "sudarshan", "vishnu"), lt / "-whpftm0Knw_raw.png"),
+        (("एकादशी", "वैकुंठ", "ekadashi", "vaikuntha"), lt / "bKDqPiFjkWI_raw.png"),
+        (("हनुमान", "रामायण", "बजरंगबली", "hanuman"), Path("build_artifacts/rescue_xvBxZ4RF14/hanuman_custom_bg_A.png")),
+        (("गणेश", "वेदव्यास", "ganesh"), lt / "3nocmVmwfco_raw.png"),
+        (("जगन्नाथ", "रथ", "jagannath"), lt / "wateturWgWM_raw.png"),
+        (("इन्द्रप्रस्थ", "किला", "indraprastha"), lt / "P9gCaJRaTpI_raw.png"),
+        (("कृष्ण", "गीता", "कुरुक्षेत्र", "krishna", "gita"), lt / "N36x4S8Qo8s_raw.png"),
+        (("जन्म", "मथुरा", "mathura"), lt / "TgFyZVi73Ns_raw.png"),
+        (("पेड़", "अश्वत्थ", "tree"), lt / "hyqYdmOfSIE_raw.png"),
+    ]
+    picked = None
+    for tokens, path in candidates:
+        if any(t in blob for t in tokens) and path.exists():
+            picked = path
+            break
+    if picked is None:
+        fallback_pool = [p for _, p in candidates if p.exists()]
+        if not fallback_pool:
+            return False
+        picked = fallback_pool[sum(ord(c) for c in blob) % len(fallback_pool)]
+
+    try:
+        tw, th = (1920, 1080) if aspect_ratio == "16:9" else (1080, 1920)
+        with Image.open(picked) as raw:
+            im = raw.convert("RGB")
+            if picked.name == "hanuman_custom_bg_A.png":
+                w, h = im.size
+                im = im.crop((int(w * 0.46), 14, w, h - 14))
+            cx = 0.35 + ((sum(ord(c) for c in (prompt or "")) % 30) / 100.0)
+            cy = 0.32 + ((len(prompt or "") % 25) / 100.0)
+            fitted = ImageOps.fit(im, (tw, th), method=Image.Resampling.LANCZOS, centering=(cx, cy))
+            fitted.save(output_path, format="PNG")
+        print(f"[art-fallback] Reused high-res local art {picked.name} -> {output_path.name}")
+        return True
+    except Exception:
+        return False
+
+
 def generate_image_asset(
     client: genai.Client,
     prompt: str,
@@ -1162,6 +1210,8 @@ def generate_image_asset(
     if try_generate_pollinations_image(prompt, output_path, aspect_ratio):
         return output_path
     if try_fetch_wikimedia_image(prompt, output_path):
+        return output_path
+    if _try_local_hero_art_fallback(prompt, fallback_title, output_path, aspect_ratio):
         return output_path
     return _render_fallback_graphic(
         output_path,
@@ -1500,21 +1550,104 @@ def _ass_time(seconds: float) -> str:
     return f"{hrs}:{mins:02d}:{secs:02d}.{centis:02d}"
 
 
+_SCRIPTURE_CALLOUTS = (
+    "श्रीमद्भगवद्गीता", "भगवद्गीता", "गरुड़ पुराण", "शिव पुराण", "विष्णु पुराण",
+    "पद्म पुराण", "कल्कि पुराण", "गणेश पुराण", "स्कंद पुराण", "देवी भागवत",
+    "श्रीमद्भागवत", "वाल्मीकि रामायण", "रामायण", "महाभारत", "अथर्ववेद", "ऋग्वेद", "मनुस्मृति",
+)
+
+
+def _estimate_word_timings_silence_aware(
+    text: str,
+    audio_path: Path,
+    total_dur: float,
+) -> List[tuple[float, float, str]]:
+    """Align spoken Hindi words to real Gemini TTS speech segments via FFmpeg silencedetect."""
+    words = [w for w in (text or "").split() if w.strip()]
+    if not words or total_dur <= 0.05:
+        return []
+    try:
+        proc = subprocess.run(
+            [
+                "ffmpeg", "-i", str(audio_path),
+                "-af", "silencedetect=noise=-32dB:d=0.18",
+                "-f", "null", "-",
+            ],
+            capture_output=True, text=True, timeout=15,
+        )
+        log = proc.stderr or ""
+        silences: List[tuple[float, float]] = []
+        s_start = None
+        for ln in log.splitlines():
+            m1 = re.search(r"silence_start:\s*([0-9.]+)", ln)
+            m2 = re.search(r"silence_end:\s*([0-9.]+)", ln)
+            if m1:
+                s_start = float(m1.group(1))
+            elif m2 and s_start is not None:
+                silences.append((s_start, float(m2.group(1))))
+                s_start = None
+        if not silences:
+            return _estimate_word_timings(text, total_dur)
+
+        # Build non-silent speech windows
+        windows: List[tuple[float, float]] = []
+        cur = 0.0
+        for st, en in silences:
+            if st - cur >= 0.12:
+                windows.append((cur, min(total_dur, st)))
+            cur = max(cur, en)
+        if total_dur - cur >= 0.12:
+            windows.append((cur, total_dur))
+        if not windows:
+            return _estimate_word_timings(text, total_dur)
+
+        total_speech = sum(b - a for a, b in windows)
+        char_weights = [max(1, len(w)) for w in words]
+        total_w = float(sum(char_weights))
+        out: List[tuple[float, float, str]] = []
+        speech_cursor = 0.0
+
+        def _map_to_real(speech_t: float) -> float:
+            rem = max(0.0, min(total_speech, speech_t))
+            for a, b in windows:
+                seg = b - a
+                if rem <= seg:
+                    return a + rem
+                rem -= seg
+            return windows[-1][1]
+
+        for w, cw in zip(words, char_weights):
+            seg_len = total_speech * (cw / total_w)
+            t0 = _map_to_real(speech_cursor)
+            t1 = _map_to_real(speech_cursor + seg_len)
+            out.append((t0, max(t0 + 0.06, t1), w))
+            speech_cursor += seg_len
+        return out
+    except Exception:
+        return _estimate_word_timings(text, total_dur)
+
+
 def build_ass_subtitles(
     word_events: List[tuple[float, float, str]],
     ass_path: Path,
     width: int,
     height: int,
-    words_per_chunk: int = 4,
+    words_per_chunk: int = 3,
 ) -> Path:
-    """Builds bold Devanagari ASS subtitles with word-by-word gold karaoke (\kf) highlight."""
+    """
+    Modern viral Devanagari ASS subtitles:
+    - Shorts: raised safe zone (MarginV=430) above YouTube Shorts UI chrome.
+    - Bold 2-3 word pop-in phrases (\\fscx108\\fscy108 punch) with gold highlights on numbers & power words.
+    - Automatic top-center scripture authority pill whenever a Granth/Purana is spoken.
+    """
     is_landscape = width >= 1920
-    font_size = 44 if is_landscape else 70
-    margin_v = 48 if is_landscape else 230
+    font_size = 48 if is_landscape else 78
+    margin_v = 56 if is_landscape else 430
+    pill_size = 34 if is_landscape else 42
+    pill_y = 66 if is_landscape else 180
     font_name = _ass_font_name()
+    chunk_sz = 5 if is_landscape else min(words_per_chunk, 3)
 
-    # PrimaryColour = Gold (&H0000D7FF&), SecondaryColour = White (&H00FFFFFF&)
-    # With \kf tags, each word sweeps from White to bright Gold in sync with speech.
     header = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
@@ -1525,32 +1658,51 @@ def build_ass_subtitles(
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Default,{font_name},{font_size},&H0000D7FF,&H00FFFFFF,&H00120A1E,&H88000000,"
-        f"-1,0,0,0,100,100,0,0,1,4.0,1.8,2,80,80,{margin_v},1\n\n"
+        f"Style: Default,{font_name},{font_size},&H00FFFFFF,&H0000E6FF,&H0008060E,&HA0000000,"
+        f"-1,0,0,0,100,100,0,0,1,5.2,2.6,2,72,72,{margin_v},1\n"
+        f"Style: Callout,{font_name},{pill_size},&H0000E6FF,&H0000E6FF,&H000B0B14,&HCC0B0B14,"
+        f"-1,0,0,0,100,100,0,0,3,10.0,0.0,8,60,60,{pill_y},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
 
+    highlight_kw = ("क्यों", "कैसे", "सच", "रहस्य", "गुप्त", "श्राप", "वरदान", "चौंकाने", "क्रोध", "भयानक", "मृत्यु", "अमर", "अस्त्र", "चक्र")
     lines = [header]
-    for i in range(0, len(word_events), words_per_chunk):
-        chunk = word_events[i : i + words_per_chunk]
+    shown_callouts: set[str] = set()
+
+    for i in range(0, len(word_events), chunk_sz):
+        chunk = word_events[i : i + chunk_sz]
         if not chunk:
             continue
         start = chunk[0][0]
-        end = max(chunk[-1][1], start + 0.35)
-        k_parts: List[str] = []
-        for w_idx, (ws, we, wt) in enumerate(chunk):
-            clean_w = wt.replace("\n", " ").replace("{", "").replace("}", "").strip()
-            if not clean_w:
+        end = max(chunk[-1][1], start + 0.32)
+        styled_words: List[str] = []
+        raw_phrase = " ".join(wt.strip() for _, _, wt in chunk)
+        for _, _, wt in chunk:
+            cw = wt.replace("\n", " ").replace("{", "").replace("}", "").strip()
+            if not cw:
                 continue
-            next_s = chunk[w_idx + 1][0] if (w_idx + 1 < len(chunk)) else end
-            dur_cs = max(8, int(round(max(we - ws, next_s - ws) * 100)))
-            k_parts.append(f"{{\\kf{dur_cs}}}{clean_w}")
-        text = " ".join(k_parts)
-        if text:
+            if any(ch.isdigit() for ch in cw) or any(hk in cw for hk in highlight_kw):
+                styled_words.append(f"{{\\c&H0000E6FF&}}{cw}{{\\c&H00FFFFFF&}}")
+            else:
+                styled_words.append(cw)
+        if styled_words:
+            pop_fx = r"{\fscx110\fscy110\t(0,95,\fscx100\fscy100)}"
             lines.append(
-                f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{text}\n"
+                f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{pop_fx}{' '.join(styled_words)}\n"
             )
+        # Pop-in top-center scripture citation pill (check sliding 2-chunk window so split names match!)
+        next_chunk = word_events[i + chunk_sz : i + chunk_sz * 2]
+        window_phrase = (raw_phrase + " " + " ".join(wt.strip() for _, _, wt in next_chunk)).strip()
+        for sc_name in _SCRIPTURE_CALLOUTS:
+            if sc_name in window_phrase and sc_name not in shown_callouts:
+                shown_callouts.add(sc_name)
+                c_end = min(end + 2.8, start + 3.4)
+                fx_in = r"{\fad(180,260)\pos(" + f"{width // 2},{pill_y}" + r")}"
+                lines.append(
+                    f"Dialogue: 2,{_ass_time(start)},{_ass_time(c_end)},Callout,,0,0,0,,{fx_in}  {sc_name}  \n"
+                )
+                break
 
     ass_path.write_text("".join(lines), encoding="utf-8")
     return ass_path
@@ -1919,7 +2071,7 @@ def synthesize_voiceover(
             v_id = locked_voice.split(":", 1)[1] or gemini_tts_voice
             used_v = _synthesize_gemini_tts(text, audio_path, voice_id=v_id)
             if used_v:
-                return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{used_v}"
+                return _estimate_word_timings_silence_aware(text, audio_path, get_audio_duration(audio_path)), f"gemini_tts:{used_v}"
             print(f"[warn] Locked Gemini TTS ({v_id}) failed mid-video; falling back to emotional edge-tts.")
             locked_voice = preferred_voice
         if locked_voice == "elevenlabs" and el_key and el_voice:
@@ -1974,7 +2126,7 @@ def synthesize_voiceover(
     # #1 Primary: Gemini 3.8 Flash TTS with custom-designed Hindi cinema narrator
     used_gemini_v = _synthesize_gemini_tts(text, audio_path, voice_id=gemini_tts_voice)
     if used_gemini_v:
-        return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{used_gemini_v}"
+        return _estimate_word_timings_silence_aware(text, audio_path, get_audio_duration(audio_path)), f"gemini_tts:{used_gemini_v}"
 
     # #2 Secondary: ElevenLabs only when a non-default voice is configured
     if el_key and el_voice and el_voice != "JBFqnCBsd6RMkjVDRZzb":
@@ -2085,15 +2237,12 @@ def build_shot_motion_filter(
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
 
-    color_grades = [
-        "colorbalance=rs=0.06:gs=0.02:bs=-0.05,eq=contrast=1.08:saturation=1.22",   # Golden temple glow
-        "colorbalance=rs=-0.04:gs=-0.01:bs=0.08,eq=contrast=1.10:saturation=1.18",  # Mystic indigo night
-        "colorbalance=rs=0.08:gs=-0.02:bs=-0.04,eq=contrast=1.09:saturation=1.26",  # Saffron & crimson
-        "colorbalance=rs=-0.03:gs=0.06:bs=0.02,eq=contrast=1.07:saturation=1.20",   # Sacred emerald forest
-        "colorbalance=rs=0.07:gs=0.04:bs=-0.06,eq=contrast=1.08:saturation=1.24",   # Divine sunset amber
-        "eq=contrast=1.12:saturation=1.18:brightness=0.02",                         # Crisp epic contrast
-    ]
-    grade_filter = color_grades[shot_global_idx % len(color_grades)]
+    # Cohesive cinema color grade (no random emerald/indigo/crimson flip-flopping between cuts)
+    # Shot 0 gets a slightly punchier contrast/brightness lift for scroll-stop hook energy.
+    if shot_global_idx == 0:
+        grade_filter = "colorbalance=rs=0.05:gs=0.02:bs=-0.04,eq=contrast=1.14:saturation=1.24:brightness=0.03"
+    else:
+        grade_filter = "colorbalance=rs=0.04:gs=0.01:bs=-0.03,eq=contrast=1.09:saturation=1.20:brightness=0.01"
 
     fade_part = ""
     if apply_fades:
@@ -2180,9 +2329,9 @@ def concat_shots_with_xfade(
     render_shot_duration: float,
     output_path: Path,
     fps: int,
-    xfade_dur: float = 0.35,
+    xfade_dur: float = 0.22,
 ) -> None:
-    """Joins shot clips with dynamic FFmpeg xfade transitions (falls back to concat)."""
+    """Joins shot clips with snappy cinematic FFmpeg xfade impact transitions (falls back to concat)."""
     if len(shot_clips) <= 1 or render_shot_duration <= xfade_dur * 2:
         shot_list = output_path.with_suffix(".shots.txt")
         shot_list.write_text("\n".join(f"file '{p.resolve()}'" for p in shot_clips))
@@ -2192,7 +2341,7 @@ def concat_shots_with_xfade(
         )
         return
 
-    transitions = ["fade", "dissolve", "fadeblack", "smoothleft", "smoothright"]
+    transitions = ["fadewhite", "smoothleft", "zoomin", "smoothright", "fade"]
     inputs: List[str] = []
     for clip in shot_clips:
         inputs.extend(["-i", str(clip)])

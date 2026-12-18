@@ -45,42 +45,44 @@ def _gen_whoosh(dur: float = 0.35) -> List[float]:
     return out
 
 
-def _gen_pop(dur: float = 0.09) -> List[float]:
+def _gen_pop(dur: float = 0.14) -> List[float]:
+    """Soft sacred wooden/tabla tap instead of electronic sine beep."""
     n = int(SAMPLE_RATE * dur)
     out = []
     for i in range(n):
         t = i / SAMPLE_RATE
-        env = math.exp(-t * 42.0)
-        freq = 520.0 + 380.0 * math.exp(-t * 50.0)
-        out.append(math.sin(2 * math.pi * freq * t) * env * 0.7)
+        env = math.sin(min(1.0, t / 0.006) * math.pi / 2) * math.exp(-t * 28.0)
+        body = math.sin(2 * math.pi * (195.0 + 90.0 * math.exp(-t * 36.0)) * t)
+        over = 0.30 * math.sin(2 * math.pi * 390.0 * t) * math.exp(-t * 40.0)
+        out.append((body + over) * env * 0.58)
     return out
 
 
-def _gen_cash(dur: float = 0.42) -> List[float]:
+def _gen_cash(dur: float = 0.95) -> List[float]:
+    """Resonant miniature brass temple chime (replaces bright cash-register beep)."""
     n = int(SAMPLE_RATE * dur)
     out = []
     for i in range(n):
         t = i / SAMPLE_RATE
-        env1 = math.exp(-t * 14.0)
-        env2 = math.exp(-max(0.0, t - 0.06) * 11.0) if t >= 0.06 else 0.0
-        tone1 = math.sin(2 * math.pi * 1318.5 * t) * env1  # E6
-        tone2 = math.sin(2 * math.pi * 1760.0 * t) * env2  # A6
-        shimmer = 0.25 * math.sin(2 * math.pi * 2637.0 * t) * env2
-        out.append((tone1 * 0.5 + tone2 * 0.5 + shimmer) * 0.6)
+        env1 = math.sin(min(1.0, t / 0.006) * math.pi / 2) * math.exp(-t * 3.8)
+        f1 = math.sin(2 * math.pi * 432.0 * t)
+        f2 = 0.40 * math.sin(2 * math.pi * 864.0 * t) * math.exp(-t * 2.2)
+        f3 = 0.18 * math.sin(2 * math.pi * 1296.0 * t) * math.exp(-t * 3.5)
+        out.append((f1 + f2 + f3) * env1 * 0.45)
     return out
 
 
-def _gen_glitch(dur: float = 0.26) -> List[float]:
+def _gen_glitch(dur: float = 0.38) -> List[float]:
+    """Low dramatic damaru/thunder thud instead of harsh digital glitch."""
     n = int(SAMPLE_RATE * dur)
     rng = random.Random(99)
     out = []
     for i in range(n):
         t = i / SAMPLE_RATE
-        gate = 1.0 if ((i // 700) % 2 == 0) else 0.25
-        env = (1.0 - i / n) * gate
-        buzz = 0.5 if math.sin(2 * math.pi * 145.0 * t) > 0 else -0.5
-        crackle = rng.uniform(-0.4, 0.4)
-        out.append((buzz * 0.65 + crackle * 0.35) * env * 0.55)
+        hit1 = math.exp(-t * 14.0) * math.sin(2 * math.pi * (120.0 * math.exp(-t * 5.0) + 55.0) * t)
+        hit2 = (math.exp(-(t - 0.14) * 16.0) * math.sin(2 * math.pi * (145.0 * math.exp(-(t - 0.14) * 6.0) + 60.0) * (t - 0.14))) if t >= 0.14 else 0.0
+        rumble = rng.uniform(-0.18, 0.18) * math.exp(-t * 8.0)
+        out.append((hit1 * 0.65 + hit2 * 0.55 + rumble) * 0.62)
     return out
 
 
