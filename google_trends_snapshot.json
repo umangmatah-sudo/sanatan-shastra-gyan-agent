@@ -1,67 +1,60 @@
 {
-  "fetched_at_ist": "2026-12-18T13:50:43.197381+05:30",
+  "fetched_at_ist": "2026-12-18T19:38:58.917291+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 23.6,
-      "recent_24h_avg": 43.1,
-      "momentum": 22.7,
+      "avg_7d": 24.8,
+      "recent_24h_avg": 45.1,
+      "momentum": 23.6,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 24.4,
-      "recent_24h_avg": 41.2,
-      "momentum": 19.6,
+      "avg_7d": 25.2,
+      "recent_24h_avg": 43.5,
+      "momentum": 21.4,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 10.1,
-      "recent_24h_avg": 13.3,
-      "momentum": 3.7,
+      "avg_7d": 9.8,
+      "recent_24h_avg": 11.5,
+      "momentum": 2.0,
       "property": "web"
     },
     {
-      "keyword": "krishna",
-      "avg_7d": 24.9,
-      "recent_24h_avg": 25.4,
-      "momentum": 0.6,
-      "property": "youtube"
-    },
-    {
       "keyword": "bhagavad gita",
-      "avg_7d": 4.5,
-      "recent_24h_avg": 5.0,
-      "momentum": 0.5,
+      "avg_7d": 4.7,
+      "recent_24h_avg": 5.2,
+      "momentum": 0.6,
       "property": "web"
     },
     {
       "keyword": "bhagavad gita",
       "avg_7d": 5.3,
-      "recent_24h_avg": 5.5,
-      "momentum": 0.2,
+      "recent_24h_avg": 5.6,
+      "momentum": 0.3,
       "property": "youtube"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 5.0,
-      "recent_24h_avg": 5.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.6,
-      "recent_24h_avg": 0.6,
+      "keyword": "mahabharat",
+      "avg_7d": 2.7,
+      "recent_24h_avg": 2.7,
       "momentum": 0.0,
       "property": "web"
     },
     {
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
       "keyword": "kalki avatar",
-      "avg_7d": 0.5,
-      "recent_24h_avg": 0.5,
+      "avg_7d": 0.6,
+      "recent_24h_avg": 0.6,
       "momentum": 0.0,
       "property": "youtube"
     },
@@ -74,6 +67,13 @@
     },
     {
       "keyword": "garud puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "kalki avatar",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -95,21 +95,21 @@
       "property": "web"
     },
     {
-      "query": "december 2026 mein ekadashi kab hai",
-      "seed": "ekadashi",
-      "growth": "+300%",
-      "property": "web"
-    },
-    {
       "query": "ekadashi in december 2026 date and time",
       "seed": "ekadashi",
       "growth": "+300%",
       "property": "web"
     },
     {
-      "query": "mukkoti ekadashi 2026",
+      "query": "ekadashi december mein kab hai",
       "seed": "ekadashi",
       "growth": "+200%",
+      "property": "web"
+    },
+    {
+      "query": "december 2026 ekadashi kab hai",
+      "seed": "ekadashi",
+      "growth": "+160%",
       "property": "web"
     },
     {
@@ -125,55 +125,55 @@
       "property": "web"
     },
     {
-      "query": "who is marich in ramayan",
-      "seed": "ramayan",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
       "query": "ramayan on hotstar",
       "seed": "ramayan",
-      "growth": "+2,200%",
+      "growth": "+1,450%",
       "property": "web"
     },
     {
-      "query": "krishna maruti fire",
-      "seed": "krishna",
+      "query": "ramayan hotstar",
+      "seed": "ramayan",
+      "growth": "+1,400%",
+      "property": "web"
+    },
+    {
+      "query": "bhagavad gita in english with meanings",
+      "seed": "bhagavad gita",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "krishna swaminathan china military warning",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "bhagavad gita 9th chapter in telugu",
+      "seed": "bhagavad gita",
+      "growth": "+300%",
       "property": "web"
     },
     {
-      "query": "abn radha krishna",
-      "seed": "krishna",
-      "growth": "+1,600%",
+      "query": "how many slokas in bhagavad gita",
+      "seed": "bhagavad gita",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "arvind krishna",
-      "seed": "krishna",
-      "growth": "+450%",
+      "query": "bhagavad gita slokas pdf",
+      "seed": "bhagavad gita",
+      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "ekadashi december",
+    "december ekadashi",
+    "ekadashi kab",
     "ekadashi december 2026",
-    "ekadashi kab hai",
     "ramayan movie",
     "ramayan collection",
     "ramayan movie collection",
     "ramayan ott",
-    "radha krishna",
-    "shri krishna",
-    "sri krishna",
-    "krishna ji"
+    "bhagavad gita pdf",
+    "bhagavad gita telugu",
+    "the bhagavad gita",
+    "bhagavad gita hindi"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -196,14 +196,15 @@
       "ramayan ramayan",
       "रामायण"
     ],
-    "krishna": [
-      "krishna bhajan",
-      "krishna",
-      "krishna leela",
-      "krishna song",
-      "krishna ringtone",
-      "krishna songs",
-      "krishna lila"
+    "bhagavad gita": [
+      "bhagavad gita",
+      "bhagavad gita song",
+      "bhagavad gita hindi",
+      "bhagavad gita daily",
+      "bhagavad gita gyan",
+      "bhagavad gita shlok",
+      "bhagavad gita chapter 2",
+      "bhagavad gita telugu"
     ]
   },
   "india_rss_matches": []

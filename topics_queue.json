@@ -4,7 +4,7 @@
     "sub_niche": "श्रीमद्भगवद्गीता एवं ब्रह्मांडीय सूक्ष्म रहस्य",
     "playlist_title": "भगवद्गीता के गुप्त रहस्य और जीवन सूत्र",
     "playlist_id": "PLRwENcYHCgzw",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Google Trends breakout query 'yatha drishti tatha srishti bhagavad gita' and rising interest in Bhagavad Gita Chapter 15",
@@ -26,7 +26,8 @@
       }
     ],
     "uploaded_ids": {
-      "long_1": "hyqYdmOfSIE"
+      "long_1": "hyqYdmOfSIE",
+      "short_1": "9hAiSEhiIP0"
     }
   },
   {

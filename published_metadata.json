@@ -360,5 +360,18 @@
     "thumbnail_headline_c": "गीता की अनसुनी बात",
     "published_at": "2026-12-18T08:35:23.633953+00:00",
     "rescued": false
+  },
+  {
+    "video_id": "9hAiSEhiIP0",
+    "title": "गीता का गुप्त नियम #Shorts",
+    "alt_title": "भगवद्गीता का यथार्थ #Shorts",
+    "title_c": "आपकी दुनिया बदलने वाला नियम क्या है? #Shorts",
+    "thumbnail_headline": "गीता का सच",
+    "thumbnail_headline_b": "ब्रह्मांड की जड़",
+    "thumbnail_headline_c": "आपकी दुनिया बदलेगी",
+    "published_at": "2026-12-18T14:25:46.909127+00:00",
+    "rescued": false,
+    "cluster_id": "gita_chapter_15_secrets",
+    "role": "short_1"
   }
 ]
