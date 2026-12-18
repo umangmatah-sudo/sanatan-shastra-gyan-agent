@@ -669,6 +669,136 @@ body {{
     return output_path
 
 
+def render_viral_short_thumbnail(
+    bg_path: Path,
+    primary_hook: str,
+    secondary_question: str,
+    output_path: Path,
+    scripture_badge: str = "",
+    width: int = 1080,
+    height: int = 1920,
+    primary_hex: str = "#FFE600",
+    crop_anchor: str = "center",
+) -> Path:
+    """
+    High-CTR 9:16 vertical YouTube Short thumbnail (1080x1920) using real artwork:
+    - Vivid color-graded deity/story focal art filling the entire 9:16 canvas.
+    - Localized soft bottom & top scrims (never muddies the central deity face).
+    - Compact scripture badge at top + bold 2-tier electric-yellow & white hook
+      in the lower safe band (above YouTube Shorts UI chrome).
+    """
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(bg_path) as raw:
+        im = ImageOps.exif_transpose(raw).convert("RGB")
+        centering = {
+            "top": (0.5, 0.25),
+            "bottom": (0.5, 0.72),
+            "left": (0.28, 0.45),
+            "right": (0.72, 0.45),
+            "center": (0.5, 0.40),
+        }.get(crop_anchor, (0.5, 0.40))
+        fitted = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS, centering=centering)
+        fitted = ImageEnhance.Color(fitted).enhance(1.20)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
+        fitted = ImageEnhance.Sharpness(fitted).enhance(1.10)
+        bg_tmp = output_path.with_suffix(".s_bg.png")
+        fitted.save(bg_tmp, format="PNG")
+
+    b64_bg = base64.b64encode(bg_tmp.read_bytes()).decode("ascii")
+    p_txt = html_lib.escape((primary_hook or "").strip())
+    s_txt = html_lib.escape((secondary_question or "").strip())
+    b_txt = html_lib.escape((scripture_badge or "").strip())
+
+    p_len = len((primary_hook or "").strip())
+    s_len = len((secondary_question or "").strip())
+    p_size = 112 if p_len <= 11 else (96 if p_len <= 15 else (82 if p_len <= 20 else 72))
+    s_size = 60 if s_len <= 20 else (52 if s_len <= 28 else 46)
+
+    badge_html = f'<div class="badge">{b_txt}</div>' if b_txt else ""
+    sec_html = f'<div class="sec">{s_txt}</div>' if s_txt else ""
+
+    doc = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{
+  width:{width}px; height:{height}px; overflow:hidden; position:relative;
+  background:#05050a url('data:image/png;base64,{b64_bg}') center/cover no-repeat;
+  font-family:'Noto Sans Devanagari','Nirmala UI','Khand','Lohit Devanagari',sans-serif;
+}}
+.scrim-top {{
+  position:absolute; left:0; right:0; top:0; height:320px;
+  background:linear-gradient(180deg, rgba(4,4,10,0.72) 0%, rgba(4,4,10,0.0) 100%);
+}}
+.scrim-bot {{
+  position:absolute; left:0; right:0; bottom:0; height:860px;
+  background:linear-gradient(0deg, rgba(4,4,10,0.92) 0%, rgba(4,4,10,0.76) 48%, rgba(4,4,10,0.0) 100%);
+}}
+.badge {{
+  position:absolute; left:50%; top:96px; transform:translateX(-50%);
+  padding:12px 32px; border-radius:14px;
+  background:rgba(12,10,18,0.86);
+  border:4px solid {primary_hex};
+  color:{primary_hex};
+  font-size:38px; font-weight:900;
+  box-shadow:0 8px 22px rgba(0,0,0,0.9);
+  white-space:nowrap; z-index:5;
+}}
+.tbox {{
+  position:absolute; left:56px; right:56px; bottom:240px;
+  text-align:center; z-index:4;
+}}
+.pri {{
+  font-size:{p_size}px; font-weight:900; line-height:1.12;
+  color:{primary_hex};
+  -webkit-text-stroke:{max(10, p_size // 10)}px #05050A;
+  paint-order:stroke fill;
+  text-shadow:0 12px 26px rgba(0,0,0,0.96), 0 4px 10px rgba(0,0,0,1);
+}}
+.sec {{
+  margin-top:18px;
+  font-size:{s_size}px; font-weight:800; line-height:1.20;
+  color:#FFFFFF;
+  -webkit-text-stroke:{max(7, s_size // 9)}px #05050A;
+  paint-order:stroke fill;
+  text-shadow:0 10px 22px rgba(0,0,0,0.96), 0 4px 8px rgba(0,0,0,1);
+}}
+</style></head><body>
+<div class="scrim-top"></div>
+<div class="scrim-bot"></div>
+{badge_html}
+<div class="tbox">
+  <div class="pri">{p_txt}</div>
+  {sec_html}
+</div>
+</body></html>"""
+
+    out_tmp = output_path.with_suffix(".s_out.png")
+    rendered = False
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.set_content(doc, wait_until="load")
+            page.screenshot(path=str(out_tmp), type="png")
+            browser.close()
+        rendered = out_tmp.exists() and out_tmp.stat().st_size > 10_000
+    except Exception as exc:
+        print(f"[thumbnail] Playwright Short render fallback: {exc}")
+
+    try:
+        if rendered:
+            with Image.open(out_tmp) as final_im:
+                _save_jpeg_under_limit(final_im, output_path)
+        else:
+            compose_thumbnail(bg_tmp, f"{primary_hook} {secondary_question}".strip(), output_path, width=width, height=height, is_short=True)
+    finally:
+        for tmp in (bg_tmp, out_tmp):
+            if tmp.exists():
+                tmp.unlink(missing_ok=True)
+    return output_path
+
+
 def generate_short_thumbnail(
     image_gen_fn: Callable[[str, Path, str], Path],
     topic: str,
@@ -702,7 +832,35 @@ def generate_short_thumbnail(
         "pure illustration with strictly NO text, NO letters, NO Devanagari, NO words, NO watermark"
     )
     image_gen_fn(prompt, raw_p, "9:16")
-    return compose_thumbnail(
-        raw_p, headline, output_path, width=1080, height=1920,
-        accent_rgb=accent_rgb, style_mode="A", is_short=True,
+    # Split headline cleanly into 2-tier viral Short hook + question
+    words = [w for w in str(headline or "").split() if w.strip()]
+    if len(words) >= 5:
+        mid = max(2, len(words) // 2)
+        pri = " ".join(words[:mid])
+        sec = " ".join(words[mid:])
+    else:
+        pri = " ".join(words) or "असली रहस्य!"
+        sec = ""
+    badge = ""
+    low_c = f"{topic or ''} {headline or ''}".lower()
+    for tokens, bname in (
+        (("गरुड़", "garud", "मृत्यु"), "गरुड़ पुराण"),
+        (("शिव", "महादेव", "महाकाल", "कैलाश", "ज्योतिर्लिंग", "shiva"), "शिव पुराण"),
+        (("गीता", "gita"), "श्रीमद्भगवद्गीता"),
+        (("महाभारत", "अर्जुन", "कर्ण", "अश्वत्थामा"), "महाभारत"),
+        (("हनुमान", "रामायण", "अयोध्या", "राम", "hanuman"), "वाल्मीकि रामायण"),
+        (("विष्णु", "एकादशी", "सुदर्शन", "vishnu"), "विष्णु पुराण"),
+        (("गणेश", "ganesh"), "गणेश पुराण"),
+    ):
+        if any(tok in low_c for tok in tokens):
+            badge = bname
+            break
+    return render_viral_short_thumbnail(
+        raw_p,
+        primary_hook=pri,
+        secondary_question=sec,
+        output_path=output_path,
+        scripture_badge=badge,
+        width=1080,
+        height=1920,
     )
