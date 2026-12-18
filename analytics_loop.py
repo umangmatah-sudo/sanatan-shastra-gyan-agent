@@ -217,12 +217,35 @@ def run_analytics_loop(
                     and "http" not in txt.lower()
                 ):
                     try:
+                        vid_title = records[0].get("title", "")
+                        fallback_replies = (
+                            f"🙏 बहुत अच्छा विचार! आपके हिसाब से इस रहस्य के पीछे सबसे बड़ा कारण क्या है? अपने अनुभव ज़रूर बताएं!",
+                            f"🙏 जय श्री राम! क्या आप भी घर में यह परंपरा मानते हैं? कमेंट में अपनी राय लिखें — अगला वीडियो किस विषय पर लाएं?",
+                            f"🙏 हर हर महादेव! जुड़ने के लिए धन्यवाद — क्या आप इसका दूसरा भाग देखना चाहेंगे? कमेंट में 'हाँ' लिखें!",
+                        )
+                        reply_text = fallback_replies[replied_count % len(fallback_replies)]
+                        if gemini_client is not None and txt.strip():
+                            try:
+                                r_resp = gemini_client.models.generate_content(
+                                    model="gemini-3.5-flash",
+                                    contents=(
+                                        "Write ONE warm, respectful, 1-sentence Hindi Devanagari reply to this YouTube comment "
+                                        "and end with a brief curiosity follow-up question to spark a conversation. Max 25 words.\n"
+                                        f"Video title: {vid_title}\nComment: {txt[:200]}"
+                                    ),
+                                    config=types.GenerateContentConfig(temperature=0.6),
+                                )
+                                cand_reply = (r_resp.text or "").strip().strip('"')
+                                if 12 <= len(cand_reply) <= 220:
+                                    reply_text = cand_reply
+                            except Exception:
+                                pass
                         youtube.comments().insert(
                             part="snippet",
                             body={
                                 "snippet": {
                                     "parentId": top_c["id"],
-                                    "textOriginal": "🙏 हर हर महादेव! जुड़ने के लिए धन्यवाद — चैनल पर पूरा शास्त्र रहस्य ज़रूर देखें।",
+                                    "textOriginal": reply_text,
                                 }
                             },
                         ).execute()

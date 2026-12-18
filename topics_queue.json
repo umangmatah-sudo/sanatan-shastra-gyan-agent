@@ -1,5 +1,285 @@
 [
   {
+    "cluster_id": "dead_body_not_left_alone_2026",
+    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 100.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
+        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "veg_vs_nonveg_shastra_truth_2026",
+    "sub_niche": "गरुड़ पुराण एवं मनुस्मृति भोजन नियम",
+    "playlist_title": "धर्म, कर्म और आधुनिक प्रश्न",
+    "status": "pending",
+    "priority_score": 99.6,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मांसाहार पाप है या पुण्य? गरुड़ पुराण का असली सच | Is Non-Veg a Sin?",
+      "scripture_sources": "गरुड़ पुराण एवं मनुस्मृति भोजन नियम",
+      "angle": "गरुड़ पुराण और भगवद्गीता (अध्याय 17) के अनुसार तामसिक भोजन क्रोध और अज्ञान बढ़ाता है और अहिंसा को परम धर्म माना गया है।",
+      "bridge_to_title": "मांसाहार पाप है या पुण्य? गरुड़ पुराण का असली सच | Is Non-Veg a Sin?",
+      "bridge_to_hook": "आखिर सनातन शास्त्रों में मांस खाने को लेकर क्या कठोर सच लिखा है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मांस खाना पाप है या पुण्य? शास्त्र क्या कहते हैं? #Shorts",
+        "hook": "आखिर सनातन शास्त्रों में मांस खाने को लेकर क्या कठोर सच लिखा है? 😱",
+        "core_fact": "गरुड़ पुराण और भगवद्गीता (अध्याय 17) के अनुसार तामसिक भोजन क्रोध और अज्ञान बढ़ाता है और अहिंसा को परम धर्म माना गया है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "evening_sweeping_tulsi_rules_2026",
+    "sub_niche": "पद्म पुराण एवं गृहस्थ धर्म नियम",
+    "playlist_title": "घर के गुप्त वास्तु व शास्त्र नियम",
+    "status": "pending",
+    "priority_score": 99.2,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
+      "scripture_sources": "पद्म पुराण एवं गृहस्थ धर्म नियम",
+      "angle": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
+      "bridge_to_title": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
+      "bridge_to_hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "शाम को झाड़ू लगाना और तुलसी छूना मना क्यों है? #Shorts",
+        "hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱",
+        "core_fact": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "vedas_dinosaurs_science_2026",
+    "sub_niche": "वेद, पुराण एवं आधुनिक विज्ञान",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 98.8,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
+      "scripture_sources": "वेद, पुराण एवं आधुनिक विज्ञान",
+      "angle": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
+      "bridge_to_title": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
+      "bridge_to_hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वेदों में डायनासोर का ज़िक्र क्यों नहीं है? 😱 #Shorts",
+        "hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔",
+        "core_fact": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "naam_jap_11_crore_science_2026",
+    "sub_niche": "भागवत पुराण एवं मंत्र विज्ञान",
+    "playlist_title": "मंत्र और नामजप की शक्ति",
+    "status": "pending",
+    "priority_score": 98.4,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
+      "scripture_sources": "भागवत पुराण एवं मंत्र विज्ञान",
+      "angle": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
+      "bridge_to_title": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
+      "bridge_to_hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "लगातार नामजप करने से सच में क्या होता है? #Shorts",
+        "hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱",
+        "core_fact": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "kalyug_5_signs_already_true_2026",
+    "sub_niche": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
+    "playlist_title": "कलियुग के चौंकाने वाले सच",
+    "status": "pending",
+    "priority_score": 98.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
+      "scripture_sources": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
+      "angle": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
+      "bridge_to_title": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
+      "bridge_to_hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "कलियुग के 5 सच जो आज आंखों के सामने हैं! #Shorts",
+        "hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱",
+        "core_fact": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "sleeping_head_north_science_2026",
+    "sub_niche": "वास्तु शास्त्र एवं आयुर्वेद नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 97.6,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
+      "scripture_sources": "वास्तु शास्त्र एवं आयुर्वेद नियम",
+      "angle": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
+      "bridge_to_title": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
+      "bridge_to_hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "उत्तर दिशा में सिर रखकर सोना क्यों मना है? #Shorts",
+        "hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔",
+        "core_fact": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "iron_rings_eclipse_tulsi_2026",
+    "sub_niche": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 97.2,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
+      "scripture_sources": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
+      "angle": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
+      "bridge_to_title": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
+      "bridge_to_hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "ग्रहण के वक्त खाने में तुलसी क्यों डालते हैं? #Shorts",
+        "hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱",
+        "core_fact": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "temples_bell_scientific_reason_2026",
+    "sub_niche": "आगम शास्त्र एवं मंदिर विज्ञान",
+    "playlist_title": "शिव व मंदिर के वैज्ञानिक रहस्य",
+    "status": "pending",
+    "priority_score": 96.8,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
+      "scripture_sources": "आगम शास्त्र एवं मंदिर विज्ञान",
+      "angle": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
+      "bridge_to_title": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
+      "bridge_to_hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मंदिर की घंटी बजाने के 3 चौंकाने वाले वैज्ञानिक सच! #Shorts",
+        "hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱",
+        "core_fact": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "why_108_beads_mala_2026",
+    "sub_niche": "सूर्य सिद्धांत एवं खगोल शास्त्र",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 96.4,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
+      "scripture_sources": "सूर्य सिद्धांत एवं खगोल शास्त्र",
+      "angle": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
+      "bridge_to_title": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
+      "bridge_to_hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "जप माला में सिर्फ 108 दाने ही क्यों होते हैं? #Shorts",
+        "hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱",
+        "core_fact": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
+        "hook_score": 96
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
     "cluster_id": "mahakal_no_king_night_ujjain_2026",
     "sub_niche": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
     "playlist_title": "महाकाल और शिव के अद्भुत रहस्य",

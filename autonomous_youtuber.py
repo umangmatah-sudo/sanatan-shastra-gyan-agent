@@ -520,10 +520,18 @@ def sanitize_safe_title(title: str) -> str:
 
 
 def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
-    """Enforce complete, non-truncated pure-Hindi title (<= 88 chars) with zero English pipe suffixes."""
-    cleaned = sanitize_safe_title(sanitize_hindi_text(title or ""))
-    # Strip trailing English pipe suffixes like '| Hanuman Chalisa Rahasya'
-    cleaned = re.sub(r"\s*\|.*$", "", cleaned).strip()
+    """Shorts: crisp non-truncated Hindi (<=88 chars). Long-form: allows bilingual '| English Hook' (<=98 chars)."""
+    raw = sanitize_safe_title(sanitize_hindi_text(title or ""))
+    pipe_suffix = ""
+    if not is_short and "|" in raw:
+        left, right = raw.split("|", 1)
+        cleaned = left.strip()
+        right_clean = " ".join(right.split()).strip()
+        if right_clean and len(right_clean) <= 44:
+            pipe_suffix = f" | {right_clean}"
+    else:
+        cleaned = re.sub(r"\s*\|.*$", "", raw).strip()
+
     dangling = {
         "का", "की", "के", "में", "से", "को", "पर", "और", "एक", "था", "थी", "थे",
         "वो", "जो", "कौन", "सा", "सी", "गुप्त", "असली", "या", "तो", "ही", "भी",
@@ -533,7 +541,6 @@ def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
         t = text.strip()
         if len(t) <= limit:
             return t
-        # Prefer keeping the complete first question/clause rather than chopping mid-phrase
         for sep in ("? ", "! ", "। ", ": ", " — ", " - "):
             if sep in t:
                 head = t.split(sep, 1)[0].strip()
@@ -550,10 +557,16 @@ def validate_pure_hindi_title(title: str, is_short: bool = False) -> str:
     if is_short:
         cleaned = re.sub(r"\s*#shorts\b", "", cleaned, flags=re.IGNORECASE).strip()
         suffix = " #Shorts"
-        max_base = 88 - len(suffix)  # 80 chars base (prevents mid-sentence chops)
-        cleaned = _smart_trim(cleaned, max_base)
-        return f"{cleaned}{suffix}".strip()
-    return _smart_trim(cleaned, 88)
+        max_base = 88 - len(suffix)
+        return f"{_smart_trim(cleaned, max_base)}{suffix}".strip()
+
+    if pipe_suffix and len(cleaned) + len(pipe_suffix) <= 98:
+        return f"{cleaned}{pipe_suffix}".strip()
+    if pipe_suffix:
+        base_budget = 98 - len(pipe_suffix)
+        if base_budget >= 28:
+            return f"{_smart_trim(cleaned, base_budget)}{pipe_suffix}".strip()
+    return _smart_trim(cleaned, 95)
 
 
 def expand_long_form_blueprint(
@@ -954,46 +967,7 @@ _NVIDIA_IMG_EXHAUSTED = False
 def try_generate_nvidia_image(
     prompt: str, output_path: Path, aspect_ratio: str = "16:9"
 ) -> bool:
-    """Generate an image via free NVIDIA NIM API when NVIDIA_API_KEY is set."""
-    global _NVIDIA_IMG_EXHAUSTED
-    nv_key = os.environ.get("NVIDIA_API_KEY", "").strip()
-    if not nv_key or _NVIDIA_IMG_EXHAUSTED:
-        return False
-    w, h = (1280, 720) if aspect_ratio == "16:9" else (720, 1280)
-    url = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
-    payload = json.dumps(
-        {
-            "prompt": f"{prompt}. Cinematic Indian mythological artwork, golden lighting, no text.",
-            "width": w,
-            "height": h,
-            "steps": 25,
-            "seed": 42,
-        }
-    ).encode("utf-8")
-    headers = {
-        "Authorization": f"Bearer {nv_key}",
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-    }
-    try:
-        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        b64_img = data.get("image") or ((data.get("artifacts") or [{}])[0].get("base64"))
-        if not b64_img:
-            return False
-        raw = base64.b64decode(b64_img)
-        with Image.open(io.BytesIO(raw)) as img:
-            img.convert("RGB").save(output_path, format="PNG")
-        if _image_mean_brightness(output_path) >= 14.0:
-            print(f"[nvidia-nim] Generated HQ artwork: {output_path.name}")
-            return True
-    except urllib.error.HTTPError as exc:
-        if exc.code in (402, 404):
-            _NVIDIA_IMG_EXHAUSTED = True
-        print(f"[info] NVIDIA NIM image skipped ({exc})")
-    except Exception as exc:
-        print(f"[info] NVIDIA NIM image skipped ({exc})")
+    """NVIDIA NIM flux.1-dev endpoint was retired (HTTP 410 Gone); fast-skip to save runtime."""
     return False
 
 
@@ -2697,6 +2671,58 @@ def _is_recent_duplicate_title(candidate: str, history_file: Path = Path("publis
     return None
 
 
+def build_hinglish_search_tags(title: str, description: str = "") -> List[str]:
+    """Generate Romanized Hinglish search phrases matching Indian YouTube search behavior."""
+    blob = f"{title} {description}".lower()
+    mapping = (
+        (("गरुड़", "मृत्यु", "यमराज", "आत्मा", "garud"), ["garud puran in hindi", "mrityu ke baad kya hota hai", "garud puran rahasya"]),
+        (("शिव", "महादेव", "महाकाल", "ज्योतिर्लिंग", "केदारनाथ", "कैलाश", "shiva", "mahadev"), ["shiv puran in hindi", "mahadev rahasya", "mahakal bhasma aarti"]),
+        (("हनुमान", "बजरंगबली", "चिरंजीवी", "hanuman"), ["hanuman ji ki shaktiyan", "hanuman rahasya in hindi", "chiranjeevi hanuman"]),
+        (("कृष्ण", "गीता", "एकादशी", "krishna", "gita"), ["bhagavad gita secrets", "shri krishna leela hindi", "gita updesh in hindi"]),
+        (("महाभारत", "कर्ण", "अर्जुन", "अश्वत्थामा", "इन्द्रप्रस्थ", "mahabharat"), ["mahabharat rahasya", "mahabharat untold stories", "ashwatthama alive today"]),
+        (("रामायण", "राम", "लक्ष्मण", "रावण", "ramayan"), ["ramayan untold story", "ramayan secrets hindi"]),
+        (("चाणक्य", "चंद्रगुप्त", "chanakya"), ["chanakya niti in hindi", "chanakya secret story"]),
+        (("मांस", "पाप", "पुण्य", "पूजा", "व्रत", "नियम"), ["hindu dharm niyam", "paap punya garud puran", "sanatan dharma facts"]),
+        (("विष्णु", "सुदर्शन", "vishnu"), ["vishnu puran in hindi", "sudarshan chakra mystery"]),
+    )
+    out = ["sanatan dharma in hindi", "hindu mythology in hindi", "puran rahasya hindi"]
+    for tokens, phrases in mapping:
+        if any(tok in blob for tok in tokens):
+            out.extend(phrases)
+    return out
+
+
+def enrich_viral_description(title: str, description: str, is_short: bool) -> str:
+    """Apply The Divine Tales / Hyper Quest SEO structure: 3 hook questions + Source/स्त्रोत + Hinglish index."""
+    desc = (description or "").strip()
+    if is_short:
+        if "#shorts" not in desc.lower():
+            desc = f"{desc}\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev"
+        return desc
+
+    hinglish_kws = build_hinglish_search_tags(title, desc)
+    if "Source/स्त्रोत" not in desc and "स्त्रोत:" not in desc:
+        source_line = "Source/स्त्रोत : महाभारत, श्रीमद्भागवत महापुराण, शिव पुराण एवं गरुड़ पुराण (प्रामाणिक ग्रंथ संदर्भ)"
+        if len(desc) < 900:
+            hook_block = (
+                f"{title}\n\n"
+                "क्या आप इस पौराणिक रहस्य का असली सच जानते हैं?\n"
+                "हमारे प्राचीन शास्त्रों और पुराणों में इसके बारे में क्या लिखा है?\n"
+                "और आज के विज्ञान व जीवन से इसका क्या गहरा संबंध है?\n\n"
+            )
+            seo_footer = (
+                f"\n\n{source_line}\n\n"
+                "👇 कमेंट में बताएं: आप इस रहस्य के बारे में क्या सोचते हैं?\n"
+                "🙏 ऐसे ही प्रामाणिक शास्त्र ज्ञान के लिए सब्सक्राइब करें: "
+                "https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n"
+                "🔎 Related Topics / Queries:\n"
+                + ", ".join(hinglish_kws[:12])
+                + "\n\n#SanatanDharma #HinduMythology #HinduPuran #Mahabharat #Ramayan #Geeta #ShivPuran #GarudPuran #ShastraGyan"
+            )
+            desc = f"{hook_block}{desc}{seo_footer}"
+    return desc[:4900]
+
+
 def pre_upload_seo_qa_gate(
     video_path: Path,
     thumbnail_path: Path,
@@ -2742,8 +2768,11 @@ def pre_upload_seo_qa_gate(
         print(f"[qa-gate WARN] Title overlaps heavily with recent upload: '{dup}'")
     blueprint.seo_title = clean_title
 
-    # Merge optimized Dharmik tags with top live Google Trends keywords (strict <= 400 chars budget)
+    # Merge optimized Dharmik tags + Hinglish search tags + live Google Trends (strict <= 400 chars budget)
     base_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
+    for htag in build_hinglish_search_tags(clean_title, desc_check):
+        if htag.lower() not in {t.lower() for t in base_tags}:
+            base_tags.append(htag)
     trend_snap = get_google_trends_context()
     for kw in (trend_snap.get("top_niche_keywords") or []):
         if isinstance(kw, dict) and kw.get("keyword"):
@@ -2764,9 +2793,7 @@ def pre_upload_seo_qa_gate(
             seen_tags.add(clean_tag.lower())
             char_budget += cost
 
-    final_desc = description.strip()
-    if is_short and "#shorts" not in final_desc.lower():
-        final_desc = f"{final_desc}\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan"
+    final_desc = enrich_viral_description(clean_title, description, is_short=is_short)
 
     print(
         f"[qa-gate] Verified {video_path.name} ({dur_sec:.1f}s, {video_path.stat().st_size // 1024}KB), "
