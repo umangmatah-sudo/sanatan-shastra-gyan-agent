@@ -1702,84 +1702,119 @@ def _master_voiceover_studio(audio_path: Path) -> None:
             tmp_out.unlink(missing_ok=True)
 
 
+# Twin project-scoped voices so GEMINI_API_KEY (#1) & GEMINI_API_KEY_2 (#2) match seamlessly on failover
+_GEMINI_VOICE_TWINS = {
+    "voice_cwjn1edpzh3y": "voice_yy78peh1x7ey",  # Shorts twin on Key #2
+    "voice_gzl2mpfuwjma": "voice_4zhu0p7wyk6j",  # Long-form twin on Key #2
+}
+_LAST_GEMINI_TTS_TS = 0.0
+
+
 def _synthesize_gemini_tts(
     text: str,
     audio_path: Path,
     voice_id: Optional[str] = None,
-) -> bool:
-    """Synthesize expressive cinema-grade Hindi narration via Gemini 3.8 Flash TTS."""
+) -> Optional[str]:
+    """
+    Synthesize expressive cinema-grade Hindi narration via Gemini 3.8 Flash TTS.
+    - Uses matching twin voice IDs across Key #1 and Key #2 (prevents 404 voice swaps).
+    - Spaces consecutive calls >= 1.5s apart & backs off cleanly on 429/503.
+    - Returns the actual `used_voice_id` on success (or None on failure) so callers
+      lock the exact same voice across every scene in a video.
+    """
+    global _LAST_GEMINI_TTS_TS
     keys = get_gemini_keys()
     if not keys:
-        return False
+        return None
     chosen_voice = (voice_id or os.environ.get("GEMINI_TTS_VOICE_ID", "").strip() or DEFAULT_GEMINI_TTS_VOICE)
-    voice_fallbacks = [chosen_voice]
-    for fb in ("hi-in-storyteller-1", "Charon"):
-        if fb not in voice_fallbacks:
-            voice_fallbacks.append(fb)
-
     style_dir = _classify_hindi_director_style(text)
     raw_wav = audio_path.with_suffix(".gtts_raw.wav")
 
-    for api_key in keys:
+    for key_idx, api_key in enumerate(keys):
+        # Pick the twin voice belonging to Key #2's project when failing over
+        primary_for_key = chosen_voice
+        if key_idx == 1 and chosen_voice in _GEMINI_VOICE_TWINS:
+            primary_for_key = _GEMINI_VOICE_TWINS[chosen_voice]
+        voice_fallbacks = [primary_for_key]
+        for fb in ("hi-in-storyteller-1", "Charon"):
+            if fb not in voice_fallbacks:
+                voice_fallbacks.append(fb)
+
         for model_name in GEMINI_TTS_MODELS:
             for v_id in voice_fallbacks:
-                payload = {
-                    "model": model_name,
-                    "input": [{
-                        "type": "user_input",
-                        "content": [{
-                            "type": "text",
-                            "text": (text or "").strip(),
-                            "annotations": [{"type": "speech_metadata", "style": style_dir}],
+                for attempt in range(3):
+                    # Gentle pacing to avoid RPM burst rate limits on multi-scene Long-form
+                    elapsed = time.time() - _LAST_GEMINI_TTS_TS
+                    if elapsed < 1.5:
+                        time.sleep(1.5 - elapsed)
+                    payload = {
+                        "model": model_name,
+                        "input": [{
+                            "type": "user_input",
+                            "content": [{
+                                "type": "text",
+                                "text": (text or "").strip(),
+                                "annotations": [{"type": "speech_metadata", "style": style_dir}],
+                            }],
                         }],
-                    }],
-                    "response_format": {"type": "audio"},
-                    "generation_config": {"speech_config": [{"voice": v_id}]},
-                }
-                req = urllib.request.Request(
-                    "https://generativelanguage.googleapis.com/v1beta/interactions",
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                    method="POST",
-                )
-                try:
-                    with urllib.request.urlopen(req, timeout=55) as resp:
-                        data = json.loads(resp.read().decode("utf-8"))
-                    audio_b64 = None
-                    for st in data.get("steps", []):
-                        if st.get("type") == "model_output":
-                            for c in st.get("content", []):
-                                if c.get("type") == "audio" and c.get("data"):
-                                    audio_b64 = c["data"]
-                    if not audio_b64:
-                        continue
-                    raw_wav.write_bytes(base64.b64decode(audio_b64))
-                    subprocess.run(
-                        [
-                            "ffmpeg", "-y", "-i", str(raw_wav),
-                            "-ar", "44100", "-ac", "2",
-                            "-c:a", "libmp3lame", "-b:a", "192k",
-                            str(audio_path),
-                        ],
-                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        "response_format": {"type": "audio"},
+                        "generation_config": {"speech_config": [{"voice": v_id}]},
+                    }
+                    req = urllib.request.Request(
+                        "https://generativelanguage.googleapis.com/v1beta/interactions",
+                        data=json.dumps(payload).encode("utf-8"),
+                        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                        method="POST",
                     )
-                    raw_wav.unlink(missing_ok=True)
-                    if audio_path.exists() and audio_path.stat().st_size > 2000:
-                        _master_voiceover_studio(audio_path)
-                        print(f"[tts:gemini] Expressive narration ready ({model_name}, voice={v_id})")
-                        return True
-                except urllib.error.HTTPError as exc:
-                    if exc.code == 429:
-                        print(f"[warn] Gemini TTS {model_name} rate-limited (429); trying fallback.")
-                        break
-                    continue
-                except Exception as exc:
-                    print(f"[warn] Gemini TTS {model_name}/{v_id} skipped: {exc}")
-                    continue
-                finally:
-                    if raw_wav.exists():
+                    try:
+                        _LAST_GEMINI_TTS_TS = time.time()
+                        with urllib.request.urlopen(req, timeout=55) as resp:
+                            data = json.loads(resp.read().decode("utf-8"))
+                        audio_b64 = None
+                        for st in data.get("steps", []):
+                            if st.get("type") == "model_output":
+                                for c in st.get("content", []):
+                                    if c.get("type") == "audio" and c.get("data"):
+                                        audio_b64 = c["data"]
+                        if not audio_b64:
+                            break
+                        raw_wav.write_bytes(base64.b64decode(audio_b64))
+                        subprocess.run(
+                            [
+                                "ffmpeg", "-y", "-i", str(raw_wav),
+                                "-ar", "44100", "-ac", "2",
+                                "-c:a", "libmp3lame", "-b:a", "192k",
+                                str(audio_path),
+                            ],
+                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        )
                         raw_wav.unlink(missing_ok=True)
-    return False
+                        if audio_path.exists() and audio_path.stat().st_size > 2000:
+                            _master_voiceover_studio(audio_path)
+                            print(f"[tts:gemini] Expressive narration ready (key#{key_idx+1}, {model_name}, voice={v_id})")
+                            return v_id
+                        break
+                    except urllib.error.HTTPError as exc:
+                        if exc.code in (429, 503):
+                            wait_s = 3.0 * (2 ** attempt)
+                            if attempt < 2:
+                                print(f"[warn] Gemini TTS key#{key_idx+1} {model_name} HTTP {exc.code}; backing off {wait_s:.0f}s.")
+                                time.sleep(wait_s)
+                                continue
+                            print(f"[warn] Gemini TTS key#{key_idx+1} {model_name} exhausted ({exc.code}); failing over.")
+                            break
+                        if exc.code == 404:
+                            # Voice not visible on this key's project; try next voice fallback
+                            break
+                        break
+                    except Exception as exc:
+                        print(f"[warn] Gemini TTS key#{key_idx+1} {model_name}/{v_id} skipped: {exc}")
+                        break
+                    finally:
+                        if raw_wav.exists():
+                            raw_wav.unlink(missing_ok=True)
+                # Stop inner voice loop on hard 429 so we fail over straight to next model/key
+    return None
 
 
 def _classify_hindi_emotion(sentence: str, base_rate: str, base_pitch: str) -> Tuple[str, str, float]:
@@ -1882,8 +1917,9 @@ def synthesize_voiceover(
     if locked_voice is not None:
         if locked_voice.startswith("gemini_tts:"):
             v_id = locked_voice.split(":", 1)[1] or gemini_tts_voice
-            if _synthesize_gemini_tts(text, audio_path, voice_id=v_id):
-                return _estimate_word_timings(text, get_audio_duration(audio_path)), locked_voice
+            used_v = _synthesize_gemini_tts(text, audio_path, voice_id=v_id)
+            if used_v:
+                return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{used_v}"
             print(f"[warn] Locked Gemini TTS ({v_id}) failed mid-video; falling back to emotional edge-tts.")
             locked_voice = preferred_voice
         if locked_voice == "elevenlabs" and el_key and el_voice:
@@ -1936,8 +1972,9 @@ def synthesize_voiceover(
                 return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
 
     # #1 Primary: Gemini 3.8 Flash TTS with custom-designed Hindi cinema narrator
-    if _synthesize_gemini_tts(text, audio_path, voice_id=gemini_tts_voice):
-        return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{gemini_tts_voice}"
+    used_gemini_v = _synthesize_gemini_tts(text, audio_path, voice_id=gemini_tts_voice)
+    if used_gemini_v:
+        return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{used_gemini_v}"
 
     # #2 Secondary: ElevenLabs only when a non-default voice is configured
     if el_key and el_voice and el_voice != "JBFqnCBsd6RMkjVDRZzb":
