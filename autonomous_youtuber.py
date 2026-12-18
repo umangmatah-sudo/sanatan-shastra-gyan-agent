@@ -1640,7 +1640,9 @@ def _synthesize_elevenlabs(text: str, audio_path: Path, api_key: str, voice_id: 
     audio_path.write_bytes(audio_bytes)
 
 
-DEFAULT_GEMINI_TTS_VOICE = "voice_h758hsh3ncy3"  # Custom-designed 'Sanatan Epic Narrator' (hi-IN baritone)
+GEMINI_TTS_SHORTS_VOICE = "voice_cwjn1edpzh3y"  # 'Sanatan Fresh Energetic' (29yo crisp hi-IN host for Shorts)
+GEMINI_TTS_LONG_VOICE = "voice_gzl2mpfuwjma"    # 'Sanatan Fresh Smooth' (34yo warm hi-IN documentary host for Long-form)
+DEFAULT_GEMINI_TTS_VOICE = GEMINI_TTS_SHORTS_VOICE
 GEMINI_TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 
 
@@ -1671,13 +1673,14 @@ def _classify_hindi_director_style(text: str) -> str:
 
 
 def _master_voiceover_studio(audio_path: Path) -> None:
-    """Apply broadcast EQ, baritone warmth, presence boost, compression & YouTube loudnorm."""
+    """Apply crisp, bright, modern broadcast EQ, gentle compression & YouTube loudnorm."""
     tmp_out = audio_path.with_suffix(".mastered.mp3")
     af = (
-        "highpass=f=75,"
-        "equalizer=f=145:t=q:w=1.2:g=3.5,"
-        "equalizer=f=3200:t=q:w=1.4:g=2.6,"
-        "acompressor=threshold=-20dB:ratio=3.2:attack=8:release=110:makeup=3,"
+        "highpass=f=90,"
+        "equalizer=f=180:t=q:w=1.2:g=1.2,"
+        "equalizer=f=3600:t=q:w=1.3:g=3.0,"
+        "equalizer=f=8500:t=q:w=1.0:g=2.0,"
+        "acompressor=threshold=-20dB:ratio=2.8:attack=6:release=90:makeup=2.5,"
         "loudnorm=I=-14:TP=-1.0:LRA=8"
     )
     try:
@@ -1859,17 +1862,21 @@ def synthesize_voiceover(
     locked_voice: Optional[str] = None,
     rate: str = "+8%",
     pitch: str = "+1Hz",
+    is_short: bool = False,
 ) -> Tuple[List[tuple[float, float, str]], str]:
     """
     Synthesize captivating Hindi cinema-style voiceover:
-    1. Gemini 3.8 Flash TTS with custom 'Sanatan Epic Narrator' (voice_h758hsh3ncy3) + acting direction + studio EQ/compression.
-    2. ElevenLabs eleven_multilingual_v2 (only when ELEVENLABS_API_KEY is configured and not exhausted).
+    1. Gemini 3.8 Flash TTS dual-voice combo:
+       - Shorts: 'Sanatan Fresh Energetic' (voice_cwjn1edpzh3y)
+       - Long-form: 'Sanatan Fresh Smooth' (voice_gzl2mpfuwjma)
+    2. ElevenLabs eleven_multilingual_v2 (only when a non-default voice is set).
     3. Expressive beat-by-beat edge-tts + studio mastering fallback.
     4. Energetic gTTS fallback.
     """
     el_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
-    gemini_tts_voice = os.environ.get("GEMINI_TTS_VOICE_ID", "").strip() or DEFAULT_GEMINI_TTS_VOICE
+    default_for_fmt = GEMINI_TTS_SHORTS_VOICE if is_short else GEMINI_TTS_LONG_VOICE
+    gemini_tts_voice = os.environ.get("GEMINI_TTS_VOICE_ID", "").strip() or default_for_fmt
 
     # Keep voice consistent across scenes in a single video
     if locked_voice is not None:
@@ -2318,6 +2325,7 @@ def render_video(
                 locked_voice=locked_v,
                 rate=s_rate,
                 pitch=s_pitch,
+                is_short=is_short,
             )
             tail = 0.35 if (is_short and idx == total_sc) else (0.04 if is_short else 0.08)
             s_dur = get_audio_duration(aud_p) + tail
