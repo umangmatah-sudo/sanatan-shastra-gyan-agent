@@ -29,6 +29,19 @@ from urllib.request import Request as UrlRequest, urlopen
 
 from pydantic import BaseModel, Field
 
+from manager_enhancements import (
+    audit_shorts_funnel,
+    build_outlier_benchmark,
+    check_workflow_watchdog,
+    dedupe_and_prioritize_queue,
+    evaluate_ab_experiments,
+    fetch_traffic_sources,
+    grade_pending_hooks,
+    maybe_regenerate_and_upload_thumbnail,
+    record_ab_experiment,
+    send_digest_alert,
+)
+
 try:
     from PIL import Image, ImageStat
 except ImportError:  # pragma: no cover
@@ -833,6 +846,26 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
             "",
         ])
 
+    ab = report.get("ab_tracking") or {}
+    funnel = report.get("shorts_funnel") or {}
+    wd = report.get("watchdog") or {}
+    qp = report.get("queue_prioritization") or {}
+    hk = report.get("hook_grader") or {}
+    bm = report.get("outlier_benchmark") or {}
+    al = report.get("alerts") or {}
+    lines.extend([
+        "## Automation & Growth Pack Summary",
+        "",
+        f"- **A/B Title Experiments:** evaluated={ab.get('evaluated', 0)}, wins={ab.get('wins', 0)}, rollbacks={ab.get('rollbacks', 0)}",
+        f"- **Shorts→Long Funnel:** checked={funnel.get('shorts_checked', 0)}, missing_cta={funnel.get('missing_cta', 0)}, comments_posted={funnel.get('comments_posted', 0)}",
+        f"- **Workflow Watchdog:** `{wd.get('status', 'unknown')}` (runs_24h={wd.get('runs_24h', 0)}, failed_24h={wd.get('failed_24h', 0)}, issue_opened={wd.get('issue_opened', False)})",
+        f"- **Queue Prioritizer:** deduped={qp.get('deduped', 0)}, pending_sorted={qp.get('pending_sorted', 0)}",
+        f"- **Hook Pre-Flight Grader:** graded={hk.get('graded', 0)}, rewritten={hk.get('rewritten', 0)}",
+        f"- **Outlier Benchmark:** channel_curiosity={bm.get('channel_curiosity_rate', 0)*100:.0f}% vs niche={bm.get('niche_curiosity_rate', 0)*100:.0f}% | {' ; '.join(bm.get('gaps', []))}",
+        f"- **Digest Alerts:** configured={al.get('configured', False)}, sent={al.get('sent_channels', [])}",
+        "",
+    ])
+
     return "\n".join(lines).strip() + "\n"
 
 
@@ -867,11 +900,24 @@ def run_manager(
     past_titles = _load_json(Path("published_titles.json"), [])
 
     metadata_file = Path("published_metadata.json")
+    topics_file = Path("topics_queue.json")
     meta_list = _load_json(metadata_file, [])
-    meta_by_id = {m["video_id"]: m for m in meta_list if isinstance(m, dict) and m.get("video_id")} if isinstance(meta_list, list) else {}
+    if not isinstance(meta_list, list):
+        meta_list = []
+    meta_by_id = {m["video_id"]: m for m in meta_list if isinstance(m, dict) and m.get("video_id")}
+    videos_by_id = {v["video_id"]: v for v in videos}
+
+    # #3 Traffic-source enrichment
+    traffic_by_id = fetch_traffic_sources(yta, list(videos_by_id.keys()))
+    for v in videos:
+        v["traffic_sources"] = traffic_by_id.get(v["video_id"], {})
+
+    # #2 Evaluate active A/B title experiments (72h+)
+    ab_tracking = evaluate_ab_experiments(youtube, meta_list, videos_by_id, apply_rollback=apply_edits)
 
     audited_videos: List[Dict[str, Any]] = []
     applied_count = 0
+    thumbnails_uploaded = 0
     gemini_edits_used = 0
     winners = 0
     needs_rescue = 0
@@ -883,8 +929,17 @@ def run_manager(
         diag = diagnose_video(v, seo, thumb)
         seo_scores.append(seo["seo_score"])
 
+        # Enrich diagnosis with traffic sources when available
+        ts = v.get("traffic_sources") or {}
+        if ts and sum(ts.values()) >= 20:
+            total_ts = sum(ts.values())
+            search_share = ts.get("YT_SEARCH", 0) / total_ts
+            if search_share < 0.05 and diag["status"] == "NEEDS_RESCUE":
+                diag["reasons"].append("LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords")
+
         edit_dict = None
         edit_applied = False
+        thumb_action = None
         if diag["status"] == "WINNER":
             winners += 1
         elif diag["status"] == "NEEDS_RESCUE":
@@ -906,9 +961,24 @@ def run_manager(
                 if apply_video_edit(youtube, v, edit):
                     edit_applied = True
                     applied_count += 1
-                    if v["video_id"] in meta_by_id:
-                        meta_by_id[v["video_id"]]["rescued"] = True
-                        meta_by_id[v["video_id"]]["manager_edited_at"] = datetime.now(timezone.utc).isoformat()
+                    entry = meta_by_id.get(v["video_id"])
+                    if entry is None:
+                        entry = {"video_id": v["video_id"], "title": v.get("title", "")}
+                        meta_list.append(entry)
+                        meta_by_id[v["video_id"]] = entry
+                    record_ab_experiment(entry, v, edit.suggested_title)
+                    entry["rescued"] = True
+                    entry["manager_edited_at"] = datetime.now(timezone.utc).isoformat()
+                    # #1 Auto-regenerate & upload rescue thumbnail
+                    thumb_action = maybe_regenerate_and_upload_thumbnail(
+                        youtube, v, edit.thumbnail_text_overlay, apply_live=True
+                    )
+                    if thumb_action.get("uploaded"):
+                        thumbnails_uploaded += 1
+            elif thumb.get("issues"):
+                thumb_action = maybe_regenerate_and_upload_thumbnail(
+                    None, v, edit.thumbnail_text_overlay, apply_live=False
+                )
 
         audited_videos.append({
             "video_id": v["video_id"],
@@ -919,18 +989,35 @@ def run_manager(
             "views": v["views"],
             "likes": v["likes"],
             "avg_view_percentage": v["avg_view_percentage"],
+            "traffic_sources": ts,
             "seo": seo,
             "thumbnail": thumb,
+            "thumbnail_action": thumb_action,
             "diagnosis": diag,
             "suggested_edit": edit_dict,
             "edit_applied": edit_applied,
         })
 
-    if applied_count and isinstance(meta_list, list):
+    # #4 Shorts -> Long-form funnel verification & auto CTA comments
+    shorts_funnel = audit_shorts_funnel(youtube, videos, meta_by_id, apply_live=apply_edits)
+
+    if applied_count or ab_tracking.get("evaluated") or shorts_funnel.get("comments_posted"):
         _save_json(metadata_file, meta_list)
 
     ideas = generate_viral_ideas(playbook, trend_keywords, past_titles, gemini_client, count=idea_count)
     ideas_queued = queue_viral_ideas(ideas) if (auto_queue and ideas) else 0
+
+    # #7 Topic-queue dedupe & auto-prioritization
+    queue_prioritization = dedupe_and_prioritize_queue(topics_file, trend_keywords, playbook, save=auto_queue)
+
+    # #8 Script hook pre-flight grader & auto-rewriter
+    hook_grader = grade_pending_hooks(topics_file, gemini_client, GEMINI_MODELS, save=auto_queue)
+
+    # #9 Competitor / outlier benchmark
+    outlier_benchmark = build_outlier_benchmark(videos)
+
+    # #6 Self-healing GitHub Actions workflow watchdog
+    watchdog = check_workflow_watchdog(open_issue_on_failure=apply_edits)
 
     avg_seo = round(sum(seo_scores) / len(seo_scores), 1) if seo_scores else 0.0
     report: Dict[str, Any] = {
@@ -944,12 +1031,22 @@ def run_manager(
             "winners": winners,
             "needs_rescue": needs_rescue,
             "applied_edits": applied_count,
+            "thumbnails_uploaded": thumbnails_uploaded,
             "ideas_generated": len(ideas),
             "ideas_queued": ideas_queued,
         },
+        "ab_tracking": ab_tracking,
+        "shorts_funnel": shorts_funnel,
+        "queue_prioritization": queue_prioritization,
+        "hook_grader": hook_grader,
+        "outlier_benchmark": outlier_benchmark,
+        "watchdog": watchdog,
         "videos": audited_videos,
         "viral_ideas": [i.model_dump() for i in ideas],
     }
+
+    # #5 Proactive digest alert (Telegram / Discord)
+    report["alerts"] = send_digest_alert(report)
 
     _save_json(report_json, report)
     report_md.write_text(render_markdown_report(report), encoding="utf-8")
