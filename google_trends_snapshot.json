@@ -1,33 +1,54 @@
 {
-  "fetched_at_ist": "2026-12-17T22:31:06.349691+05:30",
+  "fetched_at_ist": "2026-12-18T08:48:31.247809+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 33.9,
-      "recent_24h_avg": 50.5,
-      "momentum": 19.3,
+      "avg_7d": 23.3,
+      "recent_24h_avg": 41.3,
+      "momentum": 21.0,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 35.2,
-      "recent_24h_avg": 48.8,
-      "momentum": 15.9,
+      "avg_7d": 23.4,
+      "recent_24h_avg": 37.8,
+      "momentum": 16.7,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 8.6,
-      "recent_24h_avg": 11.1,
-      "momentum": 2.9,
+      "avg_7d": 9.8,
+      "recent_24h_avg": 13.3,
+      "momentum": 4.1,
       "property": "web"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 4.6,
+      "recent_24h_avg": 4.8,
+      "momentum": 0.2,
+      "property": "web"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 5.4,
+      "recent_24h_avg": 5.4,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
+      "momentum": 0.0,
+      "property": "youtube"
     },
     {
       "keyword": "kalki avatar",
-      "avg_7d": 1.0,
-      "recent_24h_avg": 1.1,
-      "momentum": 0.1,
+      "avg_7d": 0.6,
+      "recent_24h_avg": 0.6,
+      "momentum": 0.0,
       "property": "youtube"
     },
     {
@@ -60,27 +81,6 @@
     },
     {
       "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "garud puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "vishnu puran",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -91,25 +91,25 @@
     {
       "query": "ekadashi december 2026 date and time in hindi",
       "seed": "ekadashi",
-      "growth": "+800%",
-      "property": "web"
-    },
-    {
-      "query": "mokshada ekadashi kab hai",
-      "seed": "ekadashi",
-      "growth": "+500%",
+      "growth": "+1,000%",
       "property": "web"
     },
     {
       "query": "mukkoti ekadashi 2026",
       "seed": "ekadashi",
-      "growth": "+350%",
+      "growth": "+300%",
       "property": "web"
     },
     {
-      "query": "when is mukkoti ekadashi in 2026",
+      "query": "december 2026 mein ekadashi kab hai",
       "seed": "ekadashi",
-      "growth": "+350%",
+      "growth": "+300%",
+      "property": "web"
+    },
+    {
+      "query": "ekadashi in december 2026 date and time",
+      "seed": "ekadashi",
+      "growth": "+300%",
       "property": "web"
     },
     {
@@ -131,31 +131,49 @@
       "property": "web"
     },
     {
-      "query": "who is marich in ramayan",
+      "query": "how to watch ramayan on jiohotstar",
       "seed": "ramayan",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "kalki avatar kaha hoga",
-      "seed": "kalki avatar",
-      "growth": "+70%",
+      "query": "yatha drishti tatha srishti bhagavad gita",
+      "seed": "bhagavad gita",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "chapter 15 bhagavad gita pdf",
+      "seed": "bhagavad gita",
+      "growth": "+140%",
+      "property": "web"
+    },
+    {
+      "query": "bhagavad gita in english with meanings",
+      "seed": "bhagavad gita",
+      "growth": "+120%",
+      "property": "web"
+    },
+    {
+      "query": "quotes from bhagavad gita in sanskrit",
+      "seed": "bhagavad gita",
+      "growth": "+110%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "december ekadashi",
-    "ekadashi december 2026",
+    "ekadashi december",
     "ekadashi kab hai",
+    "ekadashi december 2026",
     "ramayan movie",
     "ramayan collection",
     "ramayan movie collection",
     "ramayan ott",
-    "kalki avatar of vishnu",
-    "kalki avatar kab hoga",
-    "kalki avatar photo",
-    "kalki avatar kaha hoga"
+    "bhagavad gita pdf",
+    "bhagavad gita telugu",
+    "bhagavad gita hindi",
+    "the bhagavad gita"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -163,10 +181,10 @@
       "ekadashi vrat katha",
       "ekadashi bhajan",
       "एकादशी की कथा",
-      "एकादशी व्रत कथा",
       "एकादशी की कहानी",
       "एकादशी की आरती",
-      "एकादशी के भजन"
+      "एकादशी के भजन",
+      "एकादशी कथा"
     ],
     "ramayan": [
       "ramayan",
@@ -174,20 +192,31 @@
       "ramayan song",
       "ramayan trailer",
       "ramayan chaupai",
-      "ramayan ramayan",
       "ramayan episode 1",
-      "ramayan ka saar"
+      "ramayan ramayan",
+      "रामायण"
     ],
-    "kalki avatar": [
-      "kalki avatar",
-      "kalki avatar kab hoga",
-      "kalki avatar movie",
-      "kalki avatar chapter 4",
-      "kalki avatar premanand ji maharaj",
-      "kalki avatar kon hai",
-      "kalki avatar story in hindi",
-      "kalki avatar pandit kashinath mishra"
+    "bhagavad gita": [
+      "bhagavad gita",
+      "bhagavad gita song",
+      "bhagavad gita hindi",
+      "bhagavad gita daily",
+      "bhagavad gita gyan",
+      "bhagavad gita shlok",
+      "bhagavad gita chapter 2",
+      "bhagavad gita telugu"
     ]
   },
-  "india_rss_matches": []
+  "india_rss_matches": [
+    {
+      "title": "king 2026",
+      "approx_traffic": "200+",
+      "pub_date": "Thu, 17 Dec 2026 19:00:00 -0800",
+      "news_headlines": [
+        "Shah Rukh Khan breaks his own record, King trailer clocks 71.2 million views in 24 hours",
+        "Shah Rukh Khan's King Goes Down the Ramayana Route; Demands All Single-Screen Cinemas & Higher Ticket Prices",
+        "Hrithik Roshan Lauds King Trailer; Calls Shah Rukh & Suhana Khan'a Film 'Rebirth Of Hindi Cinema'"
+      ]
+    }
+  ]
 }

@@ -1,5 +1,35 @@
 [
   {
+    "cluster_id": "gita_chapter_15_secrets",
+    "sub_niche": "श्रीमद्भगवद्गीता एवं ब्रह्मांडीय सूक्ष्म रहस्य",
+    "playlist_title": "भगवद्गीता के गुप्त रहस्य और जीवन सूत्र",
+    "playlist_id": "PLRwENcYHCgzw",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Google Trends breakout query 'yatha drishti tatha srishti bhagavad gita' and rising interest in Bhagavad Gita Chapter 15",
+    "panchang_date": "2026-12-18",
+    "long_1": {
+      "topic": "भगवद्गीता अध्याय 15: संसार रूपी उल्टे वृक्ष और 'यथा दृष्टि तथा सृष्टि' का अंतिम रहस्य",
+      "scripture_sources": "श्रीमद्भगवद्गीता (अध्याय 15 - पुरुषोत्तम योग), कटोपनिषद, विष्णु पुराण",
+      "angle": "Explaining the mystical imagery of the upside-down Ashvattha tree in Bhagavad Gita Chapter 15 and how the mind creates reality through consciousness.",
+      "bridge_to_title": "भगवद्गीता का 15वां अध्याय: संसार रूपी उल्टे पेड़ का रहस्य!",
+      "bridge_to_hook": "क्या आप जानते हैं कि भगवद्गीता में इस संसार को एक उल्टा लटका हुआ पेड़ क्यों कहा गया है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गीता का 'यथा दृष्टि तथा सृष्टि' सिद्धांत",
+        "hook": "भगवद्गीता का वो एक नियम जो आपकी पूरी दुनिया बदल सकता है! 😱 #Shorts",
+        "core_fact": "श्रीमद्भगवद्गीता के 15वें अध्याय में श्रीकृष्ण ने ब्रह्मांड को एक उल्टे अश्वत्थ वृक्ष के रूप में वर्णित किया है, जिसकी जड़ें ऊपर परमेश्वर में और शाखाएं नीचे संसार में हैं।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "hyqYdmOfSIE"
+    }
+  },
+  {
     "cluster_id": "vishnu_puran_sudarshan_chakra_secrets",
     "sub_niche": "विष्णु पुराण एवं सुदर्शन चक्र की उत्पत्ति का गुप्त रहस्य",
     "playlist_title": "विष्णु पुराण और श्रीहरि विष्णु के रहस्य",
