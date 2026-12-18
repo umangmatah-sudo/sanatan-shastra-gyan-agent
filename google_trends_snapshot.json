@@ -1,53 +1,67 @@
 {
-  "fetched_at_ist": "2026-12-18T08:48:31.247809+05:30",
+  "fetched_at_ist": "2026-12-18T13:50:43.197381+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 23.3,
-      "recent_24h_avg": 41.3,
-      "momentum": 21.0,
+      "avg_7d": 23.6,
+      "recent_24h_avg": 43.1,
+      "momentum": 22.7,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 23.4,
-      "recent_24h_avg": 37.8,
-      "momentum": 16.7,
+      "avg_7d": 24.4,
+      "recent_24h_avg": 41.2,
+      "momentum": 19.6,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 9.8,
+      "avg_7d": 10.1,
       "recent_24h_avg": 13.3,
-      "momentum": 4.1,
+      "momentum": 3.7,
+      "property": "web"
+    },
+    {
+      "keyword": "krishna",
+      "avg_7d": 24.9,
+      "recent_24h_avg": 25.4,
+      "momentum": 0.6,
+      "property": "youtube"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 4.5,
+      "recent_24h_avg": 5.0,
+      "momentum": 0.5,
       "property": "web"
     },
     {
       "keyword": "bhagavad gita",
-      "avg_7d": 4.6,
-      "recent_24h_avg": 4.8,
+      "avg_7d": 5.3,
+      "recent_24h_avg": 5.5,
       "momentum": 0.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ramayan",
+      "avg_7d": 5.0,
+      "recent_24h_avg": 5.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 0.6,
+      "recent_24h_avg": 0.6,
+      "momentum": 0.0,
       "property": "web"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 5.4,
-      "recent_24h_avg": 5.4,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "ayodhya",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 1.1,
-      "momentum": 0.0,
-      "property": "youtube"
     },
     {
       "keyword": "kalki avatar",
-      "avg_7d": 0.6,
-      "recent_24h_avg": 0.6,
+      "avg_7d": 0.5,
+      "recent_24h_avg": 0.5,
       "momentum": 0.0,
       "property": "youtube"
     },
@@ -71,33 +85,13 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
-    },
-    {
-      "keyword": "vishnu puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
     }
   ],
   "rising_queries": [
     {
       "query": "ekadashi december 2026 date and time in hindi",
       "seed": "ekadashi",
-      "growth": "+1,000%",
-      "property": "web"
-    },
-    {
-      "query": "mukkoti ekadashi 2026",
-      "seed": "ekadashi",
-      "growth": "+300%",
+      "growth": "+950%",
       "property": "web"
     },
     {
@@ -113,15 +107,9 @@
       "property": "web"
     },
     {
-      "query": "ramayan extended version",
-      "seed": "ramayan",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "ramayan coupon code hotstar",
-      "seed": "ramayan",
-      "growth": "Breakout",
+      "query": "mukkoti ekadashi 2026",
+      "seed": "ekadashi",
+      "growth": "+200%",
       "property": "web"
     },
     {
@@ -137,43 +125,55 @@
       "property": "web"
     },
     {
-      "query": "yatha drishti tatha srishti bhagavad gita",
-      "seed": "bhagavad gita",
+      "query": "who is marich in ramayan",
+      "seed": "ramayan",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "chapter 15 bhagavad gita pdf",
-      "seed": "bhagavad gita",
-      "growth": "+140%",
+      "query": "ramayan on hotstar",
+      "seed": "ramayan",
+      "growth": "+2,200%",
       "property": "web"
     },
     {
-      "query": "bhagavad gita in english with meanings",
-      "seed": "bhagavad gita",
-      "growth": "+120%",
+      "query": "krishna maruti fire",
+      "seed": "krishna",
+      "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "quotes from bhagavad gita in sanskrit",
-      "seed": "bhagavad gita",
-      "growth": "+110%",
+      "query": "krishna swaminathan china military warning",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "abn radha krishna",
+      "seed": "krishna",
+      "growth": "+1,600%",
+      "property": "web"
+    },
+    {
+      "query": "arvind krishna",
+      "seed": "krishna",
+      "growth": "+450%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
     "ekadashi december",
-    "ekadashi kab hai",
     "ekadashi december 2026",
+    "ekadashi kab hai",
     "ramayan movie",
     "ramayan collection",
     "ramayan movie collection",
     "ramayan ott",
-    "bhagavad gita pdf",
-    "bhagavad gita telugu",
-    "bhagavad gita hindi",
-    "the bhagavad gita"
+    "radha krishna",
+    "shri krishna",
+    "sri krishna",
+    "krishna ji"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -196,27 +196,15 @@
       "ramayan ramayan",
       "रामायण"
     ],
-    "bhagavad gita": [
-      "bhagavad gita",
-      "bhagavad gita song",
-      "bhagavad gita hindi",
-      "bhagavad gita daily",
-      "bhagavad gita gyan",
-      "bhagavad gita shlok",
-      "bhagavad gita chapter 2",
-      "bhagavad gita telugu"
+    "krishna": [
+      "krishna bhajan",
+      "krishna",
+      "krishna leela",
+      "krishna song",
+      "krishna ringtone",
+      "krishna songs",
+      "krishna lila"
     ]
   },
-  "india_rss_matches": [
-    {
-      "title": "king 2026",
-      "approx_traffic": "200+",
-      "pub_date": "Thu, 17 Dec 2026 19:00:00 -0800",
-      "news_headlines": [
-        "Shah Rukh Khan breaks his own record, King trailer clocks 71.2 million views in 24 hours",
-        "Shah Rukh Khan's King Goes Down the Ramayana Route; Demands All Single-Screen Cinemas & Higher Ticket Prices",
-        "Hrithik Roshan Lauds King Trailer; Calls Shah Rukh & Suhana Khan'a Film 'Rebirth Of Hindi Cinema'"
-      ]
-    }
-  ]
+  "india_rss_matches": []
 }
