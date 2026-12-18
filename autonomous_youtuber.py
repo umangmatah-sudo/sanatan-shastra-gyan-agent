@@ -2144,6 +2144,7 @@ def render_video(
             blueprint.thumbnail_headline_c or blueprint.thumbnail_headline_b,
             work_dir,
             prefix=thumb_prefix,
+            thumbnail_prompt=blueprint.thumbnail_prompt or "",
         )
         shorts_hook_path = None
 
@@ -3447,6 +3448,7 @@ def run_cluster_pack(
                 getattr(bp, "thumbnail_headline_c", bp.thumbnail_headline),
                 work_dir,
                 prefix=long_role,
+                thumbnail_prompt=bp.thumbnail_prompt or "",
             )
             items_summary.append({
                 "role": long_role,

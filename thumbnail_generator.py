@@ -358,22 +358,67 @@ def compose_thumbnail(
     return output_path
 
 
-def build_long_thumbnail_prompts(topic: str) -> Dict[str, str]:
-    """Return 3 distinct visual concept prompts (A: deity close-up, B: scale/mystery, C: warning/artifact)."""
+_DEITY_VISUAL_MAP = (
+    (("अश्वत्थामा", "ashwatthama"), "immortal warrior Ashwatthama with glowing forehead gem on misty battlefield"),
+    (("चाणक्य", "चंद्रगुप्त", "chanakya", "chandragupta"), "ancient royal strategist Chanakya in golden Mauryan palace court"),
+    (("गरुड़", "यमराज", "मृत्यु", "garud", "yama"), "mighty golden Garuda soaring over celestial clouds and glowing gates"),
+    (("परशुराम", "parashuram"), "sage-warrior Lord Parashurama holding shining divine axe on Himalayan peak"),
+    (("कर्ण", "कवच", "सूर्यदेव", "karna", "surya"), "radiant warrior Karna wearing golden solar armor and glowing earrings at dawn"),
+    (("केदारनाथ", "भैंसे", "kedarnath"), "snow-crowned Kedarnath temple in Himalayan valley under radiant sunrise"),
+    (("महाकाल", "भस्म", "उज्जैन", "mahakal", "ujjain"), "sacred Ujjain Mahakaleshwar temple with glowing golden lamps and Shiva Trishul"),
+    (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with trident trishul and crescent moon"),
+    (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with golden gada mace"),
+    (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with peacock feather and flute"),
+    (("राम", "रामायण", "अयोध्या", "लक्ष्मण", "उर्मिला", "rama", "ramayan", "lakshman"), "Hindu God Lord Shri Ram with golden bow"),
+    (("विष्णु", "नारायण", "एकादशी", "सुदर्शन", "vishnu", "narayana", "ekadashi", "sudarshan"), "Hindu God Lord Vishnu with glowing Sudarshana Chakra and conch"),
+    (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha"),
+    (("दुर्गा", "काली", "लक्ष्मी", "सती", "शक्तिपीठ", "durga", "kali", "lakshmi", "devi"), "Hindu Goddess Maa Devi in crimson and gold saree"),
+)
+
+_LONG_PALETTE_THEMES = (
+    ("radiant royal blue, cyan lightning and bright gold", (255, 224, 65)),
+    ("vibrant crimson, vermilion sunrise and molten gold", (255, 195, 45)),
+    ("luminous turquoise sky, saffron sunlight and ivory highlights", (255, 230, 80)),
+    ("emerald forest aura, sunlit amber rays and warm gold", (255, 210, 60)),
+)
+
+
+def _extract_english_visual_subject(topic: str, headline: str = "", thumbnail_prompt: str = "") -> str:
+    """Build a crisp ASCII/English visual description using thumbnail_prompt + Hindi deity mapping."""
+    combined_ctx = f"{topic or ''} {headline or ''} {thumbnail_prompt or ''}".lower()
+    deity_prefix = ""
+    for tokens, desc in _DEITY_VISUAL_MAP:
+        if any(tok in combined_ctx for tok in tokens):
+            deity_prefix = desc
+            break
+    ascii_prompt = " ".join("".join(ch if ord(ch) < 128 else " " for ch in (thumbnail_prompt or "")).split())
+    ascii_topic = " ".join("".join(ch if ord(ch) < 128 else " " for ch in (topic or "")).split())
+    base = ascii_prompt if len(ascii_prompt) >= 24 else (ascii_topic if len(ascii_topic) >= 12 else "")
+    if deity_prefix and base:
+        if deity_prefix.split()[0].lower() not in base.lower():
+            return f"{deity_prefix}, {base}"
+        return base
+    return deity_prefix or base or "grand sunlit ancient Indian temple in the Himalayas"
+
+
+def build_long_thumbnail_prompts(topic: str, thumbnail_prompt: str = "", headline: str = "") -> Dict[str, str]:
+    """Return 3 distinct visual concept prompts using exact English subject & rotated palettes."""
+    subject = _extract_english_visual_subject(topic, headline=headline, thumbnail_prompt=thumbnail_prompt)
+    theme_idx = sum(ord(c) for c in f"{topic}{headline}") % len(_LONG_PALETTE_THEMES)
+    palette, _ = _LONG_PALETTE_THEMES[theme_idx]
     return {
         "A": (
-            f"Tight dramatic close-up of divine Indian mythological deity or hero representing {topic}, "
-            "dark cinematic temple background, intense golden and fire rim lighting, glowing eyes, "
-            "hyper-detailed 3D digital painting, no text"
+            f"Vibrant sunlit 16:9 Raja Ravi Varma cinematic 3D mythological illustration of {subject}, "
+            f"colourful {palette} palette, bright dramatic focal lighting, crisp subject separation, "
+            "NO dark gloomy shadows, strictly NO text, NO letters, NO Devanagari, NO watermark"
         ),
         "B": (
-            f"Epic scale mystery contrast for {topic}: glowing ancient Sanskrit palm-leaf manuscript and golden "
-            "divine aura floating against a massive shadowed Himalayan temple canyon, volumetric sunbeams, "
-            "vivid saffron and cyan contrast, no text"
+            f"Epic wide-angle mystery composition of {subject}, ancient glowing Sanskrit palm-leaf manuscript "
+            f"floating in foreground, {palette}, volumetric sunbeams, vibrant sky, strictly NO text, NO watermark"
         ),
         "C": (
-            f"High-tension sacred warning focal object or divine weapon for {topic}, glowing crimson-red and "
-            "molten-gold energy aura, dramatic lightning sky, ultra-crisp mythological 3D art, no text"
+            f"High-tension close-up focal artifact and divine aura for {subject}, "
+            "bright crimson-gold and electric cyan contrast, dramatic sky rays, crisp 3D art, strictly NO text, NO watermark"
         ),
     }
 
@@ -386,12 +431,15 @@ def generate_long_ab_thumbnails(
     headline_c: str,
     work_dir: Path,
     prefix: str = "long",
+    thumbnail_prompt: str = "",
 ) -> Tuple[Path, Path, Path]:
-    """Generate 3 distinct 1280x720 A/B/C thumbnail variants with quality validation."""
+    """Generate 3 distinct 1280x720 A/B/C thumbnail variants with unique subject, palette & brightness checks."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    prompts = build_long_thumbnail_prompts(topic)
+    prompts = build_long_thumbnail_prompts(topic, thumbnail_prompt=thumbnail_prompt, headline=headline_a)
+    theme_idx = sum(ord(c) for c in f"{topic}{headline_a}") % len(_LONG_PALETTE_THEMES)
+    _, accent_a = _LONG_PALETTE_THEMES[theme_idx]
     specs = [
-        ("A", headline_a, (255, 215, 0)),    # Bright Gold
+        ("A", headline_a, accent_a),         # Rotated vivid accent per video
         ("B", headline_b, (255, 145, 0)),    # Saffron Amber
         ("C", headline_c, (255, 69, 58)),    # High-Tension Red-Gold
     ]
@@ -405,10 +453,11 @@ def generate_long_ab_thumbnails(
             accent_rgb=accent, style_mode=variant, is_short=False,
         )
         ok, mean_b, std_c = validate_thumbnail_quality(out_p)
-        if not ok:
+        if not ok or mean_b < 48.0 or std_c < 35.0:
             with Image.open(out_p) as im:
-                boosted = ImageEnhance.Brightness(im).enhance(1.25 if mean_b < 25 else 0.9)
-                boosted = ImageEnhance.Contrast(boosted).enhance(1.25)
+                boost = 1.32 if mean_b < 40 else (1.18 if mean_b < 48 else 0.94)
+                boosted = ImageEnhance.Brightness(im).enhance(boost)
+                boosted = ImageEnhance.Contrast(boosted).enhance(1.22)
                 _save_jpeg_under_limit(boosted, out_p)
         print(
             f"[thumbnail] Variant {variant}: {out_p.name} "
