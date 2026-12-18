@@ -1,0 +1,93 @@
+name: Sanatan Shastra Gyan — Autonomous YouTube Manager
+
+on:
+  schedule:
+    # Daily at 04:00 UTC (09:30 AM IST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      apply_edits:
+        description: "Automatically apply SEO title/description/tag edits to underperforming videos (48h+ old)"
+        required: false
+        default: true
+        type: boolean
+      auto_queue:
+        description: "Automatically queue newly generated viral ideas into topics_queue.json"
+        required: false
+        default: true
+        type: boolean
+      check_thumbnails:
+        description: "Download and inspect thumbnail resolution, brightness, and contrast"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  manage-channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Sync latest analytics & run Autonomous YouTube Manager
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: |
+          python3 -u analytics_sync.py || true
+          python3 -u analytics_loop.py || true
+          FLAGS=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.apply_edits }}" = "true" ]; then
+            FLAGS="$FLAGS --apply"
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.auto_queue }}" = "true" ]; then
+            FLAGS="$FLAGS --auto-queue"
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.check_thumbnails }}" = "true" ]; then
+            FLAGS="$FLAGS --check-thumbnails"
+          fi
+          echo "Running youtube_manager.py $FLAGS"
+          python3 -u youtube_manager.py $FLAGS
+
+      - name: Upload Manager Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-manager-report
+          path: |
+            manager_report.md
+            manager_report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit updated reports, metadata & viral topic queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manager_report.json manager_report.md published_metadata.json topics_queue.json performance_log.json performance_memory.json winning_playbook.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily autonomous youtube manager report & optimizations [skip ci]"
+            git push
+          else
+            echo "No manager updates to commit."
+          fi
