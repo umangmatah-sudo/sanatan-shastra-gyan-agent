@@ -2795,6 +2795,23 @@ def pre_upload_seo_qa_gate(
 
     final_desc = enrich_viral_description(clean_title, description, is_short=is_short)
 
+    # Mandatory YouTube Manager pre-upload inspection & auto-fix gate
+    try:
+        from youtube_manager import pre_upload_inspect_and_fix
+
+        clean_title, final_desc, final_tags, _audit = pre_upload_inspect_and_fix(
+            video_path=video_path,
+            thumbnail_path=thumbnail_path,
+            title=clean_title,
+            description=final_desc,
+            tags=final_tags,
+            is_short=is_short,
+            duration_sec=dur_sec,
+        )
+        blueprint.seo_title = clean_title
+    except Exception as exc:
+        print(f"[qa-gate WARN] Manager pre-upload inspection skipped: {exc}")
+
     print(
         f"[qa-gate] Verified {video_path.name} ({dur_sec:.1f}s, {video_path.stat().st_size // 1024}KB), "
         f"thumb={thumbnail_path.name} ({thumbnail_path.stat().st_size // 1024}KB), "

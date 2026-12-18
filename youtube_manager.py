@@ -1067,6 +1067,190 @@ def run_manager(
     return report
 
 
+def pre_upload_inspect_and_fix(
+    video_path: Path,
+    thumbnail_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    is_short: bool,
+    duration_sec: float = 0.0,
+    audit_log_file: Path = Path("pre_upload_audit_log.json"),
+) -> Tuple[str, str, List[str], Dict[str, Any]]:
+    """
+    Mandatory pre-upload inspection gate called by autonomous_youtuber.py before
+    every YouTube upload. Audits title, description, tags, duration, and local
+    thumbnail pixels — automatically applying fixes BEFORE publishing.
+    """
+    fixes: List[str] = []
+    trends_snap = _load_json(Path("google_trends_snapshot.json"), {})
+    trend_keywords = [
+        str(k["keyword"]).strip()
+        for k in (trends_snap.get("top_niche_keywords") or [])
+        if isinstance(k, dict) and k.get("keyword")
+    ]
+
+    # 1. Baseline audit BEFORE fixes
+    before_video = {
+        "title": title,
+        "description": description,
+        "tags": tags,
+        "is_short": is_short,
+        "duration_sec": duration_sec,
+    }
+    before_seo = audit_seo(before_video, metadata_available=True)
+
+    # 2. Title inspection & auto-fix
+    fixed_title = (title or "").strip()
+    if is_short and "#shorts" not in fixed_title.lower():
+        fixed_title = f"{fixed_title} #Shorts".strip()
+        fixes.append("Added missing #Shorts tag to Short title")
+    low_t = fixed_title.lower()
+    if not any(w in low_t or w in fixed_title for w in CURIOSITY_WORDS):
+        base = re.sub(r"\s*#shorts\b", "", fixed_title, flags=re.IGNORECASE).strip()
+        suffix = " #Shorts" if is_short else ""
+        if len(base) + len(" — असली सच?") + len(suffix) <= (88 if is_short else 98):
+            fixed_title = f"{base} — असली सच?{suffix}"
+        elif not base.endswith(("?", "!")):
+            fixed_title = f"{base}?{suffix}"
+        fixes.append("Added curiosity/question hook to title")
+    max_t_len = 88 if is_short else 98
+    if len(fixed_title) > max_t_len:
+        if is_short:
+            base = re.sub(r"\s*#shorts\b", "", fixed_title, flags=re.IGNORECASE).strip()
+            base = base[: max_t_len - 8].rsplit(" ", 1)[0].strip()
+            fixed_title = f"{base} #Shorts"
+        else:
+            fixed_title = fixed_title[:max_t_len].rsplit(" ", 1)[0].strip()
+        fixes.append(f"Trimmed title cleanly to <= {max_t_len} chars")
+
+    # 3. Description inspection & auto-fix
+    fixed_desc = (description or "").strip()
+    if len(fixed_desc) < 120:
+        fixed_desc = (
+            f"{fixed_title}\n\n"
+            "जानिए सनातन शास्त्रों और पुराणों का यह प्रामाणिक और अनसुना रहस्य।\n"
+            f"{fixed_desc}"
+        ).strip()
+        fixes.append("Expanded short description with Hindi SEO summary")
+    if "youtube.com/@" not in fixed_desc and "sub_confirmation" not in fixed_desc and "सब्सक्राइब" not in fixed_desc:
+        fixed_desc = f"{fixed_desc}\n\n🙏 सब्सक्राइब करें: {DEFAULT_CHANNEL_CTA}"
+        fixes.append("Injected channel subscribe CTA link into description")
+    if "#" not in fixed_desc:
+        htags = "#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev" if is_short else "#SanatanDharma #HinduMythology #HinduPuran #ShastraGyan"
+        fixed_desc = f"{fixed_desc}\n\n{htags}"
+        fixes.append("Added niche hashtags to description")
+
+    # 4. Tags inspection & strict sanitization
+    raw_tags = list(tags or [])
+    if len(raw_tags) < 8:
+        raw_tags.extend(CORE_DHARMIK_TAGS)
+        raw_tags.extend(trend_keywords[:8])
+        fixes.append("Enriched sparse tags with core Dharmik + live trend keywords")
+    fixed_tags = _trim_tags_budget(raw_tags, max_chars=400)
+    if fixed_tags != list(tags or []):
+        fixes.append(f"Sanitized tags to YouTube-safe budget ({len(fixed_tags)} tags, <=400 chars)")
+
+    # 5. Thumbnail pixel inspection & auto-enhancement
+    thumb_info: Dict[str, Any] = {"checked": False, "enhanced": False}
+    if Image is not None and ImageStat is not None and thumbnail_path.exists():
+        try:
+            from PIL import ImageEnhance
+            with Image.open(thumbnail_path) as raw_im:
+                im = raw_im.convert("RGB")
+                w, h = im.size
+                gray = im.convert("L")
+                stat = ImageStat.Stat(gray)
+                bright = round(float(stat.mean[0]), 1)
+                contrast = round(float(stat.stddev[0]), 1)
+                changed = False
+
+                min_w = 540 if is_short else 1080
+                if w < min_w:
+                    scale = min_w / max(1, w)
+                    im = im.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
+                    fixes.append(f"Upscaled low-res thumbnail ({w}x{h} -> {im.size[0]}x{im.size[1]})")
+                    changed = True
+
+                if bright < 48.0:
+                    factor = 1.32 if bright < 34.0 else 1.18
+                    im = ImageEnhance.Brightness(im).enhance(factor)
+                    fixes.append(f"Boosted dark thumbnail brightness ({bright} -> x{factor})")
+                    changed = True
+                elif bright > 218.0:
+                    im = ImageEnhance.Brightness(im).enhance(0.88)
+                    fixes.append(f"Reduced washed-out thumbnail brightness ({bright})")
+                    changed = True
+
+                if contrast < 36.0:
+                    im = ImageEnhance.Contrast(im).enhance(1.24)
+                    im = ImageEnhance.Color(im).enhance(1.14)
+                    fixes.append(f"Boosted flat thumbnail contrast ({contrast})")
+                    changed = True
+
+                if changed:
+                    for q in (92, 85, 78, 70):
+                        im.save(thumbnail_path, format="JPEG", quality=q, optimize=True)
+                        if thumbnail_path.stat().st_size <= 1_950_000:
+                            break
+                    g2 = ImageStat.Stat(im.convert("L"))
+                    thumb_info = {
+                        "checked": True,
+                        "enhanced": True,
+                        "before": {"w": w, "h": h, "brightness": bright, "contrast": contrast},
+                        "after": {"w": im.size[0], "h": im.size[1], "brightness": round(float(g2.mean[0]), 1), "contrast": round(float(g2.stddev[0]), 1)},
+                    }
+                else:
+                    thumb_info = {
+                        "checked": True,
+                        "enhanced": False,
+                        "before": {"w": w, "h": h, "brightness": bright, "contrast": contrast},
+                    }
+        except Exception as exc:
+            thumb_info = {"checked": False, "error": str(exc)}
+
+    after_seo = audit_seo(
+        {
+            "title": fixed_title,
+            "description": fixed_desc,
+            "tags": fixed_tags,
+            "is_short": is_short,
+            "duration_sec": duration_sec,
+        },
+        metadata_available=True,
+    )
+
+    audit_entry = {
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "video": video_path.name,
+        "format": "shorts" if is_short else "long_form",
+        "duration_sec": round(duration_sec, 1),
+        "before_seo_score": before_seo["seo_score"],
+        "after_seo_score": after_seo["seo_score"],
+        "before_issues": before_seo["issues"],
+        "remaining_issues": after_seo["issues"],
+        "fixes_applied": fixes,
+        "thumbnail": thumb_info,
+    }
+    try:
+        log_data = _load_json(audit_log_file, [])
+        if not isinstance(log_data, list):
+            log_data = []
+        log_data.append(audit_entry)
+        _save_json(audit_log_file, log_data[-50:])
+    except Exception:
+        pass
+
+    print(
+        f"[manager:pre-upload] SEO {before_seo['seo_score']} -> {after_seo['seo_score']}/100 | "
+        f"fixes={len(fixes)} | thumb_enhanced={thumb_info.get('enhanced', False)} | "
+        f"title='{fixed_title}'"
+    )
+    for fx in fixes:
+        print(f"   -> AUTO-FIXED: {fx}")
+    return fixed_title, fixed_desc, fixed_tags, audit_entry
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Autonomous YouTube Channel Manager for Sanatan Shastra Gyan")
     parser.add_argument("--apply", action="store_true", help="Safely apply suggested SEO edits live to underperforming videos (48h+ old)")
