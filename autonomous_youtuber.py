@@ -187,9 +187,16 @@ You will receive XML-delimited inputs per run:
      * Scene 2 (`3-16s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
      * Scene 3 (`16-28s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
      * Scene 4 (`28-36s`): **Jaw-Dropping Climax** — complete, punchy closing revelation (NEVER end mid-sentence or with generic "महिमा" filler).
+   - **Oral Storyteller Voice Cadence (MANDATORY — Sound Like a Gripping Cinema Narrator, NOT a Textbook):**
+     * Write short, punchy **spoken Hindi sentences (6–13 words)**.
+     * Use **dramatic pauses (`...` and `—`)** right before major twists, numbers, or curses so the narrator lands the punch.
+     * Alternate energy: urgent whisper/tension → booming revelation → direct rhetorical question to the viewer ("जरा सोचिए...", "क्या सच में?", "लेकिन तभी...").
+     * Use vivid sensory verbs (काँप उठे, चीर दिया, गूँज उठा, थर्रा उठा) instead of stiff passive phrasing (`किया गया था`, `बताया जाता है`, `उल्लेख मिलता है`).
 5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
-6. **Pure-Devanagari Titles (<= 55 Chars, NO English Pipe Suffixes) & Dharmik SEO:**
-   - `seo_title` (Title A: Curiosity/Scale), `alt_title` (Title B: Hidden Warning/Twist), and `title_c` (Title C: Direct Mystery Question): MUST be **<= 55 characters**, in **pure Hindi/Devanagari** (with optional `#Shorts` at the end ONLY if `shorts`). **NEVER** append English pipe suffixes like `| Hanuman Chalisa Rahasya` or `| Mahabharat History`.
+6. **High-CTR Titles & Dharmik SEO:**
+   - `seo_title`, `alt_title`, `title_c`:
+     * For `shorts`: crisp complete pure Hindi/Devanagari question or paradox (`45–75` chars, optional `#Shorts` at end — NEVER chop mid-sentence!).
+     * For `long_form`: Hindi curiosity question + optional bilingual English search hook (`Hindi Question | English Search Hook`, `<= 95` chars) — inspired by top 20M+ view channels.
    - `thumbnail_headline`, `thumbnail_headline_b`, `thumbnail_headline_c`: 2-3 ULTRA-PUNCHY Hindi words each, never repeating the title verbatim.
    - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish + English** phrases Dharmik viewers search.
 
@@ -1633,22 +1640,161 @@ def _synthesize_elevenlabs(text: str, audio_path: Path, api_key: str, voice_id: 
     audio_path.write_bytes(audio_bytes)
 
 
+DEFAULT_GEMINI_TTS_VOICE = "voice_h758hsh3ncy3"  # Custom-designed 'Sanatan Epic Narrator' (hi-IN baritone)
+GEMINI_TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
+
+
+def _classify_hindi_director_style(text: str) -> str:
+    """Return dynamic acting direction for Gemini 3.8 Flash TTS based on scene emotional beat."""
+    s = (text or "").strip()
+    dark_kw = ("श्राप", "भयानक", "कलयुग", "प्रलय", "क्रोध", "मृत्यु", "अंधकार", "खून", "दंड", "वध", "असुर", "काँप", "चीर", "विष")
+    sacred_kw = ("ॐ", "श्लोक", "महादेव", "हनुमान", "श्रीराम", "श्रीकृष्ण", "भगवान", "वरदान", "मोक्ष", "पुराण", "मंत्र", "दिव्य")
+    hook_kw = ("क्यों", "कैसे", "क्या आप", "सोचिए", "हैरान", "रहस्य", "आखिर", "दंग", "99%")
+    twist_kw = ("लेकिन", "परंतु", "तभी", "अचानक", "असली सच", "चौंकाने")
+
+    base = (
+        "Perform as an intensely captivating, resonant North Indian Hindi mythology documentary "
+        "narrator like a blockbuster cinema trailer voiceover. Rich warm baritone, crisp Devanagari "
+        "diction, natural breaths, zero monotone newsreader tone. "
+    )
+    if '"' in s or "“" in s or "”" in s:
+        return base + "Deliver the quoted dialogue with theatrical commanding authority and emotion."
+    if any(k in s for k in dark_kw):
+        return base + "Drop into a deeper, ominous, suspenseful register with heavy dramatic gravity and tense pauses."
+    if any(k in s for k in twist_kw):
+        return base + "Build sharp anticipation, pause briefly before the reveal, then land the twist with powerful conviction."
+    if "?" in s or "!" in s or any(k in s for k in hook_kw):
+        return base + "Deliver with gripping intrigue, brisk rising energy on the question, and urgent scroll-stopping intensity."
+    if any(k in s for k in sacred_kw):
+        return base + "Speak with profound reverence, luminous warmth, awe, and steady majestic pacing."
+    return base + "Maintain lively, confident storytelling rhythm with expressive pitch variation on key words."
+
+
+def _master_voiceover_studio(audio_path: Path) -> None:
+    """Apply broadcast EQ, baritone warmth, presence boost, compression & YouTube loudnorm."""
+    tmp_out = audio_path.with_suffix(".mastered.mp3")
+    af = (
+        "highpass=f=75,"
+        "equalizer=f=145:t=q:w=1.2:g=3.5,"
+        "equalizer=f=3200:t=q:w=1.4:g=2.6,"
+        "acompressor=threshold=-20dB:ratio=3.2:attack=8:release=110:makeup=3,"
+        "loudnorm=I=-14:TP=-1.0:LRA=8"
+    )
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(audio_path),
+                "-af", af,
+                "-ar", "44100", "-ac", "2",
+                "-c:a", "libmp3lame", "-b:a", "192k",
+                str(tmp_out),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        if tmp_out.exists() and tmp_out.stat().st_size > 2000:
+            tmp_out.replace(audio_path)
+    except Exception as exc:
+        print(f"[warn] Studio voice mastering skipped: {exc}")
+        if tmp_out.exists():
+            tmp_out.unlink(missing_ok=True)
+
+
+def _synthesize_gemini_tts(
+    text: str,
+    audio_path: Path,
+    voice_id: Optional[str] = None,
+) -> bool:
+    """Synthesize expressive cinema-grade Hindi narration via Gemini 3.8 Flash TTS."""
+    keys = get_gemini_keys()
+    if not keys:
+        return False
+    chosen_voice = (voice_id or os.environ.get("GEMINI_TTS_VOICE_ID", "").strip() or DEFAULT_GEMINI_TTS_VOICE)
+    voice_fallbacks = [chosen_voice]
+    for fb in ("hi-in-storyteller-1", "Charon"):
+        if fb not in voice_fallbacks:
+            voice_fallbacks.append(fb)
+
+    style_dir = _classify_hindi_director_style(text)
+    raw_wav = audio_path.with_suffix(".gtts_raw.wav")
+
+    for api_key in keys:
+        for model_name in GEMINI_TTS_MODELS:
+            for v_id in voice_fallbacks:
+                payload = {
+                    "model": model_name,
+                    "input": [{
+                        "type": "user_input",
+                        "content": [{
+                            "type": "text",
+                            "text": (text or "").strip(),
+                            "annotations": [{"type": "speech_metadata", "style": style_dir}],
+                        }],
+                    }],
+                    "response_format": {"type": "audio"},
+                    "generation_config": {"speech_config": [{"voice": v_id}]},
+                }
+                req = urllib.request.Request(
+                    "https://generativelanguage.googleapis.com/v1beta/interactions",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                    method="POST",
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=55) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                    audio_b64 = None
+                    for st in data.get("steps", []):
+                        if st.get("type") == "model_output":
+                            for c in st.get("content", []):
+                                if c.get("type") == "audio" and c.get("data"):
+                                    audio_b64 = c["data"]
+                    if not audio_b64:
+                        continue
+                    raw_wav.write_bytes(base64.b64decode(audio_b64))
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-i", str(raw_wav),
+                            "-ar", "44100", "-ac", "2",
+                            "-c:a", "libmp3lame", "-b:a", "192k",
+                            str(audio_path),
+                        ],
+                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    )
+                    raw_wav.unlink(missing_ok=True)
+                    if audio_path.exists() and audio_path.stat().st_size > 2000:
+                        _master_voiceover_studio(audio_path)
+                        print(f"[tts:gemini] Expressive narration ready ({model_name}, voice={v_id})")
+                        return True
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 429:
+                        print(f"[warn] Gemini TTS {model_name} rate-limited (429); trying fallback.")
+                        break
+                    continue
+                except Exception as exc:
+                    print(f"[warn] Gemini TTS {model_name}/{v_id} skipped: {exc}")
+                    continue
+                finally:
+                    if raw_wav.exists():
+                        raw_wav.unlink(missing_ok=True)
+    return False
+
+
 def _classify_hindi_emotion(sentence: str, base_rate: str, base_pitch: str) -> Tuple[str, str, float]:
-    """Choose expressive rate, pitch, and post-sentence breath pause for Hindi storytelling."""
+    """Choose bold expressive rate, pitch, and post-sentence pause for edge-tts fallback."""
     s = sentence.strip()
     dark_kw = ("श्राप", "भयानक", "कलयुग", "प्रलय", "क्रोध", "मृत्यु", "अंधकार", "खून", "दंड", "वध", "असुर")
     sacred_kw = ("ॐ", "श्लोक", "महादेव", "हनुमान", "श्रीराम", "भगवान", "वरदान", "मोक्ष", "पुराण", "मंत्र")
     hook_kw = ("क्यों", "कैसे", "क्या आप", "सोचिए", "हैरान", "रहस्य", "आखिर")
 
     if '"' in s or "“" in s or "”" in s:
-        return "+16%", "+4Hz", 0.22
+        return "+14%", "+5Hz", 0.24
     if any(k in s for k in dark_kw):
-        return "-5%", "-5Hz", 0.34
+        return "-7%", "-7Hz", 0.36
     if "?" in s or "!" in s or any(k in s for k in hook_kw):
-        return "+5%", "+3Hz", 0.26
+        return "+11%", "+5Hz", 0.28
     if any(k in s for k in sacred_kw):
-        return "-2%", "-2Hz", 0.22
-    return base_rate, base_pitch, 0.18
+        return "-3%", "-3Hz", 0.24
+    return "+8%", "+1Hz", 0.20
 
 
 def _synthesize_emotional_edge(
@@ -1711,17 +1857,32 @@ def synthesize_voiceover(
     audio_path: Path,
     preferred_voice: str = "hi-IN-MadhurNeural",
     locked_voice: Optional[str] = None,
-    rate: str = "+4%",
-    pitch: str = "+0Hz",
+    rate: str = "+8%",
+    pitch: str = "+1Hz",
 ) -> Tuple[List[tuple[float, float, str]], str]:
-    """Synthesize Hindi voiceover (ElevenLabs eleven_multilingual_v2 when configured, else edge-tts/gTTS)."""
+    """
+    Synthesize captivating Hindi cinema-style voiceover:
+    1. Gemini 3.8 Flash TTS with custom 'Sanatan Epic Narrator' (voice_h758hsh3ncy3) + acting direction + studio EQ/compression.
+    2. ElevenLabs eleven_multilingual_v2 (only when ELEVENLABS_API_KEY is configured and not exhausted).
+    3. Expressive beat-by-beat edge-tts + studio mastering fallback.
+    4. Energetic gTTS fallback.
+    """
     el_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-    el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb").strip()
+    el_voice = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+    gemini_tts_voice = os.environ.get("GEMINI_TTS_VOICE_ID", "").strip() or DEFAULT_GEMINI_TTS_VOICE
 
+    # Keep voice consistent across scenes in a single video
     if locked_voice is not None:
-        if locked_voice == "elevenlabs" and el_key:
+        if locked_voice.startswith("gemini_tts:"):
+            v_id = locked_voice.split(":", 1)[1] or gemini_tts_voice
+            if _synthesize_gemini_tts(text, audio_path, voice_id=v_id):
+                return _estimate_word_timings(text, get_audio_duration(audio_path)), locked_voice
+            print(f"[warn] Locked Gemini TTS ({v_id}) failed mid-video; falling back to emotional edge-tts.")
+            locked_voice = preferred_voice
+        if locked_voice == "elevenlabs" and el_key and el_voice:
             try:
                 retry_call(lambda: _synthesize_elevenlabs(text, audio_path, el_key, el_voice), retries=2, base_delay=2.0)
+                _master_voiceover_studio(audio_path)
                 return _estimate_word_timings(text, get_audio_duration(audio_path)), "elevenlabs"
             except Exception as exc:
                 print(f"[warn] ElevenLabs TTS failed mid-video ({exc}); falling back to edge-tts.")
@@ -1731,6 +1892,7 @@ def synthesize_voiceover(
                 raise RuntimeError("gTTS is not installed and primary TTS voices failed.")
             gTTS(text=text, lang="hi").save(str(audio_path))
             _boost_gtts_energy(audio_path)
+            _master_voiceover_studio(audio_path)
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
         try:
             events = retry_call(
@@ -1740,6 +1902,7 @@ def synthesize_voiceover(
                 retries=3,
                 base_delay=2.0,
             )
+            _master_voiceover_studio(audio_path)
             if not events:
                 events = _estimate_word_timings(text, get_audio_duration(audio_path))
             return events, locked_voice
@@ -1753,6 +1916,7 @@ def synthesize_voiceover(
                     retries=2,
                     base_delay=3.0,
                 )
+                _master_voiceover_studio(audio_path)
                 if not events:
                     events = _estimate_word_timings(text, get_audio_duration(audio_path))
                 return events, locked_voice
@@ -1761,11 +1925,18 @@ def synthesize_voiceover(
                     raise
                 gTTS(text=text, lang="hi").save(str(audio_path))
                 _boost_gtts_energy(audio_path)
+                _master_voiceover_studio(audio_path)
                 return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
 
-    if el_key:
+    # #1 Primary: Gemini 3.8 Flash TTS with custom-designed Hindi cinema narrator
+    if _synthesize_gemini_tts(text, audio_path, voice_id=gemini_tts_voice):
+        return _estimate_word_timings(text, get_audio_duration(audio_path)), f"gemini_tts:{gemini_tts_voice}"
+
+    # #2 Secondary: ElevenLabs only when a non-default voice is configured
+    if el_key and el_voice and el_voice != "JBFqnCBsd6RMkjVDRZzb":
         try:
             retry_call(lambda: _synthesize_elevenlabs(text, audio_path, el_key, el_voice), retries=2, base_delay=2.0)
+            _master_voiceover_studio(audio_path)
             print("[tts] Using ElevenLabs (eleven_multilingual_v2) for Hindi narration.")
             return _estimate_word_timings(text, get_audio_duration(audio_path)), "elevenlabs"
         except Exception as exc:
@@ -1784,6 +1955,7 @@ def synthesize_voiceover(
                 retries=3,
                 base_delay=2.0,
             )
+            _master_voiceover_studio(audio_path)
             if not events:
                 events = _estimate_word_timings(text, get_audio_duration(audio_path))
             return events, candidate
@@ -1795,6 +1967,7 @@ def synthesize_voiceover(
         raise RuntimeError("gTTS is not installed and primary TTS voices failed.")
     gTTS(text=text, lang="hi").save(str(audio_path))
     _boost_gtts_energy(audio_path)
+    _master_voiceover_studio(audio_path)
     return _estimate_word_timings(text, get_audio_duration(audio_path)), "gtts"
 
 
