@@ -27,5 +27,38 @@
         "model": "gemini-3.8-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-19T14:30:57.775850+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 46.9,
+    "before_seo_score": 93,
+    "after_seo_score": 93,
+    "before_issues": [
+      "Short duration 47s outside 35-43s retention sweet spot"
+    ],
+    "remaining_issues": [
+      "Short duration 47s outside 35-43s retention sweet spot"
+    ],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 82.0,
+        "contrast": 62.4
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Clear Devanagari text with visually engaging depiction of sacred animals (cow, deer) and Lord Krishna perfectly relevant to the topic of meat consumption in Sanatan Dharma.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
