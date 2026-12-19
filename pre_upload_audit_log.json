@@ -1,0 +1,31 @@
+[
+  {
+    "checked_at": "2026-12-19T07:54:59.179637+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 32.0,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 85.5,
+        "contrast": 69.2
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Vibrant mythological artwork of Shanidev and Hanuman with perfectly readable and thematic Hindi text.",
+        "model": "gemini-3.8-flash"
+      }
+    }
+  }
+]

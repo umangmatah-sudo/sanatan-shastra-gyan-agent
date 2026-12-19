@@ -1,81 +1,81 @@
 {
-  "fetched_at_ist": "2026-12-19T11:52:42.563089+05:30",
+  "fetched_at_ist": "2026-12-19T13:13:11.706195+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 17.5,
-      "recent_24h_avg": 37.8,
-      "momentum": 23.7,
+      "avg_7d": 18.4,
+      "recent_24h_avg": 40.1,
+      "momentum": 25.2,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 18.8,
-      "recent_24h_avg": 38.8,
-      "momentum": 23.3,
+      "avg_7d": 19.3,
+      "recent_24h_avg": 40.5,
+      "momentum": 24.7,
       "property": "web"
     },
     {
       "keyword": "hanuman",
-      "avg_7d": 27.2,
-      "recent_24h_avg": 31.6,
-      "momentum": 5.2,
+      "avg_7d": 26.9,
+      "recent_24h_avg": 31.7,
+      "momentum": 5.5,
       "property": "youtube"
     },
     {
       "keyword": "hanuman chalisa",
-      "avg_7d": 25.0,
-      "recent_24h_avg": 29.5,
-      "momentum": 5.2,
+      "avg_7d": 24.6,
+      "recent_24h_avg": 28.6,
+      "momentum": 4.7,
       "property": "youtube"
     },
     {
       "keyword": "hanuman",
-      "avg_7d": 36.6,
-      "recent_24h_avg": 39.4,
-      "momentum": 3.3,
+      "avg_7d": 36.1,
+      "recent_24h_avg": 39.7,
+      "momentum": 4.1,
       "property": "web"
     },
     {
       "keyword": "hanuman chalisa",
-      "avg_7d": 28.1,
+      "avg_7d": 27.6,
       "recent_24h_avg": 29.5,
-      "momentum": 1.6,
+      "momentum": 2.2,
       "property": "web"
     },
     {
       "keyword": "ramayan",
       "avg_7d": 10.1,
       "recent_24h_avg": 10.7,
-      "momentum": 0.6,
-      "property": "web"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 2.9,
-      "recent_24h_avg": 3.2,
-      "momentum": 0.4,
+      "momentum": 0.7,
       "property": "web"
     },
     {
       "keyword": "bhagavad gita",
       "avg_7d": 3.0,
-      "recent_24h_avg": 3.2,
+      "recent_24h_avg": 3.4,
+      "momentum": 0.5,
+      "property": "web"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 2.7,
+      "recent_24h_avg": 3.0,
+      "momentum": 0.3,
+      "property": "web"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 3.1,
+      "recent_24h_avg": 3.3,
       "momentum": 0.2,
       "property": "youtube"
     },
     {
-      "keyword": "mahabharat",
-      "avg_7d": 2.8,
-      "recent_24h_avg": 3.0,
-      "momentum": 0.2,
-      "property": "web"
-    },
-    {
       "keyword": "krishna",
-      "avg_7d": 24.7,
-      "recent_24h_avg": 24.8,
+      "avg_7d": 24.4,
+      "recent_24h_avg": 24.5,
       "momentum": 0.1,
       "property": "youtube"
     },
@@ -89,33 +89,39 @@
   ],
   "rising_queries": [
     {
+      "query": "vaikuntha ekadashi 2026 date and time",
+      "seed": "ekadashi",
+      "growth": "+750%",
+      "property": "web"
+    },
+    {
       "query": "ekadashi december 2026 date and time in hindi",
       "seed": "ekadashi",
-      "growth": "+1,050%",
+      "growth": "+600%",
       "property": "web"
     },
     {
       "query": "ekadashi in december 2026 date and time",
       "seed": "ekadashi",
-      "growth": "+350%",
+      "growth": "+300%",
       "property": "web"
     },
     {
-      "query": "vaikuntha ekadashi 2026 date and time",
-      "seed": "ekadashi",
-      "growth": "+350%",
-      "property": "web"
-    },
-    {
-      "query": "december 2026 mein ekadashi kab hai",
+      "query": "ekadashi kab hai december mein 2026",
       "seed": "ekadashi",
       "growth": "+200%",
       "property": "web"
     },
     {
+      "query": "hanuman beniwal",
+      "seed": "hanuman",
+      "growth": "+90%",
+      "property": "web"
+    },
+    {
       "query": "hanuman jayanti 2026",
       "seed": "hanuman",
-      "growth": "+80%",
+      "growth": "+90%",
       "property": "web"
     },
     {
@@ -131,21 +137,9 @@
       "property": "web"
     },
     {
-      "query": "hanuman beniwal",
-      "seed": "hanuman",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
       "query": "sneha pandit hanuman chalisa",
       "seed": "hanuman chalisa",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "mahendra kapoor hanuman chalisa",
-      "seed": "hanuman chalisa",
-      "growth": "+50%",
+      "growth": "+90%",
       "property": "web"
     }
   ],
@@ -194,5 +188,16 @@
       "हनुमान चालीसा हनुमान चालीसा"
     ]
   },
-  "india_rss_matches": []
+  "india_rss_matches": [
+    {
+      "title": "रणबीर कपूर",
+      "approx_traffic": "2000+",
+      "pub_date": "Fri, 18 Dec 2026 22:50:00 -0800",
+      "news_headlines": [
+        "44वें दिन ग्लोबल बॉक्स ऑफिस पर छाई Ramayana, रणबीर कपूर की एपिक फिल्म ने छापे करोड़ों",
+        "बॉक्स ऑफिस पर टिकी हुई है 'रामायण', 44वें दिन लाखों में सिमटा कलेक्शन, 1100 करोड़ क्लब से इंचभर दूर है फिल्...",
+        "Ramayana Part 1 Day 42 Collection: 42 दिन में 1950 करोड़ पार, अब 2000 करोड़ क्लब से सिर्फ 49 करोड़ दूर है रणबीर की फिल्म"
+      ]
+    }
+  ]
 }
