@@ -3,7 +3,7 @@
     "cluster_id": "dead_body_not_left_alone_2026",
     "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
     "playlist_title": "घर की परंपराएँ और विज्ञान",
-    "status": "pending",
+    "status": "completed",
     "priority_score": 100.0,
     "pack_type": "paired_duo",
     "source": "benchmark_debate_pack",
@@ -25,7 +25,10 @@
         "hook_score": 96
       }
     ],
-    "uploaded_ids": {}
+    "uploaded_ids": {
+      "short_1": "fEDapFLDzHM"
+    },
+    "playlist_id": "PLKDQz2tfDWn0"
   },
   {
     "cluster_id": "veg_vs_nonveg_shastra_truth_2026",

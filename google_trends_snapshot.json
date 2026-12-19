@@ -1,89 +1,89 @@
 {
-  "fetched_at_ist": "2026-12-18T22:26:11.895791+05:30",
+  "fetched_at_ist": "2026-12-19T11:52:42.563089+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 25.2,
-      "recent_24h_avg": 47.6,
-      "momentum": 26.2,
+      "avg_7d": 17.5,
+      "recent_24h_avg": 37.8,
+      "momentum": 23.7,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 25.6,
-      "recent_24h_avg": 45.1,
-      "momentum": 22.7,
+      "avg_7d": 18.8,
+      "recent_24h_avg": 38.8,
+      "momentum": 23.3,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman",
+      "avg_7d": 27.2,
+      "recent_24h_avg": 31.6,
+      "momentum": 5.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 25.0,
+      "recent_24h_avg": 29.5,
+      "momentum": 5.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "hanuman",
+      "avg_7d": 36.6,
+      "recent_24h_avg": 39.4,
+      "momentum": 3.3,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 28.1,
+      "recent_24h_avg": 29.5,
+      "momentum": 1.6,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 10.2,
-      "recent_24h_avg": 11.8,
-      "momentum": 1.9,
-      "property": "web"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 5.3,
-      "recent_24h_avg": 5.8,
+      "avg_7d": 10.1,
+      "recent_24h_avg": 10.7,
       "momentum": 0.6,
-      "property": "youtube"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 4.6,
-      "recent_24h_avg": 5.0,
-      "momentum": 0.5,
       "property": "web"
     },
     {
-      "keyword": "krishna",
-      "avg_7d": 25.2,
-      "recent_24h_avg": 25.5,
-      "momentum": 0.3,
-      "property": "youtube"
+      "keyword": "bhagavad gita",
+      "avg_7d": 2.9,
+      "recent_24h_avg": 3.2,
+      "momentum": 0.4,
+      "property": "web"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 4.9,
-      "recent_24h_avg": 5.0,
+      "keyword": "bhagavad gita",
+      "avg_7d": 3.0,
+      "recent_24h_avg": 3.2,
       "momentum": 0.2,
       "property": "youtube"
     },
     {
       "keyword": "mahabharat",
       "avg_7d": 2.8,
-      "recent_24h_avg": 2.9,
-      "momentum": 0.1,
+      "recent_24h_avg": 3.0,
+      "momentum": 0.2,
       "property": "web"
     },
     {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.5,
-      "recent_24h_avg": 0.6,
+      "keyword": "krishna",
+      "avg_7d": 24.7,
+      "recent_24h_avg": 24.8,
       "momentum": 0.1,
       "property": "youtube"
     },
     {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.1,
-      "recent_24h_avg": 0.2,
+      "keyword": "ramayan",
+      "avg_7d": 4.9,
+      "recent_24h_avg": 5.0,
       "momentum": 0.1,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 3.7,
-      "recent_24h_avg": 3.7,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "mahabharat",
-      "avg_7d": 2.0,
-      "recent_24h_avg": 2.0,
-      "momentum": 0.0,
       "property": "youtube"
     }
   ],
@@ -97,83 +97,70 @@
     {
       "query": "ekadashi in december 2026 date and time",
       "seed": "ekadashi",
-      "growth": "+250%",
+      "growth": "+350%",
       "property": "web"
     },
     {
-      "query": "december mein ekadashi kab hai",
+      "query": "vaikuntha ekadashi 2026 date and time",
       "seed": "ekadashi",
-      "growth": "+160%",
+      "growth": "+350%",
       "property": "web"
     },
     {
-      "query": "when is mukkoti ekadashi in 2026",
+      "query": "december 2026 mein ekadashi kab hai",
       "seed": "ekadashi",
-      "growth": "+140%",
+      "growth": "+200%",
       "property": "web"
     },
     {
-      "query": "ramayan movie collection day 41",
-      "seed": "ramayan",
-      "growth": "Breakout",
+      "query": "hanuman jayanti 2026",
+      "seed": "hanuman",
+      "growth": "+80%",
       "property": "web"
     },
     {
-      "query": "how to watch ramayan on jiohotstar",
-      "seed": "ramayan",
-      "growth": "Breakout",
+      "query": "hanuman chalisa lyrics original",
+      "seed": "hanuman",
+      "growth": "+80%",
       "property": "web"
     },
     {
-      "query": "ramayan on hotstar",
-      "seed": "ramayan",
-      "growth": "+1,300%",
+      "query": "hanuman jayanti 2026 december",
+      "seed": "hanuman",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "ramayan hotstar",
-      "seed": "ramayan",
-      "growth": "+1,200%",
+      "query": "hanuman beniwal",
+      "seed": "hanuman",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "best quotes from bhagavad gita in sanskrit",
-      "seed": "bhagavad gita",
-      "growth": "+150%",
+      "query": "sneha pandit hanuman chalisa",
+      "seed": "hanuman chalisa",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "bhagavad gita slokas pdf",
-      "seed": "bhagavad gita",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "how many slokas in bhagavad gita",
-      "seed": "bhagavad gita",
-      "growth": "+40%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita 9th chapter in telugu",
-      "seed": "bhagavad gita",
-      "growth": "+40%",
+      "query": "mahendra kapoor hanuman chalisa",
+      "seed": "hanuman chalisa",
+      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "ekadashi december",
+    "december ekadashi",
     "ekadashi kab",
-    "ekadashi 2026 december",
-    "ramayan movie",
-    "ramayan collection",
-    "ramayan movie collection",
-    "ramayan ott",
-    "bhagavad gita pdf",
-    "bhagavad gita telugu",
-    "bhagavad gita hindi",
-    "bhagavad gita english"
+    "ekadashi kab hai",
+    "hanuman chalisa",
+    "hanuman ji",
+    "hanuman ansh",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa pdf",
+    "hanuman chalisa telugu",
+    "hanuman chalisa hindi"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -181,30 +168,30 @@
       "ekadashi vrat katha",
       "ekadashi bhajan",
       "एकादशी की कथा",
+      "एकादशी व्रत कथा",
       "एकादशी की कहानी",
       "एकादशी की आरती",
-      "एकादशी के भजन",
-      "एकादशी कथा"
+      "एकादशी के भजन"
     ],
-    "ramayan": [
-      "ramayan",
-      "ramayan movie",
-      "ramayan song",
-      "ramayan trailer",
-      "ramayan chaupai",
-      "ramayan episode 1",
-      "ramayan ramayan",
-      "रामायण"
+    "hanuman": [
+      "hanuman chalisa",
+      "hanuman ansh movie",
+      "hanuman song",
+      "hanuman bhajan",
+      "hanuman ji ke bhajan",
+      "hanuman ansh full movie",
+      "hanuman movie",
+      "hanuman ansh"
     ],
-    "bhagavad gita": [
-      "bhagavad gita",
-      "bhagavad gita song",
-      "bhagavad gita hindi",
-      "bhagavad gita daily",
-      "bhagavad gita gyan",
-      "bhagavad gita shlok",
-      "bhagavad gita chapter 2",
-      "bhagavad gita telugu"
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lofi",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa new version",
+      "हनुमान चालीसा हनुमान चालीसा"
     ]
   },
   "india_rss_matches": []

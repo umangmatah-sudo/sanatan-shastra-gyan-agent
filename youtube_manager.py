@@ -1067,6 +1067,84 @@ def run_manager(
     return report
 
 
+def inspect_thumbnail_with_vision(
+    thumbnail_path: Path,
+    title: str,
+    is_short: bool = True,
+    min_score: int = 6,
+) -> Dict[str, Any]:
+    """
+    Use Gemini Vision (gemini-3.8-flash) to verify the thumbnail actually depicts
+    compelling Hindu mythology / spiritual / topic-matched art rather than an
+    empty hallway, generic blur, garbled text, or irrelevant fallback image.
+    """
+    if not thumbnail_path.exists():
+        return {"checked": False, "passed": False, "reason": "thumbnail file missing"}
+
+    keys: List[str] = []
+    multi = os.environ.get("GEMINI_API_KEYS", "")
+    if multi:
+        keys.extend(k.strip() for k in multi.split(",") if k.strip())
+    for var in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        val = os.environ.get(var, "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    if not keys:
+        return {"checked": False, "passed": True, "reason": "no GEMINI_API_KEY configured"}
+
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as exc:
+        return {"checked": False, "passed": True, "reason": f"genai import failed: {exc}"}
+
+    mime = "image/png" if thumbnail_path.suffix.lower() == ".png" else "image/jpeg"
+    img_bytes = thumbnail_path.read_bytes()
+    prompt = (
+        f"You are a strict YouTube thumbnail QA reviewer for the Hindi Hindu mythology channel "
+        f"'Sanatan Shastra Gyan'. Evaluate this {'9:16 Short' if is_short else '16:9 Long-form'} "
+        f"thumbnail for the video titled: '{title}'.\n"
+        f"FAIL (passed=false, score<=4) if the background is an empty hallway/room, blurry abstract blob, "
+        f"completely unrelated stock photo, lacks a clear focal subject (deity/temple/diya/symbolic art), "
+        f"or has garbled/unreadable Devanagari text.\n"
+        f"Return STRICT JSON ONLY:\n"
+        f'{{"passed": true/false, "score": 1-10, "subject_match": true/false, "reason": "short 1-line reason"}}'
+    )
+
+    last_err = ""
+    for key in keys:
+        for model_name in ("gemini-3.8-flash", "gemini-3.5-flash"):
+            try:
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=[
+                        types.Part.from_bytes(data=img_bytes, mime_type=mime),
+                        prompt,
+                    ],
+                    config=types.GenerateContentConfig(
+                        temperature=0.1,
+                        response_mime_type="application/json",
+                    ),
+                )
+                data = json.loads((resp.text or "{}").strip())
+                score = int(data.get("score", 0) or 0)
+                subject_match = bool(data.get("subject_match", score >= min_score))
+                passed = bool(data.get("passed", False)) and score >= min_score and subject_match
+                return {
+                    "checked": True,
+                    "passed": passed,
+                    "score": score,
+                    "subject_match": subject_match,
+                    "reason": str(data.get("reason", ""))[:200],
+                    "model": model_name,
+                }
+            except Exception as exc:
+                last_err = str(exc)[:160]
+                continue
+    return {"checked": False, "passed": True, "reason": f"vision QA unavailable: {last_err}"}
+
+
 def pre_upload_inspect_and_fix(
     video_path: Path,
     thumbnail_path: Path,
@@ -1208,6 +1286,23 @@ def pre_upload_inspect_and_fix(
                     }
         except Exception as exc:
             thumb_info = {"checked": False, "error": str(exc)}
+
+    # 5b. Gemini Vision semantic thumbnail QA (catches irrelevant/empty/hallway/bad AI art)
+    vision_qa = inspect_thumbnail_with_vision(thumbnail_path, fixed_title, is_short=is_short)
+    thumb_info["vision_qa"] = vision_qa
+    if vision_qa.get("checked") and not vision_qa.get("passed", True):
+        fixes.append(
+            f"VISION_QA_FAIL (score={vision_qa.get('score', '?')}/10): {vision_qa.get('reason', 'irrelevant/low-quality background')}"
+        )
+        print(
+            f"[manager:vision-qa FAIL] score={vision_qa.get('score', '?')}/10 | "
+            f"subject_match={vision_qa.get('subject_match')} | reason={vision_qa.get('reason')}"
+        )
+    elif vision_qa.get("checked"):
+        print(
+            f"[manager:vision-qa PASS] score={vision_qa.get('score', '?')}/10 | "
+            f"subject_match={vision_qa.get('subject_match')} | reason={vision_qa.get('reason')}"
+        )
 
     after_seo = audit_seo(
         {
