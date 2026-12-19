@@ -91,7 +91,7 @@ def _autoload_local_env(env_path: Path = Path(".env")) -> None:
 
 _autoload_local_env()
 
-TEXT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash"]
+TEXT_MODELS = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash"]
 
 DEFAULT_CHANNEL_NICHE = (
     "Channel: Sanatan Shastra Gyan (@SanatanShastraGyanHindi) | "
@@ -1228,7 +1228,8 @@ def generate_image_asset(
         return output_path
     if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
         return output_path
-    if try_generate_pollinations_image(prompt, output_path, aspect_ratio):
+    # Never let low-quality Pollinations fallback produce hero thumbnails
+    if not high_quality and try_generate_pollinations_image(prompt, output_path, aspect_ratio):
         return output_path
     if try_fetch_wikimedia_image(prompt, output_path):
         return output_path
@@ -2476,6 +2477,11 @@ def render_video(
     thumb_prefix: str = "long",
 ) -> tuple[Path, Path, List[tuple[str, str]]]:
     work_dir.mkdir(parents=True, exist_ok=True)
+    if not blueprint.approved or not blueprint.scenes:
+        raise RuntimeError(
+            f"Refusing to render unapproved/empty blueprint: approved={blueprint.approved}, "
+            f"scenes={len(blueprint.scenes or [])}, title='{blueprint.seo_title}'"
+        )
     sfx_pack = ensure_sfx_pack(Path("assets/sfx"))
     is_short = aspect_ratio != "16:9"
 
@@ -3201,6 +3207,14 @@ def pre_upload_seo_qa_gate(
             duration_sec=dur_sec,
         )
         blueprint.seo_title = clean_title
+        vision_qa = (_audit.get("thumbnail") or {}).get("vision_qa") or {}
+        if vision_qa.get("checked") and not vision_qa.get("passed", True):
+            raise RuntimeError(
+                f"Blocked upload: thumbnail failed Gemini Vision QA "
+                f"(score={vision_qa.get('score', '?')}/10, reason={vision_qa.get('reason')})"
+            )
+    except RuntimeError:
+        raise
     except Exception as exc:
         print(f"[qa-gate WARN] Manager pre-upload inspection skipped: {exc}")
 
