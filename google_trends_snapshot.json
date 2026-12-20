@@ -1,83 +1,83 @@
 {
-  "fetched_at_ist": "2026-12-20T13:14:40.773003+05:30",
+  "fetched_at_ist": "2026-12-20T20:09:02.887815+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 8.4,
-      "recent_24h_avg": 35.5,
-      "momentum": 31.6,
-      "property": "youtube"
+      "avg_7d": 11.3,
+      "recent_24h_avg": 43.0,
+      "momentum": 37.0,
+      "property": "web"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 9.5,
-      "recent_24h_avg": 35.5,
-      "momentum": 30.3,
-      "property": "web"
-    },
-    {
-      "keyword": "krishna",
-      "avg_7d": 58.3,
-      "recent_24h_avg": 60.9,
-      "momentum": 3.0,
-      "property": "web"
-    },
-    {
-      "keyword": "krishna",
-      "avg_7d": 24.6,
-      "recent_24h_avg": 26.7,
-      "momentum": 2.5,
+      "avg_7d": 9.6,
+      "recent_24h_avg": 40.2,
+      "momentum": 35.7,
       "property": "youtube"
     },
     {
-      "keyword": "hanuman",
-      "avg_7d": 36.5,
-      "recent_24h_avg": 38.1,
-      "momentum": 1.9,
+      "keyword": "krishna",
+      "avg_7d": 60.1,
+      "recent_24h_avg": 65.8,
+      "momentum": 6.7,
       "property": "web"
     },
     {
+      "keyword": "krishna",
+      "avg_7d": 25.4,
+      "recent_24h_avg": 27.7,
+      "momentum": 2.6,
+      "property": "youtube"
+    },
+    {
       "keyword": "ramayan",
-      "avg_7d": 10.3,
-      "recent_24h_avg": 11.5,
+      "avg_7d": 10.2,
+      "recent_24h_avg": 11.8,
+      "momentum": 1.8,
+      "property": "web"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 2.4,
+      "momentum": 1.5,
+      "property": "web"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 15.5,
+      "recent_24h_avg": 16.7,
       "momentum": 1.4,
       "property": "web"
     },
     {
-      "keyword": "bhagavad gita",
-      "avg_7d": 1.0,
-      "recent_24h_avg": 1.9,
+      "keyword": "hanuman",
+      "avg_7d": 35.7,
+      "recent_24h_avg": 36.6,
       "momentum": 1.0,
       "property": "web"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 5.0,
-      "recent_24h_avg": 5.5,
-      "momentum": 0.6,
-      "property": "youtube"
-    },
-    {
       "keyword": "bhagavad gita",
-      "avg_7d": 0.7,
-      "recent_24h_avg": 1.2,
-      "momentum": 0.5,
+      "avg_7d": 0.9,
+      "recent_24h_avg": 1.6,
+      "momentum": 0.8,
       "property": "youtube"
     },
     {
       "keyword": "mahabharat",
       "avg_7d": 2.8,
-      "recent_24h_avg": 3.1,
-      "momentum": 0.3,
+      "recent_24h_avg": 3.3,
+      "momentum": 0.6,
       "property": "web"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 15.1,
-      "recent_24h_avg": 15.3,
-      "momentum": 0.2,
-      "property": "web"
+      "keyword": "ramayan",
+      "avg_7d": 5.1,
+      "recent_24h_avg": 5.6,
+      "momentum": 0.5,
+      "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
@@ -88,12 +88,6 @@
     }
   ],
   "rising_queries": [
-    {
-      "query": "mokshada ekadashi ki katha",
-      "seed": "ekadashi",
-      "growth": "Breakout",
-      "property": "web"
-    },
     {
       "query": "vaikunta ekadashi wishes",
       "seed": "ekadashi",
@@ -107,19 +101,19 @@
       "property": "web"
     },
     {
+      "query": "happy vaikunta ekadashi",
+      "seed": "ekadashi",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
       "query": "vaikuntha ekadashi wishes",
       "seed": "ekadashi",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "manvanth kumar",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "shreyas gopal",
+      "query": "krishna buildspace ipo gmp",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
@@ -131,59 +125,65 @@
       "property": "web"
     },
     {
-      "query": "abhilash shetty",
+      "query": "n.c.t. hare krishna convent high school.",
       "seed": "krishna",
-      "growth": "Breakout",
+      "growth": "+2,750%",
       "property": "web"
     },
     {
-      "query": "hanuman beniwal kis party se hai",
-      "seed": "hanuman",
+      "query": "abn radha krishna",
+      "seed": "krishna",
       "growth": "+2,250%",
       "property": "web"
     },
     {
-      "query": "hanuman beniwal",
-      "seed": "hanuman",
-      "growth": "+350%",
+      "query": "ramayan movie collection day 41",
+      "seed": "ramayan",
+      "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "sunny deol as hanuman",
-      "seed": "hanuman",
-      "growth": "+170%",
+      "query": "how to watch ramayan on jiohotstar",
+      "seed": "ramayan",
+      "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "hanuman jayanti 2026 december",
-      "seed": "hanuman",
-      "growth": "+140%",
+      "query": "ramayan on hotstar",
+      "seed": "ramayan",
+      "growth": "+650%",
+      "property": "web"
+    },
+    {
+      "query": "94fbr ramayan movie",
+      "seed": "ramayan",
+      "growth": "+650%",
       "property": "web"
     }
   ],
   "top_queries": [
     "ekadashi 2026",
-    "ekadashi december",
+    "december ekadashi",
+    "december 2026 ekadashi",
     "ekadashi kab hai",
-    "december ekadashi 2026",
     "krishna radha",
     "shri krishna",
     "sri krishna",
     "krishna ji",
-    "hanuman chalisa",
-    "hanuman ji",
-    "hanuman ansh",
-    "hanuman chalisa lyrics"
+    "ramayan movie",
+    "ramayan collection",
+    "ramayan ott",
+    "ramayan movie collection"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
       "ekadashi vrat katha",
-      "ekadashi kab hai",
       "ekadashi bhajan",
-      "एकादशी कब है",
+      "ekadashi kab hai",
       "एकादशी की कथा",
       "एकादशी व्रत कथा",
-      "एकादशी",
+      "एकादशी कब है",
+      "एकादशी के भजन",
       "एकादशी की कहानी"
     ],
     "krishna": [
@@ -193,17 +193,17 @@
       "krishna song",
       "krishna lila",
       "krishna ji ke bhajan",
-      "krishna bedardi ke gana"
+      "krishna songs"
     ],
-    "hanuman": [
-      "hanuman chalisa",
-      "hanuman ansh movie",
-      "hanuman song",
-      "hanuman bhajan",
-      "hanuman beniwal",
-      "hanuman ansh song",
-      "hanuman ji ke bhajan",
-      "hanuman beniwal song"
+    "ramayan": [
+      "ramayan",
+      "ramayan movie",
+      "ramayan song",
+      "ramayan trailer",
+      "ramayan chaupai",
+      "ramayan ramayan",
+      "ramayan episode 1",
+      "ramayan ka saar"
     ]
   },
   "india_rss_matches": []

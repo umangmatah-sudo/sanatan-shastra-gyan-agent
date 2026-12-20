@@ -60,5 +60,31 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-20T14:52:04.545673+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 33.7,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 104.4,
+        "contrast": 71.3
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": true,
+        "reason": "vision QA unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "
+      }
+    }
   }
 ]
