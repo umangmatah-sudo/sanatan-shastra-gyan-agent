@@ -22,19 +22,283 @@
         "target_long": "long_1",
         "topic": "शनिदेव ने हनुमान जी को कौन सा गुप्त वचन दिया था?",
         "hook": "शनिवार को हनुमान चालीसा पढ़ते ही शनिदेव अपना प्रकोप तुरंत क्यों रोक देते हैं? जानिए स्कंद पुराण का सच!",
-        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।"
+        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।",
+        "hook_score": 100
       }
     ],
     "uploaded_ids": {
       "short_1": "XYtNcP3_Yfs"
-    }
+    },
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "hanuman_boon_mystery_20261218_mgr",
+    "sub_niche": "वाल्मीकि रामायण एवं हनुमान रहस्य",
+    "playlist_title": "हनुमान जी और चिरंजीवियों के अनसुने रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Hanuman Ji cluster is #2 performer on the channel (7.5% like ratio).",
+    "long_1": {
+      "topic": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
+      "scripture_sources": "वाल्मीकि रामायण एवं हनुमान रहस्य",
+      "angle": "चिरंजीवी हनुमान जी को देवताओं से मिले अद्भुत वरदानों की प्रामाणिक कथा।",
+      "bridge_to_title": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
+      "bridge_to_hook": "क्या आप जानते हैं कि कलियुग में भी हनुमान जी आज धरती पर कहाँ निवास करते हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "हनुमान जी को सिंदूर क्यों चढ़ाया जाता है? असली सच #Shorts",
+        "hook": "एक दिन माता सीता की मांग में सिंदूर देखकर हनुमान जी ने क्या कर दिया? 😱",
+        "core_fact": "श्रीराम की लंबी आयु के लिए हनुमान जी ने पूरे शरीर पर सिंदूर लगा लिया था, तभी से यह परंपरा शुरू हुई।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+    "sub_niche": "रामायण (Ramayan Secrets)",
+    "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts.",
+    "long_1": {
+      "topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "scripture_sources": "रामायण (Ramayan Secrets)",
+      "angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
+      "bridge_to_title": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "bridge_to_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
+        "hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
+        "core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "ashwatthama_curse_mystery_mgr",
+    "sub_niche": "महाभारत (Mahabharat Lore)",
+    "playlist_title": "महाभारत के अनसुलझे रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Matches high-volume trend keywords 'mahabharat' and 'bhagavad gita' while tapping into the viral curiosity around Ashwatthama's immortality.",
+    "long_1": {
+      "topic": "श्रीकृष्ण ने अश्वत्थामा को 3000 साल तक भटकने का भयंकर श्राप क्यों दिया?",
+      "scripture_sources": "महाभारत (Mahabharat Lore)",
+      "angle": "माथे की मणि छीनने और उत्तरा के गर्भ में पल रहे शिशु पर ब्रह्मास्त्र चलाने की अक्षम्य भूल का रहस्य।",
+      "bridge_to_title": "श्रीकृष्ण ने अश्वत्थामा को 3000 साल तक भटकने का भयंकर श्राप क्यों दिया?",
+      "bridge_to_hook": "क्या आज भी कलयुग में अश्वत्थामा जीवित भटक रहा है? श्रीकृष्ण के उस श्राप का रहस्य!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "श्रीकृष्ण ने अश्वत्थामा को दिया सबसे खौफनाक श्राप! 😱 #Shorts",
+        "hook": "क्या आज भी असीरगढ़ किले में अश्वत्थामा भटक रहा है? 😱",
+        "core_fact": "महाभारत युद्ध के अंत में अश्वत्थामा ने पांडव वंश नष्ट करने हेतु अभिमन्यु की पत्नी के गर्भ पर ब्रह्मास्त्र चलाया था, जिससे क्रोधित होकर श्रीकृष्ण ने उसकी मस्तक मणि छीनकर उसे कल्प के अंत तक सड़ते शरीर के साथ भटकने का श्राप दिया।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "mahakal_ritual_secret_20261218_mgr",
+    "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
+    "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Matches top-performing Mahakal/Shiva ritual mystery pattern (1900+ views, 65% retention).",
+    "long_1": {
+      "topic": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "scripture_sources": "शिव पुराण एवं महाकाल रहस्य",
+      "angle": "शिव पुराण के अनुसार भस्म आरती का ऐतिहासिक और आध्यात्मिक रहस्य।",
+      "bridge_to_title": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "bridge_to_hook": "क्या आप जानते हैं कि महाकाल को आरती में केवल ताज़ी भस्म ही क्यों चढ़ाई जाती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "महाकाल को सुबह सबसे पहले भस्म क्यों चढ़ती है? #Shorts",
+        "hook": "क्या आप जानते हैं कि महाकाल की भस्म आरती के वक्त महिलाएं घूंघट क्यों करती हैं? 😱",
+        "core_fact": "पौराणिक मान्यता के अनुसार उस क्षण महादेव निराकार से साकार रूप में आते हैं, जिसे देखने की विशेष मर्यादा होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 97.0
+  },
+  {
+    "cluster_id": "mahabharat_weapons_curses_03",
+    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
+    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
+      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
+      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
+    },
+    "long_2": {
+      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
+      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
+      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
+      }
+    ],
+    "priority_score": 95.0
+  },
+  {
+    "cluster_id": "vaitarni_river_mystery_mgr",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana)",
+    "playlist_title": "गरुड़ पुराण के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Garuda Purana afterlife mysteries combined with Yamdoot fear hooks yield >55% average view percentage according to channel analytics.",
+    "long_1": {
+      "topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
+      "scripture_sources": "गरुड़ पुराण (Garuda Purana)",
+      "angle": "पापियों की आत्मा को वैतरणी नदी में यमदूत किस तरह की खौफनाक यातनाएं देते हैं और गोदान का क्या महत्व है।",
+      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
+      "bridge_to_hook": "क्या आप जानते हैं मृत्यु के बाद आत्मा को रक्त और पीप से भरी खौफनाक नदी क्यों पार करनी पड़ती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद वैतरणी नदी का खौफनाक सच! 😱 #Shorts",
+        "hook": "क्या आपकी आत्मा मृत्यु के बाद वैतरणी नदी तैरकर पार कर पाएगी? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 86 हजार योजन चौड़ी है, जिसमें उबलता हुआ खून और मवाद बहता है; केवल जीवन में गोदान करने वाली पुण्यात्माओं को ही यमदूत नाव से सुरक्षित पार कराते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 85.0
+  },
+  {
+    "cluster_id": "kalyug_5_signs_already_true_2026",
+    "sub_niche": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
+    "playlist_title": "कलियुग के चौंकाने वाले सच",
+    "status": "pending",
+    "priority_score": 83.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
+      "scripture_sources": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
+      "angle": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
+      "bridge_to_title": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
+      "bridge_to_hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "कलियुग के 5 सच जो आज आंखों के सामने हैं! #Shorts",
+        "hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱",
+        "core_fact": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "ashwatthama_gem_removal_curse_2026",
+    "sub_niche": "महाभारत सौप्तिक पर्व एवं चिरंजीवी रहस्य",
+    "playlist_title": "महाभारत के अमर रहस्य और श्राप",
+    "status": "pending",
+    "priority_score": 83.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था?",
+      "scripture_sources": "महाभारत सौप्तिक पर्व एवं चिरंजीवी रहस्य",
+      "angle": "महाभारत सौप्तिक पर्व के अनुसार जन्मजात मणि छिनते ही अश्वत्थामा की रक्षा समाप्त हो गई और उन्हें कलियुग के अंत तक पीड़ा सहते हुए भटकने का श्राप मिला।",
+      "bridge_to_title": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था?",
+      "bridge_to_hook": "श्रीकृष्ण ने अश्वत्थामा के माथे से दिव्य मणि क्यों निकलवाई और उससे क्या भयानक असर हुआ? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था? #Shorts",
+        "hook": "श्रीकृष्ण ने अश्वत्थामा के माथे से दिव्य मणि क्यों निकलवाई और उससे क्या भयानक असर हुआ? 😱",
+        "core_fact": "महाभारत सौप्तिक पर्व के अनुसार जन्मजात मणि छिनते ही अश्वत्थामा की रक्षा समाप्त हो गई और उन्हें कलियुग के अंत तक पीड़ा सहते हुए भटकने का श्राप मिला।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "kedarnath_shiva_buffalo_form_2026",
+    "sub_niche": "शिव पुराण एवं केदारनाथ ज्योतिर्लिंग रहस्य",
+    "playlist_title": "12 ज्योतिर्लिंगों के गुप्त रहस्य",
+    "status": "pending",
+    "priority_score": 83.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था?",
+      "scripture_sources": "शिव पुराण एवं केदारनाथ ज्योतिर्लिंग रहस्य",
+      "angle": "महाभारत युद्ध के पाप से मुक्ति की इच्छा लिए पांडवों की परीक्षा लेने हेतु शिव जी ने भैंसे का रूप लिया और धरती में समाते समय उनका पृष्ठ भाग केदारनाथ में स्थापित हुआ।",
+      "bridge_to_title": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था?",
+      "bridge_to_hook": "आखिर महादेव को पांडवों से बचने के लिए भैंसे का रूप क्यों धारण करना पड़ा? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था? #Shorts",
+        "hook": "आखिर महादेव को पांडवों से बचने के लिए भैंसे का रूप क्यों धारण करना पड़ा? 😱",
+        "core_fact": "महाभारत युद्ध के पाप से मुक्ति की इच्छा लिए पांडवों की परीक्षा लेने हेतु शिव जी ने भैंसे का रूप लिया और धरती में समाते समय उनका पृष्ठ भाग केदारनाथ में स्थापित हुआ।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
   },
   {
     "cluster_id": "dead_body_not_left_alone_2026",
     "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
     "playlist_title": "घर की परंपराएँ और विज्ञान",
     "status": "pending",
-    "priority_score": 100.0,
+    "priority_score": 77.0,
     "pack_type": "paired_duo",
     "source": "benchmark_debate_pack",
     "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
@@ -52,13 +316,471 @@
         "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
         "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
         "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-        "hook_score": 96
+        "hook_score": 100
       }
     ],
     "uploaded_ids": {
       "short_1": "OtvgJqS6W10"
     },
     "playlist_id": "PLKDQz2tfDWn0"
+  },
+  {
+    "cluster_id": "mahakal_no_king_night_ujjain_2026",
+    "sub_niche": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
+    "playlist_title": "महाकाल और शिव के अद्भुत रहस्य",
+    "status": "pending",
+    "priority_score": 77.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
+      "scripture_sources": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
+      "angle": "पौराणिक मान्यता के अनुसार उज्जैन के एकमात्र राजा स्वयं महाकाल हैं, इसलिए किसी अन्य शासक का रात्रि विश्राम वर्जित माना गया है।",
+      "bridge_to_title": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
+      "bridge_to_hook": "क्या आप जानते हैं कि आज भी कोई राजा या मुख्यमंत्री उज्जैन में रात क्यों नहीं रुकता? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
+        "hook": "क्या आप जानते हैं कि आज भी कोई राजा या मुख्यमंत्री उज्जैन में रात क्यों नहीं रुकता? 😱",
+        "core_fact": "पौराणिक मान्यता के अनुसार उज्जैन के एकमात्र राजा स्वयं महाकाल हैं, इसलिए किसी अन्य शासक का रात्रि विश्राम वर्जित माना गया है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "hanuman_chest_tear_rama_2026",
+    "sub_niche": "वाल्मीकि रामायण एवं हनुमान भक्ति रहस्य",
+    "playlist_title": "हनुमान जी के अनसुने रहस्य",
+    "status": "pending",
+    "priority_score": 77.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे?",
+      "scripture_sources": "वाल्मीकि रामायण एवं हनुमान भक्ति रहस्य",
+      "angle": "माता सीता की भेंट में श्रीराम का नाम न पाकर हनुमान जी ने सीना चीरकर सिद्ध किया कि उनके हृदय में केवल श्रीराम और सीता वास करते हैं।",
+      "bridge_to_title": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे?",
+      "bridge_to_hook": "जब दरबार में मोतियों की माला तोड़कर फेंक दी, तो हनुमान जी ने अपनी छाती क्यों फाड़ दी? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे? #Shorts",
+        "hook": "जब दरबार में मोतियों की माला तोड़कर फेंक दी, तो हनुमान जी ने अपनी छाती क्यों फाड़ दी? 😱",
+        "core_fact": "माता सीता की भेंट में श्रीराम का नाम न पाकर हनुमान जी ने सीना चीरकर सिद्ध किया कि उनके हृदय में केवल श्रीराम और सीता वास करते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "parashuram_mount_mahendra_kalki_2026",
+    "sub_niche": "कल्कि पुराण एवं चिरंजीवी परशुराम रहस्य",
+    "playlist_title": "कलियुग और चिरंजीवी रहस्य",
+    "status": "pending",
+    "priority_score": 77.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी?",
+      "scripture_sources": "कल्कि पुराण एवं चिरंजीवी परशुराम रहस्य",
+      "angle": "कल्कि पुराण के अनुसार चिरंजीवी परशुराम जी आज भी महेंद्रगिरी पर्वत पर तपस्यारत हैं और कल्कि भगवान को शस्त्र विद्या सिखाएंगे।",
+      "bridge_to_title": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी?",
+      "bridge_to_hook": "क्या आप जानते हैं कि कलियुग के अंत में कल्कि अवतार के गुरु कौन बनने वाले हैं? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी? #Shorts",
+        "hook": "क्या आप जानते हैं कि कलियुग के अंत में कल्कि अवतार के गुरु कौन बनने वाले हैं? 😱",
+        "core_fact": "कल्कि पुराण के अनुसार चिरंजीवी परशुराम जी आज भी महेंद्रगिरी पर्वत पर तपस्यारत हैं और कल्कि भगवान को शस्त्र विद्या सिखाएंगे।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "shivratri_four_prahar_secret_2026",
+    "sub_niche": "शिव पुराण एवं महाशिवरात्रि रहस्य",
+    "playlist_title": "शिव पूजा के गुप्त वैज्ञानिक रहस्य",
+    "status": "pending",
+    "priority_score": 71.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है?",
+      "scripture_sources": "शिव पुराण एवं महाशिवरात्रि रहस्य",
+      "angle": "शिव पुराण और योग परंपरा के अनुसार उस रात ग्रहों की स्थिति से मानव शरीर में ऊर्जा स्वाभाविक रूप से ऊपर की ओर प्रवाहित होती है।",
+      "bridge_to_title": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है?",
+      "bridge_to_hook": "महाशिवरात्रि की रात में आखिर ऐसा क्या होता है कि संत जागने के लिए कहते हैं? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है? #Shorts",
+        "hook": "महाशिवरात्रि की रात में आखिर ऐसा क्या होता है कि संत जागने के लिए कहते हैं? 😱",
+        "core_fact": "शिव पुराण और योग परंपरा के अनुसार उस रात ग्रहों की स्थिति से मानव शरीर में ऊर्जा स्वाभाविक रूप से ऊपर की ओर प्रवाहित होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garud_puran_3_signs_before_death_2026",
+    "sub_niche": "गरुड़ पुराण एवं मृत्यु रहस्य",
+    "playlist_title": "गरुड़ पुराण के चौंकाने वाले सच",
+    "status": "pending",
+    "priority_score": 71.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
+      "scripture_sources": "गरुड़ पुराण एवं मृत्यु रहस्य",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
+      "bridge_to_title": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
+      "bridge_to_hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं? #Shorts",
+        "hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "lakshman_14_years_no_sleep_urmila_2026",
+    "sub_niche": "रामायण एवं उर्मिला के त्याग का रहस्य",
+    "playlist_title": "रामायण की अनसुनी कथाएँ",
+    "status": "pending",
+    "priority_score": 71.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे?",
+      "scripture_sources": "रामायण एवं उर्मिला के त्याग का रहस्य",
+      "angle": "निद्रा देवी के वरदान से लक्ष्मण जी की 14 वर्षों की नींद अयोध्या में उनकी पत्नी देवी उर्मिला ने अपने ऊपर ले ली थी ताकि वे मेघनाद का वध कर सकें।",
+      "bridge_to_title": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे?",
+      "bridge_to_hook": "आखिर लक्ष्मण जी 14 साल के वनवास में एक पल भी क्यों नहीं सोए? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे? #Shorts",
+        "hook": "आखिर लक्ष्मण जी 14 साल के वनवास में एक पल भी क्यों नहीं सोए? 😱",
+        "core_fact": "निद्रा देवी के वरदान से लक्ष्मण जी की 14 वर्षों की नींद अयोध्या में उनकी पत्नी देवी उर्मिला ने अपने ऊपर ले ली थी ताकि वे मेघनाद का वध कर सकें।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "karna_kavach_kundal_surya_warning_2026",
+    "sub_niche": "महाभारत वन पर्व एवं कर्ण दान रहस्य",
+    "playlist_title": "महाभारत के सबसे बड़े रहस्य",
+    "status": "pending",
+    "priority_score": 71.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी?",
+      "scripture_sources": "महाभारत वन पर्व एवं कर्ण दान रहस्य",
+      "angle": "महाभारत वन पर्व के अनुसार सूर्यदेव ने पहले ही बता दिया था कि इंद्र अर्जुन को बचाने के लिए ब्राह्मण वेश में कवच-कुंडल मांगने आएंगे।",
+      "bridge_to_title": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी?",
+      "bridge_to_hook": "सूर्यदेव खुद सपने में आकर कर्ण को इंद्र से सावधान क्यों कर रहे थे? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी? #Shorts",
+        "hook": "सूर्यदेव खुद सपने में आकर कर्ण को इंद्र से सावधान क्यों कर रहे थे? 😱",
+        "core_fact": "महाभारत वन पर्व के अनुसार सूर्यदेव ने पहले ही बता दिया था कि इंद्र अर्जुन को बचाने के लिए ब्राह्मण वेश में कवच-कुंडल मांगने आएंगे।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 71.0
+  },
+  {
+    "cluster_id": "evening_sweeping_tulsi_rules_2026",
+    "sub_niche": "पद्म पुराण एवं गृहस्थ धर्म नियम",
+    "playlist_title": "घर के गुप्त वास्तु व शास्त्र नियम",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
+      "scripture_sources": "पद्म पुराण एवं गृहस्थ धर्म नियम",
+      "angle": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
+      "bridge_to_title": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
+      "bridge_to_hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "शाम को झाड़ू लगाना और तुलसी छूना मना क्यों है? #Shorts",
+        "hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱",
+        "core_fact": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "vedas_dinosaurs_science_2026",
+    "sub_niche": "वेद, पुराण एवं आधुनिक विज्ञान",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
+      "scripture_sources": "वेद, पुराण एवं आधुनिक विज्ञान",
+      "angle": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
+      "bridge_to_title": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
+      "bridge_to_hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वेदों में डायनासोर का ज़िक्र क्यों नहीं है? 😱 #Shorts",
+        "hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔",
+        "core_fact": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "naam_jap_11_crore_science_2026",
+    "sub_niche": "भागवत पुराण एवं मंत्र विज्ञान",
+    "playlist_title": "मंत्र और नामजप की शक्ति",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
+      "scripture_sources": "भागवत पुराण एवं मंत्र विज्ञान",
+      "angle": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
+      "bridge_to_title": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
+      "bridge_to_hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "लगातार नामजप करने से सच में क्या होता है? #Shorts",
+        "hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱",
+        "core_fact": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "sleeping_head_north_science_2026",
+    "sub_niche": "वास्तु शास्त्र एवं आयुर्वेद नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
+      "scripture_sources": "वास्तु शास्त्र एवं आयुर्वेद नियम",
+      "angle": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
+      "bridge_to_title": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
+      "bridge_to_hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "उत्तर दिशा में सिर रखकर सोना क्यों मना है? #Shorts",
+        "hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔",
+        "core_fact": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "iron_rings_eclipse_tulsi_2026",
+    "sub_niche": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
+      "scripture_sources": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
+      "angle": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
+      "bridge_to_title": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
+      "bridge_to_hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "ग्रहण के वक्त खाने में तुलसी क्यों डालते हैं? #Shorts",
+        "hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱",
+        "core_fact": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "temples_bell_scientific_reason_2026",
+    "sub_niche": "आगम शास्त्र एवं मंदिर विज्ञान",
+    "playlist_title": "शिव व मंदिर के वैज्ञानिक रहस्य",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
+      "scripture_sources": "आगम शास्त्र एवं मंदिर विज्ञान",
+      "angle": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
+      "bridge_to_title": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
+      "bridge_to_hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मंदिर की घंटी बजाने के 3 चौंकाने वाले वैज्ञानिक सच! #Shorts",
+        "hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱",
+        "core_fact": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "why_108_beads_mala_2026",
+    "sub_niche": "सूर्य सिद्धांत एवं खगोल शास्त्र",
+    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
+      "scripture_sources": "सूर्य सिद्धांत एवं खगोल शास्त्र",
+      "angle": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
+      "bridge_to_title": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
+      "bridge_to_hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "जप माला में सिर्फ 108 दाने ही क्यों होते हैं? #Shorts",
+        "hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱",
+        "core_fact": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "chanakya_poison_chandragupta_food_2026",
+    "sub_niche": "चाणक्य नीति एवं मौर्य इतिहास रहस्य",
+    "playlist_title": "चाणक्य की गुप्त रणनीतियाँ",
+    "status": "pending",
+    "priority_score": 65.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था?",
+      "scripture_sources": "चाणक्य नीति एवं मौर्य इतिहास रहस्य",
+      "angle": "शत्रुओं के विषप्रयोग से बचाने के लिए चाणक्य चंद्रगुप्त को रोज़ सूक्ष्म मात्रा में विष देकर उन्हें विषकन्याओं और ज़हर से प्रतिरोधी बना रहे थे।",
+      "bridge_to_title": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था?",
+      "bridge_to_hook": "क्या आप जानते हैं कि चाणक्य अपने ही शिष्य चंद्रगुप्त की थाली में रोज़ ज़हर क्यों मिलाते थे? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था? #Shorts",
+        "hook": "क्या आप जानते हैं कि चाणक्य अपने ही शिष्य चंद्रगुप्त की थाली में रोज़ ज़हर क्यों मिलाते थे? 😱",
+        "core_fact": "शत्रुओं के विषप्रयोग से बचाने के लिए चाणक्य चंद्रगुप्त को रोज़ सूक्ष्म मात्रा में विष देकर उन्हें विषकन्याओं और ज़हर से प्रतिरोधी बना रहे थे।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
   },
   {
     "cluster_id": "veg_vs_nonveg_shastra_truth_2026",
@@ -84,510 +806,6 @@
         "hook": "आखिर सनातन शास्त्रों में मांस खाने को लेकर क्या कठोर सच लिखा है? 😱",
         "core_fact": "गरुड़ पुराण और भगवद्गीता (अध्याय 17) के अनुसार तामसिक भोजन क्रोध और अज्ञान बढ़ाता है और अहिंसा को परम धर्म माना गया है।",
         "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "evening_sweeping_tulsi_rules_2026",
-    "sub_niche": "पद्म पुराण एवं गृहस्थ धर्म नियम",
-    "playlist_title": "घर के गुप्त वास्तु व शास्त्र नियम",
-    "status": "pending",
-    "priority_score": 99.2,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
-      "scripture_sources": "पद्म पुराण एवं गृहस्थ धर्म नियम",
-      "angle": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
-      "bridge_to_title": "शाम के बाद झाड़ू और तुलसी तोड़ना क्यों वर्जित है? | 5 Home Rules in Hinduism",
-      "bridge_to_hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "शाम को झाड़ू लगाना और तुलसी छूना मना क्यों है? #Shorts",
-        "hook": "क्या ये सच में अंधविश्वास है या इसके पीछे हमारे पूर्वजों का गहरा नियम था? 😱",
-        "core_fact": "संध्या काल को गोधूलि बेला और लक्ष्मी आगमन का समय माना गया है, साथ ही बिजली न होने के युग में अंधेरे में कीमती चीज़ें व औषधीय पौधों की रक्षा इसका बड़ा कारण थी।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "vedas_dinosaurs_science_2026",
-    "sub_niche": "वेद, पुराण एवं आधुनिक विज्ञान",
-    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
-    "status": "pending",
-    "priority_score": 98.8,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
-      "scripture_sources": "वेद, पुराण एवं आधुनिक विज्ञान",
-      "angle": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
-      "bridge_to_title": "अगर वेदों में सब कुछ है तो डायनासोर का ज़िक्र क्यों नहीं? | Vedas vs Science",
-      "bridge_to_hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "वेदों में डायनासोर का ज़िक्र क्यों नहीं है? 😱 #Shorts",
-        "hook": "क्या वाकई वेदों में करोड़ों साल पहले के जीवों का कोई उल्लेख नहीं मिलता? 🤔",
-        "core_fact": "वेदों में 84 लाख योनियों, जलप्रलय और चार युगों के चक्र का वर्णन है; संस्कृत शब्द 'मगरमच्छ/सरीसृप/नाग' और पुरातात्विक कालक्रम के संदर्भ से इसे समझा जाता है।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "naam_jap_11_crore_science_2026",
-    "sub_niche": "भागवत पुराण एवं मंत्र विज्ञान",
-    "playlist_title": "मंत्र और नामजप की शक्ति",
-    "status": "pending",
-    "priority_score": 98.4,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
-      "scripture_sources": "भागवत पुराण एवं मंत्र विज्ञान",
-      "angle": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
-      "bridge_to_title": "11 करोड़ नामजप के बाद दिमाग में क्या बदलता है? | Science of Naam Jap",
-      "bridge_to_hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "लगातार नामजप करने से सच में क्या होता है? #Shorts",
-        "hook": "क्या सिर्फ नाम जपने से इंसान का जीवन और दिमाग सच में बदल सकता है? 😱",
-        "core_fact": "ध्वनि विज्ञान और शास्त्रों के अनुसार निरंतर लयबद्ध मंत्र/नाम जप मस्तिष्क की अल्फा तरंगों को सक्रिय कर तनाव घटाता है और गहरी एकाग्रता लाता है।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "kalyug_5_signs_already_true_2026",
-    "sub_niche": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
-    "playlist_title": "कलियुग के चौंकाने वाले सच",
-    "status": "pending",
-    "priority_score": 98.0,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
-      "scripture_sources": "महाभारत एवं श्रीमद्भागवत भविष्यवाणी",
-      "angle": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
-      "bridge_to_title": "श्रीकृष्ण के बताए कलियुग के 5 सच जो आज हो रहे हैं! | 5 Truths of Kalyug",
-      "bridge_to_hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "कलियुग के 5 सच जो आज आंखों के सामने हैं! #Shorts",
-        "hook": "5,000 साल पहले श्रीकृष्ण ने कलियुग के बारे में ऐसी कौन सी बात कही थी जो आज सच हो रही है? 😱",
-        "core_fact": "महाभारत वन पर्व और भागवत के अनुसार श्रीकृष्ण ने पहले ही बताया था कि कलियुग में धन ही धर्म की कसौटी बनेगा, संतान माता-पिता से दूर होगी और सत्य से अधिक दिखावा चलेगा।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "sleeping_head_north_science_2026",
-    "sub_niche": "वास्तु शास्त्र एवं आयुर्वेद नियम",
-    "playlist_title": "घर की परंपराएँ और विज्ञान",
-    "status": "pending",
-    "priority_score": 97.6,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
-      "scripture_sources": "वास्तु शास्त्र एवं आयुर्वेद नियम",
-      "angle": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
-      "bridge_to_title": "उत्तर दिशा में सिर रखकर क्यों नहीं सोना चाहिए? | Scientific Reason",
-      "bridge_to_hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "उत्तर दिशा में सिर रखकर सोना क्यों मना है? #Shorts",
-        "hook": "क्या उत्तर दिशा में सिर रखकर सोने से वाकई नींद और सेहत खराब होती है? 🤔",
-        "core_fact": "आयुर्वेद और पृथ्वी के चुंबकीय क्षेत्र सिद्धांत के अनुसार शरीर में मौजूद लौह तत्व पर चुंबकीय खिंचाव के कारण दक्षिण दिशा को विश्राम के लिए श्रेष्ठ माना गया है।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "iron_rings_eclipse_tulsi_2026",
-    "sub_niche": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
-    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
-    "status": "pending",
-    "priority_score": 97.2,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
-      "scripture_sources": "सूर्य ग्रहण एवं आयुर्वेद शास्त्र नियम",
-      "angle": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
-      "bridge_to_title": "ग्रहण में खाने पर तुलसी का पत्ता क्यों रखते हैं? | Eclipse Science",
-      "bridge_to_hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "ग्रहण के वक्त खाने में तुलसी क्यों डालते हैं? #Shorts",
-        "hook": "क्या ग्रहण के दौरान भोजन सच में दूषित हो जाता है? जानिए विज्ञान और शास्त्र! 😱",
-        "core_fact": "तुलसी की पत्तियों में प्राकृतिक एंटी-बैक्टीरियल और रेडिएशन-संतुलन गुण बताए जाते हैं, इसलिए परंपरागत रूप से पके भोजन में कुश और तुलसी रखी जाती थी।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "temples_bell_scientific_reason_2026",
-    "sub_niche": "आगम शास्त्र एवं मंदिर विज्ञान",
-    "playlist_title": "शिव व मंदिर के वैज्ञानिक रहस्य",
-    "status": "pending",
-    "priority_score": 96.8,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
-      "scripture_sources": "आगम शास्त्र एवं मंदिर विज्ञान",
-      "angle": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
-      "bridge_to_title": "मंदिर में घुसते ही घंटी क्यों बजाते हैं? | 3 Hidden Scientific Secrets",
-      "bridge_to_hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मंदिर की घंटी बजाने के 3 चौंकाने वाले वैज्ञानिक सच! #Shorts",
-        "hook": "क्या मंदिर की घंटी सिर्फ भगवान को जगाने के लिए बजाई जाती है? बिल्कुल नहीं! 😱",
-        "core_fact": "प्राचीन मंदिर की घंटियाँ विशेष धातु मिश्रण से बनाई जाती हैं जिनकी 7 सेकंड की गूंज दिमाग के बाएं और दाएं हिस्से में संतुलन लाकर तुरंत एकाग्रता बढ़ाती है।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "why_108_beads_mala_2026",
-    "sub_niche": "सूर्य सिद्धांत एवं खगोल शास्त्र",
-    "playlist_title": "सनातन धर्म बनाम आधुनिक विज्ञान",
-    "status": "pending",
-    "priority_score": 96.4,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
-      "scripture_sources": "सूर्य सिद्धांत एवं खगोल शास्त्र",
-      "angle": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
-      "bridge_to_title": "माला में सिर्फ 108 दाने ही क्यों होते हैं? | Cosmic Math of 108",
-      "bridge_to_hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "जप माला में सिर्फ 108 दाने ही क्यों होते हैं? #Shorts",
-        "hook": "क्या 108 सिर्फ एक धार्मिक संख्या है या इसके पीछे ब्रह्मांड का अद्भुत गणित छिपा है? 😱",
-        "core_fact": "सूर्य सिद्धांत के अनुसार पृथ्वी से सूर्य की दूरी सूर्य के व्यास की लगभग 108 गुना और चंद्रमा की दूरी चंद्र व्यास की लगभग 108 गुना है—यही ब्रह्मांडीय अनुपात 108 मणियों का आधार है।",
-        "hook_score": 96
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "mahakal_no_king_night_ujjain_2026",
-    "sub_niche": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
-    "playlist_title": "महाकाल और शिव के अद्भुत रहस्य",
-    "status": "pending",
-    "priority_score": 100.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
-      "scripture_sources": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
-      "angle": "पौराणिक मान्यता के अनुसार उज्जैन के एकमात्र राजा स्वयं महाकाल हैं, इसलिए किसी अन्य शासक का रात्रि विश्राम वर्जित माना गया है।",
-      "bridge_to_title": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
-      "bridge_to_hook": "क्या आप जानते हैं कि आज भी कोई राजा या मुख्यमंत्री उज्जैन में रात क्यों नहीं रुकता? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "उज्जैन के महाकाल मंदिर में रात को कोई राजा क्यों नहीं रुक सकता?",
-        "hook": "क्या आप जानते हैं कि आज भी कोई राजा या मुख्यमंत्री उज्जैन में रात क्यों नहीं रुकता? 😱",
-        "core_fact": "पौराणिक मान्यता के अनुसार उज्जैन के एकमात्र राजा स्वयं महाकाल हैं, इसलिए किसी अन्य शासक का रात्रि विश्राम वर्जित माना गया है।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "hanuman_chest_tear_rama_2026",
-    "sub_niche": "वाल्मीकि रामायण एवं हनुमान भक्ति रहस्य",
-    "playlist_title": "हनुमान जी के अनसुने रहस्य",
-    "status": "pending",
-    "priority_score": 99.5,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे?",
-      "scripture_sources": "वाल्मीकि रामायण एवं हनुमान भक्ति रहस्य",
-      "angle": "माता सीता की भेंट में श्रीराम का नाम न पाकर हनुमान जी ने सीना चीरकर सिद्ध किया कि उनके हृदय में केवल श्रीराम और सीता वास करते हैं।",
-      "bridge_to_title": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे?",
-      "bridge_to_hook": "जब दरबार में मोतियों की माला तोड़कर फेंक दी, तो हनुमान जी ने अपनी छाती क्यों फाड़ दी? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "हनुमान जी ने क्यों फाड़ दी थी अपनी छाती? क्या सच में श्रीराम दिखे? #Shorts",
-        "hook": "जब दरबार में मोतियों की माला तोड़कर फेंक दी, तो हनुमान जी ने अपनी छाती क्यों फाड़ दी? 😱",
-        "core_fact": "माता सीता की भेंट में श्रीराम का नाम न पाकर हनुमान जी ने सीना चीरकर सिद्ध किया कि उनके हृदय में केवल श्रीराम और सीता वास करते हैं।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "ashwatthama_gem_removal_curse_2026",
-    "sub_niche": "महाभारत सौप्तिक पर्व एवं चिरंजीवी रहस्य",
-    "playlist_title": "महाभारत के अमर रहस्य और श्राप",
-    "status": "pending",
-    "priority_score": 99.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था?",
-      "scripture_sources": "महाभारत सौप्तिक पर्व एवं चिरंजीवी रहस्य",
-      "angle": "महाभारत सौप्तिक पर्व के अनुसार जन्मजात मणि छिनते ही अश्वत्थामा की रक्षा समाप्त हो गई और उन्हें कलियुग के अंत तक पीड़ा सहते हुए भटकने का श्राप मिला।",
-      "bridge_to_title": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था?",
-      "bridge_to_hook": "श्रीकृष्ण ने अश्वत्थामा के माथे से दिव्य मणि क्यों निकलवाई और उससे क्या भयानक असर हुआ? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "अश्वत्थामा के माथे की मणि छिनते ही क्या हुआ था? #Shorts",
-        "hook": "श्रीकृष्ण ने अश्वत्थामा के माथे से दिव्य मणि क्यों निकलवाई और उससे क्या भयानक असर हुआ? 😱",
-        "core_fact": "महाभारत सौप्तिक पर्व के अनुसार जन्मजात मणि छिनते ही अश्वत्थामा की रक्षा समाप्त हो गई और उन्हें कलियुग के अंत तक पीड़ा सहते हुए भटकने का श्राप मिला।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "chanakya_poison_chandragupta_food_2026",
-    "sub_niche": "चाणक्य नीति एवं मौर्य इतिहास रहस्य",
-    "playlist_title": "चाणक्य की गुप्त रणनीतियाँ",
-    "status": "pending",
-    "priority_score": 98.5,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था?",
-      "scripture_sources": "चाणक्य नीति एवं मौर्य इतिहास रहस्य",
-      "angle": "शत्रुओं के विषप्रयोग से बचाने के लिए चाणक्य चंद्रगुप्त को रोज़ सूक्ष्म मात्रा में विष देकर उन्हें विषकन्याओं और ज़हर से प्रतिरोधी बना रहे थे।",
-      "bridge_to_title": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था?",
-      "bridge_to_hook": "क्या आप जानते हैं कि चाणक्य अपने ही शिष्य चंद्रगुप्त की थाली में रोज़ ज़हर क्यों मिलाते थे? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "चाणक्य ने चंद्रगुप्त के खाने में रोज़ ज़हर क्यों मिलाया था? #Shorts",
-        "hook": "क्या आप जानते हैं कि चाणक्य अपने ही शिष्य चंद्रगुप्त की थाली में रोज़ ज़हर क्यों मिलाते थे? 😱",
-        "core_fact": "शत्रुओं के विषप्रयोग से बचाने के लिए चाणक्य चंद्रगुप्त को रोज़ सूक्ष्म मात्रा में विष देकर उन्हें विषकन्याओं और ज़हर से प्रतिरोधी बना रहे थे।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "shivratri_four_prahar_secret_2026",
-    "sub_niche": "शिव पुराण एवं महाशिवरात्रि रहस्य",
-    "playlist_title": "शिव पूजा के गुप्त वैज्ञानिक रहस्य",
-    "status": "pending",
-    "priority_score": 98.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है?",
-      "scripture_sources": "शिव पुराण एवं महाशिवरात्रि रहस्य",
-      "angle": "शिव पुराण और योग परंपरा के अनुसार उस रात ग्रहों की स्थिति से मानव शरीर में ऊर्जा स्वाभाविक रूप से ऊपर की ओर प्रवाहित होती है।",
-      "bridge_to_title": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है?",
-      "bridge_to_hook": "महाशिवरात्रि की रात में आखिर ऐसा क्या होता है कि संत जागने के लिए कहते हैं? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "शिवरात्रि पर रात्रि जागरण के 4 पहर का असली रहस्य क्या है? #Shorts",
-        "hook": "महाशिवरात्रि की रात में आखिर ऐसा क्या होता है कि संत जागने के लिए कहते हैं? 😱",
-        "core_fact": "शिव पुराण और योग परंपरा के अनुसार उस रात ग्रहों की स्थिति से मानव शरीर में ऊर्जा स्वाभाविक रूप से ऊपर की ओर प्रवाहित होती है।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "garud_puran_3_signs_before_death_2026",
-    "sub_niche": "गरुड़ पुराण एवं मृत्यु रहस्य",
-    "playlist_title": "गरुड़ पुराण के चौंकाने वाले सच",
-    "status": "pending",
-    "priority_score": 97.5,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
-      "scripture_sources": "गरुड़ पुराण एवं मृत्यु रहस्य",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
-      "bridge_to_title": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
-      "bridge_to_hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं? #Shorts",
-        "hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "lakshman_14_years_no_sleep_urmila_2026",
-    "sub_niche": "रामायण एवं उर्मिला के त्याग का रहस्य",
-    "playlist_title": "रामायण की अनसुनी कथाएँ",
-    "status": "pending",
-    "priority_score": 97.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे?",
-      "scripture_sources": "रामायण एवं उर्मिला के त्याग का रहस्य",
-      "angle": "निद्रा देवी के वरदान से लक्ष्मण जी की 14 वर्षों की नींद अयोध्या में उनकी पत्नी देवी उर्मिला ने अपने ऊपर ले ली थी ताकि वे मेघनाद का वध कर सकें।",
-      "bridge_to_title": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे?",
-      "bridge_to_hook": "आखिर लक्ष्मण जी 14 साल के वनवास में एक पल भी क्यों नहीं सोए? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "लक्ष्मण जी 14 साल तक सोए बिना कैसे जीवित रहे? #Shorts",
-        "hook": "आखिर लक्ष्मण जी 14 साल के वनवास में एक पल भी क्यों नहीं सोए? 😱",
-        "core_fact": "निद्रा देवी के वरदान से लक्ष्मण जी की 14 वर्षों की नींद अयोध्या में उनकी पत्नी देवी उर्मिला ने अपने ऊपर ले ली थी ताकि वे मेघनाद का वध कर सकें।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "parashuram_mount_mahendra_kalki_2026",
-    "sub_niche": "कल्कि पुराण एवं चिरंजीवी परशुराम रहस्य",
-    "playlist_title": "कलियुग और चिरंजीवी रहस्य",
-    "status": "pending",
-    "priority_score": 96.5,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी?",
-      "scripture_sources": "कल्कि पुराण एवं चिरंजीवी परशुराम रहस्य",
-      "angle": "कल्कि पुराण के अनुसार चिरंजीवी परशुराम जी आज भी महेंद्रगिरी पर्वत पर तपस्यारत हैं और कल्कि भगवान को शस्त्र विद्या सिखाएंगे।",
-      "bridge_to_title": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी?",
-      "bridge_to_hook": "क्या आप जानते हैं कि कलियुग के अंत में कल्कि अवतार के गुरु कौन बनने वाले हैं? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी? #Shorts",
-        "hook": "क्या आप जानते हैं कि कलियुग के अंत में कल्कि अवतार के गुरु कौन बनने वाले हैं? 😱",
-        "core_fact": "कल्कि पुराण के अनुसार चिरंजीवी परशुराम जी आज भी महेंद्रगिरी पर्वत पर तपस्यारत हैं और कल्कि भगवान को शस्त्र विद्या सिखाएंगे।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "karna_kavach_kundal_surya_warning_2026",
-    "sub_niche": "महाभारत वन पर्व एवं कर्ण दान रहस्य",
-    "playlist_title": "महाभारत के सबसे बड़े रहस्य",
-    "status": "pending",
-    "priority_score": 96.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी?",
-      "scripture_sources": "महाभारत वन पर्व एवं कर्ण दान रहस्य",
-      "angle": "महाभारत वन पर्व के अनुसार सूर्यदेव ने पहले ही बता दिया था कि इंद्र अर्जुन को बचाने के लिए ब्राह्मण वेश में कवच-कुंडल मांगने आएंगे।",
-      "bridge_to_title": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी?",
-      "bridge_to_hook": "सूर्यदेव खुद सपने में आकर कर्ण को इंद्र से सावधान क्यों कर रहे थे? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "कवच-कुंडल दान से पहले सूर्यदेव ने कर्ण को क्या चेतावनी दी थी? #Shorts",
-        "hook": "सूर्यदेव खुद सपने में आकर कर्ण को इंद्र से सावधान क्यों कर रहे थे? 😱",
-        "core_fact": "महाभारत वन पर्व के अनुसार सूर्यदेव ने पहले ही बता दिया था कि इंद्र अर्जुन को बचाने के लिए ब्राह्मण वेश में कवच-कुंडल मांगने आएंगे।",
-        "hook_score": 95
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "kedarnath_shiva_buffalo_form_2026",
-    "sub_niche": "शिव पुराण एवं केदारनाथ ज्योतिर्लिंग रहस्य",
-    "playlist_title": "12 ज्योतिर्लिंगों के गुप्त रहस्य",
-    "status": "pending",
-    "priority_score": 95.5,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था?",
-      "scripture_sources": "शिव पुराण एवं केदारनाथ ज्योतिर्लिंग रहस्य",
-      "angle": "महाभारत युद्ध के पाप से मुक्ति की इच्छा लिए पांडवों की परीक्षा लेने हेतु शिव जी ने भैंसे का रूप लिया और धरती में समाते समय उनका पृष्ठ भाग केदारनाथ में स्थापित हुआ।",
-      "bridge_to_title": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था?",
-      "bridge_to_hook": "आखिर महादेव को पांडवों से बचने के लिए भैंसे का रूप क्यों धारण करना पड़ा? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "केदारनाथ में महादेव को भैंसे का रूप क्यों लेना पड़ा था? #Shorts",
-        "hook": "आखिर महादेव को पांडवों से बचने के लिए भैंसे का रूप क्यों धारण करना पड़ा? 😱",
-        "core_fact": "महाभारत युद्ध के पाप से मुक्ति की इच्छा लिए पांडवों की परीक्षा लेने हेतु शिव जी ने भैंसे का रूप लिया और धरती में समाते समय उनका पृष्ठ भाग केदारनाथ में स्थापित हुआ।",
-        "hook_score": 95
       }
     ],
     "uploaded_ids": {}
@@ -623,100 +841,6 @@
       "long_1": "bKDqPiFjkWI"
     },
     "priority_score": 100.0
-  },
-  {
-    "cluster_id": "mahabharat_weapons_curses_03",
-    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
-    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
-      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
-      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
-    },
-    "long_2": {
-      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
-      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
-      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 0
-      },
-      {
-        "target_long": "long_2",
-        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
-      }
-    ],
-    "priority_score": 100.0
-  },
-  {
-    "cluster_id": "mahakal_ritual_secret_20261218_mgr",
-    "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
-    "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Matches top-performing Mahakal/Shiva ritual mystery pattern (1900+ views, 65% retention).",
-    "long_1": {
-      "topic": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
-      "scripture_sources": "शिव पुराण एवं महाकाल रहस्य",
-      "angle": "शिव पुराण के अनुसार भस्म आरती का ऐतिहासिक और आध्यात्मिक रहस्य।",
-      "bridge_to_title": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
-      "bridge_to_hook": "क्या आप जानते हैं कि महाकाल को आरती में केवल ताज़ी भस्म ही क्यों चढ़ाई जाती है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "महाकाल को सुबह सबसे पहले भस्म क्यों चढ़ती है? #Shorts",
-        "hook": "क्या आप जानते हैं कि महाकाल की भस्म आरती के वक्त महिलाएं घूंघट क्यों करती हैं? 😱",
-        "core_fact": "पौराणिक मान्यता के अनुसार उस क्षण महादेव निराकार से साकार रूप में आते हैं, जिसे देखने की विशेष मर्यादा होती है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {},
-    "priority_score": 97.0
-  },
-  {
-    "cluster_id": "hanuman_boon_mystery_20261218_mgr",
-    "sub_niche": "वाल्मीकि रामायण एवं हनुमान रहस्य",
-    "playlist_title": "हनुमान जी और चिरंजीवियों के अनसुने रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Hanuman Ji cluster is #2 performer on the channel (7.5% like ratio).",
-    "long_1": {
-      "topic": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
-      "scripture_sources": "वाल्मीकि रामायण एवं हनुमान रहस्य",
-      "angle": "चिरंजीवी हनुमान जी को देवताओं से मिले अद्भुत वरदानों की प्रामाणिक कथा।",
-      "bridge_to_title": "हनुमान जी के 5 ऐसे गुप्त वरदान जिनके कारण आज भी कोई उन्हें हरा नहीं सकता!",
-      "bridge_to_hook": "क्या आप जानते हैं कि कलियुग में भी हनुमान जी आज धरती पर कहाँ निवास करते हैं?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "हनुमान जी को सिंदूर क्यों चढ़ाया जाता है? असली सच #Shorts",
-        "hook": "एक दिन माता सीता की मांग में सिंदूर देखकर हनुमान जी ने क्या कर दिया? 😱",
-        "core_fact": "श्रीराम की लंबी आयु के लिए हनुमान जी ने पूरे शरीर पर सिंदूर लगा लिया था, तभी से यह परंपरा शुरू हुई।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {},
-    "priority_score": 91.0
   },
   {
     "cluster_id": "hanuman_chiranjeevi_01",
@@ -759,44 +883,6 @@
       "long_1": "tYCd7eCLVdg"
     },
     "priority_score": 89.0
-  },
-  {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 0
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
-      }
-    ],
-    "priority_score": 71.0
   },
   {
     "cluster_id": "vishnu_puran_sudarshan_chakra_secrets",
