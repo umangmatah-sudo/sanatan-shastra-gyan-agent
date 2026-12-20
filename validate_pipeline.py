@@ -86,8 +86,14 @@ def check_description_and_chapters() -> None:
     assert "Chapters:" not in desc_short
     assert "#Shorts" in desc_short and "#DharmikKatha" in desc_short
 
-    cleaned_title = agent.validate_pure_hindi_title("हनुमान जी का गुप्त रहस्य | Hanuman Chalisa Rahasya")
-    assert "|" not in cleaned_title and len(cleaned_title) <= 55
+    cleaned_short_title = agent.validate_pure_hindi_title(
+        "हनुमान जी का गुप्त रहस्य | Hanuman Chalisa Rahasya", is_short=True
+    )
+    assert "|" not in cleaned_short_title and len(cleaned_short_title) <= 88
+    cleaned_long_title = agent.validate_pure_hindi_title(
+        "हनुमान जी का गुप्त रहस्य | Hanuman Chalisa Rahasya", is_short=False
+    )
+    assert len(cleaned_long_title) <= 98 and "Hanuman Chalisa Rahasya" in cleaned_long_title
 
     slots = agent.compute_staggered_ist_slots()
     assert set(slots.keys()) == {"short_1", "long_1", "short_2", "short_3", "long_2"}

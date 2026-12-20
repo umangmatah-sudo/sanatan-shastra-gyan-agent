@@ -477,12 +477,19 @@ def generate_long_ab_thumbnails(
             primary_hex=pri_hex,
         )
         ok, mean_b, std_c = validate_thumbnail_quality(out_p)
-        if not ok or mean_b < 42.0 or std_c < 35.0:
+        if not ok or mean_b < 58.0 or std_c < 40.0:
             with Image.open(out_p) as im:
-                boost = 1.24 if mean_b < 42 else 0.96
+                if mean_b < 58.0:
+                    boost = min(1.55, max(1.18, 66.0 / max(18.0, mean_b)))
+                elif mean_b > 215.0:
+                    boost = 0.90
+                else:
+                    boost = 1.0
                 boosted = ImageEnhance.Brightness(im).enhance(boost)
-                boosted = ImageEnhance.Contrast(boosted).enhance(1.16)
+                boosted = ImageEnhance.Contrast(boosted).enhance(1.18)
+                boosted = ImageEnhance.Color(boosted).enhance(1.10)
                 _save_jpeg_under_limit(boosted, out_p)
+                _, mean_b, std_c = validate_thumbnail_quality(out_p)
         print(
             f"[thumbnail] Variant {variant} ({arch}): {out_p.name} "
             f"({out_p.stat().st_size / 1024:.1f} KB, bright={mean_b:.1f}, contrast={std_c:.1f})"
@@ -855,7 +862,7 @@ def generate_short_thumbnail(
         if any(tok in low_c for tok in tokens):
             badge = bname
             break
-    return render_viral_short_thumbnail(
+    out_p = render_viral_short_thumbnail(
         raw_p,
         primary_hook=pri,
         secondary_question=sec,
@@ -864,3 +871,17 @@ def generate_short_thumbnail(
         width=1080,
         height=1920,
     )
+    ok, mean_b, std_c = validate_thumbnail_quality(out_p)
+    if not ok or mean_b < 58.0 or std_c < 40.0:
+        with Image.open(out_p) as im:
+            if mean_b < 58.0:
+                boost = min(1.55, max(1.18, 66.0 / max(18.0, mean_b)))
+            elif mean_b > 215.0:
+                boost = 0.90
+            else:
+                boost = 1.0
+            boosted = ImageEnhance.Brightness(im).enhance(boost)
+            boosted = ImageEnhance.Contrast(boosted).enhance(1.18)
+            boosted = ImageEnhance.Color(boosted).enhance(1.10)
+            _save_jpeg_under_limit(boosted, out_p)
+    return out_p

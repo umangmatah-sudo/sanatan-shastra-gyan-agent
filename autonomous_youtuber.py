@@ -3809,7 +3809,7 @@ def _auto_refill_cluster_packs(client: genai.Client, topics_file: Path, history_
 
 def run_cluster_pack(
     topics_file: Path,
-    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster", "longs_only", "short_1", "short_2", "short_3"] = "full_cluster",
+    mode: Literal["dry_run", "paired_duo", "single_short", "single_long", "full_cluster", "long_1", "longs_only", "short_1", "short_2", "short_3"] = "full_cluster",
     privacy_status: Literal["public", "unlisted", "private"] = "private",
     history_file: Path = Path("published_titles.json"),
     short_style: str = "cinematic",
@@ -3837,7 +3837,30 @@ def run_cluster_pack(
             )
         return
 
-    pack_idx = next((i for i, p in enumerate(raw_queue) if p.get("status", "pending") == "pending"), None)
+    if mode == "long_1":
+        # Pick the first pending pack whose long_1 has not been uploaded yet
+        pack_idx = next(
+            (i for i, p in enumerate(raw_queue) if p.get("status", "pending") == "pending" and "long_1" not in (p.get("uploaded_ids") or {})),
+            None,
+        )
+    elif mode in ("short_1", "short_2"):
+        # Prefer the active pending pack that already has long_1 uploaded (for cross-linking) and still needs this short role
+        pack_idx = next(
+            (
+                i for i, p in enumerate(raw_queue)
+                if p.get("status", "pending") == "pending"
+                and "long_1" in (p.get("uploaded_ids") or {})
+                and mode not in (p.get("uploaded_ids") or {})
+            ),
+            None,
+        )
+        if pack_idx is None:
+            pack_idx = next(
+                (i for i, p in enumerate(raw_queue) if p.get("status", "pending") == "pending" and mode not in (p.get("uploaded_ids") or {})),
+                None,
+            )
+    else:
+        pack_idx = next((i for i, p in enumerate(raw_queue) if p.get("status", "pending") == "pending"), None)
     if pack_idx is None:
         raw_queue = _auto_refill_cluster_packs(client, topics_file, history_file)
         pack_idx = 0 if raw_queue else None
@@ -3858,6 +3881,8 @@ def run_cluster_pack(
         # Standard Operating Procedure: 1 Long (published first) + 1 Short (funnels to that Long)
         short_1_target = (pack.get("shorts") or [{}])[0].get("target_long", "long_1")
         roles_to_run = [short_1_target, "short_1"]
+    elif mode == "long_1":
+        roles_to_run = ["long_1"]
     elif mode == "longs_only":
         roles_to_run = ["long_1", "long_2"]
     elif mode in ("short_1", "short_2", "short_3"):
@@ -4152,6 +4177,8 @@ def run_cluster_pack(
         ]
         if mode in ("full_cluster", "paired_duo", "single_long", "single_short") or (
             expected_roles and all(r in uploaded_ids for r in expected_roles)
+        ) or (
+            mode == "short_2" and "long_1" in uploaded_ids and "short_1" in uploaded_ids
         ):
             raw_queue[pack_idx]["status"] = "completed"
         topics_file.write_text(json.dumps(raw_queue, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -4304,6 +4331,7 @@ def main() -> None:
             "single_short",
             "single_long",
             "full_cluster",
+            "long_1",
             "longs_only",
             "short_1",
             "short_2",

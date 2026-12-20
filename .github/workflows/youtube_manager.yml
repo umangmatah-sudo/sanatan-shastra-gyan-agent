@@ -62,7 +62,9 @@ jobs:
           python3 -u analytics_sync.py || true
           python3 -u analytics_loop.py || true
           FLAGS=""
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.apply_edits }}" = "true" ]; then
+          # Scheduled runs are audit-only (no live --apply title/desc churn during Shorts seeding).
+          # Use manual workflow_dispatch with apply_edits=true when you explicitly want live edits.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.apply_edits }}" = "true" ]; then
             FLAGS="$FLAGS --apply"
           fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.auto_queue }}" = "true" ]; then

@@ -1,93 +1,99 @@
 {
-  "fetched_at_ist": "2026-12-20T20:09:02.887815+05:30",
+  "fetched_at_ist": "2026-12-20T21:42:54.319333+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 11.3,
-      "recent_24h_avg": 43.0,
-      "momentum": 37.0,
+      "avg_7d": 11.6,
+      "recent_24h_avg": 43.8,
+      "momentum": 37.5,
       "property": "web"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 9.6,
-      "recent_24h_avg": 40.2,
-      "momentum": 35.7,
+      "avg_7d": 9.7,
+      "recent_24h_avg": 39.8,
+      "momentum": 35.1,
       "property": "youtube"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 60.1,
-      "recent_24h_avg": 65.8,
-      "momentum": 6.7,
+      "avg_7d": 56.8,
+      "recent_24h_avg": 63.1,
+      "momentum": 7.4,
       "property": "web"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 25.4,
-      "recent_24h_avg": 27.7,
-      "momentum": 2.6,
+      "avg_7d": 24.9,
+      "recent_24h_avg": 26.4,
+      "momentum": 1.8,
       "property": "youtube"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 10.2,
-      "recent_24h_avg": 11.8,
-      "momentum": 1.8,
-      "property": "web"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 2.4,
-      "momentum": 1.5,
+      "avg_7d": 10.7,
+      "recent_24h_avg": 12.2,
+      "momentum": 1.7,
       "property": "web"
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 15.5,
-      "recent_24h_avg": 16.7,
-      "momentum": 1.4,
+      "avg_7d": 14.6,
+      "recent_24h_avg": 15.9,
+      "momentum": 1.5,
       "property": "web"
     },
     {
-      "keyword": "hanuman",
-      "avg_7d": 35.7,
-      "recent_24h_avg": 36.6,
-      "momentum": 1.0,
+      "keyword": "bhagavad gita",
+      "avg_7d": 1.2,
+      "recent_24h_avg": 2.4,
+      "momentum": 1.4,
       "property": "web"
     },
     {
       "keyword": "bhagavad gita",
       "avg_7d": 0.9,
-      "recent_24h_avg": 1.6,
-      "momentum": 0.8,
+      "recent_24h_avg": 1.5,
+      "momentum": 0.7,
       "property": "youtube"
     },
     {
       "keyword": "mahabharat",
-      "avg_7d": 2.8,
+      "avg_7d": 2.9,
       "recent_24h_avg": 3.3,
-      "momentum": 0.6,
+      "momentum": 0.5,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman",
+      "avg_7d": 37.2,
+      "recent_24h_avg": 37.5,
+      "momentum": 0.3,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 1.9,
+      "recent_24h_avg": 2.1,
+      "momentum": 0.3,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 5.1,
-      "recent_24h_avg": 5.6,
-      "momentum": 0.5,
-      "property": "youtube"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 1.8,
-      "recent_24h_avg": 2.0,
+      "avg_7d": 4.9,
+      "recent_24h_avg": 5.1,
       "momentum": 0.2,
-      "property": "web"
+      "property": "youtube"
     }
   ],
   "rising_queries": [
+    {
+      "query": "mokshada ekadashi ki katha",
+      "seed": "ekadashi",
+      "growth": "Breakout",
+      "property": "web"
+    },
     {
       "query": "vaikunta ekadashi wishes",
       "seed": "ekadashi",
@@ -107,8 +113,8 @@
       "property": "web"
     },
     {
-      "query": "vaikuntha ekadashi wishes",
-      "seed": "ekadashi",
+      "query": "manvanth kumar",
+      "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
     },
@@ -125,15 +131,9 @@
       "property": "web"
     },
     {
-      "query": "n.c.t. hare krishna convent high school.",
+      "query": "abhishek p nair",
       "seed": "krishna",
-      "growth": "+2,750%",
-      "property": "web"
-    },
-    {
-      "query": "abn radha krishna",
-      "seed": "krishna",
-      "growth": "+2,250%",
+      "growth": "Breakout",
       "property": "web"
     },
     {
@@ -151,13 +151,13 @@
     {
       "query": "ramayan on hotstar",
       "seed": "ramayan",
-      "growth": "+650%",
+      "growth": "+600%",
       "property": "web"
     },
     {
       "query": "94fbr ramayan movie",
       "seed": "ramayan",
-      "growth": "+650%",
+      "growth": "+600%",
       "property": "web"
     }
   ],
@@ -166,7 +166,7 @@
     "december ekadashi",
     "december 2026 ekadashi",
     "ekadashi kab hai",
-    "krishna radha",
+    "radha krishna",
     "shri krishna",
     "sri krishna",
     "krishna ji",
@@ -180,10 +180,10 @@
       "ekadashi vrat katha",
       "ekadashi bhajan",
       "ekadashi kab hai",
+      "ekadashi ki katha",
       "एकादशी की कथा",
       "एकादशी व्रत कथा",
       "एकादशी कब है",
-      "एकादशी के भजन",
       "एकादशी की कहानी"
     ],
     "krishna": [
@@ -206,5 +206,16 @@
       "ramayan ka saar"
     ]
   },
-  "india_rss_matches": []
+  "india_rss_matches": [
+    {
+      "title": "jio hotstar",
+      "approx_traffic": "2000+",
+      "pub_date": "Sun, 20 Dec 2026 07:40:00 -0800",
+      "news_headlines": [
+        "New OTT releases to watch this weekend: 10 new movies & shows on Netflix, JioHotstar, ZEE5 & more",
+        "OTT Releases This Week: Ramayana, Udta Teer, OM",
+        "OTT releases: Ray Gunn, Rangbaaz 4, Sukesh Chandrashekhar documentary and 2 more titles arrive on Netflix, JioHotstar"
+      ]
+    }
+  ]
 }

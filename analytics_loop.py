@@ -60,7 +60,11 @@ def run_analytics_loop(
 
     youtube = _get_youtube_client()
     gemini_key = os.environ.get("GEMINI_API_KEY")
-    gemini_client = genai.Client(api_key=gemini_key) if gemini_key else None
+    gemini_client = (
+        genai.Client(api_key=gemini_key, http_options=types.HttpOptions(timeout=30_000))
+        if gemini_key
+        else None
+    )
 
     try:
         ch_resp = youtube.channels().list(part="contentDetails", mine=True).execute()
@@ -139,7 +143,8 @@ def run_analytics_loop(
     )
     print(f"[analytics] Updated {memory_file} with {len(records)} videos.")
 
-    if metadata_log_file.exists():
+    auto_rescue_enabled = os.environ.get("ENABLE_AUTO_TITLE_RESCUE", "").strip().lower() in ("1", "true", "yes")
+    if auto_rescue_enabled and metadata_log_file.exists():
         meta_list = json.loads(metadata_log_file.read_text(encoding="utf-8"))
         rec_map = {r["video_id"]: r for r in records}
         for entry in meta_list:
@@ -280,7 +285,9 @@ def run_analytics_loop(
                     if topics_file.exists()
                     else []
                 )
-                if not any(q.get("source") == "viewer_comment" for q in queue[:2]):
+                if queue and isinstance(queue[0], dict) and "long_1" in queue[0]:
+                    print(f"[analytics] Mined viewer-comment idea (kept queue Cluster-Pack safe): {idea.seed_topic}")
+                elif not any(q.get("source") == "viewer_comment" for q in queue[:2]):
                     queue.insert(
                         0,
                         {

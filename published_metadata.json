@@ -100,15 +100,6 @@
     "thumbnail_headline_c": "99% लोग नहीं जानते!"
   },
   {
-    "video_id": "OLIpUJPQYSw",
-    "title": "दिवाली पर सिर्फ 1 दीपक बदल देगा किस्मत! 😱 #Shorts",
-    "alt_title": "स्कंद पुराण: दिवाली का 1 गुप्त दीपक! 🤯 #Shorts",
-    "thumbnail_headline": "1 गुप्त दीपक!",
-    "thumbnail_headline_b": "99% लोग अनजान!",
-    "published_at": "2026-12-07T13:19:46.354453+00:00",
-    "rescued": false
-  },
-  {
     "video_id": "Jc-GD25e8Rw",
     "title": "शिवलिंग की आधी परिक्रमा क्यों? शिव पुराण का सच 😱 #Shorts",
     "alt_title": "शिवलिंग की पूरी परिक्रमा महापाप क्यों? रहस्य 😱 #Shorts",
@@ -239,14 +230,14 @@
   },
   {
     "video_id": "3nocmVmwfco",
-    "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की वो",
+    "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की गुप्त शर्त?",
     "alt_title": "क्या सच में वेदव्यास की शर्त ने गणेश जी का दाँत तुड़वा",
     "title_c": "क्या महाभारत में छुपा है एकदंत का असली रहस्य?",
     "thumbnail_headline": "क्यों तोड़ा दाँत?",
     "thumbnail_headline_b": "वेदव्यास का रहस्य!",
     "thumbnail_headline_c": "महाभारत का रहस्य!",
     "published_at": "2026-12-09T08:16:50.546254+00:00",
-    "rescued": false,
+    "rescued": true,
     "cluster_id": "ganesh_mahabharat_lekhan_secrets",
     "role": "long_1"
   },
@@ -426,7 +417,7 @@
   },
   {
     "video_id": "EvJoxb3DUcY",
-    "title": "विष्णु जी ने अपनी आंख क्यों चढ़ाई? सुदर्शन #Shorts",
+    "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
     "alt_title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? बड़ा #Shorts",
     "title_c": "सुदर्शन चक्र की असली शक्ति क्या है? #Shorts",
     "thumbnail_headline": "आंख का बलिदान?",
@@ -450,25 +441,25 @@
   },
   {
     "video_id": "Qn3eiRhnG_0",
-    "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त #Shorts",
+    "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त रहस्य बताया? #Shorts",
     "alt_title": "क्यों महादेव ने भी माना गीता के इस श्लोक #Shorts",
     "title_c": "क्या गीता में महादेव का एक गुप्त संदेश है? #Shorts",
     "thumbnail_headline": "शिव का गुप्त रहस्य",
     "thumbnail_headline_b": "गीता का महा-सत्य",
     "thumbnail_headline_c": "गीता की अनसुनी बात",
     "published_at": "2026-12-18T08:35:23.633953+00:00",
-    "rescued": false
+    "rescued": true
   },
   {
     "video_id": "9hAiSEhiIP0",
-    "title": "गीता का गुप्त नियम #Shorts",
+    "title": "गीता में उल्टे पेड़ का गुप्त नियम क्या है? #Shorts",
     "alt_title": "भगवद्गीता का यथार्थ #Shorts",
     "title_c": "आपकी दुनिया बदलने वाला नियम क्या है? #Shorts",
     "thumbnail_headline": "गीता का सच",
     "thumbnail_headline_b": "ब्रह्मांड की जड़",
     "thumbnail_headline_c": "आपकी दुनिया बदलेगी",
     "published_at": "2026-12-18T14:25:46.909127+00:00",
-    "rescued": false,
+    "rescued": true,
     "cluster_id": "gita_chapter_15_secrets",
     "role": "short_1"
   },
@@ -494,7 +485,8 @@
         "before_views": 10,
         "before_views_per_day": 4.62,
         "edited_at": "2026-12-18T17:28:17.595162+00:00",
-        "status": "ACTIVE"
+        "status": "ROLLED_BACK",
+        "rollback_reason": "Broken fallback grammar repaired manually 2026-12-20"
       }
     ],
     "rescued": true,
@@ -537,7 +529,9 @@
     "published_at": "2026-12-19T08:06:33.993446+00:00",
     "rescued": false,
     "cluster_id": "dead_body_not_left_alone_2026",
-    "role": "short_1"
+    "role": "short_1",
+    "privacy_status": "unlisted",
+    "unlisted_duplicate_of": "fEDapFLDzHM"
   },
   {
     "video_id": "Y19glFQhSOI",
@@ -577,5 +571,21 @@
     "thumbnail_headline_c": "माता सीता का वरदान",
     "published_at": "2026-12-20T14:53:08.467259+00:00",
     "rescued": false
+  },
+  {
+    "video_id": "dYBcdf4PG-o",
+    "title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
+    "published_at": "2026-12-07T16:14:06Z",
+    "rescued": false,
+    "cluster_id": "legacy",
+    "role": "short"
+  },
+  {
+    "video_id": "wwZ88l6mj2c",
+    "title": "कैलाश पर्वत का रहस्य: कोई इंसान शिखर पर क्यों नहीं पहुंच पाया? #Shorts",
+    "published_at": "2026-12-05T15:38:57Z",
+    "rescued": false,
+    "cluster_id": "legacy",
+    "role": "long"
   }
 ]

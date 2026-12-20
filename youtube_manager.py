@@ -144,7 +144,8 @@ def _get_gemini_client():
         return None
     try:
         from google import genai
-        return genai.Client(api_key=key)
+        from google.genai import types
+        return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=30_000))
     except Exception as exc:
         print(f"[manager] Gemini client init skipped: {exc}")
         return None
@@ -591,20 +592,31 @@ def diagnose_video(video: Dict[str, Any], seo_audit: Dict[str, Any], thumb: Dict
 def _fallback_edit(video: Dict[str, Any], trends: List[str]) -> SuggestedVideoEdit:
     title = (video.get("title") or "").replace("#Shorts", "").replace("#shorts", "").strip()
     is_short = bool(video.get("is_short"))
-    if "?" not in title and "क्यों" not in title and "रहस्य" not in title:
-        suggested_title = f"{title} का चौंकाने वाला गुप्त रहस्य?{' #Shorts' if is_short else ''}"
+    has_hook = any(
+        tok in title.lower()
+        for tok in ("?", "!", "।", "क्यों", "क्या", "कैसे", "कब", "कहाँ", "रहस्य", "सच", "गुप्त", "श्राप", "वरदान", "secret", "mystery", "why")
+    )
+    if not has_hook and len(title) <= 58:
+        suggested_title = f"{title} का असली रहस्य?{' #Shorts' if is_short else ''}"
     else:
         suggested_title = f"{title}{' #Shorts' if is_short and '#shorts' not in title.lower() else ''}"
     if len(suggested_title) > 95:
-        suggested_title = suggested_title[:85].rstrip() + (" #Shorts" if is_short else "?")
+        suffix = " #Shorts" if is_short else ""
+        max_base = 95 - len(suffix)
+        base = title[:max_base].rsplit(" ", 1)[0].rstrip(" ,:-—|")
+        suggested_title = f"{base}{suffix}".strip()
 
-    hashtags = "#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev" if is_short else "#SanatanDharma #HinduMythology #ShastraGyan #Puranas"
-    desc = (
-        f"{suggested_title}\n\n"
-        f"जानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n"
-        f"🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\n{DEFAULT_CHANNEL_CTA}\n\n"
-        f"{hashtags}"
-    )
+    existing_desc = (video.get("description") or "").strip()
+    if len(existing_desc) >= 180 and ("sub_confirmation" in existing_desc or "youtube.com/@" in existing_desc):
+        desc = existing_desc
+    else:
+        hashtags = "#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev" if is_short else "#SanatanDharma #HinduMythology #ShastraGyan #Puranas"
+        desc = (
+            f"{suggested_title}\n\n"
+            f"जानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n"
+            f"🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\n{DEFAULT_CHANNEL_CTA}\n\n"
+            f"{hashtags}"
+        )
     tags = _trim_tags_budget(list(video.get("tags", [])) + CORE_DHARMIK_TAGS + trends)
     return SuggestedVideoEdit(
         suggested_title=suggested_title,
@@ -673,7 +685,19 @@ def apply_video_edit(youtube: Any, video: Dict[str, Any], edit: SuggestedVideoEd
         if edit.suggested_tags:
             snip["tags"] = _trim_tags_budget(edit.suggested_tags)
         snip.setdefault("categoryId", "27")
-        youtube.videos().update(part="snippet", body={"id": vid, "snippet": snip}).execute()
+        resp_loc = youtube.videos().list(part="localizations", id=vid).execute()
+        existing_locs = ((resp_loc.get("items") or [{}])[0].get("localizations")) or {}
+        if existing_locs and "hi" in existing_locs:
+            existing_locs["hi"] = {
+                "title": snip["title"],
+                "description": snip.get("description", ""),
+            }
+            youtube.videos().update(
+                part="snippet,localizations",
+                body={"id": vid, "snippet": snip, "localizations": existing_locs},
+            ).execute()
+        else:
+            youtube.videos().update(part="snippet", body={"id": vid, "snippet": snip}).execute()
         print(f"[manager] APPLIED live edit to {vid} -> '{snip['title']}'")
         return True
     except Exception as exc:
@@ -1104,9 +1128,11 @@ def inspect_thumbnail_with_vision(
         f"You are a strict YouTube thumbnail QA reviewer for the Hindi Hindu mythology channel "
         f"'Sanatan Shastra Gyan'. Evaluate this {'9:16 Short' if is_short else '16:9 Long-form'} "
         f"thumbnail for the video titled: '{title}'.\n"
-        f"FAIL (passed=false, score<=4) if the background is an empty hallway/room, blurry abstract blob, "
-        f"completely unrelated stock photo, lacks a clear focal subject (deity/temple/diya/symbolic art), "
-        f"or has garbled/unreadable Devanagari text.\n"
+        f"FAIL (passed=false, score<=4) if ANY of these apply: "
+        f"(1) the background is an empty hallway/room, blurry abstract blob, or unrelated stock photo; "
+        f"(2) lacks a clear focal subject (deity/temple/diya/symbolic art); "
+        f"(3) has garbled/gibberish AI text, random stray letters, or unreadable Devanagari anywhere in the image (including top margins); "
+        f"(4) shows wrong Hindu deity iconography or weapons (e.g., Hanuman Ji holding a Trishul instead of a Gada/mace, deformed/extra hands or faces).\n"
         f"Return STRICT JSON ONLY:\n"
         f'{{"passed": true/false, "score": 1-10, "subject_match": true/false, "reason": "short 1-line reason"}}'
     )

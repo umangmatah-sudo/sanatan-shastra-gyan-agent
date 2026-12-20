@@ -1,16 +1,17 @@
 {
   "winning_patterns": [
-    "YouTube Shorts format under 50 seconds drives drastically higher views and retention compared to long-form videos.",
-    "Titles focused on compelling questions and hidden lore (e.g., Jyotirlinga, Chanakya, Garuda Purana) with emojis like 😱 perform best.",
-    "Shorts focusing on life-after-death, Yamdoot, and lesser-known mythological secrets yield high average view percentages (above 55%)."
+    "YouTube Shorts under 40 seconds (31-40s) outperforming long-form content across all key performance metrics.",
+    "Titles framing high-curiosity mythological trivia about famous figures (Chanakya, Hanuman Ji, Shiva/Jyotirlinga) using intriguing questions.",
+    "Engaging shock-value hooks with visual elements like '😱 #Shorts' and high-retention storytelling achieving up to 72% average view percentage."
   ],
   "patterns_to_avoid": [
-    "Long-form videos (ranging from 5 to 10 minutes) suffer from extremely low view counts and very poor retention rates (under 20% avg view percentage).",
-    "Overly convoluted or cut-off title structures that lose user intent or lack clear curiosity hooks."
+    "Long-form videos (5 to 10+ minutes) which suffer from severe retention drop-off (11%-22%) and low view conversion.",
+    "Generic or overly vague titles lacking a strong curiosity hook or direct emotional trigger (e.g., 'मृत्यु के बाद अकेला क्यों?').",
+    "Complex philosophical or abstract script topics (e.g., 'उल्टे पेड़ का गुप्त रहस्य') that fail to grab instant viewer attention."
   ],
   "recommended_angles": [
-    "Focus heavily on production of rapid-fire 30 to 45-second Shorts covering Garuda Purana, secrets of deities, and afterlife mysteries.",
-    "Use high-curiosity psychological and mythological conflict hooks in titles, such as hidden truths, forbidden knowledge, and unexpected divine interactions.",
-    "Prioritize iconic figures like Lord Shiva, Hanuman, Krishna, and Yamraj to maximize immediate contextual relevance with the core audience."
+    "Lesser-known secret lore surrounding major deities (Hanuman Ji, Shiva, Vishnu) focusing on 'why' questions.",
+    "Garuda Purana afterlife facts compressed into 30-40 second emotional Shorts focusing on spirit journey secrets.",
+    "Chanakya Niti and ancient royal courtroom secrets framed with mystery and high urgency."
   ]
 }
