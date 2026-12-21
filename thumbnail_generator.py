@@ -819,12 +819,12 @@ def generate_short_thumbnail(
     combined_ctx = f"{topic or ''} {headline or ''}".lower()
     deity_prefix = ""
     for tokens, desc in (
-        (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with trident trishul and crescent moon"),
-        (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with golden gada mace"),
-        (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with peacock feather and flute"),
-        (("राम", "रामायण", "अयोध्या", "rama", "ramayan"), "Hindu God Lord Shri Ram with golden bow"),
-        (("विष्णु", "नारायण", "एकादशी", "vishnu", "narayana", "ekadashi"), "Hindu God Lord Vishnu with Sudarshana Chakra and conch"),
-        (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha"),
+        (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with two arms, trident trishul and crescent moon"),
+        (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with two arms holding golden gada mace (NO trident, NO trishul)"),
+        (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with two arms, peacock feather and flute (NO trident, NO trishul)"),
+        (("राम", "रामायण", "अयोध्या", "rama", "ramayan"), "Hindu God Lord Shri Ram with two arms holding golden bow (NO trident, NO trishul)"),
+        (("विष्णु", "नारायण", "एकादशी", "द्वादशी", "vishnu", "narayana", "ekadashi", "dwadashi"), "Hindu God Lord Vishnu with exactly four arms holding Sudarshana Chakra, conch shell, lotus and golden gada mace (NO trident, NO trishul, NOT six arms)"),
+        (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha with elephant head and four arms holding laddu and lotus"),
         (("दुर्गा", "काली", "लक्ष्मी", "सती", "शक्तिपीठ", "durga", "kali", "lakshmi", "devi"), "Hindu Goddess Maa Devi in crimson and gold saree"),
     ):
         if any(tok in combined_ctx for tok in tokens):
@@ -836,7 +836,8 @@ def generate_short_thumbnail(
     prompt = (
         f"Bright sunlit colourful vertical 9:16 Raja Ravi Varma style Indian mythological artwork of {safe_topic}, "
         "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows, "
-        "pure illustration with strictly NO text, NO letters, NO Devanagari, NO words, NO watermark"
+        "anatomically accurate hands and arms, pure clean background illustration with strictly NO text, NO letters, "
+        "NO Devanagari, NO Sanskrit script, NO runes, NO glyphs, NO symbols in rays, NO calligraphy, NO words, NO watermark"
     )
     image_gen_fn(prompt, raw_p, "9:16")
     # Split headline cleanly into 2-tier viral Short hook + question

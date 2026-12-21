@@ -204,10 +204,10 @@ You will receive XML-delimited inputs per run:
      * Citation Scene (`5:30-6:30`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
    - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes using the **4-Beat Secret-Twist Formula**:
-     * Scene 1 (`0-3s`): **Shocking Paradox / Conflict Hook** — drop straight into an unbelievable hidden curse, punishment, or mystery mid-action (e.g. "जब महादेव ने क्रोध में ब्रह्मा का पाँचवाँ सिर काट दिया..." — ZERO intro, ZERO "जानिए").
-     * Scene 2 (`3-16s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
-     * Scene 3 (`16-28s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
-     * Scene 4 (`28-36s`): **Jaw-Dropping Climax** — complete, punchy closing revelation (NEVER end mid-sentence or with generic "महिमा" filler).
+     * Scene 1 (`0-2.5s` — **MANDATORY SHOCKING HOOK**): Open with **ONE explosive 7-10 word Hindi shock statement or paradox** mid-action (curse, forbidden consequence, shocking number, or unbelievable conflict — e.g. `"महादेव ने क्रोध में ब्रह्मा का पाँचवाँ सिर काट दिया!"`, `"एकादशी पर एक दाना चावल — पूरा व्रत नष्ट?"`). **STRICTLY BAN** slow lead-ins: `"क्या आप जानते हैं"`, `"आज हम जानेंगे"`, `"जानिए"`, `"सुनिए"`, `"नमस्कार"`, `"दोस्तों"`.
+     * Scene 2 (`2.5-15s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
+     * Scene 3 (`15-27s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
+     * Scene 4 (`27-36s`): **Jaw-Dropping Climax** — complete, punchy closing revelation (NEVER end mid-sentence or with generic "महिमा" filler).
    - **Oral Storyteller Voice Cadence (MANDATORY — Sound Like a Gripping Cinema Narrator, NOT a Textbook):**
      * Write short, punchy **spoken Hindi sentences (6–13 words)**.
      * Use **dramatic pauses (`...` and `—`)** right before major twists, numbers, or curses so the narrator lands the punch.
@@ -319,7 +319,14 @@ def sharpen_hook_and_title(
         "For long-form titles, ALWAYS use a sharp curiosity gap, specific conflict/question, or secret "
         "(e.g. 'क्यों...?', 'क्या सच में...?', 'जब ... ने ... किया: गुप्त सच!'). "
         f"{'Keep #Shorts at the end of seo_title and alt_title.' if is_short else 'Do NOT add #Shorts.'} "
-        "Keep seo_title/alt_title under 62 chars, thumbnail_headline 2-3 punchy Hindi words, "
+        + (
+            "SHORTS 0-2.5s SHOCK RULE: The VERY FIRST sentence of scene_1_narration MUST be a shocking "
+            "7-10 word Hindi hook (paradox, forbidden rule, curse, terrifying consequence, or bold question) "
+            "landing inside 2.5 seconds. STRICTLY BAN 'क्या आप जानते हैं', 'जानिए', 'आज हम जानेंगे', 'सुनिए', 'दोस्तों'. "
+            if is_short
+            else ""
+        )
+        + "Keep seo_title/alt_title under 62 chars, thumbnail_headline 2-3 punchy Hindi words, "
         "and keep scene_1_narration roughly the same word count with an irresistible first sentence."
     )
     payload = json.dumps(
@@ -2810,12 +2817,16 @@ def render_video(
 
         ffmpeg_inputs = ["-i", str(scene_vid_only), "-i", str(master_audio_path)]
         if idx == 1 and shorts_hook_path is not None and shorts_hook_path.exists():
-            ffmpeg_inputs.extend(["-loop", "1", "-t", "0.65", "-i", str(shorts_hook_path)])
+            # Hold the punchy Shorts shocking-hook card across the opening 1.25s with fast zoom-in,
+            # then cut directly to high-contrast action for seconds 1.25-2.5s.
+            hook_dur = 1.25
+            hook_frames = max(1, int(round(hook_dur * fps)))
+            ffmpeg_inputs.extend(["-loop", "1", "-t", f"{hook_dur:.2f}", "-i", str(shorts_hook_path)])
             video_chain += (
                 "[pre_hook];"
-                f"[2:v]scale={width*2}:{height*2},zoompan=z='1.0+0.18*(on/20)':d=20:fps={fps}:"
+                f"[2:v]scale={width*2}:{height*2},zoompan=z='1.0+0.16*(on/{hook_frames})':d={hook_frames}:fps={fps}:"
                 f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}[hook_anim];"
-                "[pre_hook][hook_anim]overlay=0:0:enable='between(t,0,0.65)'[vout]"
+                f"[pre_hook][hook_anim]overlay=0:0:enable='between(t,0,{hook_dur:.2f})'[vout]"
             )
         else:
             video_chain += "[vout]"

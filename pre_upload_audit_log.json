@@ -112,5 +112,37 @@
         "reason": "vision QA unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "
       }
     }
+  },
+  {
+    "checked_at": "2026-12-21T12:33:43.872298+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 54.3,
+    "before_seo_score": 93,
+    "after_seo_score": 93,
+    "before_issues": [
+      "Short duration 54s outside 35-43s retention sweet spot"
+    ],
+    "remaining_issues": [
+      "Short duration 54s outside 35-43s retention sweet spot"
+    ],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 99.4,
+        "contrast": 69.1
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": true,
+        "reason": "vision QA unavailable: The read operation timed out"
+      }
+    }
   }
 ]

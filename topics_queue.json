@@ -4,7 +4,7 @@
     "sub_niche": "स्कंद पुराण एवं द्वादशी पारण नियम",
     "playlist_title": "एकादशी एवं द्वादशी के गुप्त पौराणिक नियम",
     "playlist_id": "PLACrl3xbho-8",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Mokshada and Vaikuntha Ekadashi trending breakout queries combined with Dwadashi tithi today",
@@ -26,7 +26,8 @@
       }
     ],
     "uploaded_ids": {
-      "long_1": "kXNkASbgH6o"
+      "long_1": "kXNkASbgH6o",
+      "short_1": "_X5eAG_1HAs"
     }
   },
   {
