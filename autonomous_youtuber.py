@@ -3837,6 +3837,23 @@ def run_cluster_pack(
             )
         return
 
+    if mode in ("long_1", "short_1", "short_2") and Path("published_metadata.json").exists():
+        try:
+            today_ist = datetime.now(IST_TZ).strftime("%Y-%m-%d")
+            _pm_check = json.loads(Path("published_metadata.json").read_text(encoding="utf-8"))
+            for _m in _pm_check:
+                if not isinstance(_m, dict) or _m.get("role") != mode:
+                    continue
+                _pub = _m.get("published_at") or ""
+                if not _pub:
+                    continue
+                _pub_ist = datetime.fromisoformat(_pub.replace("Z", "+00:00")).astimezone(IST_TZ).strftime("%Y-%m-%d")
+                if _pub_ist == today_ist:
+                    print(f"[sop] {mode} already published today ({today_ist}, id={_m.get('video_id')}); skipping duplicate run.")
+                    return
+        except Exception as _exc:
+            print(f"[sop] Daily guard check skipped: {_exc}")
+
     if mode == "long_1":
         # Pick the first pending pack whose long_1 has not been uploaded yet
         pack_idx = next(
@@ -3948,14 +3965,16 @@ def run_cluster_pack(
             chapters=chapters,
             is_short=False,
         )
+        long_privacy = "public" if mode == "long_1" else "private"
+        long_publish_at = None if mode == "long_1" else slots[long_role]["publish_at_utc"]
         vid = publish_to_youtube(
             video_file,
             thumb_a,
             bp,
             description=desc,
-            privacy_status="private",
+            privacy_status=long_privacy,
             is_short=False,
-            publish_at=slots[long_role]["publish_at_utc"],
+            publish_at=long_publish_at,
             playlist_title=playlist_title,
             playlist_id=playlist_state.get("playlist_id"),
             playlist_state=playlist_state,
