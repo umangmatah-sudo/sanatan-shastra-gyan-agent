@@ -144,5 +144,31 @@
         "reason": "vision QA unavailable: The read operation timed out"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-21T15:26:19.824747+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 43.6,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 109.8,
+        "contrast": 70.5
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": true,
+        "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      }
+    }
   }
 ]

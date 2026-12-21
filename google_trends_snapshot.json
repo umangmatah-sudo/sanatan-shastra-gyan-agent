@@ -1,55 +1,41 @@
 {
-  "fetched_at_ist": "2026-12-21T18:12:00.049888+05:30",
+  "fetched_at_ist": "2026-12-21T20:44:30.931835+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "ekadashi",
-      "avg_7d": 12.7,
-      "recent_24h_avg": 14.1,
-      "momentum": 1.7,
-      "property": "web"
-    },
-    {
       "keyword": "krishna",
-      "avg_7d": 57.5,
-      "recent_24h_avg": 58.2,
-      "momentum": 0.8,
+      "avg_7d": 59.3,
+      "recent_24h_avg": 60.2,
+      "momentum": 1.0,
       "property": "web"
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 14.9,
-      "recent_24h_avg": 15.5,
-      "momentum": 0.7,
+      "avg_7d": 15.5,
+      "recent_24h_avg": 16.0,
+      "momentum": 0.6,
       "property": "web"
-    },
-    {
-      "keyword": "ekadashi",
-      "avg_7d": 10.2,
-      "recent_24h_avg": 10.4,
-      "momentum": 0.2,
-      "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
       "avg_7d": 1.9,
       "recent_24h_avg": 2.1,
-      "momentum": 0.2,
+      "momentum": 0.3,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 5.0,
-      "recent_24h_avg": 5.1,
+      "avg_7d": 4.9,
+      "recent_24h_avg": 5.0,
       "momentum": 0.1,
       "property": "youtube"
     },
     {
-      "keyword": "bhagavad gita",
-      "avg_7d": 1.2,
-      "recent_24h_avg": 1.3,
+      "keyword": "mahabharat",
+      "avg_7d": 2.0,
+      "recent_24h_avg": 2.1,
       "momentum": 0.1,
-      "property": "web"
+      "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
@@ -59,16 +45,23 @@
       "property": "youtube"
     },
     {
-      "keyword": "mahabharat",
-      "avg_7d": 2.1,
-      "recent_24h_avg": 2.1,
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.1,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
       "momentum": 0.0,
       "property": "youtube"
     },
     {
       "keyword": "bhagavad gita",
-      "avg_7d": 0.9,
-      "recent_24h_avg": 0.9,
+      "avg_7d": 0.8,
+      "recent_24h_avg": 0.8,
       "momentum": 0.0,
       "property": "youtube"
     },
@@ -85,33 +78,16 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
     }
   ],
   "rising_queries": [
-    {
-      "query": "vaikuntha ekadashi 2026 date and time",
-      "seed": "ekadashi",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "happy vaikunta ekadashi",
-      "seed": "ekadashi",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "mokshda ekadashi vrat katha",
-      "seed": "ekadashi",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "why vaikunta ekadashi is celebrated",
-      "seed": "ekadashi",
-      "growth": "Breakout",
-      "property": "web"
-    },
     {
       "query": "krishna buildspace ipo gmp",
       "seed": "krishna",
@@ -131,9 +107,9 @@
       "property": "web"
     },
     {
-      "query": "abn radha krishna",
+      "query": "n.c.t. hare krishna convent high school.",
       "seed": "krishna",
-      "growth": "+2,650%",
+      "growth": "+3,650%",
       "property": "web"
     },
     {
@@ -143,7 +119,7 @@
       "property": "web"
     },
     {
-      "query": "temperature ayodhya",
+      "query": "ayodhya temperature",
       "seed": "ayodhya",
       "growth": "+110%",
       "property": "web"
@@ -151,21 +127,41 @@
     {
       "query": "radisson hotel ayodhya",
       "seed": "ayodhya",
-      "growth": "+110%",
+      "growth": "+100%",
       "property": "web"
     },
     {
-      "query": "temperature in ayodhya",
+      "query": "bookmyshow ayodhya",
       "seed": "ayodhya",
       "growth": "+90%",
+      "property": "web"
+    },
+    {
+      "query": "aurangabad jyotirlinga name",
+      "seed": "jyotirlinga",
+      "growth": "+170%",
+      "property": "web"
+    },
+    {
+      "query": "bhimashankar jyotirlinga official website",
+      "seed": "jyotirlinga",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "omkareshwar jyotirlinga vip darshan",
+      "seed": "jyotirlinga",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "12 jyotirlinga name and location",
+      "seed": "jyotirlinga",
+      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "ekadashi 2026",
-    "december ekadashi",
-    "ekadashi kab hai",
-    "december 2026 ekadashi",
     "radha krishna",
     "shri krishna",
     "sri krishna",
@@ -173,19 +169,13 @@
     "ayodhya distance",
     "ayodhya mandir",
     "ayodhya ram mandir",
-    "ayodhya hotel"
+    "ayodhya hotel",
+    "12 jyotirlinga",
+    "bhimashankar jyotirlinga",
+    "omkareshwar jyotirlinga",
+    "grishneshwar jyotirlinga"
   ],
   "youtube_hindi_suggestions": {
-    "ekadashi": [
-      "ekadashi vrat katha",
-      "ekadashi kab hai",
-      "ekadashi bhajan",
-      "ekadashi ki katha",
-      "एकादशी की कथा",
-      "एकादशी कब है",
-      "एकादशी के भजन",
-      "एकादशी"
-    ],
     "krishna": [
       "krishna bhajan",
       "krishna",
@@ -201,10 +191,31 @@
       "ayodhya live",
       "ayodhya ram mandir song",
       "ayodhya mandir",
-      "ayodhya kand",
+      "ayodhya dham",
       "ayodhya ka gana",
       "ayodhya ka ram mandir"
+    ],
+    "jyotirlinga": [
+      "jyotirlinga in maharashtra tour",
+      "jyotirlinga 12 name",
+      "jyotirlinga movie",
+      "jyotirlinga 12 story",
+      "jyotirlinga bhajan",
+      "jyotirlinga name",
+      "jyotirlinga 12",
+      "ज्योतिर्लिंग"
     ]
   },
-  "india_rss_matches": []
+  "india_rss_matches": [
+    {
+      "title": "kaal",
+      "approx_traffic": "200+",
+      "pub_date": "Mon, 21 Dec 2026 06:30:00 -0800",
+      "news_headlines": [
+        "Panchang Today, December 21, 2026: Shukla Dwadashi under Bharani Nakshatra | Astrology",
+        "Weekly Panchangam (December 21-27, 2026): Pradosham, Margazhi Pournami, Arudra Darisanam and Daily Rahu K",
+        "Panchang Today, December 21 2026: Shukla Dwadashi Tithi, Muhurat And Rahu Kaal"
+      ]
+    }
+  ]
 }
