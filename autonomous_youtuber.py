@@ -224,7 +224,7 @@ You will receive XML-delimited inputs per run:
      * Use **dramatic pauses (`...` and `—`)** right before major twists, numbers, or curses so the narrator lands the punch.
      * Alternate energy: urgent whisper/tension → booming revelation → direct rhetorical question to the viewer ("जरा सोचिए...", "क्या सच में?", "लेकिन तभी...").
      * Use vivid sensory verbs (काँप उठे, चीर दिया, गूँज उठा, थर्रा उठा) instead of stiff passive phrasing (`किया गया था`, `बताया जाता है`, `उल्लेख मिलता है`).
-5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`** AND read like a cinematic art-director prompt (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
+5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Authentic Indian Heritage & Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`**, explicitly specifying **authentic ancient Indian / South Asian facial features, traditional Vedic attire (dhoti, angavastram, brass kavach, rudraksha), and Indian stone architecture (Nagara/Dravidian temple, Rajput/Deccan sandstone fort)** — so image generators never drift into East Asian/generic fantasy visuals. Write cinematic art-director prompts (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
 6. **High-CTR Titles & Dharmik SEO:**
    - `seo_title`, `alt_title`, `title_c`:
      * For `shorts`: crisp complete pure Hindi/Devanagari question or paradox (`45–75` chars, optional `#Shorts` at end — NEVER chop mid-sentence!).
@@ -1227,6 +1227,31 @@ def _try_local_hero_art_fallback(prompt: str, fallback_title: str, output_path: 
         return False
 
 
+def _enforce_indian_heritage_prompt(prompt: str) -> str:
+    """Anchor every generated shot to authentic ancient Indian / South Asian visual heritage.
+
+    Uses positive descriptors only (Flux-1-Schnell has no true negative-prompt parser, so
+    naming excluded styles like East Asian/pagoda can inadvertently trigger them).
+    """
+    clean = " ".join((prompt or "").split()).strip()
+    low = clean.lower()
+    has_ethnicity = any(k in low for k in ("south asian", "indian", "vedic", "raja ravi varma", "hindu"))
+    suffix_parts: List[str] = []
+    if not has_ethnicity:
+        suffix_parts.append("authentic ancient India, South Asian Indian features and attire")
+    elif "south asian" not in low:
+        suffix_parts.append("South Asian Indian features")
+    if any(k in low for k in ("warrior", "sage", "king", "prince", "battle", "armor", "army", "soldier")):
+        if "dhoti" not in low and "kavach" not in low and "angavastram" not in low:
+            suffix_parts.append("traditional ancient Indian dhoti, angavastram, bronze kavach armor, rudraksha beads")
+    if any(k in low for k in ("temple", "fort", "palace", "sanctum", "city", "ruins", "courtyard")):
+        if "nagara" not in low and "dravidian" not in low and "sandstone" not in low and "deccan" not in low:
+            suffix_parts.append("carved ancient Indian sandstone Nagara architecture")
+    if not suffix_parts:
+        return clean
+    return f"{clean}, {', '.join(suffix_parts)}"
+
+
 def generate_image_asset(
     client: genai.Client,
     prompt: str,
@@ -1235,6 +1260,7 @@ def generate_image_asset(
     fallback_title: str = "",
     high_quality: bool = False,
 ) -> Path:
+    prompt = _enforce_indian_heritage_prompt(prompt)
     cf_ok = (
         generate_image_cloudflare_hq(prompt, str(output_path))
         if high_quality
@@ -1246,8 +1272,8 @@ def generate_image_asset(
         return output_path
     if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
         return output_path
-    # Never let low-quality Pollinations fallback produce hero thumbnails
-    if not high_quality and try_generate_pollinations_image(prompt, output_path, aspect_ratio):
+    # Never let low-quality Pollinations fallback produce hero thumbnails or vertical Shorts frames
+    if not high_quality and aspect_ratio != "9:16" and try_generate_pollinations_image(prompt, output_path, aspect_ratio):
         return output_path
     if try_fetch_wikimedia_image(prompt, output_path):
         return output_path
@@ -2703,16 +2729,20 @@ def render_video(
                 else None
             )
             img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
+            heritage_prompt = _enforce_indian_heritage_prompt(shot_prompt)
             # Keep @cf/leonardo/lucid-origin reserved for thumbnails so 10k daily Neurons cover all 5 videos
-            cf_hit = generate_image_cloudflare(shot_prompt, str(img_path))
+            cf_hit = generate_image_cloudflare(heritage_prompt, str(img_path))
             ai_art_ok = (
                 veo_clip is None
                 and (
                     cf_hit
-                    or try_generate_nvidia_image(shot_prompt, img_path, aspect_ratio)
-                    or try_generate_gemini_image(client, shot_prompt, img_path, aspect_ratio)
-                    or try_generate_pollinations_image(
-                        shot_prompt, img_path, aspect_ratio, seed=idx * 100 + s_idx
+                    or try_generate_nvidia_image(heritage_prompt, img_path, aspect_ratio)
+                    or try_generate_gemini_image(client, heritage_prompt, img_path, aspect_ratio)
+                    or (
+                        not is_short
+                        and try_generate_pollinations_image(
+                            heritage_prompt, img_path, aspect_ratio, seed=idx * 100 + s_idx
+                        )
                     )
                 )
             )
