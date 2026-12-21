@@ -359,19 +359,19 @@ def compose_thumbnail(
 
 
 _DEITY_VISUAL_MAP = (
-    (("अश्वत्थामा", "ashwatthama"), "immortal warrior Ashwatthama with glowing forehead gem on misty battlefield"),
+    (("अश्वत्थामा", "ashwatthama"), "fierce immortal Mahabharata warrior Ashwatthama with glowing cracked forehead gem socket, long wind-swept dark hair, rudraksha beads, battle-scarred tattered royal armor on misty Kurukshetra battlefield ruins"),
     (("चाणक्य", "चंद्रगुप्त", "chanakya", "chandragupta"), "ancient royal strategist Chanakya in golden Mauryan palace court"),
     (("गरुड़", "यमराज", "मृत्यु", "garud", "yama"), "mighty golden Garuda soaring over celestial clouds and glowing gates"),
     (("परशुराम", "parashuram"), "sage-warrior Lord Parashurama holding shining divine axe on Himalayan peak"),
     (("कर्ण", "कवच", "सूर्यदेव", "karna", "surya"), "radiant warrior Karna wearing golden solar armor and glowing earrings at dawn"),
     (("केदारनाथ", "भैंसे", "kedarnath"), "snow-crowned Kedarnath temple in Himalayan valley under radiant sunrise"),
     (("महाकाल", "भस्म", "उज्जैन", "mahakal", "ujjain"), "sacred Ujjain Mahakaleshwar temple with glowing golden lamps and Shiva Trishul"),
-    (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with trident trishul and crescent moon"),
-    (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with golden gada mace"),
-    (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with peacock feather and flute"),
-    (("राम", "रामायण", "अयोध्या", "लक्ष्मण", "उर्मिला", "rama", "ramayan", "lakshman"), "Hindu God Lord Shri Ram with golden bow"),
-    (("विष्णु", "नारायण", "एकादशी", "सुदर्शन", "vishnu", "narayana", "ekadashi", "sudarshan"), "Hindu God Lord Vishnu with glowing Sudarshana Chakra and conch"),
-    (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha"),
+    (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with two arms, trident trishul and crescent moon"),
+    (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with two arms holding golden gada mace (NO trident, NO trishul)"),
+    (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with two arms, peacock feather and flute (NO trident, NO trishul)"),
+    (("राम", "रामायण", "अयोध्या", "लक्ष्मण", "उर्मिला", "rama", "ramayan", "lakshman"), "Hindu God Lord Shri Ram with two arms holding golden bow (NO trident, NO trishul)"),
+    (("विष्णु", "नारायण", "एकादशी", "द्वादशी", "vishnu", "narayana", "ekadashi", "dwadashi"), "Hindu God Lord Vishnu with exactly four arms holding Sudarshana Chakra, conch shell, lotus and golden gada mace (NO trident, NO trishul, NOT six arms)"),
+    (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha with elephant head and four arms holding laddu and lotus"),
     (("दुर्गा", "काली", "लक्ष्मी", "सती", "शक्तिपीठ", "durga", "kali", "lakshmi", "devi"), "Hindu Goddess Maa Devi in crimson and gold saree"),
 )
 
@@ -812,31 +812,46 @@ def generate_short_thumbnail(
     headline: str,
     output_path: Path,
     accent_rgb: Tuple[int, int, int] = (255, 215, 0),
+    subject_hint: str = "",
 ) -> Path:
     """Generate a vertical 1080x1920 9:16 custom thumbnail for Shorts."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     raw_p = output_path.with_suffix(".raw.png")
-    combined_ctx = f"{topic or ''} {headline or ''}".lower()
+    # Prioritize focal title/headline context over broad English prompt so secondary deities
+    # (e.g. "Krishna cursed Ashwatthama") never hijack the hero subject.
+    primary_ctx = f"{subject_hint or ''} {headline or ''} {topic or ''}".lower()
     deity_prefix = ""
-    for tokens, desc in (
-        (("शिव", "महादेव", "ज्योतिर्लिंग", "कैलाश", "shiva", "mahadev", "jyotirlinga", "kailash"), "Hindu God Lord Shiva Mahadev with two arms, trident trishul and crescent moon"),
-        (("हनुमान", "बजरंगबली", "hanuman", "bajrangbali"), "Hindu God Lord Hanuman with two arms holding golden gada mace (NO trident, NO trishul)"),
-        (("कृष्ण", "गीता", "द्वारका", "krishna", "gita"), "Hindu God Lord Shri Krishna with two arms, peacock feather and flute (NO trident, NO trishul)"),
-        (("राम", "रामायण", "अयोध्या", "rama", "ramayan"), "Hindu God Lord Shri Ram with two arms holding golden bow (NO trident, NO trishul)"),
-        (("विष्णु", "नारायण", "एकादशी", "द्वादशी", "vishnu", "narayana", "ekadashi", "dwadashi"), "Hindu God Lord Vishnu with exactly four arms holding Sudarshana Chakra, conch shell, lotus and golden gada mace (NO trident, NO trishul, NOT six arms)"),
-        (("गणेश", "गणपति", "ganesh", "ganesha"), "Hindu God Lord Ganesha with elephant head and four arms holding laddu and lotus"),
-        (("दुर्गा", "काली", "लक्ष्मी", "सती", "शक्तिपीठ", "durga", "kali", "lakshmi", "devi"), "Hindu Goddess Maa Devi in crimson and gold saree"),
-    ):
-        if any(tok in combined_ctx for tok in tokens):
+    for tokens, desc in _DEITY_VISUAL_MAP:
+        if any(tok in primary_ctx for tok in tokens):
             deity_prefix = desc
             break
-    safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip() or "sacred Hindu temple"
-    if deity_prefix and deity_prefix.split()[2].lower() not in safe_topic.lower():
-        safe_topic = f"{deity_prefix}, {safe_topic}"
+    safe_topic = "".join(ch for ch in (topic or "") if ord(ch) < 128).strip()
+    if deity_prefix:
+        # If the focal subject is Ashwatthama/Chanakya/Karna/etc., lead firmly with it and
+        # avoid letting a secondary "Krishna"/"flute" phrase override the artwork.
+        hero_marker = deity_prefix.split()[0].lower()
+        if "ashwatthama" in deity_prefix.lower():
+            safe_topic = deity_prefix
+        elif safe_topic and hero_marker not in safe_topic.lower():
+            safe_topic = f"{deity_prefix}, {safe_topic}"
+        elif not safe_topic:
+            safe_topic = deity_prefix
+    elif not safe_topic:
+        safe_topic = "sacred ancient Hindu temple at golden sunrise"
+
+    is_dramatic = any(
+        tok in primary_ctx
+        for tok in ("श्राप", "शाप", "मृत्यु", "क्रोध", "वध", "प्रलय", "नरक", "कलयुग", "भयानक", "curse", "death", "war", "battlefield", "ashwatthama", "wrath")
+    )
+    palette_clause = (
+        "intense fiery amber, molten gold and deep crimson twilight atmosphere with glowing embers and volumetric rim light, readable mid-bright contrast (NOT rainbow pink, NOT pitch black)"
+        if is_dramatic
+        else "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows"
+    )
     prompt = (
-        f"Bright sunlit colourful vertical 9:16 Raja Ravi Varma style Indian mythological artwork of {safe_topic}, "
-        "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows, "
-        "anatomically accurate hands and arms, pure clean background illustration with strictly NO text, NO letters, "
+        f"Ultra-detailed vertical 9:16 Raja Ravi Varma meets cinematic 3D Indian mythological artwork of {safe_topic}, "
+        f"{palette_clause}, "
+        "anatomically accurate face and hands, pure clean background illustration with strictly NO text, NO letters, "
         "NO Devanagari, NO Sanskrit script, NO runes, NO glyphs, NO symbols in rays, NO calligraphy, NO words, NO watermark"
     )
     image_gen_fn(prompt, raw_p, "9:16")
@@ -850,12 +865,13 @@ def generate_short_thumbnail(
         pri = " ".join(words) or "असली रहस्य!"
         sec = ""
     badge = ""
-    low_c = f"{topic or ''} {headline or ''}".lower()
+    low_c = f"{subject_hint or ''} {topic or ''} {headline or ''}".lower()
     for tokens, bname in (
         (("गरुड़", "garud", "मृत्यु"), "गरुड़ पुराण"),
         (("शिव", "महादेव", "महाकाल", "कैलाश", "ज्योतिर्लिंग", "shiva"), "शिव पुराण"),
         (("गीता", "gita"), "श्रीमद्भगवद्गीता"),
-        (("महाभारत", "अर्जुन", "कर्ण", "अश्वत्थामा"), "महाभारत"),
+        (("अश्वत्थामा", "ashwatthama"), "महाभारत रहस्य"),
+        (("महाभारत", "अर्जुन", "कर्ण"), "महाभारत"),
         (("हनुमान", "रामायण", "अयोध्या", "राम", "hanuman"), "वाल्मीकि रामायण"),
         (("विष्णु", "एकादशी", "सुदर्शन", "vishnu"), "विष्णु पुराण"),
         (("गणेश", "ganesh"), "गणेश पुराण"),

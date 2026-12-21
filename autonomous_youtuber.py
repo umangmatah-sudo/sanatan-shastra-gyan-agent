@@ -2526,15 +2526,20 @@ def render_video(
             re.sub(r"\s*#shorts\b", "", blueprint.seo_title or "", flags=re.IGNORECASE).strip()
             or blueprint.thumbnail_headline
         )
+        short_thumb_hook = (
+            (blueprint.thumbnail_headline or "").strip()
+            or short_thumb_title
+        )
         thumb_a = generate_short_thumbnail(
             _img_gen_cb,
             blueprint.thumbnail_prompt or blueprint.seo_title,
-            short_thumb_title,
+            short_thumb_hook,
             work_dir / "short_thumb.jpg",
+            subject_hint=short_thumb_title,
         )
         shorts_hook_path: Optional[Path] = create_shorts_hook_frame(
             work_dir / "short_thumb.raw.png",
-            short_thumb_title,
+            short_thumb_hook,
             work_dir / "shorts_hook.png",
         )
     else:
@@ -2993,13 +2998,18 @@ def build_dynamic_hashtags(tags: List[str], is_short: bool = False) -> str:
     base = ["#SanatanDharma", "#Hinduism", "#Bhakti", "#DharmikKatha", "#PuranicKatha", "#Hindi"]
     if is_short:
         base.insert(0, "#Shorts")
+    skip_generic = {
+        "shorts", "youtubeshorts", "ytshorts", "dharmikshorts", "bhaktishorts",
+        "sanatanshorts", "spiritualhindi", "hindi", "hindumythologyinhindi",
+        "sanatandharmainhindi",
+    }
     topic_tags: List[str] = []
     seen = {h.lower() for h in base}
     for raw in tags:
         if not re.match(r"^[a-zA-Z0-9\s]+$", str(raw)):
             continue
         camel = "".join(w.capitalize() for w in str(raw).split() if len(w) > 1)
-        if 3 <= len(camel) <= 24:
+        if 3 <= len(camel) <= 24 and camel.lower() not in skip_generic:
             ht = f"#{camel}"
             if ht.lower() not in seen:
                 seen.add(ht.lower())
@@ -3212,17 +3222,22 @@ def pre_upload_seo_qa_gate(
         print(f"[qa-gate WARN] Title overlaps heavily with recent upload: '{dup}'")
     blueprint.seo_title = clean_title
 
-    # Merge optimized Dharmik tags + Hinglish search tags + live Google Trends (strict <= 400 chars budget)
-    base_tags = optimize_dharmik_tags(blueprint.tags, is_short=is_short)
-    for htag in build_hinglish_search_tags(clean_title, desc_check):
-        if htag.lower() not in {t.lower() for t in base_tags}:
-            base_tags.append(htag)
+    # Merge topic tags -> Hinglish search tags -> ONLY relevant trend keywords -> core Dharmik/Shorts tags
+    # (prevents unrelated trends like "ayodhya" from polluting Ashwatthama/Shiva videos!)
+    hinglish_tags = build_hinglish_search_tags(clean_title, desc_check)
+    context_blob = f"{clean_title} {desc_check} {' '.join(str(t) for t in (blueprint.tags or []))}".lower()
+    relevant_trends: List[str] = []
     trend_snap = get_google_trends_context()
     for kw in (trend_snap.get("top_niche_keywords") or []):
         if isinstance(kw, dict) and kw.get("keyword"):
             k_str = str(kw["keyword"]).strip()
-            if k_str and k_str.lower() not in {t.lower() for t in base_tags}:
-                base_tags.append(k_str)
+            k_low = k_str.lower()
+            if k_str and any(tok in context_blob for tok in k_low.split() if len(tok) >= 4):
+                relevant_trends.append(k_str)
+    base_tags = optimize_dharmik_tags(
+        list(blueprint.tags or []) + hinglish_tags + relevant_trends,
+        is_short=is_short,
+    )
     final_tags: List[str] = []
     seen_tags: set[str] = set()
     char_budget = 0
