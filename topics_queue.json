@@ -1,5 +1,35 @@
 [
   {
+    "cluster_id": "dwadashi_ekadashi_parana_secrets",
+    "sub_niche": "स्कंद पुराण एवं द्वादशी पारण नियम",
+    "playlist_title": "एकादशी एवं द्वादशी के गुप्त पौराणिक नियम",
+    "playlist_id": "PLACrl3xbho-8",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Mokshada and Vaikuntha Ekadashi trending breakout queries combined with Dwadashi tithi today",
+    "panchang_date": "2026-12-21",
+    "long_1": {
+      "topic": "एकादशी व्रत के बाद द्वादशी पारण में न करें यह भूल: स्कंद पुराण का गुप्त नियम",
+      "scripture_sources": "स्कंद पुराण, विष्णु पुराण एवं पद्म पुराण",
+      "angle": "एकादशी व्रत का पूरा पुण्य पाने के लिए द्वादशी पारण का सटीक समय और हरिवासर का त्याग क्यों अनिवार्य है?",
+      "bridge_to_title": "क्या आप भी एकादशी के अगले दिन यह गलती करते हैं?",
+      "bridge_to_hook": "अगर आपने एकादशी का व्रत रखा है लेकिन द्वादशी के दिन हरिवासर समाप्त होने से पहले भोजन कर लिया, तो पुराणों के अनुसार आपका व्रत निष्फल हो जाता है!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "द्वादशी पारण में हरिवासर का नियम",
+        "hook": "एकादशी व्रत का फल शून्य हो जाएगा अगर आपने द्वादशी के दिन यह भूल की! 😱",
+        "core_fact": "स्कंद पुराण के अनुसार द्वादशी तिथि के प्रथम एक-चौथाई भाग को हरिवासर कहते हैं, और इस दौरान पारण करने से एकादशी व्रत का संपूर्ण पुण्य फल नष्ट हो जाता है।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "kXNkASbgH6o"
+    }
+  },
+  {
     "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
     "sub_niche": "रामायण (Ramayan Secrets)",
     "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
