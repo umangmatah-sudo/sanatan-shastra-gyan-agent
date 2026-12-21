@@ -72,19 +72,30 @@ from thumbnail_generator import (
 
 
 def _autoload_local_env(env_path: Path = Path(".env")) -> None:
-    """Load key=value pairs from local .env without overriding existing env vars."""
+    """Load key=value pairs from local .env without overriding existing env vars.
+    When a key appears multiple times in .env, keep the last non-empty value.
+    """
     if not env_path.exists():
         return
     try:
+        parsed: Dict[str, str] = {}
         for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
             k, v = line.split("=", 1)
-            k = k.strip()
+            k = k.strip().lstrip("\ufeff")
             v = v.strip().strip('"').strip("'")
-            if k and k not in os.environ:
+            if k:
+                parsed[k] = v
+        for k, v in parsed.items():
+            if k not in os.environ:
                 os.environ[k] = v
+            elif k.startswith("GEMINI_API_KEY") and v and os.environ[k].strip() != v:
+                print(
+                    f"[warn] Env var {k} (..{os.environ[k][-4:]}) overrides .env value (..{v[-4:]}); "
+                    "verify custom TTS voice ownership."
+                )
     except Exception as exc:
         print(f"[warn] Failed to auto-load {env_path}: {exc}")
 
@@ -1888,6 +1899,8 @@ _GEMINI_VOICE_TWINS = {
     "voice_cwjn1edpzh3y": "voice_yy78peh1x7ey",  # Shorts twin on Key #2
     "voice_gzl2mpfuwjma": "voice_4zhu0p7wyk6j",  # Long-form twin on Key #2
 }
+_GEMINI_VOICE_TWINS_REVERSE = {v: k for k, v in _GEMINI_VOICE_TWINS.items()}
+_GEMINI_VOICE_404_CACHE: set[Tuple[str, str]] = set()
 _LAST_GEMINI_TTS_TS = 0.0
 
 
@@ -1911,22 +1924,32 @@ def _synthesize_gemini_tts(
     style_dir = _classify_hindi_director_style(text)
     raw_wav = audio_path.with_suffix(".gtts_raw.wav")
 
-    # Pass 1: try the requested custom voice (and its project twin) across ALL keys FIRST
-    # before ever falling back to generic preset voices like hi-in-storyteller-1.
+    # Pass 1: try the primary requested custom voice across ALL keys FIRST (immune to key order).
+    # Pass 2: try its project twin (forward or reverse) across ALL keys.
+    # Pass 3: only if no custom voice works on any key, fall back to preset voices.
+    custom_candidates: List[str] = [chosen_voice]
+    twin_voice = _GEMINI_VOICE_TWINS.get(chosen_voice) or _GEMINI_VOICE_TWINS_REVERSE.get(chosen_voice)
+    if twin_voice and twin_voice not in custom_candidates:
+        custom_candidates.append(twin_voice)
+
     attempts_plan: List[Tuple[int, str, str]] = []
-    for key_idx in range(len(keys)):
-        primary_for_key = chosen_voice
-        if key_idx == 1 and chosen_voice in _GEMINI_VOICE_TWINS:
-            primary_for_key = _GEMINI_VOICE_TWINS[chosen_voice]
-        attempts_plan.append((key_idx, primary_for_key, "custom"))
-    for key_idx in range(len(keys)):
-        for fb in ("hi-in-storyteller-1", "Charon"):
-            if fb != chosen_voice:
+    for c_voice in custom_candidates:
+        tier = "custom" if c_voice == chosen_voice else "custom_twin"
+        for key_idx in range(len(keys)):
+            attempts_plan.append((key_idx, c_voice, tier))
+    for fb in ("hi-in-storyteller-1", "Charon"):
+        if fb not in custom_candidates:
+            for key_idx in range(len(keys)):
                 attempts_plan.append((key_idx, fb, "fallback"))
 
     for key_idx, v_id, tier in attempts_plan:
         api_key = keys[key_idx]
+        cache_key = (api_key[-6:], v_id)
+        if cache_key in _GEMINI_VOICE_404_CACHE:
+            continue
         for model_name in GEMINI_TTS_MODELS:
+            if cache_key in _GEMINI_VOICE_404_CACHE:
+                break
             for attempt in range(3):
                 # Gentle pacing to avoid RPM burst rate limits on multi-scene Long-form
                 elapsed = time.time() - _LAST_GEMINI_TTS_TS
@@ -1989,7 +2012,8 @@ def _synthesize_gemini_tts(
                         print(f"[warn] Gemini TTS key#{key_idx+1} {model_name} exhausted ({exc.code}); failing over.")
                         break
                     if exc.code == 404:
-                        print(f"[warn] Gemini TTS key#{key_idx+1} {model_name}/{v_id} returned HTTP 404 (voice not accessible on this key); trying next.")
+                        _GEMINI_VOICE_404_CACHE.add(cache_key)
+                        print(f"[warn] Gemini TTS key#{key_idx+1} {model_name}/{v_id} returned HTTP 404 (cached; voice not accessible on this key).")
                         break
                     print(f"[warn] Gemini TTS key#{key_idx+1} {model_name}/{v_id} HTTP {exc.code}; trying next.")
                     break
