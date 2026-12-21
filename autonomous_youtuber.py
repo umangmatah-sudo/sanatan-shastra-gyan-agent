@@ -218,7 +218,7 @@ You will receive XML-delimited inputs per run:
      * Scene 1 (`0-2.5s` — **MANDATORY SHOCKING HOOK**): Open with **ONE explosive 7-10 word Hindi shock statement or paradox** mid-action (curse, forbidden consequence, shocking number, or unbelievable conflict — e.g. `"महादेव ने क्रोध में ब्रह्मा का पाँचवाँ सिर काट दिया!"`, `"एकादशी पर एक दाना चावल — पूरा व्रत नष्ट?"`). **STRICTLY BAN** slow lead-ins: `"क्या आप जानते हैं"`, `"आज हम जानेंगे"`, `"जानिए"`, `"सुनिए"`, `"नमस्कार"`, `"दोस्तों"`.
      * Scene 2 (`2.5-15s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
      * Scene 3 (`15-27s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
-     * Scene 4 (`27-36s`): **Jaw-Dropping Climax** — complete, punchy closing revelation (NEVER end mid-sentence or with generic "महिमा" filler).
+     * Scene 4 (`27-36s`): **Jaw-Dropping Climax + Related Video Pointer** — complete, punchy closing revelation followed by a crisp 4-7 word spoken pointer directing viewers to tap the clickable link above the title (`"पूरा रहस्य ऊपर दिए गए लिंक पर देखें!"`). **NEVER** say `"कमेंट में लिंक है"` or `"डिस्क्रिप्शन में लिंक है"` (links are not clickable in Shorts comments or descriptions!).
    - **Oral Storyteller Voice Cadence (MANDATORY — Sound Like a Gripping Cinema Narrator, NOT a Textbook):**
      * Write short, punchy **spoken Hindi sentences (6–13 words)**.
      * Use **dramatic pauses (`...` and `—`)** right before major twists, numbers, or curses so the narrator lands the punch.
@@ -3023,6 +3023,11 @@ def build_final_description(
     keyword_line = ", ".join(opt_tags[:10])
     hashtags = build_dynamic_hashtags(opt_tags, is_short=is_short)
     top_link = f"{cross_link_line.strip()}\n\n" if cross_link_line.strip() else ""
+    short_related_hint = (
+        "👆 पूरा वीडियो देखने के लिए टाइटल के ठीक ऊपर दिए गए Related Video लिंक पर क्लिक करें!\n\n"
+        if is_short
+        else ""
+    )
     funnel_line = (
         "📺 पूरी पौराणिक कथाएं और 7-9 मिनट के गहरे रहस्य हमारे चैनल पर देखें: "
         "https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\n"
@@ -3030,10 +3035,16 @@ def build_final_description(
         else ""
     )
     chapters_block = "" if is_short or not chapter_lines else f"Chapters:\n{chapter_lines}\n\n"
+    cta_block = (
+        f"🙏 {cta_label}\n\n"
+        if is_short and "sub_confirmation" in (cta_url or "")
+        else f"🙏 {cta_label}: {cta_url}\n\n"
+    )
     return (
+        f"{short_related_hint}"
         f"{top_link}"
         f"{blueprint.seo_description_intro.strip()}\n\n"
-        f"🙏 {cta_label}: {cta_url}\n\n"
+        f"{cta_block}"
         f"{funnel_line}"
         f"इस वीडियो के मुख्य बिंदु:\n{takeaway_lines}\n\n"
         f"{chapters_block}"
@@ -3469,19 +3480,100 @@ def assign_video_to_series_playlist(
         return playlist_id
 
 
+def _build_short_comment_cta(target_title: str = "") -> str:
+    """Build a YouTube Shorts comment that directs viewers to the clickable Related Video link.
+
+    YouTube disables clickable URLs in Shorts comments and descriptions, so pasting raw URLs
+    leaves viewers with dead plain text. Point directly to the Related Video link above the title.
+    """
+    clean_title = (target_title or "").strip()
+    if clean_title:
+        return (
+            "📺 पूरा वीडियो अभी देखें!\n"
+            "टाइटल के ठीक ऊपर दिए गए लिंक (Related Video) पर क्लिक करें 👆\n"
+            f"👉 {clean_title}\n\n"
+            "🙏 हर हर महादेव! जय श्री कृष्ण!"
+        )
+    return (
+        "📺 इस रहस्य का पूरा वीडियो अभी देखें!\n"
+        "टाइटल के ठीक ऊपर दिए गए लिंक (Related Video) पर क्लिक करें 👆\n\n"
+        "🙏 हर हर महादेव! जय श्री कृष्ण!"
+    )
+
+
+def _resolve_fallback_long_target(
+    topic_text: str,
+    metadata_log_file: Path = Path("published_metadata.json"),
+) -> tuple[Optional[str], str]:
+    """Return (video_id, title) of the best-matching published Long video (or latest Long)."""
+    if not metadata_log_file.exists():
+        return None, ""
+    try:
+        entries = json.loads(metadata_log_file.read_text(encoding="utf-8"))
+    except Exception:
+        return None, ""
+    if not isinstance(entries, list):
+        return None, ""
+
+    long_candidates: List[Dict[str, Any]] = []
+    for m in entries:
+        if not isinstance(m, dict) or not m.get("video_id"):
+            continue
+        title = str(m.get("title") or "").strip()
+        role = str(m.get("role") or "").strip().lower()
+        if "#short" in title.lower() or role.startswith("short"):
+            continue
+        if role.startswith("long") or title:
+            long_candidates.append(m)
+
+    if not long_candidates:
+        return None, ""
+
+    stopwords = {
+        "क्यों", "क्या", "कैसे", "कब", "कहाँ", "कहा", "है", "हैं", "था", "थे", "थी",
+        "का", "की", "के", "को", "में", "से", "पर", "ने", "और", "या", "यह", "वह", "इस",
+        "आप", "भी", "ही", "न", "नहीं", "एक", "सच", "रहस्य", "गुप्त", "असली", "shorts",
+        "video", "full", "story", "hindi", "पुरानी", "कथा", "वाला", "दिया",
+    }
+
+    def _kws(text: str) -> set[str]:
+        toks = re.findall(r"[\w\u0900-\u097F]+", (text or "").lower())
+        return {t for t in toks if len(t) >= 3 and t not in stopwords}
+
+    src_kws = _kws(topic_text)
+    best_item = None
+    best_score = -1
+    for m in reversed(long_candidates):
+        cand_title = str(m.get("title") or "")
+        score = len(src_kws & _kws(cand_title))
+        if score > best_score:
+            best_score = score
+            best_item = m
+
+    if best_item is None:
+        best_item = long_candidates[-1]
+    return str(best_item["video_id"]), str(best_item.get("title") or "")
+
+
 def post_initial_comment(
     video_id: str,
     cta_label: str,
     cta_url: str,
     comment_text: Optional[str] = None,
+    is_short: bool = False,
 ) -> bool:
     try:
         youtube = get_youtube_client()
-        body_text = comment_text or (
-            f"🙏 हर हर महादेव! जय श्री कृष्ण!\n\n"
-            f"इस रहस्य का अगला भाग यहाँ देखें 👇\n"
-            f"{cta_label}: {cta_url}"
-        )
+        if comment_text:
+            body_text = comment_text
+        elif is_short:
+            body_text = _build_short_comment_cta(cta_label)
+        else:
+            body_text = (
+                f"🙏 हर हर महादेव! जय श्री कृष्ण!\n\n"
+                f"इस रहस्य का अगला भाग यहाँ देखें 👇\n"
+                f"{cta_label}: {cta_url}"
+            )
         retry_call(
             lambda: youtube.commentThreads().insert(
                 part="snippet",
@@ -4024,6 +4116,13 @@ def run_cluster_pack(
             ],
             titles=[bp.seo_title, bp.alt_title, bp.title_c or bp.alt_title],
         )
+        # If a paired Short from this cluster was already published earlier (e.g. via short_2 fallback),
+        # immediately link its Related Video pill to this newly uploaded Long video.
+        if long_role == "long_1":
+            for _s_role, _s_id in uploaded_ids.items():
+                if _s_role.startswith("short") and _s_id:
+                    print(f"[funnel] Back-linking pre-published {_s_role} ({_s_id}) -> new {long_role} ({vid})")
+                    link_related_video_in_studio(short_id=_s_id, long_id=vid, long_title=bp.seo_title)
         past_titles.append(bp.seo_title)
         _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=long_role)
         export_blueprint_markdown(vid, bp, item.get("bridge_to_title", "अगला रहस्य"), default_cta_url, chapters)
@@ -4080,7 +4179,6 @@ def run_cluster_pack(
             continue
         target_long = short_item.get("target_long", "long_1")
         target_id = uploaded_ids.get(target_long)
-        target_url = f"https://www.youtube.com/watch?v={target_id}" if target_id else default_cta_url
         target_title = None
         if target_long in rendered_blueprints:
             target_title = rendered_blueprints[target_long].seo_title
@@ -4093,8 +4191,15 @@ def run_cluster_pack(
                 )
             except Exception:
                 target_title = None
+        if not target_id:
+            target_id, fallback_title = _resolve_fallback_long_target(
+                f"{short_item.get('topic', '')} {pack.get('sub_niche', '')}"
+            )
+            if target_id and not target_title:
+                target_title = fallback_title
+        target_url = f"https://www.youtube.com/watch?v={target_id}" if target_id else default_cta_url
         if not target_title:
-            target_title = pack.get(target_long, {}).get("topic", "पूरा रहस्य")[:40]
+            target_title = pack.get(target_long, {}).get("topic", "पूरा रहस्य")[:55]
 
         seed = _pack_to_seed_topic(pack, short_item, is_short=True)
         niche = DEFAULT_CHANNEL_NICHE.format(format="shorts", cta_url=target_url)
@@ -4151,10 +4256,14 @@ def run_cluster_pack(
             video_file, thumb_file, chapters = render_video(
                 client, bp, work_dir, aspect_ratio="9:16", thumb_prefix=short_role
             )
-        cross_line = f"📺 इस कहानी का पूरा रहस्य यहाँ देखें ({target_title}): {target_url}"
+        cross_line = (
+            f"📺 पूरा वीडियो देखें ({target_title}): {target_url}"
+            if target_id
+            else ""
+        )
         desc = build_final_description(
             bp,
-            cta_label=f"पूरा वीडियो देखें ({target_title[:36]})",
+            cta_label=f"पूरा वीडियो देखने के लिए ऊपर Related Video पर क्लिक करें ({target_title[:45]})",
             cta_url=target_url,
             chapters=chapters,
             is_short=True,
@@ -4175,8 +4284,8 @@ def run_cluster_pack(
         uploaded_ids[short_role] = vid
         past_titles.append(bp.seo_title)
         _record_published_metadata(vid, bp, cluster_id=pack["cluster_id"], role=short_role)
-        comment_text = f"📺 पूरा 8-मिनट का रहस्य यहाँ देखें 👇\n{target_title}: {target_url}"
-        post_initial_comment(vid, target_title, target_url, comment_text=comment_text)
+        comment_text = _build_short_comment_cta(target_title)
+        post_initial_comment(vid, target_title, target_url, comment_text=comment_text, is_short=True)
         pin_comment_in_studio(vid)
         if target_id:
             link_related_video_in_studio(short_id=vid, long_id=target_id, long_title=target_title)
@@ -4208,17 +4317,56 @@ def run_cluster_pack(
             alt_pack = raw_queue[alt_idx]
             alt_short = alt_pack["shorts"][0]
             alt_seed = f"{alt_short['topic']} — {alt_short.get('hook', '')} {alt_short.get('core_fact', '')}".strip()
-            print(f"[sop] {mode} pulling unique pending Short from cluster '{alt_pack.get('cluster_id')}'.")
-            run_pipeline(
+            fb_long_id, fb_long_title = _resolve_fallback_long_target(
+                f"{alt_short.get('topic', '')} {alt_pack.get('sub_niche', '')}"
+            )
+            fb_url = f"https://www.youtube.com/watch?v={fb_long_id}" if fb_long_id else default_cta_url
+            fb_label = fb_long_title or "पूरा रहस्य यहाँ देखें"
+            print(
+                f"[sop] {mode} pulling unique pending Short from cluster '{alt_pack.get('cluster_id')}' "
+                f"(funneling to Long={fb_long_id or 'none'})."
+            )
+            alt_vid = run_pipeline(
                 seed_topic=alt_seed,
-                cta_label="पूरा रहस्य यहाँ देखें",
-                cta_url=default_cta_url,
+                cta_label=fb_label,
+                cta_url=fb_url,
                 video_format="shorts",
                 privacy_status="public",
                 history_file=history_file,
                 dry_run=False,
+                target_long_id=fb_long_id,
+                target_long_title=fb_long_title,
+                cluster_id=alt_pack.get("cluster_id"),
+                role=mode,
+                playlist_title=alt_pack.get("playlist_title"),
+                playlist_id=alt_pack.get("playlist_id"),
             )
-            alt_pack["status"] = "completed"
+            if alt_vid:
+                # Keep alt_pack pending so its long_1 is NOT skipped; record short_1 to prevent duplicates.
+                alt_uploaded = dict(alt_pack.get("uploaded_ids") or {})
+                alt_uploaded["short_1"] = alt_vid
+                alt_pack["uploaded_ids"] = alt_uploaded
+                if "long_1" in alt_uploaded:
+                    alt_pack["status"] = "completed"
+                raw_queue[alt_idx] = alt_pack
+                items_summary.append({
+                    "role": mode,
+                    "video_id": alt_vid,
+                    "blueprint": YouTubeBlueprint(
+                        approved=True,
+                        seo_title=str(alt_short.get("topic") or mode),
+                        alt_title=str(alt_short.get("topic") or mode),
+                        seo_description_intro="",
+                        key_takeaways=["", "", ""],
+                        tags=["sanatan dharma", "hindu mythology", "shorts", "hindi", "katha", "puran", "gyan", "vedas", "shastra", "bhakti"],
+                        thumbnail_headline="",
+                        thumbnail_prompt="",
+                        scenes=[],
+                    ),
+                    "ist_label": slots[mode]["ist_label"],
+                    "target_long_id": fb_long_id or "paired Long",
+                    "companion_comment": _build_short_comment_cta(fb_long_title),
+                })
 
     if mode != "dry_run":
         history_file.write_text(json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -4248,7 +4396,13 @@ def run_pipeline(
     privacy_status: Literal["public", "unlisted", "private"] = "public",
     history_file: Path = Path("published_titles.json"),
     dry_run: bool = False,
-) -> None:
+    target_long_id: Optional[str] = None,
+    target_long_title: Optional[str] = None,
+    cluster_id: Optional[str] = None,
+    role: Optional[str] = None,
+    playlist_title: Optional[str] = None,
+    playlist_id: Optional[str] = None,
+) -> Optional[str]:
     keys = get_gemini_keys()
     if not keys:
         raise EnvironmentError("Set GEMINI_API_KEY (or GEMINI_API_KEY_2 / GEMINI_API_KEYS).")
@@ -4258,16 +4412,29 @@ def run_pipeline(
         if history_file.exists()
         else []
     )
+    is_short = video_format == "shorts"
+    if is_short and not target_long_id:
+        match_v = re.search(r"[?&]v=([A-Za-z0-9_-]{11})", cta_url or "")
+        if match_v:
+            target_long_id = match_v.group(1)
+            target_long_title = target_long_title or cta_label
+        else:
+            target_long_id, fb_title = _resolve_fallback_long_target(seed_topic)
+            if target_long_id:
+                target_long_title = target_long_title or fb_title
+                cta_url = f"https://www.youtube.com/watch?v={target_long_id}"
+                cta_label = target_long_title
+
     channel_niche = DEFAULT_CHANNEL_NICHE.format(format=video_format, cta_url=cta_url)
 
     blueprint = generate_video_blueprint(client, channel_niche, past_titles, seed_topic)
     if not blueprint.approved:
         print(f"Skipped topic per policy/dedup gate: {blueprint.rejection_reason}")
-        return
+        return None
 
     if dry_run:
         print(blueprint.model_dump_json(indent=2))
-        return
+        return None
 
     aspect_ratio = "16:9" if video_format == "long_form" else "9:16"
     work_dir = Path("./build_artifacts")
@@ -4277,9 +4444,18 @@ def run_pipeline(
         work_dir,
         aspect_ratio=aspect_ratio,
     )
-    is_short = video_format == "shorts"
+    cross_line = (
+        f"📺 पूरा वीडियो देखें ({target_long_title or cta_label}): {cta_url}"
+        if is_short and target_long_id
+        else ""
+    )
     description = build_final_description(
-        blueprint, cta_label, cta_url, chapters, is_short=is_short
+        blueprint,
+        cta_label,
+        cta_url,
+        chapters,
+        is_short=is_short,
+        cross_link_line=cross_line,
     )
 
     video_id = publish_to_youtube(
@@ -4289,10 +4465,24 @@ def run_pipeline(
         description=description,
         privacy_status=privacy_status,
         is_short=is_short,
+        playlist_title=playlist_title,
+        playlist_id=playlist_id,
     )
 
     export_blueprint_markdown(video_id, blueprint, cta_label, cta_url, chapters)
-    post_initial_comment(video_id, cta_label, cta_url)
+    post_initial_comment(
+        video_id,
+        target_long_title or cta_label,
+        cta_url,
+        comment_text=_build_short_comment_cta(target_long_title or "") if is_short else None,
+        is_short=is_short,
+    )
+    if is_short and target_long_id:
+        link_related_video_in_studio(
+            short_id=video_id,
+            long_id=target_long_id,
+            long_title=target_long_title or "",
+        )
     if not is_short:
         ab_ok = upload_ab_thumbnails_in_studio(
             video_id,
@@ -4318,7 +4508,7 @@ def run_pipeline(
     history_file.write_text(
         json.dumps(past_titles, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    _record_published_metadata(video_id, blueprint)
+    _record_published_metadata(video_id, blueprint, cluster_id=cluster_id, role=role)
     if video_format == "long_form":
         q_file = Path("topics_queue.json")
         try:
@@ -4327,7 +4517,7 @@ def run_pipeline(
                 "seed_topic": (
                     f"35-second cliffhanger Teaser Short for '{blueprint.seo_title}': "
                     "Reveal the single most astonishing fact from this story and tell viewers "
-                    "'पूरा वीडियो हमारे चैनल पर देखें!'"
+                    "'पूरा रहस्य ऊपर दिए गए लिंक पर देखें!'"
                 ),
                 "cta_label": f"पूरा वीडियो देखें ({blueprint.seo_title[:36]})",
                 "cta_url": f"https://www.youtube.com/watch?v={video_id}",
@@ -4339,6 +4529,7 @@ def run_pipeline(
         except Exception as exc:
             print(f"[warn] Could not queue teaser short ({exc})")
     print(f"Published ({privacy_status}): https://www.youtube.com/watch?v={video_id}")
+    return video_id
 
 
 def main() -> None:
