@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-12-20T16:23:57.800623+00:00",
+  "synced_at": "2026-12-21T04:55:33.998132+00:00",
   "total_videos": 43,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6517,
+      "total_views": 6531,
       "total_likes": 337,
-      "avg_views": 250.65,
-      "like_view_ratio": 0.0517
+      "avg_views": 251.19,
+      "like_view_ratio": 0.0516
     },
     "jyotirlinga_rudra_mysteries_20261208": {
       "videos": 2,
@@ -67,34 +67,34 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 52,
+      "total_views": 56,
       "total_likes": 1,
-      "avg_views": 26.0,
-      "like_view_ratio": 0.0192
+      "avg_views": 28.0,
+      "like_view_ratio": 0.0179
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
-      "total_views": 29,
+      "total_views": 30,
       "total_likes": 2,
-      "avg_views": 29.0,
-      "like_view_ratio": 0.069
+      "avg_views": 30.0,
+      "like_view_ratio": 0.0667
     }
   },
   "format_summary": {
     "long_form": {
       "count": 15,
-      "total_views": 675,
-      "avg_views": 45.0,
-      "avg_like_ratio": 0.0281,
-      "avg_view_percentage": 30.78,
+      "total_views": 679,
+      "avg_views": 45.27,
+      "avg_like_ratio": 0.028,
+      "avg_view_percentage": 36.07,
       "total_subscribers_gained": 0
     },
     "shorts": {
       "count": 28,
-      "total_views": 8914,
-      "avg_views": 318.36,
-      "avg_like_ratio": 0.0665,
-      "avg_view_percentage": 55.29,
+      "total_views": 8929,
+      "avg_views": 318.89,
+      "avg_like_ratio": 0.0664,
+      "avg_view_percentage": 55.62,
       "total_subscribers_gained": 29
     }
   },
@@ -118,10 +118,10 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6517,
+      "total_views": 6531,
       "total_likes": 337,
-      "avg_views": 250.65,
-      "like_view_ratio": 0.0517
+      "avg_views": 251.19,
+      "like_view_ratio": 0.0516
     },
     {
       "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
@@ -134,10 +134,10 @@
     {
       "cluster_id": "hanuman_shani_karma_secret_2026",
       "videos": 1,
-      "total_views": 29,
+      "total_views": 30,
       "total_likes": 2,
-      "avg_views": 29.0,
-      "like_view_ratio": 0.069
+      "avg_views": 30.0,
+      "like_view_ratio": 0.0667
     }
   ],
   "top_retained_shorts": [
@@ -409,9 +409,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 18.52,
-      "avg_view_duration_sec": 110.0,
-      "watch_minutes": 143.0,
+      "avg_view_percentage": 19.77,
+      "avg_view_duration_sec": 118.0,
+      "watch_minutes": 155.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-11T12:30:01Z"
     },
@@ -422,13 +422,13 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 506.0,
-      "views": 99,
+      "views": 102,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0202,
-      "avg_view_percentage": 38.02,
+      "like_view_ratio": 0.0196,
+      "avg_view_percentage": 37.98,
       "avg_view_duration_sec": 192.0,
-      "watch_minutes": 269.0,
+      "watch_minutes": 276.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T09:38:49Z"
     },
@@ -460,9 +460,9 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.0122,
-      "avg_view_percentage": 25.26,
-      "avg_view_duration_sec": 105.0,
-      "watch_minutes": 121.0,
+      "avg_view_percentage": 26.14,
+      "avg_view_duration_sec": 109.0,
+      "watch_minutes": 128.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-08T05:40:13Z"
     },
@@ -473,13 +473,13 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 64,
+      "views": 65,
       "likes": 3,
       "comments": 1,
-      "like_view_ratio": 0.0469,
-      "avg_view_percentage": 58.56,
-      "avg_view_duration_sec": 40.0,
-      "watch_minutes": 14.0,
+      "like_view_ratio": 0.0462,
+      "avg_view_percentage": 59.91,
+      "avg_view_duration_sec": 41.0,
+      "watch_minutes": 15.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-05T21:52:07Z"
     },
@@ -575,13 +575,13 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 54.0,
-      "views": 37,
+      "views": 41,
       "likes": 1,
       "comments": 1,
-      "like_view_ratio": 0.027,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "like_view_ratio": 0.0244,
+      "avg_view_percentage": 42.14,
+      "avg_view_duration_sec": 22.0,
+      "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T06:48:48Z"
     },
@@ -589,16 +589,16 @@
       "video_id": "N36x4S8Qo8s",
       "title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
       "cluster_id": "legacy",
-      "role": "long",
+      "role": "long_form",
       "format": "long_form",
       "duration_sec": 640.0,
       "views": 35,
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0571,
-      "avg_view_percentage": 22.98,
-      "avg_view_duration_sec": 147.0,
-      "watch_minutes": 45.0,
+      "avg_view_percentage": 21.24,
+      "avg_view_duration_sec": 135.0,
+      "watch_minutes": 67.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:18Z"
     },
@@ -643,15 +643,32 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 33.0,
-      "views": 29,
+      "views": 30,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.069,
+      "like_view_ratio": 0.0667,
       "avg_view_percentage": 0.0,
       "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T07:55:37Z"
+    },
+    {
+      "video_id": "Y19glFQhSOI",
+      "title": "मांस खाने का खतरनाक सच! #Shorts",
+      "cluster_id": "legacy",
+      "role": "shorts",
+      "format": "shorts",
+      "duration_sec": 47.0,
+      "views": 26,
+      "likes": 2,
+      "comments": 0,
+      "like_view_ratio": 0.0769,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-19T14:31:28Z"
     },
     {
       "video_id": "bKDqPiFjkWI",
@@ -664,9 +681,9 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.04,
-      "avg_view_percentage": 12.19,
-      "avg_view_duration_sec": 36.0,
-      "watch_minutes": 11.0,
+      "avg_view_percentage": 16.02,
+      "avg_view_duration_sec": 47.0,
+      "watch_minutes": 17.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:09Z"
     },
@@ -698,28 +715,11 @@
       "likes": 3,
       "comments": 1,
       "like_view_ratio": 0.1667,
-      "avg_view_percentage": 44.5,
-      "avg_view_duration_sec": 20.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 35.59,
+      "avg_view_duration_sec": 16.0,
+      "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-17T17:17:15Z"
-    },
-    {
-      "video_id": "Y19glFQhSOI",
-      "title": "मांस खाने का खतरनाक सच! #Shorts",
-      "cluster_id": "legacy",
-      "role": "short",
-      "format": "shorts",
-      "duration_sec": 47.0,
-      "views": 18,
-      "likes": 2,
-      "comments": 0,
-      "like_view_ratio": 0.1111,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-19T14:31:28Z"
     },
     {
       "video_id": "OtvgJqS6W10",
@@ -749,9 +749,9 @@
       "likes": 2,
       "comments": 1,
       "like_view_ratio": 0.1667,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 104.23,
+      "avg_view_duration_sec": 42.0,
+      "watch_minutes": 2.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T17:11:52Z"
     },
@@ -783,9 +783,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 50.89,
-      "avg_view_duration_sec": 22.0,
-      "watch_minutes": 1.0,
+      "avg_view_percentage": 51.16,
+      "avg_view_duration_sec": 23.0,
+      "watch_minutes": 2.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T13:30:06Z"
     },
@@ -851,8 +851,8 @@
       "likes": 2,
       "comments": 1,
       "like_view_ratio": 0.4,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
+      "avg_view_percentage": 45.61,
+      "avg_view_duration_sec": 18.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T08:34:58Z"
@@ -902,11 +902,28 @@
       "likes": 0,
       "comments": 1,
       "like_view_ratio": 0.0,
+      "avg_view_percentage": 45.83,
+      "avg_view_duration_sec": 16.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-18T14:25:32Z"
+    },
+    {
+      "video_id": "tkULKELWOQE",
+      "title": "हनुमान जी को सिंदूर क्यों? #Shorts",
+      "cluster_id": "legacy",
+      "role": "shorts",
+      "format": "shorts",
+      "duration_sec": 34.0,
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
       "avg_view_percentage": 0.0,
       "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
-      "published_at": "2026-12-18T14:25:32Z"
+      "published_at": "2026-12-20T14:52:36Z"
     },
     {
       "video_id": "Ed12nAid4N4",
@@ -936,28 +953,11 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 99.32,
+      "avg_view_duration_sec": 73.0,
+      "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-17T12:30:00Z"
-    },
-    {
-      "video_id": "tkULKELWOQE",
-      "title": "हनुमान जी को सिंदूर क्यों? #Shorts",
-      "cluster_id": "legacy",
-      "role": "short",
-      "format": "shorts",
-      "duration_sec": 34.0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-20T14:52:36Z"
     }
   ]
 }

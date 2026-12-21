@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-20T04:55:02.141084+00:00",
+  "generated_at": "2026-12-21T04:59:19.514008+00:00",
   "data_source": "youtube_api_live",
-  "apply_edits": true,
+  "apply_edits": false,
   "auto_queue": true,
   "summary": {
     "total_videos": 40,
-    "avg_seo_score": 95.8,
+    "avg_seo_score": 96.6,
     "winners": 5,
-    "needs_rescue": 28,
-    "applied_edits": 5,
-    "thumbnails_uploaded": 5,
+    "needs_rescue": 34,
+    "applied_edits": 0,
+    "thumbnails_uploaded": 0,
     "ideas_generated": 3,
     "ideas_queued": 3
   },
@@ -28,24 +28,24 @@
     ]
   },
   "queue_prioritization": {
-    "total": 36,
+    "total": 39,
     "deduped": 0,
-    "pending_sorted": 27,
+    "pending_sorted": 29,
     "top_pending": [
-      {
-        "cluster_id": "hanuman_shani_karma_secret_2026",
-        "priority_score": 100.0
-      },
-      {
-        "cluster_id": "hanuman_boon_mystery_20261218_mgr",
-        "priority_score": 100.0
-      },
       {
         "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
         "priority_score": 100.0
       },
       {
         "cluster_id": "ashwatthama_curse_mystery_mgr",
+        "priority_score": 100.0
+      },
+      {
+        "cluster_id": "mahabharat_krishna_curse_mgr",
+        "priority_score": 100.0
+      },
+      {
+        "cluster_id": "ramayan_ayodhya_lakshman_mgr",
         "priority_score": 100.0
       },
       {
@@ -55,21 +55,9 @@
     ]
   },
   "hook_grader": {
-    "graded": 27,
+    "graded": 29,
     "rewritten": 0,
     "details": [
-      {
-        "cluster_id": "hanuman_shani_karma_secret_2026",
-        "score": 100,
-        "rewritten": false,
-        "reason": "Strong curiosity hook"
-      },
-      {
-        "cluster_id": "hanuman_boon_mystery_20261218_mgr",
-        "score": 100,
-        "rewritten": false,
-        "reason": "Strong curiosity hook"
-      },
       {
         "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
         "score": 100,
@@ -83,13 +71,25 @@
         "reason": "Strong curiosity hook"
       },
       {
+        "cluster_id": "mahabharat_krishna_curse_mgr",
+        "score": 100,
+        "rewritten": false,
+        "reason": "Strong curiosity hook"
+      },
+      {
+        "cluster_id": "ramayan_ayodhya_lakshman_mgr",
+        "score": 100,
+        "rewritten": false,
+        "reason": "Strong curiosity hook"
+      },
+      {
         "cluster_id": "mahakal_ritual_secret_20261218_mgr",
         "score": 100,
         "rewritten": false,
         "reason": "Strong curiosity hook"
       },
       {
-        "cluster_id": "mahabharat_weapons_curses_03",
+        "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
         "score": 100,
         "rewritten": false,
         "reason": "Strong curiosity hook"
@@ -98,29 +98,63 @@
   },
   "outlier_benchmark": {
     "niche_sample_size": 12,
-    "niche_avg_title_len": 87.1,
-    "niche_curiosity_rate": 0.67,
-    "channel_avg_title_len": 51.0,
-    "channel_curiosity_rate": 0.68,
+    "niche_avg_title_len": 87.7,
+    "niche_curiosity_rate": 0.75,
+    "channel_avg_title_len": 52.2,
+    "channel_curiosity_rate": 0.72,
     "gaps": [
       "Channel title structure matches or exceeds niche outlier benchmark."
     ]
   },
   "watchdog": {
     "status": "HEALTHY",
-    "runs_24h": 2,
+    "runs_24h": 3,
     "failed_24h": 0,
     "failures": [],
     "issue_opened": false
   },
   "videos": [
     {
+      "video_id": "tkULKELWOQE",
+      "title": "हनुमान जी को सिंदूर क्यों? #Shorts",
+      "format": "shorts",
+      "duration_sec": 34.0,
+      "age_hours": 14.1,
+      "views": 2,
+      "likes": 0,
+      "avg_view_percentage": 0.0,
+      "traffic_sources": {},
+      "seo": {
+        "seo_score": 100,
+        "title_score": 35,
+        "issues": []
+      },
+      "thumbnail": {
+        "url": "https://i.ytimg.com/vi/tkULKELWOQE/maxresdefault.jpg",
+        "status": "checked",
+        "width": 1280,
+        "height": 720,
+        "brightness": 62.1,
+        "contrast": 50.1,
+        "issues": []
+      },
+      "thumbnail_action": null,
+      "diagnosis": {
+        "status": "MONITORING",
+        "reasons": [
+          "Video is <24h old — still gathering impressions"
+        ]
+      },
+      "suggested_edit": null,
+      "edit_applied": false
+    },
+    {
       "video_id": "Y19glFQhSOI",
       "title": "मांस खाने का खतरनाक सच! #Shorts",
       "format": "shorts",
       "duration_sec": 47.0,
-      "age_hours": 14.1,
-      "views": 16,
+      "age_hours": 38.4,
+      "views": 26,
       "likes": 2,
       "avg_view_percentage": 0.0,
       "traffic_sources": {},
@@ -142,14 +176,38 @@
           "Thumbnail too dark (brightness 48.8) — boost golden/saffron glow"
         ]
       },
-      "thumbnail_action": null,
+      "thumbnail_action": {
+        "generated": true,
+        "uploaded": false,
+        "path": "build_artifacts/rescue_thumbs/rescue_Y19glFQhSOI.jpg"
+      },
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 48.8) — boost golden/saffron glow"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "मांस खाने का यह भयानक सच चौका देगा! #Shorts",
+        "suggested_description": "श्रीमद्भागवत गीता और पुराणों के अनुसार मांस खाने का भयानक परिणाम क्या होता है? जानिए सनातन शास्त्रों का यह कड़वा सच। Like, Subscribe and Share for more Sanatan Gyan! #bhagavadgita #sanatan #krishna #shorts",
+        "suggested_tags": [
+          "maans khane ke nuksan",
+          "bhagavad gita",
+          "sanatan shastra gyan",
+          "krishna",
+          "ramayan",
+          "hindu mythology",
+          "garuda purana",
+          "ekadashi",
+          "ayodhya",
+          "shastriye gyan",
+          "dharmik katha",
+          "shorts"
+        ],
+        "thumbnail_text_overlay": "मांस खाने का सच!",
+        "thumbnail_redesign_brief": "Increase overall brightness and add a vibrant saffron and golden divine glow around the central warning symbol. Use high contrast with sharp bold white and yellow Hindi text.",
+        "hook_diagnosis_advice": "The 0 percent retention is caused by a slow, dark opening. Start the first 3 seconds directly with a shocking shastra warning and intense background music to stop the scroll immediately."
+      },
       "edit_applied": false
     },
     {
@@ -157,8 +215,8 @@
       "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
       "format": "shorts",
       "duration_sec": 59.0,
-      "age_hours": 20.5,
-      "views": 13,
+      "age_hours": 44.8,
+      "views": 15,
       "likes": 0,
       "avg_view_percentage": 0.0,
       "traffic_sources": {},
@@ -180,14 +238,40 @@
           "Thumbnail too dark (brightness 39.2) — boost golden/saffron glow"
         ]
       },
-      "thumbnail_action": null,
+      "thumbnail_action": {
+        "generated": true,
+        "uploaded": false,
+        "path": "build_artifacts/rescue_thumbs/rescue_OtvgJqS6W10.jpg"
+      },
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "OVER_DURATION_SHORT: 59s exceeds winning 35-43s sweet spot",
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 39.2) — boost golden/saffron glow"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "मृत्यु के बाद आत्मा अकेली क्यों जाती है? 😱 जानिए गीता का सच! #Shorts",
+        "suggested_description": "गरुड़ पुराण और श्रीमद्भागवत गीता के अनुसार मृत्यु के बाद आत्मा का सफर कैसा होता है? जानिए इस वीडियो में सनातन धर्म का सबसे बड़ा रहस्य। Subscribe to Sanatan Shastra Gyan for more divine wisdom. #SanatanDharma #BhagavadGita #GarudPuran #Shorts #HindiMythology",
+        "suggested_tags": [
+          "Sanatan Shastra Gyan",
+          "Garud Puran",
+          "Bhagavad Gita",
+          "मृत्यु के बाद क्या होता है",
+          "atma ka safar",
+          "ekadashi",
+          "krishna",
+          "ramayan",
+          "ayodhya",
+          "bhagavad gita hindi",
+          "sanatan dharma",
+          "shorts",
+          "hindi mythology"
+        ],
+        "thumbnail_text_overlay": "मृत्यु का अंतिम सच!",
+        "thumbnail_redesign_brief": "थंबनेल का ब्राइटनेस बढ़ाएं। बैकग्राउंड में गहरा काला रंग हटाकर दिव्य केसरिया (Saffron) और सुनहरी (Golden) रोशनी का ग्लो दें। आत्मा का अलौकिक रूप और यमलोक/श्री कृष्ण का प्रतीकात्मक चित्र लगाएं। टेक्स्ट को बोल्ड पीले रंग में रखें।",
+        "hook_diagnosis_advice": "59 सेकंड का शॉर्ट्स बहुत लंबा है। दर्शक शुरुआती 3 सेकंड में ही स्क्रॉल कर रहे हैं। वीडियो को 35-40 सेकंड में एडिट करें और शुरुआत इस दमदार हुक से करें: 'क्या आप जानते हैं मृत्यु के तुरंत बाद आत्मा कहां जाती है?' सस्पेंस तुरंत बनाएं और बैकग्राउंड म्यूजिक में गरुड़ पुराण की थीम ट्यून यूज करें।"
+      },
       "edit_applied": false
     },
     {
@@ -195,8 +279,8 @@
       "title": "शनिदेव ने हनुमान जी को क्यों प्रणाम किया? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 33.0,
-      "age_hours": 20.7,
-      "views": 29,
+      "age_hours": 45.0,
+      "views": 30,
       "likes": 2,
       "avg_view_percentage": 0.0,
       "traffic_sources": {},
@@ -216,14 +300,40 @@
           "Thumbnail too dark (brightness 49.1) — boost golden/saffron glow"
         ]
       },
-      "thumbnail_action": null,
+      "thumbnail_action": {
+        "generated": true,
+        "uploaded": false,
+        "path": "build_artifacts/rescue_thumbs/rescue_XYtNcP3_Yfs.jpg"
+      },
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 49.1) — boost golden/saffron glow"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "हनुमान जी के सामने क्यों कांपने लगे शनिदेव? 😱 #Shorts",
+        "suggested_description": "जानिए क्यों भगवान शनिदेव ने श्री हनुमान जी के सामने अपना सिर झुकाया। रामायण और सनातन शास्त्रों का यह गुप्त रहस्य जानकर आप भी हैरान रह जाएंगे! Watch till end & Subscribe to Sanatan Shastra Gyan. #Hanuman #Shanidev #Ramayan #SanatanDharma #Shorts",
+        "suggested_tags": [
+          "hanuman ji",
+          "shanidev",
+          "shanidev aur hanuman ji",
+          "ramayan katha",
+          "sanatan shastra gyan",
+          "hindu mythology shorts",
+          "shani dev katha",
+          "hanuman chalisa",
+          "bhakti shorts",
+          "sanatan dharma",
+          "ayodhya",
+          "ramayan",
+          "ekadashi",
+          "krishna"
+        ],
+        "thumbnail_text_overlay": "शनिदेव क्यों झुके?",
+        "thumbnail_redesign_brief": "Increase thumbnail brightness to 80+. Create high contrast between a glowing golden-saffron divine aura around Lord Hanuman and dark stormy lightning behind Shanidev. Show Shanidev with folded hands in a shocked, respectful posture. Place bold yellow text with a thick black outline at the top.",
+        "hook_diagnosis_advice": "0% retention indicates viewers swipe away immediately. The opening lacks instant tension. Fix the first 3 seconds: Start directly with a dramatic impact sound and a fast voiceover asking 'क्या आप जानते हैं शनिदेव हनुमान जी से क्यों डरते हैं?' instead of slow intros or silence."
+      },
       "edit_applied": false
     },
     {
@@ -231,11 +341,15 @@
       "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
       "format": "shorts",
       "duration_sec": 54.0,
-      "age_hours": 21.8,
-      "views": 33,
+      "age_hours": 46.1,
+      "views": 41,
       "likes": 1,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 42.14,
+      "traffic_sources": {
+        "NO_LINK_OTHER": 0,
+        "EXT_URL": 2,
+        "SHORTS": 5
+      },
       "seo": {
         "seo_score": 93,
         "title_score": 35,
@@ -255,14 +369,39 @@
           "Low visual contrast (35.4) — add bolder subject/text separation"
         ]
       },
-      "thumbnail_action": null,
+      "thumbnail_action": {
+        "generated": true,
+        "uploaded": false,
+        "path": "build_artifacts/rescue_thumbs/rescue_fEDapFLDzHM.jpg"
+      },
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "RETENTION_DROP: Avg view 42.1% < 45% target — tighten opening 3 seconds & pacing",
+          "OVER_DURATION_SHORT: 54s exceeds winning 35-43s sweet spot",
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 26.4) — boost golden/saffron glow; Low visual contrast (35.4) — add bolder subject/text separation"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "शव को अकेला क्यों छोड़ते हैं? 😱 गरुड़ पुराण #Shorts",
+        "suggested_description": "शव को अकेला क्यों नहीं छोड़ते? जानिए गरुड़ पुराण का सबसे बड़ा और चौंकाने वाला रहस्य। Bhagavad Gita aur Garur Puran ke anusaar antim sanskar ke niyam. Like, share and subscribe for more Sanatan Shastra Gyan! #GarurPuran #SanatanShastra #BhagavadGita #Shorts",
+        "suggested_tags": [
+          "garur puran",
+          "sanatan shastra gyan",
+          "bhagavad gita",
+          "krishna",
+          "ramayan",
+          "ekadashi",
+          "ayodhya",
+          "antim sanskar",
+          "garur puran rahasya",
+          "hindu mythology",
+          "shorts"
+        ],
+        "thumbnail_text_overlay": "शव अकेला क्यों?",
+        "thumbnail_redesign_brief": "Increase brightness to highlight the mysterious silhouette against a glowing saffron and golden background. Add high contrast between the subject and the dark surroundings to instantly grab attention on mobile screens.",
+        "hook_diagnosis_advice": "Viewers are dropping off because the 54-second duration is too long and the first 3 seconds lack an immediate visual or auditory shock. Cut the intro fluff, start directly with the mysterious question about the corpse, and keep total video length under 43 seconds for higher retention."
+      },
       "edit_applied": false
     },
     {
@@ -270,11 +409,15 @@
       "title": "क्यों विष्णु जी ने शिव जी को चढ़ाई अपनी आँख? #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 35.4,
-      "views": 11,
+      "age_hours": 59.7,
+      "views": 12,
       "likes": 2,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 104.23,
+      "traffic_sources": {
+        "NO_LINK_OTHER": 0,
+        "YT_SEARCH": 4,
+        "SHORTS": 6
+      },
       "seo": {
         "seo_score": 100,
         "title_score": 35,
@@ -299,44 +442,44 @@
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
+          "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
           "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 27.0) — boost golden/saffron glow"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "जब विष्णु जी ने निकाली अपनी आँख! 😱 जानिए रहस्य #Shorts",
-        "suggested_description": "भगवान विष्णु ने महादेव शिव को अपनी दिव्य आँख क्यों अर्पित की? जानिए शास्त्रों में वर्णित इस अद्भुत कथा के पीछे का रहस्य। सनातन धर्म से जुड़े गूढ़ रहस्यों के लिए चैनल को तुरंत सब्सक्राइब करें। Learn the divine story of Lord Vishnu offering his lotus eye to Lord Shiva. Subscribe to Sanatan Shastra Gyan for more Vedic and mythological insights. #Shorts #Mahadev #LordVishnu #SanatanDharma #HinduMythology #Ekadashi",
+        "suggested_title": "विष्णु जी ने क्यों दी शिव जी को अपनी आँख? 👁️ #Shorts",
+        "suggested_description": "जानिए पौराणिक कथा क्यों भगवान विष्णु ने शिव जी को अपनी एक आँख अर्पित कर दी थी। सनातन संस्कृति के ऐसे ही रहस्यों के लिए सब्सक्राइब करें Sanatan Shastra Gyan। #ekadashi #krishna #ramayan #bhagavadgita #shorts",
         "suggested_tags": [
-          "vishnu ji ne aankh kyu chadhayi",
-          "shiv ji aur vishnu ji katha",
-          "kamalnayan vishnu story",
-          "sanatan shastra gyan",
-          "mahadev shorts",
-          "vishnu ji shorts",
-          "sanatan dharma facts",
-          "mythological mystery hindi",
-          "ramayan facts",
-          "bhagavad gita lessons",
-          "lord shiva vishnu leela",
+          "vishnu shiva story",
           "hindu mythology shorts",
+          "sanatan shastra gyan",
+          "bhagavad gita",
+          "krishna",
           "ekadashi",
-          "hanuman"
+          "ramayan",
+          "ayodhya",
+          "pauranik katha",
+          "hindu gods facts"
         ],
-        "thumbnail_text_overlay": "आँख का बलिदान क्यों?",
-        "thumbnail_redesign_brief": "थंबनेल का ब्राइटनेस 27% से बढ़ाकर 75%+ करें। बैकग्राउंड में दिव्य स्वर्णिम और भगवा (Golden/Saffron) तेज दिखाएं। एक तरफ महादेव का शांत रूप और दूसरी तरफ विष्णु जी के हाथ में कमल/आँख अर्पित करने का नाटकीय और हाई-कंट्रास्ट विजुअल रखें। टेक्स्ट को पीले और सफेद बोल्ड फॉन्ट में डार्क आउटलाइन के साथ रखें ताकि मोबाइल स्क्रीन पर तुरंत ध्यान आकर्षित हो।",
-        "hook_diagnosis_advice": "0% रिटेंशन का अर्थ है कि दर्शक पहले 2 सेकंड में ही स्वाइप कर रहे हैं। वीडियो की शुरुआत किसी नमस्ते या धीमे बैकग्राउंड म्यूजिक से न करें। पहले 1.5 सेकंड में सीधा ड्रामैटिक सवाल या शॉक हुक डालें: 'क्या आप जानते हैं भगवान विष्णु को अपनी ही आँख शिवलिंग पर क्यों चढ़ानी पड़ी थी?' साथ ही स्क्रीन पर तुरंत तेज साउंड इफ़ेक्ट और ज़ूम-इन विजुअल का प्रयोग करें।"
+        "thumbnail_text_overlay": "विष्णु जी की आँख!",
+        "thumbnail_redesign_brief": "Boost brightness and use a vibrant saffron and golden divine glow. Show a striking close-up of Lord Vishnu offering a glowing lotus eye to Lord Shiva with high contrast and emotional awe.",
+        "hook_diagnosis_advice": "The 41-second retention is exceptionally high, meaning the content is great, but initial impressions are failing due to a weak curiosity gap in the title and a dark thumbnail. Start the first 3 seconds directly with the visual of the eye offering and a shocking question to immediately stop the scroll."
       },
       "edit_applied": false
     },
     {
       "video_id": "9hAiSEhiIP0",
-      "title": "गीता का गुप्त नियम #Shorts",
+      "title": "गीता में उल्टे पेड़ का गुप्त नियम क्या है? #Shorts",
       "format": "shorts",
       "duration_sec": 36.0,
-      "age_hours": 38.2,
+      "age_hours": 62.5,
       "views": 3,
       "likes": 0,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 45.83,
+      "traffic_sources": {
+        "YT_SEARCH": 1,
+        "SHORTS": 2
+      },
       "seo": {
         "seo_score": 100,
         "title_score": 35,
@@ -361,40 +504,57 @@
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
+          "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
           "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 46.8) — boost golden/saffron glow"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "गीता का यह गुप्त नियम बदल देगा आपकी जिंदगी! 😱 #Shorts",
-        "suggested_description": "भगवद्गीता (Bhagavad Gita) का यह गुप्त नियम आपका जीवन बदल सकता है। जानिए श्री कृष्ण ने अर्जुन को क्या रहस्य बताया था। Subscribe to Sanatan Shastra Gyan for daily spiritual wisdom! #BhagavadGita #GeetaGyan #SanatanDharma #Shorts #KrishnaGyan",
+        "suggested_title": "गीता में उल्टे पेड़ का गुप्त नियम क्या है? #Shorts",
+        "suggested_description": "📺 इस कहानी का पूरा रहस्य यहाँ देखें (श्रीकृष्ण ने क्यों बताया उल्टे पेड़ का गुप्त रहस्य?): https://www.youtube.com/watch?v=hyqYdmOfSIE\n\nश्रीमद्भगवद्गीता के 15वें अध्याय में श्रीकृष्ण ने ब्रह्मांड को एक उल्टे अश्वत्थ वृक्ष के रूप में वर्णित किया है। जानें गीता के 'यथा दृष्टि तथा सृष्टि' सिद्धांत का रहस्य।\n\n🙏 पूरा वीडियो देखें (श्रीकृष्ण ने क्यों बताया उल्टे पेड़ ): https://www.youtube.com/watch?v=hyqYdmOfSIE\n\nइस वीडियो के मुख्य बिंदु:\n• श्रीमद्भगवद्गीता के 15वें अध्याय में ब्रह्मांड का वर्णन\n• उल्टे अश्वत्थ वृक्ष का रहस्य\n• यथा दृष्टि तथा सृष्टि सिद्धांत का अर्थ\n\nTopics & Search Keywords: श्रीमद्भगवद्गीता, गीता, भगवद्गीता, ब्रह्मांडीय सूक्ष्म रहस्य, यथा दृष्टि तथा सृष्टि, उल्टा अश्वत्थ वृक्ष, श्रीकृष्ण, हिंदू धर्म, पुराण, महाभारत\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#Youtubeshorts #Ytshorts #DharmikShorts #BhaktiShorts #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi\n\n🙏 रोज़ाना सनातन रहस्यों के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "suggested_tags": [
+          "ayodhya",
           "bhagavad gita",
-          "geeta ka gyan",
-          "shri krishna",
-          "sanatan shastra gyan",
-          "geeta secret",
-          "geeta updesh",
-          "sanatan dharma",
-          "bhagavad gita shorts",
-          "krishna updesh",
-          "viral shorts",
-          "hindu mythology",
-          "shri krishna gyan",
+          "bhakti",
+          "bhakti shorts",
+          "dharmik katha",
+          "dharmik shorts",
           "ekadashi",
-          "hanuman"
+          "garud puran",
+          "hindu mythology",
+          "hinduism",
+          "kalki avatar",
+          "mahabharat",
+          "pauraanik katha",
+          "ramayan",
+          "sanatan dharma",
+          "sanatan shorts",
+          "shastra gyan",
+          "shiv puran",
+          "shorts",
+          "spiritual hindi",
+          "youtubeshorts",
+          "ytshorts",
+          "उल्टा अश्वत्थ वृक्ष",
+          "गीता",
+          "धार्मिक कथा",
+          "पुराण",
+          "ब्रह्मांडीय सूक्ष्म रहस्य",
+          "भगवद्गीता",
+          "महाभारत",
+          "श्रीकृष्ण"
         ],
-        "thumbnail_text_overlay": "गीता का गुप्त सच!",
-        "thumbnail_redesign_brief": "थंबनेल को डार्क से बदलकर चमकीले दिव्य केसरिया और गोल्डन ग्लो से भरें। श्री कृष्ण का तेजस्वी रूप और अर्जुन की उत्सुक मुद्रा दिखाएं। 'गीता का गुप्त सच!' टेक्स्ट को बोल्ड पीले और सफेद रंग में हाई-कॉन्ट्रास्ट बैकग्राउंड पर रखें।",
-        "hook_diagnosis_advice": "पहले 3 सेकंड में बिना किसी भूमिका के सीधा तीखा सवाल पूछें: 'क्या आप जानते हैं गीता का सबसे बड़ा गुप्त नियम?' और तुरंत सस्पेंस म्यूजिक के साथ विजुअल बदलें ताकि स्वाइप-अवे न हो।"
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
       "edit_applied": false
     },
     {
       "video_id": "hyqYdmOfSIE",
-      "title": "श्रीकृष्ण ने क्यों बताया उल्टे पेड़ का गुप्त रहस्य?",
+      "title": "क्या सच में उल्टा अटका है हमारा ब्रह्मांड? रहस्यमयी सच",
       "format": "long_form",
       "duration_sec": 473.0,
-      "age_hours": 40.1,
+      "age_hours": 64.4,
       "views": 4,
       "likes": 0,
       "avg_view_percentage": 0.0,
@@ -415,24 +575,58 @@
       },
       "thumbnail_action": null,
       "diagnosis": {
-        "status": "HEALTHY",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "No critical issues detected"
+          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "क्या सच में उल्टा अटका है हमारा ब्रह्मांड? रहस्यमयी सच",
+        "suggested_description": "श्रीमद्भगवद्गीता के १५वें अध्याय और कठोपनिषद में वर्णित संसार रूपी उल्टे अश्वत्थ वृक्ष का वास्तविक रहस्य जानिए। जानिए कैसे आपकी चेतना और दृष्टि ही इस ब्रह्मांड की रचना करती है।\n\n🙏 भगवद्गीता का 15वां अध्याय: संसार रूपी उल्टे पेड़ का रहस्य!: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• भगवद्गीता के अध्याय १५ में वर्णित ऊर्ध्वमूलं अधःशाखम् का वास्तविक अर्थ\n• कठोपनिषद २.३.१ और गीता १५.१ के बीच का सनातन संबंध\n• असङ्ग-शस्त्रेण दृढेन छित्त्वा: संसार बंधन को काटने का एकमात्र दिव्य अस्त्र\n• यथा दृष्टि तथा सृष्टि का परम वैज्ञानिक एवं आध्यात्मिक सिद्धांत\n\nChapters:\n00:00 संसार का उल्टा पेड़\n01:03 शास्त्रों का अकाट्य प्रमाण\n02:35 इंद्रियों का मायाजाल\n04:06 वैराग्य का अचूक अस्त्र\n05:37 पुरुषोत्तम का परम रहस्य\n06:57 अगला रहस्यमयी सच\n\nTopics & Search Keywords: Bhagavad Gita Chapter 15, Purushottama Yoga, Kathopanishad Secret, Ashvattha Tree Gita, Yatha Drishti Tatha Srishti, Geeta Gyan in Hindi, Gita Chapter 15 Hindi, Vishnu Purana Mysteries, Sanatan Shastra Gyan, Hindu Cosmology Secret\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#BhagavadGitaChapter15 #PurushottamaYoga #KathopanishadSecret #AshvatthaTreeGita #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
+        "suggested_tags": [
+          "Ashvattha Tree Gita",
+          "Bhagavad Gita Chapter 15",
+          "Geeta Gyan in Hindi",
+          "Gita Chapter 15 Hindi",
+          "Gita Rahasya",
+          "Hindu Cosmology Secret",
+          "Kathopanishad Secret",
+          "Purushottama Yoga",
+          "Sanatan Shastra Gyan",
+          "Veda Secrets",
+          "Vishnu Purana Mysteries",
+          "Yatha Drishti Tatha Srishti",
+          "ayodhya",
+          "bhagavad gita",
+          "bhakti",
+          "dharmik katha",
+          "ekadashi",
+          "garud puran",
+          "hindu mythology",
+          "hinduism",
+          "kalki avatar",
+          "ramayan",
+          "Puranas"
+        ],
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
+      },
       "edit_applied": false
     },
     {
       "video_id": "Qn3eiRhnG_0",
-      "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त #Shorts",
+      "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त रहस्य बताया? #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 44.0,
+      "age_hours": 68.4,
       "views": 5,
       "likes": 2,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 45.61,
+      "traffic_sources": {
+        "NO_LINK_OTHER": 0,
+        "SHORTS": 5
+      },
       "seo": {
         "seo_score": 100,
         "title_score": 35,
@@ -449,28 +643,66 @@
       },
       "thumbnail_action": null,
       "diagnosis": {
-        "status": "HEALTHY",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "No critical issues detected"
+          "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त रहस्य बताया? #Shorts",
+        "suggested_description": "श्रीमद्भगवद्गीता में महादेव के एक अनसुने रहस्य का खुलासा! जानिए गीता के उस श्लोक का अर्थ जो महादेव से जुड़ा है और जिसे आप शायद नहीं जानते होंगे।\n\n🙏 पूरा रहस्य यहाँ देखें: https://www.youtube.com/watch?v=hyqYdmOfSIE\n\n📺 पूरी पौराणिक कथाएं और 7-9 मिनट के गहरे रहस्य हमारे चैनल पर देखें: https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\nइस वीडियो के मुख्य बिंदु:\n• गीता में महादेव के एक गुप्त संदेश का उल्लेख है\n• महादेव की गीता से जुड़ी अनसुनी बातें\n• गीता के उस श्लोक का अर्थ जो महादेव से जुड़ा है\n\nTopics & Search Keywords: श्रीमद्भगवद्गीता, महादेव, गीता का रहस्य, महादेव की गीता, गीता के श्लोक, महाभारत, हिंदू धर्म, पुराण, शास्त्र, गीता सार\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#Youtubeshorts #Ytshorts #DharmikShorts #BhaktiShorts #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
+        "suggested_tags": [
+          "bhagavad gita",
+          "bhakti",
+          "bhakti shorts",
+          "dharmik katha",
+          "dharmik shorts",
+          "ekadashi",
+          "garud puran",
+          "hindu mythology",
+          "hinduism",
+          "kailash parvat",
+          "kalki avatar",
+          "krishna",
+          "pauraanik katha",
+          "ramayan",
+          "sanatan dharma",
+          "sanatan shorts",
+          "shastra gyan",
+          "shiv puran",
+          "shorts",
+          "spiritual hindi",
+          "youtubeshorts",
+          "ytshorts",
+          "गीता का रहस्य",
+          "गीता की कहानी",
+          "गीता के श्लोक",
+          "गीता सार",
+          "धार्मिक कथा",
+          "पुराण",
+          "महादेव",
+          "महादेव की गीता"
+        ],
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
+      },
       "edit_applied": false
     },
     {
       "video_id": "EvJoxb3DUcY",
-      "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? बड़ा #Shorts",
+      "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
       "format": "shorts",
       "duration_sec": 45.0,
-      "age_hours": 59.3,
+      "age_hours": 83.7,
       "views": 18,
       "likes": 3,
-      "avg_view_percentage": 44.5,
+      "avg_view_percentage": 35.59,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "YT_SEARCH": 1,
         "EXT_URL": 2,
-        "SHORTS": 7
+        "SHORTS": 12
       },
       "seo": {
         "seo_score": 100,
@@ -497,13 +729,13 @@
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
-          "RETENTION_DROP: Avg view 44.5% < 45% target — tighten opening 3 seconds & pacing",
+          "RETENTION_DROP: Avg view 35.6% < 45% target — tighten opening 3 seconds & pacing",
           "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 25.1) — boost golden/saffron glow"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? बड़ा #Shorts",
-        "suggested_description": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? बड़ा #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
+        "suggested_description": "विष्णु पुराण में वर्णित सुदर्शन चक्र की उत्पत्ति का गुप्त रहस्य जानें और महादेव, हनुमान जी और महाभारत से जुड़े इसके चौंकाने वाले मोड़ को समझें।\n\n🙏 पूरा रहस्य यहाँ देखें: https://www.youtube.com/watch?v=-whpftm0Knw\n\n📺 पूरी पौराणिक कथाएं और 7-9 मिनट के गहरे रहस्य हमारे चैनल पर देखें: https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\nइस वीडियो के मुख्य बिंदु:\n• सुदर्शन चक्र की उत्पत्ति विष्णु पुराण में वर्णित है\n• महादेव और हनुमान जी का सुदर्शन चक्र से गहरा संबंध है\n• महाभारत में सुदर्शन चक्र का उपयोग एक महत्वपूर्ण मोड़ में हुआ था\n\nTopics & Search Keywords: विष्णु पुराण, सुदर्शन चक्र, महादेव, हनुमान जी, महाभारत, हिंदू पुराण, हिंदू धर्म, मिथिला, पौराणिक कथाएं, धार्मिक कहानियां\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#Youtubeshorts #Ytshorts #DharmikShorts #BhaktiShorts #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhakti",
           "bhakti shorts",
@@ -547,11 +779,13 @@
       "title": "विष्णु पुराण की गुप्त कथा",
       "format": "long_form",
       "duration_sec": 74.0,
-      "age_hours": 64.1,
+      "age_hours": 88.4,
       "views": 1,
       "likes": 0,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 99.32,
+      "traffic_sources": {
+        "RELATED_VIDEO": 1
+      },
       "seo": {
         "seo_score": 90,
         "title_score": 35,
@@ -564,27 +798,20 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 47.9,
-        "contrast": 55.2,
-        "issues": [
-          "Thumbnail too dark (brightness 47.9) — boost golden/saffron glow"
-        ]
+        "brightness": 66.9,
+        "contrast": 75.7,
+        "issues": []
       },
-      "thumbnail_action": {
-        "generated": true,
-        "uploaded": false,
-        "path": "build_artifacts/rescue_thumbs/rescue_-whpftm0Knw.jpg"
-      },
+      "thumbnail_action": null,
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 47.9) — boost golden/saffron glow"
+          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "विष्णु पुराण की गुप्त कथा का चौंकाने वाला गुप्त रहस्य?",
-        "suggested_description": "विष्णु पुराण की गुप्त कथा का चौंकाने वाला गुप्त रहस्य?\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_title": "विष्णु पुराण की गुप्त कथा",
+        "suggested_description": "विष्णु पुराण के अनुसार, भगवान विष्णु को सुदर्शन चक्र कैसे प्राप्त हुआ? जानिए इस अजेय अस्त्र की उत्पत्ति की गुप्त कथा।\n\n🙏 सुदर्शन चक्र की उत्पत्ति का वो रहस्य जो हर सनातनी को जानना चाहिए!: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• सुदर्शन चक्र की उत्पत्ति विष्णु पुराण में वर्णित है\n• भगवान विष्णु ने शिवजी की 1,000 कमल पुष्पों से पूजा की\n• महादेव ने प्रसन्न होकर सुदर्शन चक्र प्रदान किया\n\nChapters:\n00:00 सुदर्शन चक्र की उत्पत्ति\n00:13 शिवजी की पूजा\n00:26 महादेव का वरदान\n00:38 सुदर्शन चक्र की महिमा\n00:50 निष्कर्ष\n01:07 अगला वीडियो\n\nTopics & Search Keywords: विष्णु पुराण, सुदर्शन चक्र, भगवान विष्णु, महादेव, हिंदू मिथोलॉजी, पुराणिक कथा, सनातन धर्म, हिंदू धर्म, विष्णु अवतार, सुदर्शन चक्र की उत्पत्ति\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#HinduMythology #PauraanikKatha #ShastraGyan #SpiritualHindi #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhakti",
           "dharmik katha",
@@ -622,25 +849,23 @@
     },
     {
       "video_id": "_GYSEkG43w8",
-      "title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts",
+      "title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 45.0,
-      "age_hours": 87.1,
+      "age_hours": 111.4,
       "views": 10,
       "likes": 0,
-      "avg_view_percentage": 50.89,
+      "avg_view_percentage": 51.16,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "SUBSCRIBER": 1,
-        "YT_SEARCH": 1,
+        "YT_SEARCH": 2,
         "SHORTS": 7
       },
       "seo": {
-        "seo_score": 95,
-        "title_score": 30,
-        "issues": [
-          "Title too long (74 chars) — may truncate on mobile"
-        ]
+        "seo_score": 100,
+        "title_score": 35,
+        "issues": []
       },
       "thumbnail": {
         "url": "https://i.ytimg.com/vi/_GYSEkG43w8/maxresdefault.jpg",
@@ -666,8 +891,8 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts",
-        "suggested_description": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts",
+        "suggested_description": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
         "suggested_tags": [
           "Hanuman Ji",
           "Hindi Mythology",
@@ -689,8 +914,8 @@
           "sanatan shastra gyan",
           "vaikuntha ekadashi",
           "vrat niyam",
-          "hanuman",
-          "hanuman chalisa"
+          "ayodhya",
+          "hanuman"
         ],
         "thumbnail_text_overlay": "यह गुप्त सच!",
         "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
@@ -700,83 +925,102 @@
     },
     {
       "video_id": "N36x4S8Qo8s",
-      "title": "श्रीकृष्ण ने गीता उपदेश के लिए यही दिन क्यों चुना?",
+      "title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
       "format": "long_form",
       "duration_sec": 640.0,
-      "age_hours": 88.1,
+      "age_hours": 112.4,
       "views": 35,
       "likes": 2,
-      "avg_view_percentage": 22.98,
+      "avg_view_percentage": 21.24,
       "traffic_sources": {
         "NO_LINK_OTHER": 8,
-        "SUBSCRIBER": 1,
-        "RELATED_VIDEO": 15
+        "SUBSCRIBER": 2,
+        "RELATED_VIDEO": 23,
+        "YT_OTHER_PAGE": 2
       },
       "seo": {
-        "seo_score": 98,
-        "title_score": 35,
-        "issues": []
+        "seo_score": 93,
+        "title_score": 30,
+        "issues": [
+          "Title too long (77 chars) — may truncate on mobile"
+        ]
       },
       "thumbnail": {
         "url": "https://i.ytimg.com/vi/N36x4S8Qo8s/maxresdefault.jpg",
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 85.7,
-        "contrast": 48.4,
-        "issues": []
+        "brightness": 59.6,
+        "contrast": 37.8,
+        "issues": [
+          "Low visual contrast (37.8) — add bolder subject/text separation"
+        ]
       },
       "thumbnail_action": {
         "generated": true,
-        "uploaded": true,
+        "uploaded": false,
         "path": "build_artifacts/rescue_thumbs/rescue_N36x4S8Qo8s.jpg"
       },
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "RETENTION_DROP: Avg view 23.0% < 25% target — cut intro fluff, reveal mystery earlier",
+          "RETENTION_DROP: Avg view 21.2% < 25% target — cut intro fluff, reveal mystery earlier",
+          "THUMBNAIL_WEAKNESS: Low visual contrast (37.8) — add bolder subject/text separation",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
       "suggested_edit": {
         "suggested_title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
-        "suggested_description": "श्रीकृष्ण ने अर्जुन को कुरुक्षेत्र में गीता का उपदेश देने के लिए मोक्षदा एकादशी का दिन ही क्यों चुना? जानिए इसके पीछे का महान पौराणिक और आध्यात्मिक रहस्य। इस वीडियो में हम श्रीमद्भगवद्गीता के इस अद्भुत रहस्य पर प्रकाश डाल रहे हैं। \n\nSanatan Shastra Gyan चैनल को Subscribe करें और सनातन धर्म के गूढ़ ज्ञान से जुड़ें।\n\n#BhagavadGita #GitaUpdesh #ShreeKrishna #Mahabharat #SanatanShastraGyan #GitaJayanti",
+        "suggested_description": "श्रीकृष्ण ने अर्जुन को कुरुक्षेत्र में गीता का उपदेश देने के लिए मोक्षदा एकादशी का दिन ही क्यों चुना? जानिए इसके पीछे का महान पौराणिक और आध्यात्मिक रहस्य। इस वीडियो में हम श्रीमद्भगवद्गीता के इस अद्भुत रहस्य पर प्रकाश डाल रहे हैं। \n\nSanatan Shastra Gyan चैनल को Subscribe करें और सनातन धर्म के गूढ़ ज्ञान से जुड़ें।\n\n#BhagavadGita #GitaUpdesh #ShreeKrishna #Mahabharat #SanatanShastraGyan #GitaJayanti\n\n🙏 रोज़ाना सनातन रहस्यों के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "suggested_tags": [
           "Bhagavad Gita",
-          "Gita Updesh",
-          "Shree Krishna",
-          "Gita Rahasya",
-          "Mokshada Ekadashi",
-          "Mahabharat Gita Updesh",
-          "Krishna Gyan",
-          "Sanatan Dharma",
-          "Gita Jayanti",
           "Bhagavad Gita In Hindi",
           "Geeta Sar",
+          "Gita Jayanti",
+          "Gita Rahasya",
+          "Gita Updesh",
+          "Krishna Gyan",
           "Krishna Leela",
+          "Mahabharat Gita Updesh",
+          "Mokshada Ekadashi",
+          "Sanatan Dharma",
+          "Shree Krishna",
           "ekadashi",
-          "hanuman"
+          "hanuman",
+          "Hindu Mythology",
+          "Shastra Gyan",
+          "Hindi Mythology",
+          "Sanatan Shastra Gyan",
+          "Puranas",
+          "Mahadev",
+          "Hanuman Ji",
+          "Mythology Facts Hindi",
+          "krishna",
+          "ramayan",
+          "ayodhya",
+          "mahabharat",
+          "jyotirlinga"
         ],
-        "thumbnail_text_overlay": "गीता उपदेश का रहस्य!",
-        "thumbnail_redesign_brief": "कुरुक्षेत्र युद्ध का डार्क और ड्रमैटिक बैकग्राउंड बनाएं। एक तरफ श्रीकृष्ण का दिव्य और गंभीर रूप दिखाएं जिसमें से सुनहरी रोशनी निकल रही हो। टेक्स्ट के लिए गहरे पीले और लाल रंग का उपयोग करें ताकि विजुअल कंट्रास्ट बहुत हाई रहे। चेहरे के हाव-भाव में रहस्य और दिव्यता दिखनी चाहिए।",
-        "hook_diagnosis_advice": "शुरुआती 23% रिटेंशन का कारण लंबा इंट्रो और अनावश्यक भूमिका है। पहले 3 सेकंड में बिना किसी चैनल इंट्रो के सीधे मुख्य सवाल से शुरुआत करें: 'क्या आप जानते हैं श्रीकृष्ण ने गीता उपदेश के लिए यही दिन क्यों चुना?' और अगले 10 सेकंड में एक सस्पेंस क्रिएट करें ताकि दर्शक वीडियो पूरा देखें।"
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
-      "edit_applied": true
+      "edit_applied": false
     },
     {
       "video_id": "bKDqPiFjkWI",
       "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
       "format": "long_form",
       "duration_sec": 297.0,
-      "age_hours": 88.1,
-      "views": 24,
+      "age_hours": 112.4,
+      "views": 25,
       "likes": 1,
-      "avg_view_percentage": 12.19,
+      "avg_view_percentage": 16.02,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "SUBSCRIBER": 2,
-        "RELATED_VIDEO": 18
+        "RELATED_VIDEO": 22
       },
       "seo": {
         "seo_score": 98,
@@ -797,13 +1041,13 @@
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "RETENTION_DROP: Avg view 12.2% < 25% target — cut intro fluff, reveal mystery earlier",
+          "RETENTION_DROP: Avg view 16.0% < 25% target — cut intro fluff, reveal mystery earlier",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला! का चौंकाने वाला गुप्त रहस्य?",
-        "suggested_description": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला! का चौंकाने वाला गुप्त रहस्य?\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
+        "suggested_description": "मार्गशीर्ष मास के शुक्ल पक्ष की मोक्षदा एकादशी का पौराणिक रहस्य पद्म पुराण और ब्रह्मांड पुराण में दर्ज है। जानिए कैसे इस एक व्रत के प्रभाव से प्रेत योनि में तड़पते पितरों को तत्काल वैकुंठ धाम में स्थान मिल जाता है।\n\n🙏 मोक्षदा एकादशी पर क्यों खुलता है वैकुंठ का द्वार? पद्म पुराण का गुप्त सच: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• पद्म पुराण के अनुसार राजा वैखानस ने अपने पिता को नरक के कष्टों से उबारने के लिए यह व्रत किया था।\n• वर्ष में केवल इसी तिथि पर वैकुंठ धाम का उत्तर द्वार (वैकुंठ द्वार) दिव्य रूप से खुलता है।\n• इसी पावन तिथि पर कुरुक्षेत्र की भूमि पर भगवान श्रीकृष्ण ने अर्जुन को श्रीमद्भगवद्गीता का ज्ञान दिया था।\n\nChapters:\n00:00 भयानक स्वप्न और पिता की पुकार\n00:44 पर्वत मुनि का दिव्य योगदृष्टि रहस्य\n01:35 पुण्य दान का अलौकिक चमत्कार\n02:22 वैकुंठ के 10 द्वारपाल और उत्तरी द्वार\n03:14 कुरुक्षेत्र का अमर ज्ञान: गीता जयंती\n04:00 शास्त्रों का अटल प्रमाण एवं श्लोक\n04:18 वैकुंठ की अंतिम यात्रा का रहस्य\n\nTopics & Search Keywords: Mokshada Ekadashi, Vaikuntha Ekadashi, Padma Purana Secret, Gita Jayanti, Mokshada Ekadashi Vrat Katha, Vaikuntha Dwar Rahasya, Ekadashi Vrat Mahatmya, Sanatan Shastra Gyan, Vedic Wisdom, Hindu Mythology Shorts\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#MokshadaEkadashi #VaikunthaEkadashi #PadmaPuranaSecret #GitaJayanti #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "Ekadashi Vrat Mahatmya",
           "Gita Jayanti",
@@ -835,10 +1079,10 @@
     },
     {
       "video_id": "1meRUXwSLNI",
-      "title": "12 ज्योतिर्लिंगों का पहला रहस्य #Shorts",
+      "title": "12 ज्योतिर्लिंगों का ऐसा रहस्य जो कोई नहीं जानता! #Shorts",
       "format": "shorts",
       "duration_sec": 31.0,
-      "age_hours": 107.7,
+      "age_hours": 132.0,
       "views": 246,
       "likes": 24,
       "avg_view_percentage": 72.21,
@@ -859,54 +1103,67 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 50.3,
-        "contrast": 46.6,
+        "brightness": 32.5,
+        "contrast": 26.2,
         "issues": [
-          "Thumbnail too dark (brightness 50.3) — boost golden/saffron glow"
+          "Thumbnail too dark (brightness 32.5) — boost golden/saffron glow",
+          "Low visual contrast (26.2) — add bolder subject/text separation"
         ]
       },
       "thumbnail_action": {
         "generated": true,
-        "uploaded": true,
+        "uploaded": false,
         "path": "build_artifacts/rescue_thumbs/rescue_1meRUXwSLNI.jpg"
       },
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 50.3) — boost golden/saffron glow",
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 32.5) — boost golden/saffron glow; Low visual contrast (26.2) — add bolder subject/text separation",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
       "suggested_edit": {
         "suggested_title": "12 ज्योतिर्लिंगों का ऐसा रहस्य जो कोई नहीं जानता! #Shorts",
-        "suggested_description": "क्या आप जानते हैं 12 ज्योतिर्लिंगों का सबसे बड़ा रहस्य? जानिए सनातन धर्म और पुराणों के इस अद्भुत रहस्य के बारे में। वीडियो को अंत तक देखें। #Shorts #Jyotirlinga #SanatanShastraGyan #HinduMythology #BhagavadGita",
+        "suggested_description": "क्या आप जानते हैं 12 ज्योतिर्लिंगों का सबसे बड़ा रहस्य? जानिए सनातन धर्म और पुराणों के इस अद्भुत रहस्य के बारे में। वीडियो को अंत तक देखें। #Shorts #Jyotirlinga #SanatanShastraGyan #HinduMythology #BhagavadGita\n\n🙏 रोज़ाना सनातन रहस्यों के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "suggested_tags": [
           "12 jyotirlinga",
-          "jyotirlinga rahasya",
-          "sanatan shastra gyan",
-          "hindu mythology",
-          "shiv puran",
-          "mahakal",
           "bholenath",
-          "shiva secrets",
-          "puran katha",
-          "indian mythology",
-          "sanatan dharma",
           "ekadashi",
-          "hanuman"
+          "hanuman",
+          "hindu mythology",
+          "indian mythology",
+          "jyotirlinga rahasya",
+          "mahakal",
+          "puran katha",
+          "sanatan dharma",
+          "sanatan shastra gyan",
+          "shiv puran",
+          "shiva secrets",
+          "Shastra Gyan",
+          "Hindi Mythology",
+          "Puranas",
+          "Mahadev",
+          "Hanuman Ji",
+          "Bhagavad Gita",
+          "Mythology Facts Hindi",
+          "krishna",
+          "ramayan",
+          "ayodhya",
+          "mahabharat",
+          "jyotirlinga"
         ],
-        "thumbnail_text_overlay": "पहला रहस्य जानकर चौंक जाएंगे!",
-        "thumbnail_redesign_brief": "Boost golden and saffron divine glow against a dark mystic background. Enhance contrast and add a glowing shivling element with bold, readable Devanagari text.",
-        "hook_diagnosis_advice": "Your retention is great at 72.21%, but low search discovery is hurting growth. Fix the dark thumbnail by boosting brightness and golden saffron glow, and use a more curiosity-driven title to capture immediate attention in the feed."
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
-      "edit_applied": true
+      "edit_applied": false
     },
     {
       "video_id": "FdnLYs18ShM",
-      "title": "मोक्षदा एकादशी का वो सच जो छुपाया गया! #Shorts",
+      "title": "मोक्षदा एकादशी पर ये 1 गलती पड़ी भारी! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 43.0,
-      "age_hours": 111.5,
+      "age_hours": 135.9,
       "views": 10,
       "likes": 1,
       "avg_view_percentage": 65.2,
@@ -925,55 +1182,67 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 48.5,
-        "contrast": 50.3,
+        "brightness": 32.5,
+        "contrast": 26.2,
         "issues": [
-          "Thumbnail too dark (brightness 48.5) — boost golden/saffron glow"
+          "Thumbnail too dark (brightness 32.5) — boost golden/saffron glow",
+          "Low visual contrast (26.2) — add bolder subject/text separation"
         ]
       },
       "thumbnail_action": {
         "generated": true,
-        "uploaded": true,
+        "uploaded": false,
         "path": "build_artifacts/rescue_thumbs/rescue_FdnLYs18ShM.jpg"
       },
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 48.5) — boost golden/saffron glow"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 32.5) — boost golden/saffron glow; Low visual contrast (26.2) — add bolder subject/text separation"
         ]
       },
       "suggested_edit": {
         "suggested_title": "मोक्षदा एकादशी पर ये 1 गलती पड़ी भारी! 😱 #Shorts",
-        "suggested_description": "मोक्षदा एकादशी का असली सच और शास्त्रों में छुपा रहस्य जानिए। क्या आपको पता है कि इस दिन क्या करना चाहिए और क्या नहीं? सनातन धर्म से जुड़ी ऐसी ही पौराणिक कथाओं के लिए Sanatan Shastra Gyan को Subscribe करें। #MokshadaEkadashi #Ekadashi #SanatanDharma #BhagavadGita #Shorts",
+        "suggested_description": "मोक्षदा एकादशी का असली सच और शास्त्रों में छुपा रहस्य जानिए। क्या आपको पता है कि इस दिन क्या करना चाहिए और क्या नहीं? सनातन धर्म से जुड़ी ऐसी ही पौराणिक कथाओं के लिए Sanatan Shastra Gyan को Subscribe करें। #MokshadaEkadashi #Ekadashi #SanatanDharma #BhagavadGita #Shorts\n\n🙏 रोज़ाना सनातन रहस्यों के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "suggested_tags": [
-          "Mokshada Ekadashi",
-          "Ekadashi Vrat Katha",
-          "मोक्षदा एकादशी",
-          "Ekadashi Vrat Vidhi",
           "Bhagavad Gita",
-          "Sanatan Shastra Gyan",
-          "Mokshada Ekadashi Vrat",
-          "Vishnu Bhagwan",
           "Ekadashi Ki Kahani",
-          "Sanatan Dharma",
-          "Shorts",
+          "Ekadashi Vrat Katha",
+          "Ekadashi Vrat Vidhi",
           "Hindu Mythology",
+          "Mokshada Ekadashi",
+          "Mokshada Ekadashi Vrat",
+          "Sanatan Dharma",
+          "Sanatan Shastra Gyan",
+          "Shorts",
+          "Vishnu Bhagwan",
           "ekadashi",
-          "hanuman"
+          "hanuman",
+          "मोक्षदा एकादशी",
+          "Shastra Gyan",
+          "Hindi Mythology",
+          "Puranas",
+          "Mahadev",
+          "Hanuman Ji",
+          "Mythology Facts Hindi",
+          "krishna",
+          "ramayan",
+          "ayodhya",
+          "mahabharat",
+          "jyotirlinga"
         ],
-        "thumbnail_text_overlay": "भूलकर भी मत करना!",
-        "thumbnail_redesign_brief": "थंबनेल की ब्राइटनेस बढ़ाएं। पृष्ठभूमि में भगवान विष्णु और भगवद गीता का एक चमकता हुआ दिव्य पीला/केसरिया (Saffron Glow) ऑरा जोड़ें। मुख्य टेक्स्ट के लिए चमकीला पीला (Yellow) और लाल रंग उपयोग करें जिसमें बोल्ड ब्लैक आउटलाइन हो।",
-        "hook_diagnosis_advice": "शुरुआती 3 सेकंड में व्यूअर्स स्क्रॉल कर रहे हैं क्योंकि हुक में सस्पेंस की कमी है। वीडियो के पहले सेकंड में ही एक तीखा सवाल पूछें, जैसे- 'क्या आप जानते हैं मोक्षदा एकादशी की एक छोटी सी भूल आपका मोक्ष रोक सकती है?' साथ ही बैकग्राउंड में सस्पेंसफुल ऑडियो और तेज गति वाला विजुअल कट इस्तेमाल करें।"
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
-      "edit_applied": true
+      "edit_applied": false
     },
     {
       "video_id": "Ed12nAid4N4",
       "title": "क्या हुआ जब महादेव ने सती का शव उठाया? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 183.1,
+      "age_hours": 207.4,
       "views": 1,
       "likes": 0,
       "avg_view_percentage": 44.23,
@@ -1012,7 +1281,7 @@
       },
       "suggested_edit": {
         "suggested_title": "क्या हुआ जब महादेव ने सती का शव उठाया? #Shorts",
-        "suggested_description": "क्या हुआ जब महादेव ने सती का शव उठाया? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_description": "📺 इस कहानी का पूरा रहस्य यहाँ देखें (विष्णु ने महादेव के सामने सती के 51 टुकड़े क्यों किए?): https://www.youtube.com/watch?v=HE8wzTeFwZs\n\nजानिए देवी भागवत पुराण के सप्तम स्कंध में वर्णित धरती पर 51 शक्तिपीठों की उत्पत्ति का वह अद्भुत और रहस्यमयी सच। महादेव के तांडव को शांत करने के लिए भगवान विष्णु ने सुदर्शन चक्र क्यों चलाया, जानने के लिए यह वीडियो अंत तक देखें।\n\n🙏 पूरा वीडियो देखें (विष्णु ने महादेव के सामने सती के 51 ): https://www.youtube.com/watch?v=HE8wzTeFwZs\n\nइस वीडियो के मुख्य बिंदु:\n• देवी भागवत पुराण (सप्तम स्कंध, अध्याय 30) के अनुसार माता सती के वियोग में महादेव के तांडव से प्रलय की स्थिति आ गई थी।\n• तीनों लोकों की रक्षा के लिए भगवान विष्णु ने सुदर्शन चक्र से माता सती के दिव्य शरीर को 51 खंडों में विभक्त किया।\n• हिंगलाज में ब्रह्मरंध्र, ज्वालामुखी में जिह्वा और कामाख्या में योनि भाग गिरा, जहां परम पावन शक्तिपीठ स्थापित हुए।\n• शास्त्रों के अनुसार हर शक्तिपीठ की रक्षा स्वयं महादेव भैरव रूप में करते हैं।\n\nTopics & Search Keywords: 51 शक्तिपीठ, 51 shaktipeeth, शक्तिपीठ का रहस्य, देवी भागवत पुराण, devi bhagwat puran, माता सती कथा, mata sati shaktipeeth, shaktipeeth kaise bane, sati bhagwan shiv, हिंगलाज कामाख्या\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#51Shaktipeeth #DeviBhagwatPuran #MataSatiShaktipeeth #ShaktipeethKaiseBane #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi\n\n🙏 रोज़ाना सनातन रहस्यों के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1",
         "suggested_tags": [
           "51 shaktipeeth",
           "51 शक्तिपीठ",
@@ -1049,7 +1318,7 @@
       "title": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच!",
       "format": "long_form",
       "duration_sec": 624.0,
-      "age_hours": 184.1,
+      "age_hours": 208.4,
       "views": 8,
       "likes": 0,
       "avg_view_percentage": 11.64,
@@ -1069,28 +1338,21 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 36.7,
-        "contrast": 45.5,
-        "issues": [
-          "Thumbnail too dark (brightness 36.7) — boost golden/saffron glow"
-        ]
+        "brightness": 57.6,
+        "contrast": 59.5,
+        "issues": []
       },
-      "thumbnail_action": {
-        "generated": true,
-        "uploaded": false,
-        "path": "build_artifacts/rescue_thumbs/rescue_HE8wzTeFwZs.jpg"
-      },
+      "thumbnail_action": null,
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "RETENTION_DROP: Avg view 11.6% < 25% target — cut intro fluff, reveal mystery earlier",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 36.7) — boost golden/saffron glow"
+          "RETENTION_DROP: Avg view 11.6% < 25% target — cut intro fluff, reveal mystery earlier"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच! का चौंकाने वाला गुप्त रहस्य?",
-        "suggested_description": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच! का चौंकाने वाला गुप्त रहस्य?\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_title": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच!",
+        "suggested_description": "जब महादेव माता सती का निष्प्राण शरीर उठाए ब्रह्मांड में प्रलय मचाने लगे, तब सृष्टि को बचाने के लिए स्वयं भगवान विष्णु को सुदर्शन चक्र क्यों चलाना पड़ा? श्रीमद्देवीभागवत पुराण और तन्त्रचूडामणि के प्रमाणों पर आधारित दक्ष यज्ञ विध्वंस और 51 शक्तिपीठों की उत्पत्ति का यह अद्भुत और रोंगटे खड़े कर देने वाला रहस्य जानिए।\n\n🙏 51 शक्तिपीठों का अद्भुत रहस्य: जहाँ गिरे माता सती के अंग, वहाँ आज भी होते हैं चमत्कार!: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• श्रीमद्देवीभागवत पुराण (स्कंध 7, अध्याय 30) के अनुसार माता सती ने किसी बाहरी चिता में नहीं, बल्कि अपने भीतर योगाग्नि प्रकट कर देह त्याग किया था।\n• क्रोधित महादेव की जटा से प्रकट हुए वीरभद्र और भद्रकाली ने कनखल में राजा दक्ष का यज्ञ ध्वस्त कर उसका मस्तक दक्षिणाग्नि में भस्म कर दिया था।\n• भगवान विष्णु ने अदृश्य रूप से सुदर्शन चक्र चलाकर सती की देह को 51 भागों में विभक्त किया, जो संस्कृत वर्णमाला के 51 मातृका अक्षरों और 51 शक्तिपीठों के प्रतीक बने।\n• तन्त्रचूडामणि (पीठनिर्णय) के अनुसार प्रत्येक शक्तिपीठ पर एक महादेवी के साथ स्वयं महादेव भैरव रूप में सदैव विराजमान रहते हैं।\n\nChapters:\n00:00 ब्रह्मांड पर प्रलय का संकट\n00:52 दक्ष प्रजापति का घमंड और श्राप\n02:17 सती का योगग्नि द्वारा देह त्याग\n03:44 वीरभद्र का तांडव और यज्ञ विध्वंस\n05:09 महादेव का विरह और प्रलय\n06:38 सुदर्शन चक्र और 51 का गुप्त विज्ञान\n08:06 शास्त्रों का प्रामाणिक रहस्य: 51 बनाम 108\n09:29 भैरव रूप में शिव का अनंत वास\n\nTopics & Search Keywords: 51 शक्तिपीठ कथा, देवी भागवत पुराण, सती और शिव की कथा, दक्ष यज्ञ विध्वंस, शक्तिपीठ का रहस्य, 51 shaktipeeth mystery, devi bhagwat puran in hindi, mata sati shaktipeeth story, shiva and sati katha, sudarshan chakra sati\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#51ShaktipeethMystery #DeviBhagwatPuranInHindi #MataSatiShaktipeethStory #ShivaAndSatiKatha #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "51 shaktipeeth mystery",
           "51 शक्तिपीठ कथा",
@@ -1124,7 +1386,7 @@
       "title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 207.1,
+      "age_hours": 231.4,
       "views": 55,
       "likes": 5,
       "avg_view_percentage": 64.2,
@@ -1199,14 +1461,14 @@
       "title": "मृत्यु के 47 दिन: आत्मा के साथ क्या करते हैं यमदूत?",
       "format": "long_form",
       "duration_sec": 599.0,
-      "age_hours": 208.1,
-      "views": 141,
+      "age_hours": 232.4,
+      "views": 142,
       "likes": 0,
-      "avg_view_percentage": 18.52,
+      "avg_view_percentage": 19.77,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
-        "SUBSCRIBER": 73,
-        "RELATED_VIDEO": 58,
+        "SUBSCRIBER": 75,
+        "RELATED_VIDEO": 59,
         "YT_OTHER_PAGE": 3
       },
       "seo": {
@@ -1219,20 +1481,23 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 55.5,
-        "contrast": 47.6,
-        "issues": []
+        "brightness": 59.5,
+        "contrast": 37.8,
+        "issues": [
+          "Low visual contrast (37.8) — add bolder subject/text separation"
+        ]
       },
       "thumbnail_action": {
         "generated": true,
-        "uploaded": true,
+        "uploaded": false,
         "path": "build_artifacts/rescue_thumbs/rescue_cngGNRDihp0.jpg"
       },
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "RETENTION_DROP: Avg view 18.5% < 25% target — cut intro fluff, reveal mystery earlier",
+          "RETENTION_DROP: Avg view 19.8% < 25% target — cut intro fluff, reveal mystery earlier",
           "LOW_ENGAGEMENT: Like/view ratio 0.0% < 2% — add stronger emotional CTA",
+          "THUMBNAIL_WEAKNESS: Low visual contrast (37.8) — add bolder subject/text separation",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
@@ -1267,14 +1532,14 @@
         "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
         "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
-      "edit_applied": true
+      "edit_applied": false
     },
     {
       "video_id": "rLnpm-Uk408",
       "title": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 231.1,
+      "age_hours": 255.4,
       "views": 4,
       "likes": 0,
       "avg_view_percentage": 20.51,
@@ -1292,16 +1557,16 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 27.9,
-        "contrast": 29.4,
+        "brightness": 32.5,
+        "contrast": 26.1,
         "issues": [
-          "Thumbnail too dark (brightness 27.9) — boost golden/saffron glow",
-          "Low visual contrast (29.4) — add bolder subject/text separation"
+          "Thumbnail too dark (brightness 32.5) — boost golden/saffron glow",
+          "Low visual contrast (26.1) — add bolder subject/text separation"
         ]
       },
       "thumbnail_action": {
         "generated": true,
-        "uploaded": true,
+        "uploaded": false,
         "path": "build_artifacts/rescue_thumbs/rescue_rLnpm-Uk408.jpg"
       },
       "diagnosis": {
@@ -1309,12 +1574,12 @@
         "reasons": [
           "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
           "RETENTION_DROP: Avg view 20.5% < 45% target — tighten opening 3 seconds & pacing",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 27.9) — boost golden/saffron glow; Low visual contrast (29.4) — add bolder subject/text separation"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 32.5) — boost golden/saffron glow; Low visual contrast (26.1) — add bolder subject/text separation"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts",
-        "suggested_description": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 का चौंकाने वाला गुप्त रहस्य? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_title": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 #Shorts",
+        "suggested_description": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
         "suggested_tags": [
           "Ganesh Chaturthi Katha",
           "Ganesh Ji Ekadanta Story",
@@ -1322,6 +1587,7 @@
           "Hindu Mythology Shorts",
           "Mahabharat Adi Parva",
           "Mahabharat Writing Secret",
+          "Puranas",
           "Puranic Katha Hindi",
           "Sanatan Shastra Gyan",
           "Ved Vyasa and Ganesha",
@@ -1336,21 +1602,20 @@
           "sanatan shorts",
           "shorts",
           "youtubeshorts",
-          "ytshorts",
-          "Puranas"
+          "ytshorts"
         ],
         "thumbnail_text_overlay": "यह गुप्त सच!",
         "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
         "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
-      "edit_applied": true
+      "edit_applied": false
     },
     {
       "video_id": "3nocmVmwfco",
-      "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की वो",
+      "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की गुप्त शर्त?",
       "format": "long_form",
       "duration_sec": 565.0,
-      "age_hours": 232.1,
+      "age_hours": 256.4,
       "views": 30,
       "likes": 0,
       "avg_view_percentage": 31.45,
@@ -1361,40 +1626,31 @@
         "YT_OTHER_PAGE": 1
       },
       "seo": {
-        "seo_score": 86,
-        "title_score": 23,
-        "issues": [
-          "Title lacks a curiosity/question hook (क्यों / क्या / रहस्य / ?)"
-        ]
+        "seo_score": 98,
+        "title_score": 35,
+        "issues": []
       },
       "thumbnail": {
         "url": "https://i.ytimg.com/vi/3nocmVmwfco/maxresdefault.jpg",
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 46.6,
-        "contrast": 49.9,
-        "issues": [
-          "Thumbnail too dark (brightness 46.6) — boost golden/saffron glow"
-        ]
+        "brightness": 64.1,
+        "contrast": 66.3,
+        "issues": []
       },
-      "thumbnail_action": {
-        "generated": true,
-        "uploaded": false,
-        "path": "build_artifacts/rescue_thumbs/rescue_3nocmVmwfco.jpg"
-      },
+      "thumbnail_action": null,
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
           "LOW_ENGAGEMENT: Like/view ratio 0.0% < 2% — add stronger emotional CTA",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 46.6) — boost golden/saffron glow",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की वो का चौंकाने वाला गुप्त रहस्य?",
-        "suggested_description": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की वो का चौंकाने वाला गुप्त रहस्य?\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की गुप्त शर्त?",
+        "suggested_description": "हिमालय की पावन व्यास गुफा में महाभारत लिखते समय स्वयं बुद्धि के देवता श्री गणेश ने अपना दाहिना दाँत क्यों तोड़ डाला? जानिए महर्षि वेदव्यास की उस गुप्त शर्त, आठ हजार आठ सौ कूट श्लोकों और गणेश पुराण व मुद्गल पुराण में छिपे एकदंत अवतार के असली रहस्य को।\n\n🙏 गणेश जी ने अपना दाँत तोड़कर क्यों लिखा महाभारत? जानिए रहस्य!: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• महाभारत आदि पर्व अध्याय 1 के अनुसार भगवान ब्रह्मा की आज्ञा से श्री गणेश एक लाख श्लोकों की शतसाहस्री संहिता के लेखक बने।\n• गणेश जी की शर्त थी कि उनकी लेखनी एक पल भी नहीं रुकेगी, जबकि वेदव्यास जी की प्रतिशर्त थी कि बिना अर्थ समझे एक भी शब्द नहीं लिखा जाएगा।\n• गणेश जी की गति से समय निकालने के लिए महर्षि वेदव्यास ने 8,800 अत्यंत कठिन व्यासकूट श्लोक रचे जिनका उल्लेख आदि पर्व 1.81 में है।\n• लेखन के बीच कलम टूटने पर शर्त बचाने हेतु श्री गणेश ने अपना दाहिना दाँत तोड़ा, जबकि मुद्गल और ब्रह्मांड पुराण में कल्पभेद से अन्य कथाएं भी मिलती हैं।\n\nChapters:\n00:00 बद्रीनाथ की गुफा में गूंजी भयानक आवाज़\n00:37 वेदव्यास और शतसाहस्री संहिता का संकट\n02:01 दो दिव्य शक्तियों की गुप्त शर्त\n03:21 आठ हजार आठ सौ व्यासकूट का रहस्य\n04:43 सरस्वती का मौन और कलम का टूटना\n06:08 एकदंत बलिदान और पुराणों का कल्पभेद\n07:34 शास्त्रों के आंकड़े और माणा का जीवित प्रमाण\n08:52 टूटी कलम और कलियुग का गुप्त संकेत\n\nTopics & Search Keywords: गणेश जी ने दाँत क्यों तोड़ा, महाभारत लेखन रहस्य, एकदंत कथा, वेदव्यास और गणेश जी, Ganesh ji ne dant kyu toda, Mahabharat kisne likha, Ekdanta Ganesh story, Vyas Gufa Mana, Ganesh Puran, Mudgal Puran\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#GaneshJiNeDantKyuToda #MahabharatKisneLikha #EkdantaGaneshStory #VyasGufaMana #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "Ekdanta Ganesh story",
           "Ganesh Puran",
@@ -1430,7 +1686,7 @@
       "title": "राजा की थाली में रोज़ ज़हर! चाणक्य का रहस्य 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 36.0,
-      "age_hours": 262.0,
+      "age_hours": 286.3,
       "views": 1136,
       "likes": 9,
       "avg_view_percentage": 40.27,
@@ -1519,7 +1775,7 @@
       "title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? गुप्त सच!",
       "format": "long_form",
       "duration_sec": 464.0,
-      "age_hours": 273.9,
+      "age_hours": 298.2,
       "views": 5,
       "likes": 1,
       "avg_view_percentage": 13.66,
@@ -1595,7 +1851,7 @@
       "title": "हनुमान जी की शक्तियां ऋषियों ने क्यों छीनीं? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 40.0,
-      "age_hours": 276.7,
+      "age_hours": 301.1,
       "views": 687,
       "likes": 51,
       "avg_view_percentage": 36.38,
@@ -1678,7 +1934,7 @@
       "title": "मां के आंसुओं से प्रकट 12वां ज्योतिर्लिंग! #Shorts",
       "format": "shorts",
       "duration_sec": 43.0,
-      "age_hours": 283.0,
+      "age_hours": 307.4,
       "views": 737,
       "likes": 57,
       "avg_view_percentage": 57.66,
@@ -1720,14 +1976,14 @@
       "title": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग",
       "format": "long_form",
       "duration_sec": 417.0,
-      "age_hours": 286.9,
+      "age_hours": 311.3,
       "views": 82,
       "likes": 1,
-      "avg_view_percentage": 25.26,
+      "avg_view_percentage": 26.14,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
-        "SUBSCRIBER": 8,
-        "RELATED_VIDEO": 66,
+        "SUBSCRIBER": 11,
+        "RELATED_VIDEO": 68,
         "EXT_URL": 1,
         "PLAYLIST": 1
       },
@@ -1754,8 +2010,8 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग का चौंकाने वाला गुप्त रहस्य?",
-        "suggested_description": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग का चौंकाने वाला गुप्त रहस्य?\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_title": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग",
+        "suggested_description": "शिव पुराण और लिंग पुराण में वर्णित 12 ज्योतिर्लिंगों के प्राकट्य की वह गाथा जो इतिहास के पन्नों में छिपी है। जानिए उज्जैन के महाकालेश्वर में होने वाली भस्म आरती का तंत्र शास्त्र और कोटिरुद्र संहिता से जुड़ा प्रामाणिक रहस्य।\n\n🙏 क्या हनुमान जी महादेव के 11वें रुद्र अवतार हैं? जानिए वाल्मीकि रामायण और शिव पुराण का सच: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• शिव पुराण कोटिरुद्र संहिता के अनुसार ब्रह्मा और विष्णु के बीच हुए युद्ध को शांत करने के लिए प्रकट हुआ था अनंत ज्योतिर्मय स्तंभ।\n• उज्जैन में दूषण राक्षस के वध के बाद भगवान शिव की हुंकार की अग्नि से बनी भस्म से प्रारंभ हुई थी प्रथम भस्म आरती।\n• द्वादश ज्योतिर्लिंग स्तोत्रम् और लिंग पुराण के अनुसार 12 ज्योतिर्लिंग पृथ्वी के सबसे शक्तिशाली ऊर्जा केंद्र हैं।\n• अघोर परंपरा और कोटिरुद्र संहिता के अध्याय 16-17 में छुपा है महाकाल के दक्षिणमुखी होने का तांत्रिक रहस्य।\n\nChapters:\n00:00 अग्निस्तंभ का महा-विस्फोट\n00:54 12 ज्योतिर्लिंगों का प्राकट्य\n02:09 दूषण राक्षस और महाकाल की हुंकार\n03:19 प्रथम भस्म आरती का सच\n04:31 शास्त्रोक्त प्रमाण: शिव पुराण कोटिरुद्र संहिता\n04:52 द्वादश ज्योतिर्लिंग स्तोत्रम् प्रमाण\n05:12 ज्योतिर्लिंगों का अनसुलझा रहस्य\n06:19 अगला रहस्य: 11वें रुद्र का सच\n\nTopics & Search Keywords: 12 Jyotirlinga Rahasya, Mahakaleshwar Bhasma Aarti Truth, Shiva Purana Koti Rudra Samhita, Origin of Jyotirlinga, Ujjain Mahakal Mystery, 12 ज्योतिर्लिंग का सच, महाकालेश्वर भस्म आरती, शिव पुराण कथा, Linga Purana Agni Stambha, Sanatan Shastra Gyan\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#12JyotirlingaRahasya #OriginOfJyotirlinga #UjjainMahakalMystery #LingaPuranaAgniStambha #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "12 Jyotirlinga Rahasya",
           "12 ज्योतिर्लिंग का सच",
@@ -1788,7 +2044,7 @@
       "title": "महाकाल को ताज़ा चिता की भस्म क्यों चढ़ती है? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 297.0,
+      "age_hours": 321.3,
       "views": 1944,
       "likes": 213,
       "avg_view_percentage": 65.84,
@@ -1831,7 +2087,7 @@
       "title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
       "format": "shorts",
       "duration_sec": 49.0,
-      "age_hours": 300.4,
+      "age_hours": 324.7,
       "views": 52,
       "likes": 2,
       "avg_view_percentage": 62.64,
@@ -1873,8 +2129,8 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण का चौंकाने वाला गुप्त रहस्य? #Shorts",
-        "suggested_description": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण का चौंकाने वाला गुप्त रहस्य? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
+        "suggested_description": "पद्म पुराण के अनुसार एकादशी के पावन दिन चावल का सेवन क्यों वर्जित माना गया है? जानिए महर्षि मेधा की गाथा और इसके पीछे छिपे पौराणिक एवं वैज्ञानिक रहस्य को।\n\n🙏 सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n📺 पूरी पौराणिक कथाएं और 5-8 मिनट के गहरे रहस्य हमारे चैनल पर देखें: https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\nइस वीडियो के मुख्य बिंदु:\n• पद्म पुराण में महर्षि मेधा के शरीर त्याग से अन्न और चावल की उत्पत्ति का वर्णन है।\n• एकादशी के दिन चावल का सेवन महर्षि के मांस और जल रूपी रक्त के सेवन के समान माना गया है।\n• चंद्रमा के प्रभाव से एकादशी के दिन शरीर और चावल में जल तत्व बढ़ जाता है जो भक्ति में बाधा डालता है।\n\nChapters:\n00:00 एकादशी और चावल का रहस्य\n00:12 महर्षि मेधा की पौराणिक कथा\n00:25 शास्त्र और विज्ञान का प्रमाण\n00:38 अंतिम सत्य और नियम\n\nTopics & Search Keywords: ekadashi chawal rahasya, padma purana, ekadashi vrat niyam, why not eat rice on ekadashi, sanatan dharma, dharmik katha, vishnu purana, hindu mythology, maharshi medha, vedic wisdom\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#EkadashiChawalRahasya #PadmaPurana #EkadashiVratNiyam #WhyNotEatRiceOnEkadashi #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhakti",
           "bhakti shorts",
@@ -1913,7 +2169,7 @@
       "title": "माता सीता ने हनुमान जी को दिया कौन सा वरदान? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 300.5,
+      "age_hours": 324.8,
       "views": 1301,
       "likes": 115,
       "avg_view_percentage": 51.17,
@@ -1956,7 +2212,7 @@
       "title": "शिवलिंग की आधी परिक्रमा क्यों? शिव पुराण का सच 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 302.2,
+      "age_hours": 326.6,
       "views": 458,
       "likes": 17,
       "avg_view_percentage": 54.14,
@@ -1998,7 +2254,7 @@
       },
       "suggested_edit": {
         "suggested_title": "शिवलिंग की आधी परिक्रमा क्यों? शिव पुराण का सच 😱 #Shorts",
-        "suggested_description": "शिवलिंग की आधी परिक्रमा क्यों? शिव पुराण का सच 😱 #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_description": "🔥 पूरा 8-मिनट रहस्य देखें (हनुमान जी की 8 सिद्धियां कैसे मिलती हैं?): https://www.youtube.com/watch?v=_xvBxZ4RF14\n\nशिवलिंग की पूरी परिक्रमा करना शिव पुराण में क्यों वर्जित है? जानिए विद्येश्वर संहिता का वह रहस्यमयी नियम जो 99% लोग नहीं जानते।\n\n🙏 जानें रहस्य: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n📺 पूरी पौराणिक कथाएं और 5-8 मिनट के गहरे रहस्य हमारे चैनल पर देखें: https://www.youtube.com/@SanatanShastraGyanHindi/videos\n\nइस वीडियो के मुख्य बिंदु:\n• शिव पुराण की विद्येश्वर संहिता में सोमसूत्र लांघने की सख्त मनाही है।\n• जलधारी यानी सोमसूत्र से निरंतर महादेव की दिव्य शक्ति और सोम-रस प्रवाहित होता है।\n• सोमसूत्र लांघने से चंडेश्वर शिवगण का दोष लगता है, इसलिए केवल आधी परिक्रमा (अर्द्ध-प्रदक्षिणा) की जाती है।\n\n\nTopics & Search Keywords: shivling ki parikrama, shiv puran rahasya, somasutra, sanatan dharma, dharmik katha, hindu mythology, mahadev, shivling parikrama rules, shivling jaladhari, sanatan shastra gyan\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#ShivlingKiParikrama #ShivPuranRahasya #Somasutra #HinduMythology #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhakti",
           "bhakti shorts",
@@ -2038,15 +2294,15 @@
       "title": "हनुमान जी की 8 सिद्धियां कैसे मिलती हैं? 😱 गुप्त रहस्य",
       "format": "long_form",
       "duration_sec": 506.0,
-      "age_hours": 307.0,
-      "views": 99,
+      "age_hours": 331.3,
+      "views": 102,
       "likes": 2,
-      "avg_view_percentage": 38.02,
+      "avg_view_percentage": 37.98,
       "traffic_sources": {
         "NO_LINK_OTHER": 1,
         "SUBSCRIBER": 20,
         "YT_SEARCH": 1,
-        "RELATED_VIDEO": 71,
+        "RELATED_VIDEO": 73,
         "YT_OTHER_PAGE": 1,
         "EXT_URL": 2,
         "SHORTS_CONTENT_LINKS": 1
@@ -2067,12 +2323,41 @@
       },
       "thumbnail_action": null,
       "diagnosis": {
-        "status": "HEALTHY",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "No critical issues detected"
+          "LOW_ENGAGEMENT: Like/view ratio 2.0% < 2% — add stronger emotional CTA",
+          "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "हनुमान जी की 8 सिद्धियां कैसे मिलती हैं? 😱 गुप्त रहस्य",
+        "suggested_description": "🔥 क्या कोई भी इंसान हनुमान जी की 8 सिद्धियां और 9 निधियां प्राप्त कर सकता है? श्रीमद्भागवत महापुराण, मार्कण्डेय पुराण और सुंदरकांड का पूरा रहस्य इस 8-मिनट वीडियो में जानें।\n🎬 संबंधित शॉर्ट देखें: https://www.youtube.com/watch?v=9VEIvYQhY_o | 📜 पूरी रामायण सीरीज़: https://www.youtube.com/playlist?list=PLNVv9XsjAzzw\n\nइस वीडियो के मुख्य बिंदु:\n• श्रीमद्भागवत महापुराण (स्कंध 11, अध्याय 15) में भगवान श्रीकृष्ण द्वारा वर्णित सभी 8 सिद्धियों—अणिमा से वशित्व तक—का वास्तविक अर्थ।\n• मार्कण्डेय पुराण अध्याय 68 में कुबेर की 9 निधियां (पद्म, महापद्म, शंख, मकर, कच्छप, मुकुन्द, कुन्द, नील, खर्व) और उनका रहस्य।\n• माता सीता ने अशोक वाटिका में हनुमान जी को 'अष्ट सिद्धि नौ निधि के दाता' बनने का वरदान क्यों दिया?\n• पातंजल योगसूत्र 4.1 के अनुसार सिद्धियां किन 5 मार्गों से प्राप्त होती हैं।\n\nChapters:\n00:00 हनुमान चालीसा की सबसे रहस्यमयी चौपाई\n00:43 अशोक वाटिका में माता सीता का महावरदान\n01:31 अणिमा, महिमा, गरिमा और लघिमा सिद्धि\n02:39 प्राप्ति, प्राकाम्य, ईशित्व और वशित्व सिद्धि\n03:38 कुबेर की 9 निधियां क्या होती हैं?\n04:22 पद्म से कच्छप निधि का चमत्कार\n05:28 मुकुन्द से खर्व निधि तक का सच\n06:23 शास्त्रों के अनुसार ये सिद्धियां कैसे मिलती हैं?\n07:27 दास्य भक्ति और 'दाता' बनने का अंतिम रहस्य\n\n🙏 चैनल सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#HanumanJi #AshtSiddhiNauNidhi #HanumanChalisaRahasya #Sundarkand #SanatanShastraGyan #HinduMythology #Bhakti #PuranicKatha",
+        "suggested_tags": [
+          "asht siddhi nau nidhi",
+          "bajrangbali",
+          "bhakti",
+          "dharmik katha",
+          "hanuman chalisa rahasya",
+          "hanuman ji ki 8 siddhiyan",
+          "hindu mythology",
+          "hindu mythology hindi",
+          "hinduism",
+          "markandeya puran nau nidhi",
+          "pauraanik katha",
+          "ramayan katha hindi",
+          "sanatan dharma",
+          "sanatan shastra gyan",
+          "shastra gyan",
+          "shrimad bhagavatam siddhi",
+          "spiritual hindi",
+          "sundarkand rahasya",
+          "अष्ट सिद्धि कैसे मिलती है",
+          "धार्मिक कथा"
+        ],
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
+      },
       "edit_applied": false
     },
     {
@@ -2080,7 +2365,7 @@
       "title": "महादेव ने विष क्यों पिया? समुद्र मंथन का सच 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 44.0,
-      "age_hours": 312.7,
+      "age_hours": 337.0,
       "views": 34,
       "likes": 6,
       "avg_view_percentage": 85.66,
@@ -2123,7 +2408,7 @@
       },
       "suggested_edit": {
         "suggested_title": "महादेव ने विष क्यों पिया? समुद्र मंथन का सच 😱 #Shorts",
-        "suggested_description": "महादेव ने विष क्यों पिया? समुद्र मंथन का सच 😱 #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_description": "श्रीमद्भागवत पुराण के स्कंध 8 में छिपा है समुद्र मंथन के 14 रत्नों और भयानक हलाहल विष का ऐसा रहस्य, जिसे बहुत कम लोग जानते हैं। जानिए कैसे महादेव ने सृष्टि की रक्षा की और धरती पर विष कैसे फैला।\n\n🙏 वेद और पुराणों का गहरा विश्लेषण देखने के लिए जुड़ें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• श्रीमद्भागवत स्कंध 8 के अनुसार 14 रत्नों से पहले सृष्टि को भस्म करने वाला हलाहल विष निकला था।\n• डूबते मंदराचल पर्वत को संभालने के लिए श्रीहरि विष्णु ने 1 लाख योजन विशाल कूर्म अवतार धारण किया।\n• महादेव के हाथों से गिरी विष की कुछ बूँदों से ही धरती के साँप-बिच्छू और कुछ वनस्पतियाँ विषैली बनीं।\n• विष पान के बाद ही कामधेनु, माँ लक्ष्मी और अंत में अमृत कलश लेकर भगवान धन्वंतरि प्रकट हुए।\n\nChapters:\n00:00 अमृत से पहले महाविनाश\n00:13 कूर्म अवतार और हलाहल\n00:26 नीलकंठ और 14 रत्न\n00:40 महादेव की महिमा\n\nTopics & Search Keywords: samudra manthan, halahal vish, neelkanth mahadev, shrimad bhagavatam, sanatan dharma, dharmik katha, hindu mythology, bhakti, samudra manthan 14 ratna, lord shiva story\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#SamudraManthan #HalahalVish #NeelkanthMahadev #ShrimadBhagavatam #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhakti",
           "bhakti shorts",
@@ -2162,7 +2447,7 @@
       "title": "क्या रावण के 10 सिर सच में थे? 😱 शास्त्र का गवाह #Shorts",
       "format": "shorts",
       "duration_sec": 38.0,
-      "age_hours": 313.6,
+      "age_hours": 337.9,
       "views": 575,
       "likes": 32,
       "avg_view_percentage": 57.74,
@@ -2204,7 +2489,7 @@
       "title": "अश्वत्थामा आज भी जीवित हैं? महाभारत का सबसे बड़ा श्राप 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 36.0,
-      "age_hours": 323.7,
+      "age_hours": 348.0,
       "views": 1178,
       "likes": 34,
       "avg_view_percentage": 65.6,
@@ -2248,7 +2533,7 @@
       "title": "कलयुग का अंत कब और कैसे होगा? विष्णु पुराण का भयानक सच #Shorts",
       "format": "shorts",
       "duration_sec": 64.0,
-      "age_hours": 327.6,
+      "age_hours": 351.9,
       "views": 277,
       "likes": 8,
       "avg_view_percentage": 51.26,
@@ -2297,7 +2582,7 @@
       },
       "suggested_edit": {
         "suggested_title": "कलयुग का अंत कब और कैसे होगा? विष्णु पुराण का भयानक सच #Shorts",
-        "suggested_description": "कलयुग का अंत कब और कैसे होगा? विष्णु पुराण का भयानक सच #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_description": "🔥 पूरा 8-मिनट रहस्य देखें (हनुमान जी की 8 सिद्धियां कैसे मिलती हैं?): https://www.youtube.com/watch?v=_xvBxZ4RF14\n\nविष्णु पुराण में कलयुग के अंत और भगवान कल्कि के प्रकट होने की जो भविष्यवाणियां की गई थीं, वे आज सच साबित हो रही हैं। जानिए कैसे होगा कलयुग का विनाश।\n\n🙏 पुराणों की भविष्यवाणियों और रहस्यों को जानें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• विष्णु पुराण के अनुसार कलयुग में पाप चरम सीमा पर पहुंच जाएगा\n• मानव आयु घटकर बहुत कम रह जाएगी और लोग वेदों का त्याग कर देंगे\n• संभल ग्राम में भगवान विष्णु का कल्कि अवतार प्रकट होगा\n• कल्कि अवतार दुष्टों का नाश कर पुन: सत्य युग की स्थापना करेंगे",
         "suggested_tags": [
           "Bhagavad Gita",
           "Hindu Mythology",
@@ -2337,7 +2622,7 @@
       "title": "इन्द्रप्रस्थ और पुराना किला का असली रहस्य | Mahabharat History",
       "format": "long_form",
       "duration_sec": 118.0,
-      "age_hours": 332.3,
+      "age_hours": 356.6,
       "views": 6,
       "likes": 0,
       "avg_view_percentage": 34.3,
@@ -2359,27 +2644,20 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 38.0,
-        "contrast": 41.3,
-        "issues": [
-          "Thumbnail too dark (brightness 38.0) — boost golden/saffron glow"
-        ]
+        "brightness": 62.8,
+        "contrast": 57.1,
+        "issues": []
       },
-      "thumbnail_action": {
-        "generated": true,
-        "uploaded": false,
-        "path": "build_artifacts/rescue_thumbs/rescue_P9gCaJRaTpI.jpg"
-      },
+      "thumbnail_action": null,
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 38.0) — boost golden/saffron glow"
+          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks"
         ]
       },
       "suggested_edit": {
         "suggested_title": "इन्द्रप्रस्थ और पुराना किला का असली रहस्य | Mahabharat History",
-        "suggested_description": "इन्द्रप्रस्थ और पुराना किला का असली रहस्य | Mahabharat History\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_description": "दिल्ली का पुराना किला जिसे कभी पांडवों की राजधानी इन्द्रप्रस्थ कहा जाता था, उसके नीचे आज भी कई अनसुने रहस्य दबे हैं। जानिए क्या सचमुच यहाँ महाभारत काल के अवशेष मौजूद हैं।\n\n🙏 महाभारत का इतिहास: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• पुराना किला को महाभारत काल में पांडवों द्वारा बसाई गई राजधानी इन्द्रप्रस्थ माना जाता है।\n• पुरातत्व विभाग की खुदाई में यहाँ चित्रित धूसर मृद्भांड (Painted Grey Ware) मिले हैं जो महाभारत काल से मेल खाते हैं।\n• इतिहास और पुराणों के अनुसार इस स्थान पर भव्य महलों और दिव्य नगर का निर्माण हुआ था।\n• आज भी इस किले के भीतर और आसपास कई ऐसे रहस्य हैं जिनका वैज्ञानिक पूरी तरह उत्तर नहीं दे पाए हैं।\n\nChapters:\n00:00 इन्द्रप्रस्थ का प्राचीन सच\n00:24 पांडवों की गायब राजधानी\n00:53 पुरातत्व विभाग की खुदाई\n01:26 किले के अनसुने रहस्य\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#Indraprastha #PuranaQilaMystery #Pandavas #MahabharatHistory #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "ancient india",
           "archaeological mystery",
@@ -2417,7 +2695,7 @@
       "title": "गीता के वो 3 श्लोक जो सब बदल दें #Shorts",
       "format": "shorts",
       "duration_sec": 38.0,
-      "age_hours": 337.6,
+      "age_hours": 362.0,
       "views": 18,
       "likes": 3,
       "avg_view_percentage": 73.57,
@@ -2453,8 +2731,8 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "गीता के वो 3 श्लोक जो सब बदल दें का चौंकाने वाला गुप्त रहस्य? #Shorts",
-        "suggested_description": "गीता के वो 3 श्लोक जो सब बदल दें का चौंकाने वाला गुप्त रहस्य? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_title": "गीता के वो 3 श्लोक जो सब बदल दें का असली रहस्य? #Shorts",
+        "suggested_description": "जानिए भगवद् गीता के उन तीन परम शक्तिशाली श्लोकों के बारे में जो मनुष्य की सोच और जीवन की दिशा हमेशा के लिए बदल सकते हैं। यह सनातन ज्ञान आपके अंदर एक नई ऊर्जा भर देगा।\n\n🙏 गीता और वेदों के सरल अर्थ जानने के लिए सब्सक्राइब करें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• भगवद् गीता के श्लोक केवल शब्द नहीं बल्कि जीवन जीने का अचूक विज्ञान हैं।\n• कर्म और फल के बीच के रहस्य को समझना हर मनुष्य के लिए आवश्यक है।\n• मन की शक्तियों को नियंत्रित करके वास्तविक शांति प्राप्त की जा सकती है।\n\nChapters:\n00:00 गीता का सबसे बड़ा रहस्य\n00:09 कर्म और अधिकार का नियम\n00:18 मन ही सबसे बड़ा शत्रु\n00:29 परम ज्ञान और चेतना\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#BhagavadGita #GeetaGyan #KrishnaUpdesh #GitaShlokHindi #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "bhagavad gita",
           "bhakti",
@@ -2494,14 +2772,14 @@
       "title": "मंदिर में मूर्ति की प्राण प्रतिष्ठा का असली रहस्य! #Shorts",
       "format": "long_form",
       "duration_sec": 70.0,
-      "age_hours": 342.7,
-      "views": 64,
+      "age_hours": 367.1,
+      "views": 65,
       "likes": 3,
-      "avg_view_percentage": 58.56,
+      "avg_view_percentage": 59.91,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "YT_CHANNEL": 5,
-        "YT_SEARCH": 40,
+        "YT_SEARCH": 42,
         "SHORTS": 16
       },
       "seo": {
@@ -2516,11 +2794,10 @@
         "status": "checked",
         "width": 1280,
         "height": 720,
-        "brightness": 21.7,
-        "contrast": 24.5,
+        "brightness": 40.9,
+        "contrast": 42.1,
         "issues": [
-          "Thumbnail too dark (brightness 21.7) — boost golden/saffron glow",
-          "Low visual contrast (24.5) — add bolder subject/text separation"
+          "Thumbnail too dark (brightness 40.9) — boost golden/saffron glow"
         ]
       },
       "thumbnail_action": {
@@ -2531,12 +2808,12 @@
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 21.7) — boost golden/saffron glow; Low visual contrast (24.5) — add bolder subject/text separation"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 40.9) — boost golden/saffron glow"
         ]
       },
       "suggested_edit": {
         "suggested_title": "मंदिर में मूर्ति की प्राण प्रतिष्ठा का असली रहस्य!",
-        "suggested_description": "मंदिर में मूर्ति की प्राण प्रतिष्ठा का असली रहस्य!\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
+        "suggested_description": "जानिए शास्त्रों के अनुसार मंदिर में प्राण प्रतिष्ठा का ऐसा गूढ़ रहस्य, जिसे जानकर आपकी श्रद्धा और भी बढ़ जाएगी। यह चमत्कारी ज्ञान हर सनातनी को अवश्य पता होना चाहिए।\n\n🙏 और जानें: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• प्राण प्रतिष्ठा से साधारण पत्थर या धातु में दिव्य ऊर्जा का आह्वान होता है\n• वेदों और आगम शास्त्रों में प्राण प्रतिष्ठा की अत्यंत विस्तृत विधि बताई गई है\n• प्रतिष्ठा के बाद मूर्ति केवल प्रतीक नहीं बल्कि साक्षात चैतन्य विग्रह बन जाती है\n• भगवान के नेत्रों काउन्मीलन यानी पर्दा हटाना इस अनुष्ठान का सबसे मुख्य चरण है\n\nChapters:\n00:00 पत्थर से भगवान तक की यात्रा\n00:21 आगम शास्त्रों की गुप्त विधि\n00:39 नेत्र उन्मीलन का चमत्कार\n00:59 चेतना का दिव्य संचरण\n\nसूचना: इस वीडियो के दृश्य (Visuals) और वॉयसओवर AI की सहायता से तैयार किए गए हैं।\n\n#PranPratishtha #MandirRahasya #HinduTempleRituals #MurtiSthapana #Shorts #SanatanDharma #Hinduism #Bhakti #DharmikKatha #PuranicKatha #Hindi",
         "suggested_tags": [
           "Agam Shastra",
           "Bhagwan",
@@ -2574,7 +2851,7 @@
       "title": "अयोध्या के राजध्वज पर किस पेड़ का निशान था? #Shorts",
       "format": "shorts",
       "duration_sec": 49.0,
-      "age_hours": 346.5,
+      "age_hours": 370.9,
       "views": 54,
       "likes": 4,
       "avg_view_percentage": 42.12,
@@ -2621,7 +2898,7 @@
       },
       "suggested_edit": {
         "suggested_title": "अयोध्या के राजध्वज पर किस पेड़ का निशान था? #Shorts",
-        "suggested_description": "अयोध्या के राजध्वज पर किस पेड़ का निशान था? #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
+        "suggested_description": "🔥 पूरा 8-मिनट रहस्य देखें (हनुमान जी की 8 सिद्धियां कैसे मिलती हैं?): https://www.youtube.com/watch?v=_xvBxZ4RF14\n\nरामायण के अनुसार भगवान श्री राम की अयोध्या के राजध्वज पर एक विशेष वृक्ष का चिह्न अंकित था। जानिए कोविदार वृक्ष का यह अद्भुत पौराणिक रहस्य।\n\n🙏 जानें रहस्य: https://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\nइस वीडियो के मुख्य बिंदु:\n• अयोध्या के राजध्वज पर कोविदार वृक्ष का चिह्न अंकित था\n• कोविदार वृक्ष को कचनार या पर्वतीय औषधीय वृक्ष माना जाता है\n• वाल्मीकि रामायण में अयोध्या की ध्वजा का सुंदर वर्णन मिलता है\n• यह वृक्ष शांति, समृद्धि और विजय का प्रतीक माना गया है",
         "suggested_tags": [
           "Ayodhya Flag",
           "Hindu Mythology",
@@ -2656,126 +2933,44 @@
         "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
       "edit_applied": false
-    },
-    {
-      "video_id": "wateturWgWM",
-      "title": "जगन्नाथ रथ यात्रा का वह रहस्य जो कोई नहीं जानता #Shorts",
-      "format": "long_form",
-      "duration_sec": 101.0,
-      "age_hours": 348.3,
-      "views": 87,
-      "likes": 4,
-      "avg_view_percentage": 44.12,
-      "traffic_sources": {
-        "NO_LINK_OTHER": 0,
-        "YT_CHANNEL": 6,
-        "YT_SEARCH": 5,
-        "YT_OTHER_PAGE": 1,
-        "SHORTS": 75
-      },
-      "seo": {
-        "seo_score": 83,
-        "title_score": 35,
-        "issues": [
-          "Description missing hashtags",
-          "Long-form video short (101s)"
-        ]
-      },
-      "thumbnail": {
-        "url": "https://i.ytimg.com/vi/wateturWgWM/maxresdefault.jpg",
-        "status": "checked",
-        "width": 1280,
-        "height": 720,
-        "brightness": 29.4,
-        "contrast": 37.9,
-        "issues": [
-          "Thumbnail too dark (brightness 29.4) — boost golden/saffron glow",
-          "Low visual contrast (37.9) — add bolder subject/text separation"
-        ]
-      },
-      "thumbnail_action": {
-        "generated": true,
-        "uploaded": false,
-        "path": "build_artifacts/rescue_thumbs/rescue_wateturWgWM.jpg"
-      },
-      "diagnosis": {
-        "status": "NEEDS_RESCUE",
-        "reasons": [
-          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 29.4) — boost golden/saffron glow; Low visual contrast (37.9) — add bolder subject/text separation"
-        ]
-      },
-      "suggested_edit": {
-        "suggested_title": "जगन्नाथ रथ यात्रा का वह रहस्य जो कोई नहीं जानता",
-        "suggested_description": "जगन्नाथ रथ यात्रा का वह रहस्य जो कोई नहीं जानता\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#SanatanDharma #HinduMythology #ShastraGyan #Puranas",
-        "suggested_tags": [
-          "Bhagwan Jagannath",
-          "Hindu Mythology",
-          "Jagannath Rath Yatra",
-          "Mahabharat Katha",
-          "Puranic Mysteries",
-          "Puri Jagannath",
-          "Sanatan Shastra Gyan",
-          "Shorts",
-          "Vedic Wisdom",
-          "Viral Shorts",
-          "bhakti",
-          "bhakti shorts",
-          "dharmik katha",
-          "dharmik shorts",
-          "hinduism",
-          "jagannath puri",
-          "jagannath temple mystery",
-          "lord jagannath",
-          "pauraanik katha",
-          "puri temple",
-          "rath yatra",
-          "sanatan dharma",
-          "sanatan shorts",
-          "shastra gyan"
-        ],
-        "thumbnail_text_overlay": "यह गुप्त सच!",
-        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
-        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
-      },
-      "edit_applied": false
     }
   ],
   "viral_ideas": [
     {
-      "cluster_id": "vaitarni_river_mystery_mgr",
-      "sub_niche": "गरुड़ पुराण (Garuda Purana)",
-      "playlist_title": "गरुड़ पुराण के गुप्त रहस्य",
-      "long_topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
-      "long_angle": "पापियों की आत्मा को वैतरणी नदी में यमदूत किस तरह की खौफनाक यातनाएं देते हैं और गोदान का क्या महत्व है।",
-      "long_hook": "क्या आप जानते हैं मृत्यु के बाद आत्मा को रक्त और पीप से भरी खौफनाक नदी क्यों पार करनी पड़ती है?",
-      "short_topic": "मृत्यु के बाद वैतरणी नदी का खौफनाक सच! 😱 #Shorts",
-      "short_hook": "क्या आपकी आत्मा मृत्यु के बाद वैतरणी नदी तैरकर पार कर पाएगी? 😱",
-      "short_core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 86 हजार योजन चौड़ी है, जिसमें उबलता हुआ खून और मवाद बहता है; केवल जीवन में गोदान करने वाली पुण्यात्माओं को ही यमदूत नाव से सुरक्षित पार कराते हैं।",
-      "why_viral": "Garuda Purana afterlife mysteries combined with Yamdoot fear hooks yield >55% average view percentage according to channel analytics."
-    },
-    {
-      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
-      "sub_niche": "रामायण (Ramayan Secrets)",
-      "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
-      "long_topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
-      "long_angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
-      "long_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?",
-      "short_topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
-      "short_hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
-      "short_core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
-      "why_viral": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts."
-    },
-    {
-      "cluster_id": "ashwatthama_curse_mystery_mgr",
-      "sub_niche": "महाभारत (Mahabharat Lore)",
+      "cluster_id": "mahabharat_krishna_curse_mgr",
+      "sub_niche": "महाभारत / श्रीमद्भगवद्गीता",
       "playlist_title": "महाभारत के अनसुलझे रहस्य",
-      "long_topic": "श्रीकृष्ण ने अश्वत्थामा को 3000 साल तक भटकने का भयंकर श्राप क्यों दिया?",
-      "long_angle": "माथे की मणि छीनने और उत्तरा के गर्भ में पल रहे शिशु पर ब्रह्मास्त्र चलाने की अक्षम्य भूल का रहस्य।",
-      "long_hook": "क्या आज भी कलयुग में अश्वत्थामा जीवित भटक रहा है? श्रीकृष्ण के उस श्राप का रहस्य!",
-      "short_topic": "श्रीकृष्ण ने अश्वत्थामा को दिया सबसे खौफनाक श्राप! 😱 #Shorts",
-      "short_hook": "क्या आज भी असीरगढ़ किले में अश्वत्थामा भटक रहा है? 😱",
-      "short_core_fact": "महाभारत युद्ध के अंत में अश्वत्थामा ने पांडव वंश नष्ट करने हेतु अभिमन्यु की पत्नी के गर्भ पर ब्रह्मास्त्र चलाया था, जिससे क्रोधित होकर श्रीकृष्ण ने उसकी मस्तक मणि छीनकर उसे कल्प के अंत तक सड़ते शरीर के साथ भटकने का श्राप दिया।",
-      "why_viral": "Matches high-volume trend keywords 'mahabharat' and 'bhagavad gita' while tapping into the viral curiosity around Ashwatthama's immortality."
+      "long_topic": "श्रीकृष्ण ने अर्जुन को भगवद्गीता सुनाने से पहले गंधारी का शाप क्यों स्वीकार किया?",
+      "long_angle": "गांधारी द्वारा श्रीकृष्ण को दिए गए कुलनाश के शाप का रहस्य और महाभारत युद्ध के बाद का सच",
+      "long_hook": "क्या आप जानते हैं कि महाभारत युद्ध के बाद श्रीकृष्ण को कौन सा भयानक शाप मिला था?",
+      "short_topic": "श्रीकृष्ण को गांधारी ने क्यों दिया कुलनाश का शाप? 😱 #Shorts",
+      "short_hook": "महाभारत युद्ध खत्म होते ही गांधारी ने श्रीकृष्ण को क्या भयानक शाप दिया था?",
+      "short_core_fact": "महाभारत युद्ध के बाद गांधारी ने पुत्रशोक में श्रीकृष्ण को द्वारका के विनाश और यदुवंश के अंत का शाप दिया था, जिसे श्रीकृष्ण ने मुस्कुराकर स्वीकार किया।",
+      "why_viral": "Uses high-retention Mahabharat and Krishna trend keywords, uncovering an emotional mystery curse angle."
+    },
+    {
+      "cluster_id": "ramayan_ayodhya_lakshman_mgr",
+      "sub_niche": "वाल्मीकि रामायण / अयोध्या कांड",
+      "playlist_title": "रामायण के गुप्त रहस्य",
+      "long_topic": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
+      "long_angle": "अयोध्या वापसी के बाद श्रीराम द्वारा लक्ष्मण के त्याग और दुर्वासा ऋषि के क्रोध की पौराणिक कथा",
+      "long_hook": "श्रीराम ने अपने सबसे प्यारे भाई लक्ष्मण को मृत्युदंड देने का आदेश क्यों दिया?",
+      "short_topic": "श्रीराम ने लक्ष्मण को क्यों दिया मृत्युदंड? 😱 #Shorts",
+      "short_hook": "क्या आप जानते हैं श्रीराम ने अपने भाई लक्ष्मण को सरयू नदी में समाधि लेने पर मजबूर क्यों किया?",
+      "short_core_fact": "कालदेव से वचनबद्धता के दौरान दुर्वासा ऋषि के क्रोध से अयोध्या को बचाने के लिए लक्ष्मण ने कक्ष में प्रवेश किया, जिससे श्रीराम को अपने वचन के अनुसार लक्ष्मण का त्याग करना पड़ा।",
+      "why_viral": "Taps into Ayodhya and Ramayan trends with an extreme curiosity gap about why Lord Rama punished Lakshmana."
+    },
+    {
+      "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
+      "sub_niche": "महाभारत / गरुड़ पुराण",
+      "playlist_title": "कर्म और दान के दिव्य रहस्य",
+      "long_topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "long_angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
+      "long_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?",
+      "short_topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
+      "short_hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
+      "short_core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
+      "why_viral": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns."
     }
   ],
   "alerts": {
