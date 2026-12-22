@@ -1,292 +1,5 @@
 [
   {
-    "cluster_id": "garud_puran_yamdoot_arrival_2026",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana — यमदूत और मृत्यु रहस्य)",
-    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "owner_pillar_direction",
-    "trend_driver": "Core channel pillar: Garuda Purana Yamdoot arrival & soul extraction mystery",
-    "panchang_date": "2026-12-22",
-    "priority_score": 100.0,
-    "long_1": {
-      "topic": "मृत्यु से ठीक पहले यमदूत कैसे दिखते हैं? गरुड़ पुराण का भयानक सच",
-      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 1-2)",
-      "angle": "पापी और पुण्यात्मा को लेने कौन से दूत आते हैं, मृत्यु के अंतिम क्षण में क्या दिखता है और आवाज क्यों बंद हो जाती है?",
-      "bridge_to_title": "मृत्यु के बाद पहले 24 घंटे आत्मा कहाँ जाती है? गरुड़ पुराण",
-      "bridge_to_hook": "प्राण निकलते ही यमदूत आत्मा को पहले 24 घंटे में कहाँ ले जाते हैं?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु से पहले यमदूत कैसे दिखते हैं? 😱 #Shorts",
-        "hook": "मरते वक्त इंसान की आवाज़ अचानक क्यों बंद हो जाती है?",
-        "core_fact": "गरुड़ पुराण के प्रेत कल्प के अनुसार मृत्यु के अंतिम क्षण में दो भयानक यमदूत पाश लेकर सामने आते हैं; उन्हें देखकर आत्मा कांप उठती है और शरीर से बोलने की शक्ति चली जाती है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "garud_puran_24_hours_after_death_2026",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana — मृत्यु के 24 घंटे)",
-    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "owner_pillar_direction",
-    "trend_driver": "Core channel pillar: first 24 hours after death according to Garuda Purana",
-    "priority_score": 100.0,
-    "long_1": {
-      "topic": "मृत्यु के बाद पहले 24 घंटे आत्मा कहाँ जाती है? गरुड़ पुराण का रहस्य",
-      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 2-3)",
-      "angle": "प्राण त्यागने के बाद यमदूत आत्मा को यमराज को दिखाने ले जाते हैं और फिर 24 घंटे में वापस घर क्यों छोड़ देते हैं?",
-      "bridge_to_title": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है?",
-      "bridge_to_hook": "यमराज के सामने पहुँचते ही हर आत्मा के साथ क्या होता है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु के 24 घंटे बाद आत्मा वापस घर क्यों आती है? 😱 #Shorts",
-        "hook": "मरने के 24 घंटे बाद आपकी आत्मा वापस घर लौटती है!",
-        "core_fact": "गरुड़ पुराण के अनुसार मृत्यु के बाद यमदूत आत्मा को यमलोक में उसके कर्मों का लेखा दिखाकर 24 घंटे में वापस उसी घर में छोड़ देते हैं जहाँ उसका शरीर पड़ा होता है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "garud_puran_chitragupta_karma_book_2026",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana — चित्रगुप्त और कर्म लेखा)",
-    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "owner_pillar_direction",
-    "trend_driver": "Core channel pillar: Chitragupta karma ledger and 14 witnesses of every deed",
-    "priority_score": 99.0,
-    "long_1": {
-      "topic": "चित्रगुप्त हर इंसान के पाप-पुण्य कैसे लिखते हैं? गरुड़ पुराण का गुप्त सच",
-      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प एवं पद्म पुराण",
-      "angle": "यमराज के दरबार में अग्रसंधानी बहीखाता, 14 श्रवण देवता और मृत्यु के बाद कौन से गवाह सच बोलते हैं?",
-      "bridge_to_title": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है?",
-      "bridge_to_hook": "कर्मों का फैसला होते ही आत्मा को किस रास्ते से भेजा जाता है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "यमराज के पास आपका हर पाप कैसे पहुँचता है? 😱 #Shorts",
-        "hook": "आपका हर गुप्त पाप यमलोक में पहले ही लिखा जा चुका है!",
-        "core_fact": "गरुड़ पुराण के अनुसार श्रवण नामक देवता और सूर्य-चंद्रमा समेत 14 गवाह हर कर्म की सूचना चित्रगुप्त को देते हैं, जिन्हें अग्रसंधानी ग्रंथ में दर्ज किया जाता है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "garud_puran_good_vs_bad_soul_2026",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana — पापी बनाम पुण्यात्मा)",
-    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "owner_pillar_direction",
-    "trend_driver": "Core channel pillar: contrast between righteous and sinful soul journey in Yamalok",
-    "priority_score": 99.0,
-    "long_1": {
-      "topic": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है? गरुड़ पुराण",
-      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 4-5)",
-      "angle": "यमलोक के अलग-अलग द्वार (पूर्वी, उत्तरी, पश्चिमी और दक्षिणी) और किस कर्म से कौन सा मार्ग मिलता है?",
-      "bridge_to_title": "यमलोक के 86,000 योजन रास्ते में आत्मा के 16 पड़ाव: गरुड़ पुराण",
-      "bridge_to_hook": "पापी आत्मा को किस भयानक रास्ते से यमपुर ले जाया जाता है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "पापी आत्मा को यमदूत किस द्वार से ले जाते हैं? 😱 #Shorts",
-        "hook": "यमलोक के 4 दरवाज़ों में सबसे भयानक कौन सा है?",
-        "core_fact": "गरुड़ पुराण के अनुसार पुण्यात्माएं सौम्य द्वार से जाती हैं, जबकि महापाप करने वाली आत्मा को यमदूत अंधेरे और कांटों से भरे दक्षिणी द्वार से खींचकर ले जाते हैं।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "garud_puran_86000_yojan_path_2026",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana — 86,000 योजन और 16 नगर)",
-    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "owner_pillar_direction",
-    "trend_driver": "Core channel pillar: 86,000 yojan Yamalok route & 16 cities",
-    "priority_score": 98.0,
-    "long_1": {
-      "topic": "यमलोक के 86,000 योजन रास्ते में आत्मा के 16 पड़ाव: गरुड़ पुराण",
-      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 3)",
-      "angle": "सौम्यपुर, सौरिपुर, नगेंद्रभवन और वैतरणी समेत उन 16 नगरों का रहस्य जहाँ आत्मा हर महीने एक पड़ाव पार करती है।",
-      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
-      "bridge_to_hook": "इन 16 नगरों के बीच पड़ने वाली वैतरणी नदी का सबसे भयानक सच!"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु के बाद आत्मा को 16 नगर क्यों पार करने पड़ते हैं? #Shorts",
-        "hook": "यमलोक पहुँचने से पहले आत्मा को 16 भयानक नगर पार करने होते हैं!",
-        "core_fact": "गरुड़ पुराण में पृथ्वी से यमलोक की दूरी 86,000 योजन बताई गई है, जहाँ 16 पड़ाव पड़ते हैं और हर महीने परिवार के दान-पिंडदान से ही आत्मा को आगे की शक्ति मिलती है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "vaitarni_river_mystery_mgr",
-    "sub_niche": "गरुड़ पुराण (Garuda Purana)",
-    "playlist_title": "गरुड़ पुराण के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Garuda Purana afterlife mysteries combined with Yamdoot fear hooks yield >55% average view percentage according to channel analytics.",
-    "long_1": {
-      "topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
-      "scripture_sources": "गरुड़ पुराण (Garuda Purana)",
-      "angle": "पापियों की आत्मा को वैतरणी नदी में यमदूत किस तरह की खौफनाक यातनाएं देते हैं और गोदान का क्या महत्व है।",
-      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
-      "bridge_to_hook": "क्या आप जानते हैं मृत्यु के बाद आत्मा को रक्त और पीप से भरी खौफनाक नदी क्यों पार करनी पड़ती है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु के बाद वैतरणी नदी का खौफनाक सच! 😱 #Shorts",
-        "hook": "क्या आपकी आत्मा मृत्यु के बाद वैतरणी नदी तैरकर पार कर पाएगी? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 86 हजार योजन चौड़ी है, जिसमें उबलता हुआ खून और मवाद बहता है; केवल जीवन में गोदान करने वाली पुण्यात्माओं को ही यमदूत नाव से सुरक्षित पार कराते हैं।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {},
-    "priority_score": 85.0
-  },
-  {
-    "cluster_id": "garud_puran_3_signs_before_death_2026",
-    "sub_niche": "गरुड़ पुराण एवं मृत्यु रहस्य",
-    "playlist_title": "गरुड़ पुराण के चौंकाने वाले सच",
-    "status": "pending",
-    "priority_score": 71.0,
-    "pack_type": "paired_duo",
-    "source": "turnaround_plan",
-    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
-    "long_1": {
-      "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
-      "scripture_sources": "गरुड़ पुराण एवं मृत्यु रहस्य",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
-      "bridge_to_title": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
-      "bridge_to_hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं? #Shorts",
-        "hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
-    "sub_niche": "महाभारत / गरुड़ पुराण",
-    "playlist_title": "कर्म और दान के दिव्य रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
-    "long_1": {
-      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "scripture_sources": "महाभारत / गरुड़ पुराण",
-      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
-      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
-        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
-        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {},
-    "priority_score": 97.0
-  },
-  {
-    "cluster_id": "dead_body_not_left_alone_2026",
-    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-    "playlist_title": "घर की परंपराएँ और विज्ञान",
-    "status": "pending",
-    "priority_score": 77.0,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
-        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "fEDapFLDzHM"
-    },
-    "playlist_id": "PLKDQz2tfDWn0"
-  },
-  {
-    "cluster_id": "dwadashi_ekadashi_parana_secrets",
-    "sub_niche": "स्कंद पुराण एवं द्वादशी पारण नियम",
-    "playlist_title": "एकादशी एवं द्वादशी के गुप्त पौराणिक नियम",
-    "playlist_id": "PLACrl3xbho-8",
-    "status": "completed",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Mokshada and Vaikuntha Ekadashi trending breakout queries combined with Dwadashi tithi today",
-    "panchang_date": "2026-12-21",
-    "long_1": {
-      "topic": "एकादशी व्रत के बाद द्वादशी पारण में न करें यह भूल: स्कंद पुराण का गुप्त नियम",
-      "scripture_sources": "स्कंद पुराण, विष्णु पुराण एवं पद्म पुराण",
-      "angle": "एकादशी व्रत का पूरा पुण्य पाने के लिए द्वादशी पारण का सटीक समय और हरिवासर का त्याग क्यों अनिवार्य है?",
-      "bridge_to_title": "क्या आप भी एकादशी के अगले दिन यह गलती करते हैं?",
-      "bridge_to_hook": "अगर आपने एकादशी का व्रत रखा है लेकिन द्वादशी के दिन हरिवासर समाप्त होने से पहले भोजन कर लिया, तो पुराणों के अनुसार आपका व्रत निष्फल हो जाता है!"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "द्वादशी पारण में हरिवासर का नियम",
-        "hook": "एकादशी व्रत का फल शून्य हो जाएगा अगर आपने द्वादशी के दिन यह भूल की! 😱",
-        "core_fact": "स्कंद पुराण के अनुसार द्वादशी तिथि के प्रथम एक-चौथाई भाग को हरिवासर कहते हैं, और इस दौरान पारण करने से एकादशी व्रत का संपूर्ण पुण्य फल नष्ट हो जाता है।"
-      }
-    ],
-    "uploaded_ids": {
-      "long_1": "kXNkASbgH6o",
-      "short_1": "_X5eAG_1HAs"
-    }
-  },
-  {
     "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
     "sub_niche": "रामायण (Ramayan Secrets)",
     "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
@@ -401,6 +114,34 @@
     "priority_score": 100.0
   },
   {
+    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
+    "sub_niche": "महाभारत / गरुड़ पुराण",
+    "playlist_title": "कर्म और दान के दिव्य रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
+    "long_1": {
+      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "scripture_sources": "महाभारत / गरुड़ पुराण",
+      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
+      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
+        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
+        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 97.0
+  },
+  {
     "cluster_id": "mahakal_ritual_secret_20261218_mgr",
     "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
     "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
@@ -467,36 +208,129 @@
     "priority_score": 95.0
   },
   {
-    "cluster_id": "hanuman_shani_karma_secret_2026",
-    "sub_niche": "स्कंद पुराण एवं शनि-हनुमान वचन रहस्य",
-    "playlist_title": "हनुमान जी और शनिदेव के गुप्त पौराणिक रहस्य",
-    "playlist_id": "PLWrMyzqM20-U",
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
     "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Shanivar Panchang (Shani Dev and Hanuman) and rising search interest in Hanuman Chalisa",
-    "panchang_date": "2026-12-19",
     "long_1": {
-      "topic": "हनुमान जी ने शनिदेव का अहंकार कैसे तोड़ा और क्यों शनिदेव हनुमान भक्तों को दंड नहीं देते?",
-      "scripture_sources": "स्कंद पुराण (अवंती खंड) एवं पद्म पुराण (पाताल खंड)",
-      "angle": "शनिवार के दिन हनुमान जी की आराधना से शनि ग्रह जनित कष्ट क्यों समाप्त होते हैं? स्कंद पुराण में वर्णित उस कथा का विशलेषण जब हनुमान जी ने रावण की कैद से शनिदेव को मुक्त कराया और बाद में शनिदेव के अहंकार का भंजन कर उनसे तीन गुप्त वचन लिए थे।",
-      "bridge_to_title": "शनिवार को शनिदेव क्यों डरते हैं हनुमान जी से? स्कंद पुराण का गुप्त रहस्य",
-      "bridge_to_hook": "क्या आप जानते हैं कि शनिवार के दिन शनिदेव के प्रकोप से बचने के लिए हनुमान चालीसा का पाठ ही सबसे अचूक उपाय क्यों माना गया है?"
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 95.0
+  },
+  {
+    "cluster_id": "dead_body_not_left_alone_2026",
+    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 89.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "शनिदेव ने हनुमान जी को कौन सा गुप्त वचन दिया था?",
-        "hook": "शनिवार को हनुमान चालीसा पढ़ते ही शनिदेव अपना प्रकोप तुरंत क्यों रोक देते हैं? जानिए स्कंद पुराण का सच!",
-        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।",
+        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
+        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {
-      "short_1": "XYtNcP3_Yfs"
+      "short_1": "fEDapFLDzHM"
     },
-    "priority_score": 89.0
+    "playlist_id": "PLKDQz2tfDWn0"
+  },
+  {
+    "cluster_id": "vaitarni_river_mystery_mgr",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana)",
+    "playlist_title": "गरुड़ पुराण के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Garuda Purana afterlife mysteries combined with Yamdoot fear hooks yield >55% average view percentage according to channel analytics.",
+    "long_1": {
+      "topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
+      "scripture_sources": "गरुड़ पुराण (Garuda Purana)",
+      "angle": "पापियों की आत्मा को वैतरणी नदी में यमदूत किस तरह की खौफनाक यातनाएं देते हैं और गोदान का क्या महत्व है।",
+      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
+      "bridge_to_hook": "क्या आप जानते हैं मृत्यु के बाद आत्मा को रक्त और पीप से भरी खौफनाक नदी क्यों पार करनी पड़ती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद वैतरणी नदी का खौफनाक सच! 😱 #Shorts",
+        "hook": "क्या आपकी आत्मा मृत्यु के बाद वैतरणी नदी तैरकर पार कर पाएगी? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 86 हजार योजन चौड़ी है, जिसमें उबलता हुआ खून और मवाद बहता है; केवल जीवन में गोदान करने वाली पुण्यात्माओं को ही यमदूत नाव से सुरक्षित पार कराते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 85.0
+  },
+  {
+    "cluster_id": "garuda_purana_vaitarani_mgr",
+    "sub_niche": "गरुड़ पुराण रहस्य",
+    "playlist_title": "मृत्यु के बाद का सफर - गरुड़ पुराण रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages post-life curiosity and vivid scriptural imagery from Garuda Purana, matching short-form high retention patterns.",
+    "long_1": {
+      "topic": "वैतरणी नदी पार करते समय आत्मा को कौन सी भयानक यातनाएं सहनी पड़ती हैं?",
+      "scripture_sources": "गरुड़ पुराण रहस्य",
+      "angle": "गरुड़ पुराण के अनुसार वैतरणी नदी का खौफनाक सच और पापियों का अंजाम",
+      "bridge_to_title": "वैतरणी नदी पार करते समय आत्मा को कौन सी भयानक यातनाएं सहनी पड़ती हैं?",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद पापियों को खून और मवाद से भरी किस नदी को पार करना पड़ता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वैतरणी नदी पार करते ही क्यों कांप उठती है आत्मा? 😱 #Shorts",
+        "hook": "यमलोक जाते वक्त पापियों को वैतरणी नदी में किस भयानक रूप का सामना करना पड़ता है?",
+        "core_fact": "गरुड़ पुराण के मुताबिक वैतरणी नदी में आत्मा को मवाद, बालू और खौलते पानी से गुजरना पड़ता है जिसका कारण उसके जीवित रहते किए गए पाप होते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 85.0
   },
   {
     "cluster_id": "kalyug_5_signs_already_true_2026",
@@ -583,6 +417,179 @@
     "uploaded_ids": {}
   },
   {
+    "cluster_id": "garud_puran_yamdoot_arrival_2026",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana — यमदूत और मृत्यु रहस्य)",
+    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "owner_pillar_direction",
+    "trend_driver": "Core channel pillar: Garuda Purana Yamdoot arrival & soul extraction mystery",
+    "panchang_date": "2026-12-22",
+    "priority_score": 77.0,
+    "long_1": {
+      "topic": "मृत्यु से ठीक पहले यमदूत कैसे दिखते हैं? गरुड़ पुराण का भयानक सच",
+      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 1-2)",
+      "angle": "पापी और पुण्यात्मा को लेने कौन से दूत आते हैं, मृत्यु के अंतिम क्षण में क्या दिखता है और आवाज क्यों बंद हो जाती है?",
+      "bridge_to_title": "मृत्यु के बाद पहले 24 घंटे आत्मा कहाँ जाती है? गरुड़ पुराण",
+      "bridge_to_hook": "प्राण निकलते ही यमदूत आत्मा को पहले 24 घंटे में कहाँ ले जाते हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु से पहले यमदूत कैसे दिखते हैं? 😱 #Shorts",
+        "hook": "मरते वक्त इंसान की आवाज़ अचानक क्यों बंद हो जाती है?",
+        "core_fact": "गरुड़ पुराण के प्रेत कल्प के अनुसार मृत्यु के अंतिम क्षण में दो भयानक यमदूत पाश लेकर सामने आते हैं; उन्हें देखकर आत्मा कांप उठती है और शरीर से बोलने की शक्ति चली जाती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garud_puran_24_hours_after_death_2026",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana — मृत्यु के 24 घंटे)",
+    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "owner_pillar_direction",
+    "trend_driver": "Core channel pillar: first 24 hours after death according to Garuda Purana",
+    "priority_score": 77.0,
+    "long_1": {
+      "topic": "मृत्यु के बाद पहले 24 घंटे आत्मा कहाँ जाती है? गरुड़ पुराण का रहस्य",
+      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 2-3)",
+      "angle": "प्राण त्यागने के बाद यमदूत आत्मा को यमराज को दिखाने ले जाते हैं और फिर 24 घंटे में वापस घर क्यों छोड़ देते हैं?",
+      "bridge_to_title": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है?",
+      "bridge_to_hook": "यमराज के सामने पहुँचते ही हर आत्मा के साथ क्या होता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के 24 घंटे बाद आत्मा वापस घर क्यों आती है? 😱 #Shorts",
+        "hook": "मरने के 24 घंटे बाद आपकी आत्मा वापस घर लौटती है!",
+        "core_fact": "गरुड़ पुराण के अनुसार मृत्यु के बाद यमदूत आत्मा को यमलोक में उसके कर्मों का लेखा दिखाकर 24 घंटे में वापस उसी घर में छोड़ देते हैं जहाँ उसका शरीर पड़ा होता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garud_puran_chitragupta_karma_book_2026",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana — चित्रगुप्त और कर्म लेखा)",
+    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "owner_pillar_direction",
+    "trend_driver": "Core channel pillar: Chitragupta karma ledger and 14 witnesses of every deed",
+    "priority_score": 77.0,
+    "long_1": {
+      "topic": "चित्रगुप्त हर इंसान के पाप-पुण्य कैसे लिखते हैं? गरुड़ पुराण का गुप्त सच",
+      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प एवं पद्म पुराण",
+      "angle": "यमराज के दरबार में अग्रसंधानी बहीखाता, 14 श्रवण देवता और मृत्यु के बाद कौन से गवाह सच बोलते हैं?",
+      "bridge_to_title": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है?",
+      "bridge_to_hook": "कर्मों का फैसला होते ही आत्मा को किस रास्ते से भेजा जाता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "यमराज के पास आपका हर पाप कैसे पहुँचता है? 😱 #Shorts",
+        "hook": "आपका हर गुप्त पाप यमलोक में पहले ही लिखा जा चुका है!",
+        "core_fact": "गरुड़ पुराण के अनुसार श्रवण नामक देवता और सूर्य-चंद्रमा समेत 14 गवाह हर कर्म की सूचना चित्रगुप्त को देते हैं, जिन्हें अग्रसंधानी ग्रंथ में दर्ज किया जाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garud_puran_good_vs_bad_soul_2026",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana — पापी बनाम पुण्यात्मा)",
+    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "owner_pillar_direction",
+    "trend_driver": "Core channel pillar: contrast between righteous and sinful soul journey in Yamalok",
+    "priority_score": 77.0,
+    "long_1": {
+      "topic": "पुण्यात्मा और पापी आत्मा की यमलोक यात्रा में क्या अंतर होता है? गरुड़ पुराण",
+      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 4-5)",
+      "angle": "यमलोक के अलग-अलग द्वार (पूर्वी, उत्तरी, पश्चिमी और दक्षिणी) और किस कर्म से कौन सा मार्ग मिलता है?",
+      "bridge_to_title": "यमलोक के 86,000 योजन रास्ते में आत्मा के 16 पड़ाव: गरुड़ पुराण",
+      "bridge_to_hook": "पापी आत्मा को किस भयानक रास्ते से यमपुर ले जाया जाता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "पापी आत्मा को यमदूत किस द्वार से ले जाते हैं? 😱 #Shorts",
+        "hook": "यमलोक के 4 दरवाज़ों में सबसे भयानक कौन सा है?",
+        "core_fact": "गरुड़ पुराण के अनुसार पुण्यात्माएं सौम्य द्वार से जाती हैं, जबकि महापाप करने वाली आत्मा को यमदूत अंधेरे और कांटों से भरे दक्षिणी द्वार से खींचकर ले जाते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garud_puran_86000_yojan_path_2026",
+    "sub_niche": "गरुड़ पुराण (Garuda Purana — 86,000 योजन और 16 नगर)",
+    "playlist_title": "गरुड़ पुराण: मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "owner_pillar_direction",
+    "trend_driver": "Core channel pillar: 86,000 yojan Yamalok route & 16 cities",
+    "priority_score": 77.0,
+    "long_1": {
+      "topic": "यमलोक के 86,000 योजन रास्ते में आत्मा के 16 पड़ाव: गरुड़ पुराण",
+      "scripture_sources": "गरुड़ पुराण, प्रेत कल्प (अध्याय 3)",
+      "angle": "सौम्यपुर, सौरिपुर, नगेंद्रभवन और वैतरणी समेत उन 16 नगरों का रहस्य जहाँ आत्मा हर महीने एक पड़ाव पार करती है।",
+      "bridge_to_title": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी पार करते समय आत्मा क्यों चीखती है?",
+      "bridge_to_hook": "इन 16 नगरों के बीच पड़ने वाली वैतरणी नदी का सबसे भयानक सच!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद आत्मा को 16 नगर क्यों पार करने पड़ते हैं? #Shorts",
+        "hook": "यमलोक पहुँचने से पहले आत्मा को 16 भयानक नगर पार करने होते हैं!",
+        "core_fact": "गरुड़ पुराण में पृथ्वी से यमलोक की दूरी 86,000 योजन बताई गई है, जहाँ 16 पड़ाव पड़ते हैं और हर महीने परिवार के दान-पिंडदान से ही आत्मा को आगे की शक्ति मिलती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "hanuman_shani_karma_secret_2026",
+    "sub_niche": "स्कंद पुराण एवं शनि-हनुमान वचन रहस्य",
+    "playlist_title": "हनुमान जी और शनिदेव के गुप्त पौराणिक रहस्य",
+    "playlist_id": "PLWrMyzqM20-U",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Shanivar Panchang (Shani Dev and Hanuman) and rising search interest in Hanuman Chalisa",
+    "panchang_date": "2026-12-19",
+    "long_1": {
+      "topic": "हनुमान जी ने शनिदेव का अहंकार कैसे तोड़ा और क्यों शनिदेव हनुमान भक्तों को दंड नहीं देते?",
+      "scripture_sources": "स्कंद पुराण (अवंती खंड) एवं पद्म पुराण (पाताल खंड)",
+      "angle": "शनिवार के दिन हनुमान जी की आराधना से शनि ग्रह जनित कष्ट क्यों समाप्त होते हैं? स्कंद पुराण में वर्णित उस कथा का विशलेषण जब हनुमान जी ने रावण की कैद से शनिदेव को मुक्त कराया और बाद में शनिदेव के अहंकार का भंजन कर उनसे तीन गुप्त वचन लिए थे।",
+      "bridge_to_title": "शनिवार को शनिदेव क्यों डरते हैं हनुमान जी से? स्कंद पुराण का गुप्त रहस्य",
+      "bridge_to_hook": "क्या आप जानते हैं कि शनिवार के दिन शनिदेव के प्रकोप से बचने के लिए हनुमान चालीसा का पाठ ही सबसे अचूक उपाय क्यों माना गया है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "शनिदेव ने हनुमान जी को कौन सा गुप्त वचन दिया था?",
+        "hook": "शनिवार को हनुमान चालीसा पढ़ते ही शनिदेव अपना प्रकोप तुरंत क्यों रोक देते हैं? जानिए स्कंद पुराण का सच!",
+        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "XYtNcP3_Yfs"
+    },
+    "priority_score": 77.0
+  },
+  {
     "cluster_id": "mahakal_no_king_night_ujjain_2026",
     "sub_niche": "शिव पुराण एवं उज्जैन महाकाल रहस्य",
     "playlist_title": "महाकाल और शिव के अद्भुत रहस्य",
@@ -661,6 +668,90 @@
         "topic": "आज भी किस पर्वत पर तपस्या कर रहे हैं परशुराम जी? #Shorts",
         "hook": "क्या आप जानते हैं कि कलियुग के अंत में कल्कि अवतार के गुरु कौन बनने वाले हैं? 😱",
         "core_fact": "कल्कि पुराण के अनुसार चिरंजीवी परशुराम जी आज भी महेंद्रगिरी पर्वत पर तपस्यारत हैं और कल्कि भगवान को शस्त्र विद्या सिखाएंगे।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "yamdoot_chitragupta_mgr",
+    "sub_niche": "यमदूत और कर्म फल",
+    "playlist_title": "चित्रगुप्त और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Taps into the fear of karma and the mysterious judgment system of Yamalok, aligning with top-performing short-form topics.",
+    "long_1": {
+      "topic": "यमराज के दरबार में चित्रगुप्त कैसे खोलते हैं हर इंसान के कर्मों का कच्चा चिट्ठा?",
+      "scripture_sources": "यमदूत और कर्म फल",
+      "angle": "मृत्यु के बाद यमलोक में कर्मों के लेखा-जोखा और चित्रगुप्त की गुप्त वही का रहस्य",
+      "bridge_to_title": "यमराज के दरबार में चित्रगुप्त कैसे खोलते हैं हर इंसान के कर्मों का कच्चा चिट्ठा?",
+      "bridge_to_hook": "मौत के बाद जब यमदूत आत्मा को ले जाते हैं तो चित्रगुप्त उसे उसके कौन से गुप्त पाप दिखाते हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "चित्रगुप्त कैसे लिखते हैं आपके हर एक गुप्त पाप का हिसाब? 😱 #Shorts",
+        "hook": "मरने के ठीक बाद यमराज के सामने आत्मा का कौन सा गुप्त सच बेनकाब होता है?",
+        "core_fact": "गरुड़ पुराण के अनुसार चित्रगुप्त हर प्राणी के अच्छे और बुरे कर्मों का ब्यौरा 'अग्रसंधानी' नामक पुस्तक में रखते हैं जिसके आधार पर सजा तय होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 73.0
+  },
+  {
+    "cluster_id": "punarjanm_yoni_mgr",
+    "sub_niche": "पुनर्जन्म और योनियां",
+    "playlist_title": "84 लाख योनियों और पुनर्जन्म का रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Combines rebirth mystery with urgent personal behavioral consequences, driving high engagement and watch time.",
+    "long_1": {
+      "topic": "इंसान की मौत के बाद उसके कर्म तय करते हैं कि उसे कौन सी योनि में जन्म मिलेगा?",
+      "scripture_sources": "पुनर्जन्म और योनियां",
+      "angle": "गरुड़ पुराण के अनुसार पापी इंसानों को पशु-पक्षियों की योनियों में क्यों भटकना पड़ता है",
+      "bridge_to_title": "इंसान की मौत के बाद उसके कर्म तय करते हैं कि उसे कौन सी योनि में जन्म मिलेगा?",
+      "bridge_to_hook": "किस गलत काम की वजह से इंसान को अगले जन्म में कीड़े या जानवर की योनि में जन्म लेना पड़ता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "इंसान अगले जन्म में कुत्ता या कीड़ा क्यों बनता है? गुप्त सच! 😱 #Shorts",
+        "hook": "आपके आज के कौन से पाप आपको अगले जन्म में भयानक योनि में धकेल सकते हैं?",
+        "core_fact": "गरुड़ पुराण स्पष्ट करता है कि अति-लोभ और हिंसा करने वाले जीव को विभिन्न 84 लाख योनियों में कष्ट भोगने के लिए पुनर्जन्म लेना पड़ता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 73.0
+  },
+  {
+    "cluster_id": "garud_puran_3_signs_before_death_2026",
+    "sub_niche": "गरुड़ पुराण एवं मृत्यु रहस्य",
+    "playlist_title": "गरुड़ पुराण के चौंकाने वाले सच",
+    "status": "pending",
+    "priority_score": 71.0,
+    "pack_type": "paired_duo",
+    "source": "turnaround_plan",
+    "trend_driver": "Modeled directly on top 1,000+ view winning Shorts (36-41s complete question hooks).",
+    "long_1": {
+      "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
+      "scripture_sources": "गरुड़ पुराण एवं मृत्यु रहस्य",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
+      "bridge_to_title": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं?",
+      "bridge_to_hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गरुड़ पुराण: प्राण जाने से पहले कौन से 3 संकेत मिलते हैं? #Shorts",
+        "hook": "क्या इंसान को अपनी मृत्यु से पहले यमदूत दिखने लगते हैं? जानिए गरुड़ पुराण के 3 संकेत! 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम समय में व्यक्ति को परछाईं न दिखना, दिव्य गंध का लोप और अपने पितरों की अनुभूति जैसे संकेत मिलने लगते हैं।",
         "hook_score": 100
       }
     ],
@@ -749,44 +840,6 @@
       }
     ],
     "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
-      }
-    ],
-    "priority_score": 71.0
   },
   {
     "cluster_id": "evening_sweeping_tulsi_rules_2026",
@@ -1011,6 +1064,37 @@
       }
     ],
     "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "dwadashi_ekadashi_parana_secrets",
+    "sub_niche": "स्कंद पुराण एवं द्वादशी पारण नियम",
+    "playlist_title": "एकादशी एवं द्वादशी के गुप्त पौराणिक नियम",
+    "playlist_id": "PLACrl3xbho-8",
+    "status": "completed",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Mokshada and Vaikuntha Ekadashi trending breakout queries combined with Dwadashi tithi today",
+    "panchang_date": "2026-12-21",
+    "long_1": {
+      "topic": "एकादशी व्रत के बाद द्वादशी पारण में न करें यह भूल: स्कंद पुराण का गुप्त नियम",
+      "scripture_sources": "स्कंद पुराण, विष्णु पुराण एवं पद्म पुराण",
+      "angle": "एकादशी व्रत का पूरा पुण्य पाने के लिए द्वादशी पारण का सटीक समय और हरिवासर का त्याग क्यों अनिवार्य है?",
+      "bridge_to_title": "क्या आप भी एकादशी के अगले दिन यह गलती करते हैं?",
+      "bridge_to_hook": "अगर आपने एकादशी का व्रत रखा है लेकिन द्वादशी के दिन हरिवासर समाप्त होने से पहले भोजन कर लिया, तो पुराणों के अनुसार आपका व्रत निष्फल हो जाता है!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "द्वादशी पारण में हरिवासर का नियम",
+        "hook": "एकादशी व्रत का फल शून्य हो जाएगा अगर आपने द्वादशी के दिन यह भूल की! 😱",
+        "core_fact": "स्कंद पुराण के अनुसार द्वादशी तिथि के प्रथम एक-चौथाई भाग को हरिवासर कहते हैं, और इस दौरान पारण करने से एकादशी व्रत का संपूर्ण पुण्य फल नष्ट हो जाता है।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "kXNkASbgH6o",
+      "short_1": "_X5eAG_1HAs"
+    }
   },
   {
     "cluster_id": "hanuman_boon_mystery_20261218_mgr",

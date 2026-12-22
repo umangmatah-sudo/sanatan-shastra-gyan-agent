@@ -175,7 +175,10 @@
         "before_views": 687,
         "before_views_per_day": 68.25,
         "edited_at": "2026-12-18T17:28:50.315234+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-22T11:13:01.780340+00:00",
+        "after_views_per_day": 0.0,
+        "delta_views": 0
       }
     ]
   },
@@ -200,7 +203,10 @@
         "before_views": 5,
         "before_views_per_day": 0.5,
         "edited_at": "2026-12-18T17:28:47.493503+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-22T11:13:01.780340+00:00",
+        "after_views_per_day": 0.0,
+        "delta_views": 0
       }
     ]
   },
@@ -223,7 +229,10 @@
         "before_views": 1136,
         "before_views_per_day": 120.21,
         "edited_at": "2026-12-18T17:28:40.459010+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-22T11:13:01.780340+00:00",
+        "after_views_per_day": 0.0,
+        "delta_views": 0
       }
     ],
     "funnel_comment_id": "UgyTEO0sOm3yiPfeoah4AaABAg"
@@ -312,7 +321,10 @@
         "before_views": 55,
         "before_views_per_day": 7.67,
         "edited_at": "2026-12-18T17:28:30.122083+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-22T11:13:01.780340+00:00",
+        "after_views_per_day": 0.27,
+        "delta_views": 1
       }
     ]
   },
