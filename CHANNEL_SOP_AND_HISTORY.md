@@ -5,7 +5,7 @@ This document consolidates all decisions, standard operating procedures (SOPs), 
 ## 1. Channel Identity & Vision
 - **Channel:** Sanatan Shastra Gyan (`@SanatanShastraGyanHindi`)
 - **Language:** Hindi (Devanagari script for titles, descriptions, voiceover, and burned-in ASS subtitles)
-- **Niche:** Hindu Mythology, Shastras (*Garuda Purana*, *Shiv Purana*, *Mahabharata*, *Ramayana*, *Bhagavad Gita*), Vedic wisdom, Jyotirlinga/temple mysteries, and Puranic prophecies.
+- **Niche:** **Primary Pillar — Garuda Purana (*गरुड़ पुराण*)**: life after death (*मृत्यु के बाद क्या होता है*), Yamdoot (*यमदूत*), Yamraj, Yamalok journey (86,000 yojan / 16 cities), Chitragupta & karma accounting, Vaitarani river, Narak punishments, Pind Daan/13-day rituals, signs before death, and rebirth. Supporting Shastra lore (*Mahabharata*, *Shiv Purana*, *Ramayana*, *Bhagavad Gita*) only as secondary/companion topics.
 - **Branding Assets:** `branding/channel_banner.jpg`, `branding/profile_logo.jpg`
 - **Architecture:** Autonomous daily YouTube pipeline (`autonomous_youtuber.py`, GitHub Actions) modeled after `autostack-lab-youtube-agent`.
 

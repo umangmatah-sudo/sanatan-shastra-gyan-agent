@@ -748,8 +748,11 @@ def generate_viral_ideas(
 
     prompt = (
         f"Generate {count} high-conviction viral Hindi content cluster ideas for YouTube channel "
-        "'Sanatan Shastra Gyan' (Hindi Devanagari). Every Short must fit a crisp 35-42 second script "
-        "with a strong curiosity/question hook.\n\n"
+        "'Sanatan Shastra Gyan' (Hindi Devanagari). Every Short must fit a crisp 35-40 second script "
+        "with a shocking opening hook (NO slow 'क्या आप जानते हैं' lead-in).\n"
+        "PRIMARY CHANNEL PILLAR (MANDATORY): Revolve ideas around Garuda Purana (गरुड़ पुराण) stories — "
+        "death ke baad kya hota hai, Yamdoot (यमदूत), Yamraj (यमराज), Yamalok journey, Chitragupta & karma, "
+        "Vaitarani river, Narak punishments, Pind Daan/13-day rituals, signs before death, and rebirth (punarjanm).\n\n"
         f"Winning Playbook: {json.dumps(playbook, ensure_ascii=False)}\n"
         f"Live Trend Keywords: {trends[:10]}\n"
         f"Avoid repeating these recent titles: {json.dumps(past_titles[-20:], ensure_ascii=False)}\n"
