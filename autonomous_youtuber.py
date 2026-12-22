@@ -3207,6 +3207,9 @@ def enrich_viral_description(title: str, description: str, is_short: bool) -> st
     return desc[:4900]
 
 
+_LAST_VISION_QA_CHECKED: bool = False
+
+
 def pre_upload_seo_qa_gate(
     video_path: Path,
     thumbnail_path: Path,
@@ -3215,6 +3218,8 @@ def pre_upload_seo_qa_gate(
     is_short: bool,
 ) -> tuple[str, str, List[str]]:
     """Inspect video/thumbnail integrity, duration floors, anti-fluff, uniqueness & SEO before upload."""
+    global _LAST_VISION_QA_CHECKED
+    _LAST_VISION_QA_CHECKED = False
     if not video_path.exists() or video_path.stat().st_size < 100_000:
         raise RuntimeError(f"Pre-upload QA failed: video missing or too small ({video_path})")
     if not thumbnail_path.exists() or thumbnail_path.stat().st_size < 5_000:
@@ -3228,8 +3233,8 @@ def pre_upload_seo_qa_gate(
             raise RuntimeError(f"Pre-upload QA failed: Short duration {dur_sec:.1f}s < 24s minimum")
         if dur_sec > 59.5:
             raise RuntimeError(f"Pre-upload QA failed: Short duration {dur_sec:.1f}s > 59.5s limit")
-        if dur_sec > 46.0:
-            print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 46s sweet spot (winners average 39s)")
+        if dur_sec > 43.0:
+            print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 43s sweet spot (winners average 36-41s)")
     else:
         if dur_sec < 360.0:
             raise RuntimeError(f"Pre-upload QA failed: Long-form duration {dur_sec:.1f}s < 360s (6:00) floor")
@@ -3299,10 +3304,16 @@ def pre_upload_seo_qa_gate(
         )
         blueprint.seo_title = clean_title
         vision_qa = (_audit.get("thumbnail") or {}).get("vision_qa") or {}
-        if vision_qa.get("checked") and not vision_qa.get("passed", True):
+        if vision_qa.get("checked") and not vision_qa.get("passed", False):
             raise RuntimeError(
                 f"Blocked upload: thumbnail failed Gemini Vision QA "
                 f"(score={vision_qa.get('score', '?')}/10, reason={vision_qa.get('reason')})"
+            )
+        _LAST_VISION_QA_CHECKED = bool(vision_qa.get("checked") and vision_qa.get("passed", False))
+        if not _LAST_VISION_QA_CHECKED:
+            print(
+                f"[qa-gate WARN] Vision QA did not complete ({vision_qa.get('reason', 'unknown')}); "
+                "upload will be held as private draft for manual review."
             )
     except RuntimeError:
         raise
@@ -3337,6 +3348,12 @@ def publish_to_youtube(
         print(f"[guard] Ignoring publish_at={publish_at} for Short; publishing directly as {privacy_status}.")
         publish_at = None
     effective_privacy = "private" if publish_at else privacy_status
+    if not _LAST_VISION_QA_CHECKED and effective_privacy == "public" and not publish_at:
+        print(
+            "[qa-gate FAIL-CLOSED] Holding upload as 'private' draft because Gemini Vision QA "
+            "did not complete cleanly."
+        )
+        effective_privacy = "private"
     status_obj: Dict[str, Any] = {
         "privacyStatus": effective_privacy,
         "selfDeclaredMadeForKids": False,

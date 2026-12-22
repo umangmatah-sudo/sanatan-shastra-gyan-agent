@@ -1141,7 +1141,7 @@ def inspect_thumbnail_with_vision(
     for key in keys:
         for model_name in ("gemini-3.8-flash", "gemini-3.5-flash"):
             try:
-                client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=40_000))
                 resp = client.models.generate_content(
                     model=model_name,
                     contents=[
@@ -1168,7 +1168,7 @@ def inspect_thumbnail_with_vision(
             except Exception as exc:
                 last_err = str(exc)[:160]
                 continue
-    return {"checked": False, "passed": True, "reason": f"vision QA unavailable: {last_err}"}
+    return {"checked": False, "passed": False, "reason": f"vision QA unavailable: {last_err}"}
 
 
 def pre_upload_inspect_and_fix(
