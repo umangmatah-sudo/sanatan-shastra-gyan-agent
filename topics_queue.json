@@ -1,5 +1,35 @@
 [
   {
+    "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
+    "sub_niche": "गरुड़ पुराण एवं हनुमान चालीसा अंतकाल रहस्य",
+    "playlist_title": "गरुड़ पुराण एवं मृत्यु रहस्य",
+    "playlist_id": "PLP0YVkvaPks0",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Google Trends IN rising search queries for Hanuman Chalisa mapped to Garuda Purana death and Yamdoot mysteries",
+    "panchang_date": "2026-12-23",
+    "long_1": {
+      "topic": "गरुड़ पुराण: मृत्यु के समय हनुमान चालीसा सुनने पर आत्मा के साथ क्या होता है?",
+      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प), श्री हनुमान चालीसा, आनंद रामायण",
+      "angle": "गरुड़ पुराण के अनुसार जब किसी जीव की मृत्यु निकट आती है तो यमदूत पास आते हैं, लेकिन यदि उस समय हनुमान चालीसा का पाठ हो तो यमराज के दूत क्यों दूर भागते हैं और आत्मा को सीधा रामलोक कैसे मिलता है?",
+      "bridge_to_title": "मृत्यु के समय हनुमान चालीसा सुनने पर यमदूत क्यों भागते हैं? #Shorts",
+      "bridge_to_hook": "क्या आप जानते हैं मृत्यु के समय हनुमान चालीसा सुनने से यमराज के दूत आत्मा को छू भी नहीं पाते?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के समय हनुमान चालीसा सुनने पर यमदूत क्यों भागते हैं?",
+        "hook": "क्या आप जानते हैं मृत्यु के समय हनुमान चालीसा सुनने से यमराज के दूत आत्मा को छू भी नहीं पाते?",
+        "core_fact": "गरुड़ पुराण और तुलसीदास रचित हनुमान चालीसा के अनुसार, अंतिम समय में हनुमान जी का स्मरण या चालीसा सुनने से यमदूतों का भय समाप्त हो जाता है और आत्मा को अंत काल रघुबर पुर की प्राप्ति होती है।"
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "Gf7TSIvHdrM"
+    }
+  },
+  {
     "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
     "sub_niche": "रामायण (Ramayan Secrets)",
     "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",

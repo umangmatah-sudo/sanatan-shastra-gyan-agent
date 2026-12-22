@@ -1,41 +1,48 @@
 {
-  "fetched_at_ist": "2026-12-21T20:44:30.931835+05:30",
+  "fetched_at_ist": "2026-12-23T00:04:33.304421+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "krishna",
-      "avg_7d": 59.3,
-      "recent_24h_avg": 60.2,
-      "momentum": 1.0,
+      "keyword": "hanuman",
+      "avg_7d": 29.3,
+      "recent_24h_avg": 48.1,
+      "momentum": 22.0,
       "property": "web"
     },
     {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 26.3,
+      "recent_24h_avg": 40.2,
+      "momentum": 16.2,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman",
+      "avg_7d": 26.4,
+      "recent_24h_avg": 37.2,
+      "momentum": 12.5,
+      "property": "youtube"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 24.6,
+      "recent_24h_avg": 34.2,
+      "momentum": 11.2,
+      "property": "youtube"
+    },
+    {
       "keyword": "ayodhya",
-      "avg_7d": 15.5,
-      "recent_24h_avg": 16.0,
-      "momentum": 0.6,
+      "avg_7d": 14.0,
+      "recent_24h_avg": 14.2,
+      "momentum": 0.2,
       "property": "web"
     },
     {
       "keyword": "jyotirlinga",
       "avg_7d": 1.9,
-      "recent_24h_avg": 2.1,
-      "momentum": 0.3,
+      "recent_24h_avg": 2.0,
+      "momentum": 0.1,
       "property": "web"
-    },
-    {
-      "keyword": "ramayan",
-      "avg_7d": 4.9,
-      "recent_24h_avg": 5.0,
-      "momentum": 0.1,
-      "property": "youtube"
-    },
-    {
-      "keyword": "mahabharat",
-      "avg_7d": 2.0,
-      "recent_24h_avg": 2.1,
-      "momentum": 0.1,
-      "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
@@ -45,23 +52,23 @@
       "property": "youtube"
     },
     {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.1,
-      "momentum": 0.1,
+      "keyword": "ramayan",
+      "avg_7d": 4.9,
+      "recent_24h_avg": 4.9,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 2.0,
+      "recent_24h_avg": 2.0,
+      "momentum": 0.0,
       "property": "youtube"
     },
     {
       "keyword": "ayodhya",
       "avg_7d": 1.1,
       "recent_24h_avg": 1.1,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 0.8,
-      "recent_24h_avg": 0.8,
       "momentum": 0.0,
       "property": "youtube"
     },
@@ -78,144 +85,115 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
     }
   ],
   "rising_queries": [
     {
-      "query": "krishna buildspace ipo gmp",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "is today hanuman jayanti",
+      "seed": "hanuman",
+      "growth": "+4,150%",
       "property": "web"
     },
     {
-      "query": "krishna buildspace limited ipo gmp",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "today hanuman jayanti",
+      "seed": "hanuman",
+      "growth": "+2,700%",
       "property": "web"
     },
     {
-      "query": "krishna buildspace limited ipo",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "when is hanuman jayanti in december 2026",
+      "seed": "hanuman",
+      "growth": "+2,000%",
       "property": "web"
     },
     {
-      "query": "n.c.t. hare krishna convent high school.",
-      "seed": "krishna",
-      "growth": "+3,650%",
+      "query": "hanuman jayanti 2026 december date",
+      "seed": "hanuman",
+      "growth": "+950%",
+      "property": "web"
+    },
+    {
+      "query": "mukta sarkar hanuman chalisa",
+      "seed": "hanuman chalisa",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "hanuman chalisa lyrics full",
+      "seed": "hanuman chalisa",
+      "growth": "+50%",
       "property": "web"
     },
     {
       "query": "ayodhya temperature today",
       "seed": "ayodhya",
-      "growth": "+120%",
+      "growth": "+80%",
       "property": "web"
     },
     {
       "query": "ayodhya temperature",
       "seed": "ayodhya",
-      "growth": "+110%",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "radisson hotel ayodhya",
+      "query": "varanasi temperature",
       "seed": "ayodhya",
-      "growth": "+100%",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "bookmyshow ayodhya",
+      "query": "temperature in ayodhya today",
       "seed": "ayodhya",
-      "growth": "+90%",
-      "property": "web"
-    },
-    {
-      "query": "aurangabad jyotirlinga name",
-      "seed": "jyotirlinga",
-      "growth": "+170%",
-      "property": "web"
-    },
-    {
-      "query": "bhimashankar jyotirlinga official website",
-      "seed": "jyotirlinga",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "omkareshwar jyotirlinga vip darshan",
-      "seed": "jyotirlinga",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "12 jyotirlinga name and location",
-      "seed": "jyotirlinga",
-      "growth": "+50%",
+      "growth": "+60%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "radha krishna",
-    "shri krishna",
-    "sri krishna",
-    "krishna ji",
+    "hanuman chalisa",
+    "hanuman ji",
+    "hanuman ansh",
+    "hanuman jayanti",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa telugu",
+    "hanuman chalisa pdf",
+    "hanuman chalisa english",
     "ayodhya distance",
     "ayodhya mandir",
-    "ayodhya ram mandir",
-    "ayodhya hotel",
-    "12 jyotirlinga",
-    "bhimashankar jyotirlinga",
-    "omkareshwar jyotirlinga",
-    "grishneshwar jyotirlinga"
+    "ram mandir",
+    "ram mandir ayodhya"
   ],
   "youtube_hindi_suggestions": {
-    "krishna": [
-      "krishna bhajan",
-      "krishna",
-      "krishna leela",
-      "krishna song",
-      "krishna lila",
-      "krishna ji ke bhajan",
-      "krishna songs"
+    "hanuman": [
+      "hanuman chalisa",
+      "hanuman song",
+      "hanuman ansh movie",
+      "hanuman bhajan",
+      "hanuman ji ke bhajan",
+      "hanuman ansh song",
+      "hanuman ji ki aarti",
+      "hanuman beniwal song"
+    ],
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa song",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lofi",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa new version"
     ],
     "ayodhya": [
       "ayodhya",
-      "ayodhya song",
-      "ayodhya live",
-      "ayodhya ram mandir song",
-      "ayodhya mandir",
-      "ayodhya dham",
-      "ayodhya ka gana",
-      "ayodhya ka ram mandir"
-    ],
-    "jyotirlinga": [
-      "jyotirlinga in maharashtra tour",
-      "jyotirlinga 12 name",
-      "jyotirlinga movie",
-      "jyotirlinga 12 story",
-      "jyotirlinga bhajan",
-      "jyotirlinga name",
-      "jyotirlinga 12",
-      "ज्योतिर्लिंग"
+      "ayodhya darshan",
+      "ayodhya dj",
+      "ayodhya kand ramayan",
+      "अयोध्या",
+      "अयोध्या राम मंदिर",
+      "ayodhya ram mandir",
+      "ayodhya development"
     ]
   },
-  "india_rss_matches": [
-    {
-      "title": "kaal",
-      "approx_traffic": "200+",
-      "pub_date": "Mon, 21 Dec 2026 06:30:00 -0800",
-      "news_headlines": [
-        "Panchang Today, December 21, 2026: Shukla Dwadashi under Bharani Nakshatra | Astrology",
-        "Weekly Panchangam (December 21-27, 2026): Pradosham, Margazhi Pournami, Arudra Darisanam and Daily Rahu K",
-        "Panchang Today, December 21 2026: Shukla Dwadashi Tithi, Muhurat And Rahu Kaal"
-      ]
-    }
-  ]
+  "india_rss_matches": []
 }
