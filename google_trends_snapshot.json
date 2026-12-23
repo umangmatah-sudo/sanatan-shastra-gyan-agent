@@ -1,13 +1,41 @@
 {
-  "fetched_at_ist": "2026-12-23T23:00:24.024090+05:30",
+  "fetched_at_ist": "2026-12-23T23:59:00.832810+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "mahabharat",
-      "avg_7d": 2.1,
-      "recent_24h_avg": 2.2,
-      "momentum": 0.1,
+      "keyword": "krishna",
+      "avg_7d": 54.7,
+      "recent_24h_avg": 57.4,
+      "momentum": 3.2,
       "property": "web"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 14.3,
+      "recent_24h_avg": 15.5,
+      "momentum": 1.3,
+      "property": "web"
+    },
+    {
+      "keyword": "krishna",
+      "avg_7d": 23.0,
+      "recent_24h_avg": 23.3,
+      "momentum": 0.3,
+      "property": "youtube"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 1.8,
+      "recent_24h_avg": 2.0,
+      "momentum": 0.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 0.3,
+      "recent_24h_avg": 0.5,
+      "momentum": 0.2,
+      "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
@@ -17,10 +45,24 @@
       "property": "web"
     },
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 0.3,
-      "recent_24h_avg": 0.4,
-      "momentum": 0.1,
+      "keyword": "ramayan",
+      "avg_7d": 4.8,
+      "recent_24h_avg": 4.8,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 2.1,
+      "recent_24h_avg": 2.1,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.0,
+      "recent_24h_avg": 1.0,
+      "momentum": 0.0,
       "property": "youtube"
     },
     {
@@ -43,53 +85,104 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
-    },
+    }
+  ],
+  "rising_queries": [
     {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
+      "query": "supreet chemicals ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
       "property": "web"
     },
     {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 1.2,
-      "recent_24h_avg": 1.0,
-      "momentum": -0.2,
+      "query": "sagar defence engineering ipo",
+      "seed": "krishna",
+      "growth": "Breakout",
       "property": "web"
     },
     {
-      "keyword": "bhagavad gita",
-      "avg_7d": 0.9,
-      "recent_24h_avg": 0.7,
-      "momentum": -0.3,
-      "property": "youtube"
+      "query": "sagar defence engineering ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 7.6,
-      "recent_24h_avg": 5.2,
-      "momentum": -2.8,
+      "query": "krishna buildspace ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "wax museum ayodhya",
+      "seed": "ayodhya",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "hotel ayodhya kolhapur",
+      "seed": "ayodhya",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "nitish bharadwaj",
+      "seed": "mahabharat",
+      "growth": "+300%",
+      "property": "web"
+    },
+    {
+      "query": "mahabharat mein kitne shlok hain",
+      "seed": "mahabharat",
+      "growth": "+100%",
+      "property": "web"
+    },
+    {
+      "query": "pankaj dheer",
+      "seed": "mahabharat",
+      "growth": "+100%",
+      "property": "web"
+    },
+    {
+      "query": "mahabharat star plus full episodes 1 to 266 in hindi",
+      "seed": "mahabharat",
+      "growth": "+90%",
       "property": "web"
     }
   ],
-  "rising_queries": [],
-  "top_queries": [],
+  "top_queries": [
+    "radha krishna",
+    "shri krishna",
+    "sri krishna",
+    "krishna ji",
+    "ayodhya distance",
+    "ayodhya mandir",
+    "ram mandir ayodhya",
+    "ram mandir",
+    "mahabharat ka",
+    "mahabharat mein",
+    "krishna",
+    "mahabharat krishna"
+  ],
   "youtube_hindi_suggestions": {
+    "krishna": [
+      "krishna bhajan",
+      "krishna",
+      "krishna leela",
+      "krishna song",
+      "krishna songs",
+      "krishna lila",
+      "krishna ji ke bhajan"
+    ],
+    "ayodhya": [
+      "ayodhya",
+      "ayodhya song",
+      "ayodhya live",
+      "ayodhya kand",
+      "ayodhya news",
+      "ayodhya dham",
+      "अयोध्या",
+      "ayodhya ram mandir"
+    ],
     "mahabharat": [
       "mahabharat",
       "mahabharat song",
@@ -99,26 +192,6 @@
       "mahabharat all episodes",
       "mahabharat yudh",
       "mahabharat 1"
-    ],
-    "jyotirlinga": [
-      "jyotirlinga in maharashtra tour",
-      "jyotirlinga movie",
-      "jyotirlinga 12 story",
-      "jyotirlinga bhajan",
-      "jyotirlinga name",
-      "jyotirlinga 12 song",
-      "jyotirlinga 12 name",
-      "jyotirlinga 12"
-    ],
-    "shiv puran": [
-      "shiv puran",
-      "shiv puran katha",
-      "shiv puran live",
-      "shiv puran katha pradeep mishra",
-      "shiv puran katha full in hindi",
-      "shiv puran bhajan",
-      "shiv puran pradeep mishra live",
-      "शिव पुराण"
     ]
   },
   "india_rss_matches": []
