@@ -22,12 +22,14 @@
         "target_long": "long_1",
         "topic": "मृत्यु के समय हनुमान चालीसा सुनने पर यमदूत क्यों भागते हैं?",
         "hook": "क्या आप जानते हैं मृत्यु के समय हनुमान चालीसा सुनने से यमराज के दूत आत्मा को छू भी नहीं पाते?",
-        "core_fact": "गरुड़ पुराण और तुलसीदास रचित हनुमान चालीसा के अनुसार, अंतिम समय में हनुमान जी का स्मरण या चालीसा सुनने से यमदूतों का भय समाप्त हो जाता है और आत्मा को अंत काल रघुबर पुर की प्राप्ति होती है।"
+        "core_fact": "गरुड़ पुराण और तुलसीदास रचित हनुमान चालीसा के अनुसार, अंतिम समय में हनुमान जी का स्मरण या चालीसा सुनने से यमदूतों का भय समाप्त हो जाता है और आत्मा को अंत काल रघुबर पुर की प्राप्ति होती है।",
+        "hook_score": 100
       }
     ],
     "uploaded_ids": {
       "short_1": "Gf7TSIvHdrM"
-    }
+    },
+    "priority_score": 100.0
   },
   {
     "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
@@ -144,6 +146,38 @@
     "priority_score": 100.0
   },
   {
+    "cluster_id": "hanuman_shani_karma_secret_2026",
+    "sub_niche": "स्कंद पुराण एवं शनि-हनुमान वचन रहस्य",
+    "playlist_title": "हनुमान जी और शनिदेव के गुप्त पौराणिक रहस्य",
+    "playlist_id": "PLWrMyzqM20-U",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Shanivar Panchang (Shani Dev and Hanuman) and rising search interest in Hanuman Chalisa",
+    "panchang_date": "2026-12-19",
+    "long_1": {
+      "topic": "हनुमान जी ने शनिदेव का अहंकार कैसे तोड़ा और क्यों शनिदेव हनुमान भक्तों को दंड नहीं देते?",
+      "scripture_sources": "स्कंद पुराण (अवंती खंड) एवं पद्म पुराण (पाताल खंड)",
+      "angle": "शनिवार के दिन हनुमान जी की आराधना से शनि ग्रह जनित कष्ट क्यों समाप्त होते हैं? स्कंद पुराण में वर्णित उस कथा का विशलेषण जब हनुमान जी ने रावण की कैद से शनिदेव को मुक्त कराया और बाद में शनिदेव के अहंकार का भंजन कर उनसे तीन गुप्त वचन लिए थे।",
+      "bridge_to_title": "शनिवार को शनिदेव क्यों डरते हैं हनुमान जी से? स्कंद पुराण का गुप्त रहस्य",
+      "bridge_to_hook": "क्या आप जानते हैं कि शनिवार के दिन शनिदेव के प्रकोप से बचने के लिए हनुमान चालीसा का पाठ ही सबसे अचूक उपाय क्यों माना गया है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "शनिदेव ने हनुमान जी को कौन सा गुप्त वचन दिया था?",
+        "hook": "शनिवार को हनुमान चालीसा पढ़ते ही शनिदेव अपना प्रकोप तुरंत क्यों रोक देते हैं? जानिए स्कंद पुराण का सच!",
+        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "XYtNcP3_Yfs"
+    },
+    "priority_score": 100.0
+  },
+  {
     "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
     "sub_niche": "महाभारत / गरुड़ पुराण",
     "playlist_title": "कर्म और दान के दिव्य रहस्य",
@@ -238,44 +272,6 @@
     "priority_score": 95.0
   },
   {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
-      }
-    ],
-    "priority_score": 95.0
-  },
-  {
     "cluster_id": "dead_body_not_left_alone_2026",
     "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
     "playlist_title": "घर की परंपराएँ और विज्ञान",
@@ -361,6 +357,44 @@
     ],
     "uploaded_ids": {},
     "priority_score": 85.0
+  },
+  {
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 83.0
   },
   {
     "cluster_id": "kalyug_5_signs_already_true_2026",
@@ -586,38 +620,6 @@
       }
     ],
     "uploaded_ids": {}
-  },
-  {
-    "cluster_id": "hanuman_shani_karma_secret_2026",
-    "sub_niche": "स्कंद पुराण एवं शनि-हनुमान वचन रहस्य",
-    "playlist_title": "हनुमान जी और शनिदेव के गुप्त पौराणिक रहस्य",
-    "playlist_id": "PLWrMyzqM20-U",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Shanivar Panchang (Shani Dev and Hanuman) and rising search interest in Hanuman Chalisa",
-    "panchang_date": "2026-12-19",
-    "long_1": {
-      "topic": "हनुमान जी ने शनिदेव का अहंकार कैसे तोड़ा और क्यों शनिदेव हनुमान भक्तों को दंड नहीं देते?",
-      "scripture_sources": "स्कंद पुराण (अवंती खंड) एवं पद्म पुराण (पाताल खंड)",
-      "angle": "शनिवार के दिन हनुमान जी की आराधना से शनि ग्रह जनित कष्ट क्यों समाप्त होते हैं? स्कंद पुराण में वर्णित उस कथा का विशलेषण जब हनुमान जी ने रावण की कैद से शनिदेव को मुक्त कराया और बाद में शनिदेव के अहंकार का भंजन कर उनसे तीन गुप्त वचन लिए थे।",
-      "bridge_to_title": "शनिवार को शनिदेव क्यों डरते हैं हनुमान जी से? स्कंद पुराण का गुप्त रहस्य",
-      "bridge_to_hook": "क्या आप जानते हैं कि शनिवार के दिन शनिदेव के प्रकोप से बचने के लिए हनुमान चालीसा का पाठ ही सबसे अचूक उपाय क्यों माना गया है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "शनिदेव ने हनुमान जी को कौन सा गुप्त वचन दिया था?",
-        "hook": "शनिवार को हनुमान चालीसा पढ़ते ही शनिदेव अपना प्रकोप तुरंत क्यों रोक देते हैं? जानिए स्कंद पुराण का सच!",
-        "core_fact": "स्कंद पुराण के अनुसार जब शनिदेव ने हनुमान जी की शक्ति का परीक्षण करना चाहा, तब हनुमान जी ने उन्हें अपनी पूंछ में लपेटकर पर्वतों से टकरा दिया था। पीड़ा शांत करने के लिए जब शनिदेव को सरसों का तेल चढ़ाया गया, तब शनिदेव ने वचन दिया कि जो भी हनुमान भक्त शनिवार को तेल अर्पित करेगा, उसे शनि दशा का कष्ट नहीं झेलना पड़ेगा।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "XYtNcP3_Yfs"
-    },
-    "priority_score": 77.0
   },
   {
     "cluster_id": "mahakal_no_king_night_ujjain_2026",

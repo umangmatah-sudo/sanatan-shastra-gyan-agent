@@ -271,7 +271,10 @@
         "before_views": 4,
         "before_views_per_day": 0.42,
         "edited_at": "2026-12-20T04:52:15.621241+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-23T11:19:02.286187+00:00",
+        "after_views_per_day": 0.31,
+        "delta_views": 1
       }
     ]
   },
@@ -296,7 +299,10 @@
         "before_views": 141,
         "before_views_per_day": 16.26,
         "edited_at": "2026-12-20T04:52:12.483649+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-23T11:19:02.286187+00:00",
+        "after_views_per_day": 0.61,
+        "delta_views": 2
       }
     ]
   },
@@ -373,7 +379,10 @@
         "before_views": 10,
         "before_views_per_day": 2.15,
         "edited_at": "2026-12-20T04:52:08.669715+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-23T11:19:02.286187+00:00",
+        "after_views_per_day": 0.61,
+        "delta_views": 2
       }
     ]
   },
@@ -397,7 +406,10 @@
         "before_views": 246,
         "before_views_per_day": 54.82,
         "edited_at": "2026-12-20T04:46:05.278753+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-23T11:19:02.286187+00:00",
+        "after_views_per_day": 0.31,
+        "delta_views": 1
       }
     ]
   },
@@ -567,7 +579,10 @@
         "before_views": 35,
         "before_views_per_day": 9.53,
         "edited_at": "2026-12-20T04:44:31.522078+00:00",
-        "status": "ACTIVE"
+        "status": "LOSS_ROLLBACK",
+        "evaluated_at": "2026-12-23T11:19:02.286187+00:00",
+        "after_views_per_day": 0.61,
+        "delta_views": 2
       }
     ],
     "rescued": true,

@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-22T11:12:36.505184+00:00",
-  "total_videos": 46,
+  "synced_at": "2026-12-23T11:17:26.336955+00:00",
+  "total_videos": 47,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6548,
+      "total_views": 6550,
       "total_likes": 338,
-      "avg_views": 251.85,
+      "avg_views": 251.92,
       "like_view_ratio": 0.0516
     },
     "jyotirlinga_rudra_mysteries_20261208": {
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 26,
+      "total_views": 28,
       "total_likes": 1,
-      "avg_views": 26.0,
-      "like_view_ratio": 0.0385
+      "avg_views": 28.0,
+      "like_view_ratio": 0.0357
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 63,
+      "total_views": 71,
       "total_likes": 1,
-      "avg_views": 31.5,
-      "like_view_ratio": 0.0159
+      "avg_views": 35.5,
+      "like_view_ratio": 0.0141
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -81,10 +81,10 @@
     },
     "dwadashi_ekadashi_parana_secrets": {
       "videos": 2,
-      "total_views": 227,
+      "total_views": 228,
       "total_likes": 17,
-      "avg_views": 113.5,
-      "like_view_ratio": 0.0749
+      "avg_views": 114.0,
+      "like_view_ratio": 0.0746
     },
     "ashwatthama_curse_mystery_mgr": {
       "videos": 1,
@@ -92,23 +92,30 @@
       "total_likes": 2,
       "avg_views": 30.0,
       "like_view_ratio": 0.0667
+    },
+    "garuda_purana_hanuman_chalisa_death_20261223": {
+      "videos": 1,
+      "total_views": 0,
+      "total_likes": 0,
+      "avg_views": 0.0,
+      "like_view_ratio": 0.0
     }
   },
   "format_summary": {
     "long_form": {
       "count": 16,
-      "total_views": 716,
-      "avg_views": 44.75,
-      "avg_like_ratio": 0.0279,
-      "avg_view_percentage": 34.98,
+      "total_views": 722,
+      "avg_views": 45.12,
+      "avg_like_ratio": 0.0277,
+      "avg_view_percentage": 35.13,
       "total_subscribers_gained": 0
     },
     "shorts": {
-      "count": 30,
-      "total_views": 9183,
-      "avg_views": 306.1,
-      "avg_like_ratio": 0.0668,
-      "avg_view_percentage": 55.15,
+      "count": 31,
+      "total_views": 9190,
+      "avg_views": 296.45,
+      "avg_like_ratio": 0.0667,
+      "avg_view_percentage": 55.53,
       "total_subscribers_gained": 29
     }
   },
@@ -132,18 +139,18 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6548,
+      "total_views": 6550,
       "total_likes": 338,
-      "avg_views": 251.85,
+      "avg_views": 251.92,
       "like_view_ratio": 0.0516
     },
     {
       "cluster_id": "dwadashi_ekadashi_parana_secrets",
       "videos": 2,
-      "total_views": 227,
+      "total_views": 228,
       "total_likes": 17,
-      "avg_views": 113.5,
-      "like_view_ratio": 0.0749
+      "avg_views": 114.0,
+      "like_view_ratio": 0.0746
     },
     {
       "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
@@ -419,10 +426,10 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 55.0,
-      "views": 200,
+      "views": 199,
       "likes": 17,
       "comments": 1,
-      "like_view_ratio": 0.085,
+      "like_view_ratio": 0.0854,
       "avg_view_percentage": 0.0,
       "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
@@ -453,13 +460,13 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 506.0,
-      "views": 106,
+      "views": 108,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0189,
-      "avg_view_percentage": 37.98,
+      "like_view_ratio": 0.0185,
+      "avg_view_percentage": 37.96,
       "avg_view_duration_sec": 192.0,
-      "watch_minutes": 276.0,
+      "watch_minutes": 285.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T09:38:49Z"
     },
@@ -549,6 +556,23 @@
       "published_at": "2026-12-05T18:04:25Z"
     },
     {
+      "video_id": "fEDapFLDzHM",
+      "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
+      "cluster_id": "dead_body_not_left_alone_2026",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 54.0,
+      "views": 53,
+      "likes": 1,
+      "comments": 1,
+      "like_view_ratio": 0.0189,
+      "avg_view_percentage": 53.81,
+      "avg_view_duration_sec": 29.0,
+      "watch_minutes": 11.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-19T06:48:48Z"
+    },
+    {
       "video_id": "dYBcdf4PG-o",
       "title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
       "cluster_id": "legacy",
@@ -564,23 +588,6 @@
       "watch_minutes": 12.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T16:14:06Z"
-    },
-    {
-      "video_id": "fEDapFLDzHM",
-      "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
-      "cluster_id": "dead_body_not_left_alone_2026",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 54.0,
-      "views": 48,
-      "likes": 1,
-      "comments": 1,
-      "like_view_ratio": 0.0208,
-      "avg_view_percentage": 53.46,
-      "avg_view_duration_sec": 28.0,
-      "watch_minutes": 8.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-19T06:48:48Z"
     },
     {
       "video_id": "wwZ88l6mj2c",
@@ -678,8 +685,8 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0667,
-      "avg_view_percentage": 55.13,
-      "avg_view_duration_sec": 18.0,
+      "avg_view_percentage": 51.77,
+      "avg_view_duration_sec": 17.0,
       "watch_minutes": 3.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T07:55:37Z"
@@ -712,9 +719,9 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.069,
-      "avg_view_percentage": 66.43,
-      "avg_view_duration_sec": 31.0,
-      "watch_minutes": 3.0,
+      "avg_view_percentage": 79.73,
+      "avg_view_duration_sec": 37.0,
+      "watch_minutes": 5.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T14:31:28Z"
     },
@@ -725,7 +732,7 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 461.0,
-      "views": 27,
+      "views": 29,
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
@@ -742,13 +749,13 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 297.0,
-      "views": 26,
+      "views": 28,
       "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.0385,
-      "avg_view_percentage": 16.02,
-      "avg_view_duration_sec": 47.0,
-      "watch_minutes": 17.0,
+      "like_view_ratio": 0.0357,
+      "avg_view_percentage": 18.27,
+      "avg_view_duration_sec": 54.0,
+      "watch_minutes": 21.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:09Z"
     },
@@ -793,7 +800,7 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 59.0,
-      "views": 15,
+      "views": 18,
       "likes": 0,
       "comments": 1,
       "like_view_ratio": 0.0,
@@ -1023,6 +1030,23 @@
       "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-17T12:30:00Z"
+    },
+    {
+      "video_id": "Gf7TSIvHdrM",
+      "title": "अंतिम सांस में यह चालीसा सुनते ही यमदूत क्यों भागे? #Shorts",
+      "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 46.0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-22T18:49:43Z"
     }
   ]
 }
