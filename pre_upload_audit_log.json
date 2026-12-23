@@ -202,5 +202,31 @@
         "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T18:16:15.179654+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 589.9,
+    "before_seo_score": 98,
+    "after_seo_score": 98,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 62.6,
+        "contrast": 51.1
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": false,
+        "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      }
+    }
   }
 ]

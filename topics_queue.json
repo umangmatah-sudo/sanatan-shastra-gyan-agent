@@ -4,7 +4,7 @@
     "sub_niche": "गरुड़ पुराण एवं हनुमान चालीसा अंतकाल रहस्य",
     "playlist_title": "गरुड़ पुराण एवं मृत्यु रहस्य",
     "playlist_id": "PLP0YVkvaPks0",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Google Trends IN rising search queries for Hanuman Chalisa mapped to Garuda Purana death and Yamdoot mysteries",
@@ -27,7 +27,8 @@
       }
     ],
     "uploaded_ids": {
-      "short_1": "Gf7TSIvHdrM"
+      "short_1": "Gf7TSIvHdrM",
+      "long_1": "o33vj1fuyc0"
     },
     "priority_score": 100.0
   },

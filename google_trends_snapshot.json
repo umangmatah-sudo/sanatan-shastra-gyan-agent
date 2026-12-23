@@ -1,75 +1,26 @@
 {
-  "fetched_at_ist": "2026-12-23T00:04:33.304421+05:30",
+  "fetched_at_ist": "2026-12-23T23:00:24.024090+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "hanuman",
-      "avg_7d": 29.3,
-      "recent_24h_avg": 48.1,
-      "momentum": 22.0,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 26.3,
-      "recent_24h_avg": 40.2,
-      "momentum": 16.2,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman",
-      "avg_7d": 26.4,
-      "recent_24h_avg": 37.2,
-      "momentum": 12.5,
-      "property": "youtube"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 24.6,
-      "recent_24h_avg": 34.2,
-      "momentum": 11.2,
-      "property": "youtube"
-    },
-    {
-      "keyword": "ayodhya",
-      "avg_7d": 14.0,
-      "recent_24h_avg": 14.2,
-      "momentum": 0.2,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 1.9,
-      "recent_24h_avg": 2.0,
-      "momentum": 0.1,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 0.2,
-      "recent_24h_avg": 0.3,
-      "momentum": 0.1,
-      "property": "youtube"
-    },
-    {
-      "keyword": "ramayan",
-      "avg_7d": 4.9,
-      "recent_24h_avg": 4.9,
-      "momentum": 0.0,
-      "property": "youtube"
-    },
-    {
       "keyword": "mahabharat",
-      "avg_7d": 2.0,
-      "recent_24h_avg": 2.0,
-      "momentum": 0.0,
-      "property": "youtube"
+      "avg_7d": 2.1,
+      "recent_24h_avg": 2.2,
+      "momentum": 0.1,
+      "property": "web"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 1.1,
-      "momentum": 0.0,
+      "keyword": "jyotirlinga",
+      "avg_7d": 2.0,
+      "recent_24h_avg": 2.1,
+      "momentum": 0.1,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 0.3,
+      "recent_24h_avg": 0.4,
+      "momentum": 0.1,
       "property": "youtube"
     },
     {
@@ -85,114 +36,89 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
-    }
-  ],
-  "rising_queries": [
+    },
     {
-      "query": "is today hanuman jayanti",
-      "seed": "hanuman",
-      "growth": "+4,150%",
+      "keyword": "kailash parvat",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
       "property": "web"
     },
     {
-      "query": "today hanuman jayanti",
-      "seed": "hanuman",
-      "growth": "+2,700%",
+      "keyword": "kalki avatar",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
       "property": "web"
     },
     {
-      "query": "when is hanuman jayanti in december 2026",
-      "seed": "hanuman",
-      "growth": "+2,000%",
+      "keyword": "kailash parvat",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "kalki avatar",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 1.2,
+      "recent_24h_avg": 1.0,
+      "momentum": -0.2,
       "property": "web"
     },
     {
-      "query": "hanuman jayanti 2026 december date",
-      "seed": "hanuman",
-      "growth": "+950%",
-      "property": "web"
+      "keyword": "bhagavad gita",
+      "avg_7d": 0.9,
+      "recent_24h_avg": 0.7,
+      "momentum": -0.3,
+      "property": "youtube"
     },
     {
-      "query": "mukta sarkar hanuman chalisa",
-      "seed": "hanuman chalisa",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "hanuman chalisa lyrics full",
-      "seed": "hanuman chalisa",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "ayodhya temperature today",
-      "seed": "ayodhya",
-      "growth": "+80%",
-      "property": "web"
-    },
-    {
-      "query": "ayodhya temperature",
-      "seed": "ayodhya",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
-      "query": "varanasi temperature",
-      "seed": "ayodhya",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "temperature in ayodhya today",
-      "seed": "ayodhya",
-      "growth": "+60%",
+      "keyword": "ramayan",
+      "avg_7d": 7.6,
+      "recent_24h_avg": 5.2,
+      "momentum": -2.8,
       "property": "web"
     }
   ],
-  "top_queries": [
-    "hanuman chalisa",
-    "hanuman ji",
-    "hanuman ansh",
-    "hanuman jayanti",
-    "hanuman chalisa lyrics",
-    "hanuman chalisa telugu",
-    "hanuman chalisa pdf",
-    "hanuman chalisa english",
-    "ayodhya distance",
-    "ayodhya mandir",
-    "ram mandir",
-    "ram mandir ayodhya"
-  ],
+  "rising_queries": [],
+  "top_queries": [],
   "youtube_hindi_suggestions": {
-    "hanuman": [
-      "hanuman chalisa",
-      "hanuman song",
-      "hanuman ansh movie",
-      "hanuman bhajan",
-      "hanuman ji ke bhajan",
-      "hanuman ansh song",
-      "hanuman ji ki aarti",
-      "hanuman beniwal song"
+    "mahabharat": [
+      "mahabharat",
+      "mahabharat song",
+      "mahabharat bhag 1",
+      "mahabharat movie",
+      "mahabharat mahabharat",
+      "mahabharat all episodes",
+      "mahabharat yudh",
+      "mahabharat 1"
     ],
-    "hanuman chalisa": [
-      "hanuman chalisa",
-      "hanuman chalisa fast",
-      "hanuman chalisa dj",
-      "hanuman chalisa song",
-      "hanuman chalisa ringtone",
-      "hanuman chalisa lofi",
-      "hanuman chalisa lyrics",
-      "hanuman chalisa new version"
+    "jyotirlinga": [
+      "jyotirlinga in maharashtra tour",
+      "jyotirlinga movie",
+      "jyotirlinga 12 story",
+      "jyotirlinga bhajan",
+      "jyotirlinga name",
+      "jyotirlinga 12 song",
+      "jyotirlinga 12 name",
+      "jyotirlinga 12"
     ],
-    "ayodhya": [
-      "ayodhya",
-      "ayodhya darshan",
-      "ayodhya dj",
-      "ayodhya kand ramayan",
-      "अयोध्या",
-      "अयोध्या राम मंदिर",
-      "ayodhya ram mandir",
-      "ayodhya development"
+    "shiv puran": [
+      "shiv puran",
+      "shiv puran katha",
+      "shiv puran live",
+      "shiv puran katha pradeep mishra",
+      "shiv puran katha full in hindi",
+      "shiv puran bhajan",
+      "shiv puran pradeep mishra live",
+      "शिव पुराण"
     ]
   },
   "india_rss_matches": []
