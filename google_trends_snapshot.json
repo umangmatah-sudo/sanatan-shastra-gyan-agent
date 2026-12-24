@@ -1,67 +1,53 @@
 {
-  "fetched_at_ist": "2026-12-23T23:59:00.832810+05:30",
+  "fetched_at_ist": "2026-12-24T22:54:20.380057+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "krishna",
-      "avg_7d": 54.7,
-      "recent_24h_avg": 57.4,
-      "momentum": 3.2,
+      "avg_7d": 54.8,
+      "recent_24h_avg": 60.3,
+      "momentum": 6.4,
       "property": "web"
     },
     {
       "keyword": "ayodhya",
       "avg_7d": 14.3,
-      "recent_24h_avg": 15.5,
-      "momentum": 1.3,
+      "recent_24h_avg": 15.2,
+      "momentum": 1.1,
       "property": "web"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 23.0,
-      "recent_24h_avg": 23.3,
+      "avg_7d": 24.3,
+      "recent_24h_avg": 24.5,
       "momentum": 0.3,
-      "property": "youtube"
-    },
-    {
-      "keyword": "mahabharat",
-      "avg_7d": 1.8,
-      "recent_24h_avg": 2.0,
-      "momentum": 0.2,
-      "property": "youtube"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 0.3,
-      "recent_24h_avg": 0.5,
-      "momentum": 0.2,
       "property": "youtube"
     },
     {
       "keyword": "jyotirlinga",
       "avg_7d": 2.0,
-      "recent_24h_avg": 2.1,
-      "momentum": 0.1,
+      "recent_24h_avg": 2.2,
+      "momentum": 0.2,
       "property": "web"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 4.8,
-      "recent_24h_avg": 4.8,
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.1,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
       "momentum": 0.0,
       "property": "youtube"
     },
     {
-      "keyword": "mahabharat",
-      "avg_7d": 2.1,
-      "recent_24h_avg": 2.1,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "ayodhya",
-      "avg_7d": 1.0,
-      "recent_24h_avg": 1.0,
+      "keyword": "jyotirlinga",
+      "avg_7d": 0.3,
+      "recent_24h_avg": 0.3,
       "momentum": 0.0,
       "property": "youtube"
     },
@@ -85,29 +71,43 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
+    },
+    {
+      "keyword": "kalki avatar",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
+      "momentum": 0.0,
+      "property": "web"
     }
   ],
   "rising_queries": [
     {
-      "query": "supreet chemicals ipo gmp",
+      "query": "krishna buildspace limited ipo gmp today",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "sagar defence engineering ipo",
+      "query": "krishna buildspace ipo gmp today",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "sagar defence engineering ipo gmp",
+      "query": "krishna buildspace limited ipo gmp",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
     },
     {
-      "query": "krishna buildspace ipo gmp",
+      "query": "krishna buildspace gmp",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
@@ -115,37 +115,49 @@
     {
       "query": "wax museum ayodhya",
       "seed": "ayodhya",
-      "growth": "+70%",
+      "growth": "+80%",
       "property": "web"
     },
     {
       "query": "hotel ayodhya kolhapur",
       "seed": "ayodhya",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "sunil's ramayan wax museum ayodhya",
+      "seed": "ayodhya",
+      "growth": "+60%",
+      "property": "web"
+    },
+    {
+      "query": "things to do in ayodhya",
+      "seed": "ayodhya",
       "growth": "+50%",
       "property": "web"
     },
     {
-      "query": "nitish bharadwaj",
-      "seed": "mahabharat",
-      "growth": "+300%",
+      "query": "12 jyotirlinga stotram",
+      "seed": "jyotirlinga",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "mahabharat mein kitne shlok hain",
-      "seed": "mahabharat",
-      "growth": "+100%",
+      "query": "omkareshwar jyotirlinga vip darshan",
+      "seed": "jyotirlinga",
+      "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "pankaj dheer",
-      "seed": "mahabharat",
-      "growth": "+100%",
+      "query": "aurangabad jyotirlinga name",
+      "seed": "jyotirlinga",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "mahabharat star plus full episodes 1 to 266 in hindi",
-      "seed": "mahabharat",
-      "growth": "+90%",
+      "query": "12 jyotirlinga name and place in hindi",
+      "seed": "jyotirlinga",
+      "growth": "+60%",
       "property": "web"
     }
   ],
@@ -153,15 +165,15 @@
     "radha krishna",
     "shri krishna",
     "sri krishna",
-    "krishna ji",
+    "krishna buildspace",
     "ayodhya distance",
     "ayodhya mandir",
-    "ram mandir ayodhya",
-    "ram mandir",
-    "mahabharat ka",
-    "mahabharat mein",
-    "krishna",
-    "mahabharat krishna"
+    "ayodhya ram mandir",
+    "ayodhya hotel",
+    "12 jyotirlinga",
+    "bhimashankar jyotirlinga",
+    "grishneshwar jyotirlinga",
+    "omkareshwar jyotirlinga"
   ],
   "youtube_hindi_suggestions": {
     "krishna": [
@@ -169,30 +181,41 @@
       "krishna",
       "krishna leela",
       "krishna song",
-      "krishna songs",
       "krishna lila",
-      "krishna ji ke bhajan"
+      "krishna ji ke bhajan",
+      "krishna songs"
     ],
     "ayodhya": [
       "ayodhya",
       "ayodhya song",
-      "ayodhya live",
       "ayodhya kand",
-      "ayodhya news",
-      "ayodhya dham",
+      "ayodhya tourist places",
+      "ayodhya dj",
       "अयोध्या",
-      "ayodhya ram mandir"
+      "ayodhya ram mandir",
+      "अयोध्या का गाना"
     ],
-    "mahabharat": [
-      "mahabharat",
-      "mahabharat song",
-      "mahabharat bhag 1",
-      "mahabharat movie",
-      "mahabharat mahabharat",
-      "mahabharat all episodes",
-      "mahabharat yudh",
-      "mahabharat 1"
+    "jyotirlinga": [
+      "jyotirlinga in maharashtra tour",
+      "jyotirlinga movie",
+      "jyotirlinga 12 story",
+      "jyotirlinga bhajan",
+      "jyotirlinga name",
+      "jyotirlinga 12 song",
+      "jyotirlinga 12 name",
+      "jyotirlinga 12"
     ]
   },
-  "india_rss_matches": []
+  "india_rss_matches": [
+    {
+      "title": "sabarimala temple",
+      "approx_traffic": "1000+",
+      "pub_date": "Thu, 24 Dec 2026 08:20:00 -0800",
+      "news_headlines": [
+        "What exactly is the ‘humanitarian crisis’ at Sabarimala?",
+        "Meet proposes more pilgrim facilities at Sabarimala, TDB chief rules out blame game",
+        "Sabarimala overcrowding: Kerala High Court orders action on fake passes, waste accumulation"
+      ]
+    }
+  ]
 }

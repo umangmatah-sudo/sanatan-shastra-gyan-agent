@@ -24,8 +24,11 @@
         "hook_score": 100
       }
     ],
-    "uploaded_ids": {},
-    "priority_score": 100.0
+    "uploaded_ids": {
+      "long_1": "Xo5WhBW-AY8"
+    },
+    "priority_score": 100.0,
+    "playlist_id": "PLMHWuSiDoqdQ"
   },
   {
     "cluster_id": "ashwatthama_curse_mystery_mgr",

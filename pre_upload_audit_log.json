@@ -228,5 +228,34 @@
         "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-24T18:00:43.940520+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 392.5,
+    "before_seo_score": 98,
+    "after_seo_score": 98,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 62.3,
+        "contrast": 52.4
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 8,
+        "subject_match": true,
+        "reason": "Clear, readable Hindi text with appropriate atmospheric mythological temple background aligned with the Ahiravan/Panchamukhi story.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
