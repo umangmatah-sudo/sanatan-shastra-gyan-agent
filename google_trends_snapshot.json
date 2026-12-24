@@ -1,25 +1,25 @@
 {
-  "fetched_at_ist": "2026-12-24T22:54:20.380057+05:30",
+  "fetched_at_ist": "2026-12-25T01:35:40.362499+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "krishna",
-      "avg_7d": 54.8,
-      "recent_24h_avg": 60.3,
-      "momentum": 6.4,
+      "avg_7d": 56.2,
+      "recent_24h_avg": 61.0,
+      "momentum": 5.6,
       "property": "web"
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 14.3,
-      "recent_24h_avg": 15.2,
-      "momentum": 1.1,
+      "avg_7d": 14.6,
+      "recent_24h_avg": 15.4,
+      "momentum": 0.9,
       "property": "web"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 24.3,
-      "recent_24h_avg": 24.5,
+      "avg_7d": 23.0,
+      "recent_24h_avg": 23.2,
       "momentum": 0.3,
       "property": "youtube"
     },
@@ -38,11 +38,11 @@
       "property": "youtube"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 1.1,
+      "keyword": "mahabharat",
+      "avg_7d": 2.0,
+      "recent_24h_avg": 2.0,
       "momentum": 0.0,
-      "property": "youtube"
+      "property": "web"
     },
     {
       "keyword": "jyotirlinga",
@@ -89,25 +89,25 @@
   ],
   "rising_queries": [
     {
-      "query": "krishna buildspace limited ipo gmp today",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "krishna buildspace ipo gmp today",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
       "query": "krishna buildspace limited ipo gmp",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
     },
     {
+      "query": "krishna buildspace ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
       "query": "krishna buildspace gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "krishna buildspace ipo gmp today",
       "seed": "krishna",
       "growth": "Breakout",
       "property": "web"
@@ -131,13 +131,13 @@
       "property": "web"
     },
     {
-      "query": "things to do in ayodhya",
-      "seed": "ayodhya",
-      "growth": "+50%",
+      "query": "how to reach baidyanath jyotirlinga",
+      "seed": "jyotirlinga",
+      "growth": "+130%",
       "property": "web"
     },
     {
-      "query": "12 jyotirlinga stotram",
+      "query": "12 jyotirlinga name and place in hindi",
       "seed": "jyotirlinga",
       "growth": "+70%",
       "property": "web"
@@ -149,13 +149,7 @@
       "property": "web"
     },
     {
-      "query": "aurangabad jyotirlinga name",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "12 jyotirlinga name and place in hindi",
+      "query": "12 jyotirlinga stotram",
       "seed": "jyotirlinga",
       "growth": "+60%",
       "property": "web"
@@ -164,16 +158,16 @@
   "top_queries": [
     "radha krishna",
     "shri krishna",
+    "krishna ji",
     "sri krishna",
-    "krishna buildspace",
     "ayodhya distance",
     "ayodhya mandir",
     "ayodhya ram mandir",
-    "ayodhya hotel",
-    "12 jyotirlinga",
+    "hotel ayodhya",
+    "jyotirlinga 12",
     "bhimashankar jyotirlinga",
-    "grishneshwar jyotirlinga",
-    "omkareshwar jyotirlinga"
+    "omkareshwar jyotirlinga",
+    "grishneshwar jyotirlinga"
   ],
   "youtube_hindi_suggestions": {
     "krishna": [
@@ -188,11 +182,11 @@
     "ayodhya": [
       "ayodhya",
       "ayodhya song",
+      "ayodhya news",
       "ayodhya kand",
-      "ayodhya tourist places",
-      "ayodhya dj",
+      "ayodhya amit shah",
       "अयोध्या",
-      "ayodhya ram mandir",
+      "ayodhya aarti",
       "अयोध्या का गाना"
     ],
     "jyotirlinga": [
@@ -206,16 +200,5 @@
       "jyotirlinga 12"
     ]
   },
-  "india_rss_matches": [
-    {
-      "title": "sabarimala temple",
-      "approx_traffic": "1000+",
-      "pub_date": "Thu, 24 Dec 2026 08:20:00 -0800",
-      "news_headlines": [
-        "What exactly is the ‘humanitarian crisis’ at Sabarimala?",
-        "Meet proposes more pilgrim facilities at Sabarimala, TDB chief rules out blame game",
-        "Sabarimala overcrowding: Kerala High Court orders action on fake passes, waste accumulation"
-      ]
-    }
-  ]
+  "india_rss_matches": []
 }

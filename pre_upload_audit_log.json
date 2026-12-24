@@ -257,5 +257,36 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-24T20:15:55.920391+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 43.4,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 84.3,
+        "contrast": 66.9
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Dramatic, highly relevant mythic visual of the boiling Vaitarni river scene with perfectly clear Devanagari text.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
