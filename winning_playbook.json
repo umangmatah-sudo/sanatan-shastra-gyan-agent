@@ -1,17 +1,17 @@
 {
   "winning_patterns": [
-    "Focus heavily on YouTube Shorts under 60 seconds as they generate significantly higher views, engagement scores, and audience retention compared to long-form videos.",
-    "Use curiosity-inducing and mysterious hooks in titles related to hidden knowledge, secrets, or mistakes (e.g., 'रहस्य', 'गुप्त सच', '1 भूल').",
-    "Feature major deities and popular mythological figures such as Shiva, Vishnu, Krishna, and Hanuman in the core premise."
+    "Shorts focused on specific mistakes or rituals (e.g., Ekadashi rules) get higher views and engagement",
+    "Afterlife and Garuda Purana themes ('मृत्यु के बाद', 'यमदूत') generate strong curiosity and view retention",
+    "Shorts under 35 seconds yield the highest retention rates (over 70% retention)"
   ],
   "patterns_to_avoid": [
-    "Producing long-form videos over 5 minutes (e.g., 3nocmVmwfco, N36x4S8Qo8s), as they suffer from drastically low audience retention (around 20%) and poor engagement.",
-    "Leaving titles without emotional triggers or strong phrasing, which leads to immediate drop-offs in viewer interest.",
-    "Exceeding 55 seconds for Shorts, as keeping them tightly paced under 50 seconds yields better completion rates."
+    "Long-form videos exceeding 8-10 minutes suffer from low audience retention (<20%)",
+    "Abstract or overly complex Gita symbolism (e.g., 'उल्टे पेड़ का नियम') fail to capture viewer interest",
+    "Generic, non-specific titles like 'मृत्यु के बाद अकेला क्यों?' perform poorly compared to specific question hooks"
   ],
   "recommended_angles": [
-    "Uncovering hidden rules, unspoken taboos, or common mistakes in religious observances like Ekadashi or death rituals (e.g., Garuda Purana secrets).",
-    "Exploring lesser-known divine crossovers or rare interactions between primary deities (e.g., Vishnu offering his eye to Shiva, Shani bowing to Hanuman).",
-    "Addressing post-life mysteries and soul journeys with dramatic inquiry tailored for quick consumption."
+    "Framing Shastra advice around common daily mistakes (e.g., '1 भूल जो आपके व्रत का फल नष्ट कर सकती है')",
+    "Focusing on mystery and secrets of sacred sites and deities (e.g., '12 ज्योतिर्लिंगों के अनसुलझे रहस्य')",
+    "Exploring afterlife, death rituals, and Garuda Purana truths in concise 30-40 second Shorts"
   ]
 }

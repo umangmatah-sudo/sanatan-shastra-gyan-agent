@@ -1,20 +1,20 @@
 {
-  "synced_at": "2026-12-23T11:17:26.336955+00:00",
-  "total_videos": 47,
+  "synced_at": "2026-12-24T11:16:06.485163+00:00",
+  "total_videos": 48,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6550,
+      "total_views": 6556,
       "total_likes": 338,
-      "avg_views": 251.92,
+      "avg_views": 252.15,
       "like_view_ratio": 0.0516
     },
     "jyotirlinga_rudra_mysteries_20261208": {
       "videos": 2,
-      "total_views": 2031,
+      "total_views": 2032,
       "total_likes": 215,
-      "avg_views": 1015.5,
-      "like_view_ratio": 0.1059
+      "avg_views": 1016.0,
+      "like_view_ratio": 0.1058
     },
     "hanuman_chiranjeevi_01": {
       "videos": 2,
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 28,
+      "total_views": 30,
       "total_likes": 1,
-      "avg_views": 28.0,
-      "like_view_ratio": 0.0357
+      "avg_views": 30.0,
+      "like_view_ratio": 0.0333
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 71,
+      "total_views": 72,
       "total_likes": 1,
-      "avg_views": 35.5,
-      "like_view_ratio": 0.0141
+      "avg_views": 36.0,
+      "like_view_ratio": 0.0139
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -81,20 +81,20 @@
     },
     "dwadashi_ekadashi_parana_secrets": {
       "videos": 2,
-      "total_views": 228,
+      "total_views": 236,
       "total_likes": 17,
-      "avg_views": 114.0,
-      "like_view_ratio": 0.0746
+      "avg_views": 118.0,
+      "like_view_ratio": 0.072
     },
     "ashwatthama_curse_mystery_mgr": {
       "videos": 1,
-      "total_views": 30,
+      "total_views": 31,
       "total_likes": 2,
-      "avg_views": 30.0,
-      "like_view_ratio": 0.0667
+      "avg_views": 31.0,
+      "like_view_ratio": 0.0645
     },
     "garuda_purana_hanuman_chalisa_death_20261223": {
-      "videos": 1,
+      "videos": 2,
       "total_views": 0,
       "total_likes": 0,
       "avg_views": 0.0,
@@ -103,19 +103,19 @@
   },
   "format_summary": {
     "long_form": {
-      "count": 16,
-      "total_views": 722,
-      "avg_views": 45.12,
-      "avg_like_ratio": 0.0277,
-      "avg_view_percentage": 35.13,
+      "count": 17,
+      "total_views": 739,
+      "avg_views": 43.47,
+      "avg_like_ratio": 0.0271,
+      "avg_view_percentage": 34.09,
       "total_subscribers_gained": 0
     },
     "shorts": {
       "count": 31,
-      "total_views": 9190,
-      "avg_views": 296.45,
+      "total_views": 9192,
+      "avg_views": 296.52,
       "avg_like_ratio": 0.0667,
-      "avg_view_percentage": 55.53,
+      "avg_view_percentage": 54.68,
       "total_subscribers_gained": 29
     }
   },
@@ -123,10 +123,10 @@
     {
       "cluster_id": "jyotirlinga_rudra_mysteries_20261208",
       "videos": 2,
-      "total_views": 2031,
+      "total_views": 2032,
       "total_likes": 215,
-      "avg_views": 1015.5,
-      "like_view_ratio": 0.1059
+      "avg_views": 1016.0,
+      "like_view_ratio": 0.1058
     },
     {
       "cluster_id": "hanuman_chiranjeevi_01",
@@ -139,18 +139,18 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6550,
+      "total_views": 6556,
       "total_likes": 338,
-      "avg_views": 251.92,
+      "avg_views": 252.15,
       "like_view_ratio": 0.0516
     },
     {
       "cluster_id": "dwadashi_ekadashi_parana_secrets",
       "videos": 2,
-      "total_views": 228,
+      "total_views": 236,
       "total_likes": 17,
-      "avg_views": 114.0,
-      "like_view_ratio": 0.0746
+      "avg_views": 118.0,
+      "like_view_ratio": 0.072
     },
     {
       "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
@@ -190,9 +190,9 @@
       "likes": 214,
       "comments": 1,
       "like_view_ratio": 0.1099,
-      "avg_view_percentage": 65.84,
+      "avg_view_percentage": 65.71,
       "avg_view_duration_sec": 25.0,
-      "watch_minutes": 443.0,
+      "watch_minutes": 444.0,
       "subscribers_gained": 11,
       "published_at": "2026-12-07T19:38:54Z"
     },
@@ -214,23 +214,6 @@
       "published_at": "2026-12-06T16:56:11Z"
     },
     {
-      "video_id": "giBBYacU7us",
-      "title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
-      "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 39.0,
-      "views": 56,
-      "likes": 5,
-      "comments": 0,
-      "like_view_ratio": 0.0893,
-      "avg_view_percentage": 64.2,
-      "avg_view_duration_sec": 25.0,
-      "watch_minutes": 8.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-11T13:30:27Z"
-    },
-    {
       "video_id": "dYBcdf4PG-o",
       "title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
       "cluster_id": "legacy",
@@ -246,6 +229,23 @@
       "watch_minutes": 12.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T16:14:06Z"
+    },
+    {
+      "video_id": "giBBYacU7us",
+      "title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
+      "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 39.0,
+      "views": 56,
+      "likes": 5,
+      "comments": 0,
+      "like_view_ratio": 0.0893,
+      "avg_view_percentage": 61.56,
+      "avg_view_duration_sec": 24.0,
+      "watch_minutes": 8.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-11T13:30:27Z"
     }
   ],
   "videos": [
@@ -260,9 +260,9 @@
       "likes": 214,
       "comments": 1,
       "like_view_ratio": 0.1099,
-      "avg_view_percentage": 65.84,
+      "avg_view_percentage": 65.71,
       "avg_view_duration_sec": 25.0,
-      "watch_minutes": 443.0,
+      "watch_minutes": 444.0,
       "subscribers_gained": 11,
       "published_at": "2026-12-07T19:38:54Z"
     },
@@ -328,7 +328,7 @@
       "likes": 57,
       "comments": 2,
       "like_view_ratio": 0.0772,
-      "avg_view_percentage": 57.66,
+      "avg_view_percentage": 57.62,
       "avg_view_duration_sec": 24.0,
       "watch_minutes": 134.0,
       "subscribers_gained": 3,
@@ -430,9 +430,9 @@
       "likes": 17,
       "comments": 1,
       "like_view_ratio": 0.0854,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 56.29,
+      "avg_view_duration_sec": 30.0,
+      "watch_minutes": 38.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-21T12:34:47Z"
     },
@@ -447,9 +447,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 20.51,
+      "avg_view_percentage": 20.44,
       "avg_view_duration_sec": 122.0,
-      "watch_minutes": 171.0,
+      "watch_minutes": 172.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-11T12:30:01Z"
     },
@@ -460,12 +460,12 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 506.0,
-      "views": 108,
+      "views": 114,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0185,
-      "avg_view_percentage": 37.96,
-      "avg_view_duration_sec": 192.0,
+      "like_view_ratio": 0.0175,
+      "avg_view_percentage": 36.72,
+      "avg_view_duration_sec": 185.0,
       "watch_minutes": 285.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T09:38:49Z"
@@ -494,12 +494,12 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 417.0,
-      "views": 83,
+      "views": 84,
       "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.012,
-      "avg_view_percentage": 26.02,
-      "avg_view_duration_sec": 108.0,
+      "like_view_ratio": 0.0119,
+      "avg_view_percentage": 25.6,
+      "avg_view_duration_sec": 106.0,
       "watch_minutes": 129.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-08T05:40:13Z"
@@ -532,8 +532,8 @@
       "likes": 5,
       "comments": 0,
       "like_view_ratio": 0.0893,
-      "avg_view_percentage": 64.2,
-      "avg_view_duration_sec": 25.0,
+      "avg_view_percentage": 61.56,
+      "avg_view_duration_sec": 24.0,
       "watch_minutes": 8.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-11T13:30:27Z"
@@ -566,9 +566,9 @@
       "likes": 1,
       "comments": 1,
       "like_view_ratio": 0.0189,
-      "avg_view_percentage": 53.81,
-      "avg_view_duration_sec": 29.0,
-      "watch_minutes": 11.0,
+      "avg_view_percentage": 55.83,
+      "avg_view_duration_sec": 30.0,
+      "watch_minutes": 12.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T06:48:48Z"
     },
@@ -634,11 +634,28 @@
       "likes": 3,
       "comments": 0,
       "like_view_ratio": 0.0811,
-      "avg_view_percentage": 21.24,
-      "avg_view_duration_sec": 135.0,
-      "watch_minutes": 67.0,
+      "avg_view_percentage": 20.69,
+      "avg_view_duration_sec": 132.0,
+      "watch_minutes": 68.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:18Z"
+    },
+    {
+      "video_id": "kXNkASbgH6o",
+      "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
+      "cluster_id": "dwadashi_ekadashi_parana_secrets",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 461.0,
+      "views": 37,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 20.76,
+      "avg_view_duration_sec": 95.0,
+      "watch_minutes": 43.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-21T12:11:00Z"
     },
     {
       "video_id": "4tYADQ89Cew",
@@ -658,6 +675,23 @@
       "published_at": "2026-12-07T03:54:04Z"
     },
     {
+      "video_id": "RGh9SSKy1-o",
+      "title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
+      "cluster_id": "ashwatthama_curse_mystery_mgr",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 43.0,
+      "views": 31,
+      "likes": 2,
+      "comments": 1,
+      "like_view_ratio": 0.0645,
+      "avg_view_percentage": 54.96,
+      "avg_view_duration_sec": 23.0,
+      "watch_minutes": 6.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-21T17:57:45Z"
+    },
+    {
       "video_id": "3nocmVmwfco",
       "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की गुप्त शर्त?",
       "cluster_id": "ganesh_mahabharat_lekhan_secrets",
@@ -673,6 +707,23 @@
       "watch_minutes": 72.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-10T12:30:34Z"
+    },
+    {
+      "video_id": "bKDqPiFjkWI",
+      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
+      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 297.0,
+      "views": 30,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.0333,
+      "avg_view_percentage": 18.27,
+      "avg_view_duration_sec": 54.0,
+      "watch_minutes": 21.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-16T12:30:09Z"
     },
     {
       "video_id": "XYtNcP3_Yfs",
@@ -692,23 +743,6 @@
       "published_at": "2026-12-19T07:55:37Z"
     },
     {
-      "video_id": "RGh9SSKy1-o",
-      "title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
-      "cluster_id": "ashwatthama_curse_mystery_mgr",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 43.0,
-      "views": 30,
-      "likes": 2,
-      "comments": 1,
-      "like_view_ratio": 0.0667,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-21T17:57:45Z"
-    },
-    {
       "video_id": "Y19glFQhSOI",
       "title": "मांस खाने का खतरनाक सच! #Shorts",
       "cluster_id": "legacy",
@@ -719,45 +753,11 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.069,
-      "avg_view_percentage": 79.73,
-      "avg_view_duration_sec": 37.0,
-      "watch_minutes": 5.0,
+      "avg_view_percentage": 65.49,
+      "avg_view_duration_sec": 30.0,
+      "watch_minutes": 6.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T14:31:28Z"
-    },
-    {
-      "video_id": "kXNkASbgH6o",
-      "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
-      "cluster_id": "dwadashi_ekadashi_parana_secrets",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 461.0,
-      "views": 29,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-21T12:11:00Z"
-    },
-    {
-      "video_id": "bKDqPiFjkWI",
-      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
-      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 297.0,
-      "views": 28,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.0357,
-      "avg_view_percentage": 18.27,
-      "avg_view_duration_sec": 54.0,
-      "watch_minutes": 21.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-16T12:30:09Z"
     },
     {
       "video_id": "EvJoxb3DUcY",
@@ -777,6 +777,23 @@
       "published_at": "2026-12-17T17:17:15Z"
     },
     {
+      "video_id": "OtvgJqS6W10",
+      "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
+      "cluster_id": "dead_body_not_left_alone_2026",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 59.0,
+      "views": 19,
+      "likes": 0,
+      "comments": 1,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 31.81,
+      "avg_view_duration_sec": 18.0,
+      "watch_minutes": 1.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-19T08:06:17Z"
+    },
+    {
       "video_id": "0rEeH_KIda0",
       "title": "गीता के वो 3 श्लोक जो सब बदल दें #Shorts",
       "cluster_id": "legacy",
@@ -792,23 +809,6 @@
       "watch_minutes": 3.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-06T02:57:51Z"
-    },
-    {
-      "video_id": "OtvgJqS6W10",
-      "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
-      "cluster_id": "dead_body_not_left_alone_2026",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 59.0,
-      "views": 18,
-      "likes": 0,
-      "comments": 1,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 31.81,
-      "avg_view_duration_sec": 18.0,
-      "watch_minutes": 1.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-19T08:06:17Z"
     },
     {
       "video_id": "X1YVPuJgJak",
@@ -838,8 +838,8 @@
       "likes": 1,
       "comments": 1,
       "like_view_ratio": 0.0833,
-      "avg_view_percentage": 65.2,
-      "avg_view_duration_sec": 28.0,
+      "avg_view_percentage": 56.53,
+      "avg_view_duration_sec": 24.0,
       "watch_minutes": 2.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-15T13:04:42Z"
@@ -991,8 +991,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
+      "avg_view_percentage": 53.68,
+      "avg_view_duration_sec": 18.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-20T14:52:36Z"
@@ -1047,6 +1047,23 @@
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-22T18:49:43Z"
+    },
+    {
+      "video_id": "o33vj1fuyc0",
+      "title": "अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? गुप्त सच",
+      "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 590.0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-23T18:16:15Z"
     }
   ]
 }
