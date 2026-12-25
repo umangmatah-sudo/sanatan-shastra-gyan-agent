@@ -3,8 +3,8 @@
     "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
     "sub_niche": "गरुड़ पुराण एवं वैतरणी नदी का भयानक रहस्य",
     "playlist_title": "गरुड़ पुराण एवं यमलोक रहस्य",
-    "playlist_id": "",
-    "status": "pending",
+    "playlist_id": "PLKlr6W89fnVM",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Google Trends IN: Jyotirlinga/Moksha search queries & Garuda Purana afterlife curiosity",
@@ -27,7 +27,8 @@
       }
     ],
     "uploaded_ids": {
-      "short_1": "5bkWPJKgoI8"
+      "short_1": "5bkWPJKgoI8",
+      "long_1": "EtEtG7chV3Y"
     },
     "priority_score": 100.0
   },

@@ -288,5 +288,38 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-25T17:50:17.039909+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 381.9,
+    "before_seo_score": 92,
+    "after_seo_score": 92,
+    "before_issues": [
+      "Title too short (18 chars) — add curiosity hook"
+    ],
+    "remaining_issues": [
+      "Title too short (18 chars) — add curiosity hook"
+    ],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 62.1,
+        "contrast": 52.1
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "High-quality, accurate visual representation of Vaitarani river and Garuda Purana theme with perfectly legible Devanagari text.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
