@@ -22,43 +22,14 @@
         "target_long": "long_1",
         "topic": "गरुड़ पुराण: वैतरणी नदी का खौफनाक रहस्य",
         "hook": "क्या आप जानते हैं मृत्यु के बाद हर आत्मा को इस खौफनाक नदी से गुज़रना पड़ता है? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 100 योजन चौड़ी है, जिसमें पानी नहीं बल्कि खोलता हुआ खून और मवाद बहता है, जिसे केवल वैतरणी दान या गोदान करने वाली पुण्यात्माएं ही आसानी से पार कर पाती हैं।"
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "5bkWPJKgoI8"
-    }
-  },
-  {
-    "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
-    "sub_niche": "रामायण (Ramayan Secrets)",
-    "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts.",
-    "long_1": {
-      "topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
-      "scripture_sources": "रामायण (Ramayan Secrets)",
-      "angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
-      "bridge_to_title": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
-      "bridge_to_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
-        "hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
-        "core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 100 योजन चौड़ी है, जिसमें पानी नहीं बल्कि खोलता हुआ खून और मवाद बहता है, जिसे केवल वैतरणी दान या गोदान करने वाली पुण्यात्माएं ही आसानी से पार कर पाती हैं।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {
-      "long_1": "Xo5WhBW-AY8"
+      "short_1": "5bkWPJKgoI8"
     },
-    "priority_score": 100.0,
-    "playlist_id": "PLMHWuSiDoqdQ"
+    "priority_score": 100.0
   },
   {
     "cluster_id": "ashwatthama_curse_mystery_mgr",
@@ -119,34 +90,6 @@
     "priority_score": 100.0
   },
   {
-    "cluster_id": "ramayan_ayodhya_lakshman_mgr",
-    "sub_niche": "वाल्मीकि रामायण / अयोध्या कांड",
-    "playlist_title": "रामायण के गुप्त रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Taps into Ayodhya and Ramayan trends with an extreme curiosity gap about why Lord Rama punished Lakshmana.",
-    "long_1": {
-      "topic": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
-      "scripture_sources": "वाल्मीकि रामायण / अयोध्या कांड",
-      "angle": "अयोध्या वापसी के बाद श्रीराम द्वारा लक्ष्मण के त्याग और दुर्वासा ऋषि के क्रोध की पौराणिक कथा",
-      "bridge_to_title": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
-      "bridge_to_hook": "श्रीराम ने अपने सबसे प्यारे भाई लक्ष्मण को मृत्युदंड देने का आदेश क्यों दिया?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "श्रीराम ने लक्ष्मण को क्यों दिया मृत्युदंड? 😱 #Shorts",
-        "hook": "क्या आप जानते हैं श्रीराम ने अपने भाई लक्ष्मण को सरयू नदी में समाधि लेने पर मजबूर क्यों किया?",
-        "core_fact": "कालदेव से वचनबद्धता के दौरान दुर्वासा ऋषि के क्रोध से अयोध्या को बचाने के लिए लक्ष्मण ने कक्ष में प्रवेश किया, जिससे श्रीराम को अपने वचन के अनुसार लक्ष्मण का त्याग करना पड़ा।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {},
-    "priority_score": 100.0
-  },
-  {
     "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
     "sub_niche": "महाभारत / गरुड़ पुराण",
     "playlist_title": "कर्म और दान के दिव्य रहस्य",
@@ -172,7 +115,35 @@
       }
     ],
     "uploaded_ids": {},
-    "priority_score": 100.0
+    "priority_score": 97.0
+  },
+  {
+    "cluster_id": "mahakal_ritual_secret_20261218_mgr",
+    "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
+    "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Matches top-performing Mahakal/Shiva ritual mystery pattern (1900+ views, 65% retention).",
+    "long_1": {
+      "topic": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "scripture_sources": "शिव पुराण एवं महाकाल रहस्य",
+      "angle": "शिव पुराण के अनुसार भस्म आरती का ऐतिहासिक और आध्यात्मिक रहस्य।",
+      "bridge_to_title": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
+      "bridge_to_hook": "क्या आप जानते हैं कि महाकाल को आरती में केवल ताज़ी भस्म ही क्यों चढ़ाई जाती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "महाकाल को सुबह सबसे पहले भस्म क्यों चढ़ती है? #Shorts",
+        "hook": "क्या आप जानते हैं कि महाकाल की भस्म आरती के वक्त महिलाएं घूंघट क्यों करती हैं? 😱",
+        "core_fact": "पौराणिक मान्यता के अनुसार उस क्षण महादेव निराकार से साकार रूप में आते हैं, जिसे देखने की विशेष मर्यादा होती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 97.0
   },
   {
     "cluster_id": "mahabharat_weapons_curses_03",
@@ -210,35 +181,104 @@
         "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
       }
     ],
-    "priority_score": 100.0
+    "priority_score": 95.0
   },
   {
-    "cluster_id": "mahakal_ritual_secret_20261218_mgr",
-    "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
-    "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 95.0
+  },
+  {
+    "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+    "sub_niche": "रामायण (Ramayan Secrets)",
+    "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
     "status": "pending",
     "pack_type": "paired_duo",
     "source": "youtube_manager",
-    "trend_driver": "Matches top-performing Mahakal/Shiva ritual mystery pattern (1900+ views, 65% retention).",
+    "trend_driver": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts.",
     "long_1": {
-      "topic": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
-      "scripture_sources": "शिव पुराण एवं महाकाल रहस्य",
-      "angle": "शिव पुराण के अनुसार भस्म आरती का ऐतिहासिक और आध्यात्मिक रहस्य।",
-      "bridge_to_title": "महाकाल मंदिर में भस्म आरती का असली गुप्त सच जो 99% लोग नहीं जानते!",
-      "bridge_to_hook": "क्या आप जानते हैं कि महाकाल को आरती में केवल ताज़ी भस्म ही क्यों चढ़ाई जाती है?"
+      "topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "scripture_sources": "रामायण (Ramayan Secrets)",
+      "angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
+      "bridge_to_title": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "bridge_to_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "महाकाल को सुबह सबसे पहले भस्म क्यों चढ़ती है? #Shorts",
-        "hook": "क्या आप जानते हैं कि महाकाल की भस्म आरती के वक्त महिलाएं घूंघट क्यों करती हैं? 😱",
-        "core_fact": "पौराणिक मान्यता के अनुसार उस क्षण महादेव निराकार से साकार रूप में आते हैं, जिसे देखने की विशेष मर्यादा होती है।",
+        "topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
+        "hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
+        "core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "Xo5WhBW-AY8"
+    },
+    "priority_score": 91.0,
+    "playlist_id": "PLMHWuSiDoqdQ"
+  },
+  {
+    "cluster_id": "ramayan_ayodhya_lakshman_mgr",
+    "sub_niche": "वाल्मीकि रामायण / अयोध्या कांड",
+    "playlist_title": "रामायण के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Taps into Ayodhya and Ramayan trends with an extreme curiosity gap about why Lord Rama punished Lakshmana.",
+    "long_1": {
+      "topic": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
+      "scripture_sources": "वाल्मीकि रामायण / अयोध्या कांड",
+      "angle": "अयोध्या वापसी के बाद श्रीराम द्वारा लक्ष्मण के त्याग और दुर्वासा ऋषि के क्रोध की पौराणिक कथा",
+      "bridge_to_title": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
+      "bridge_to_hook": "श्रीराम ने अपने सबसे प्यारे भाई लक्ष्मण को मृत्युदंड देने का आदेश क्यों दिया?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "श्रीराम ने लक्ष्मण को क्यों दिया मृत्युदंड? 😱 #Shorts",
+        "hook": "क्या आप जानते हैं श्रीराम ने अपने भाई लक्ष्मण को सरयू नदी में समाधि लेने पर मजबूर क्यों किया?",
+        "core_fact": "कालदेव से वचनबद्धता के दौरान दुर्वासा ऋषि के क्रोध से अयोध्या को बचाने के लिए लक्ष्मण ने कक्ष में प्रवेश किया, जिससे श्रीराम को अपने वचन के अनुसार लक्ष्मण का त्याग करना पड़ा।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {},
-    "priority_score": 97.0
+    "priority_score": 91.0
   },
   {
     "cluster_id": "dead_body_not_left_alone_2026",
@@ -356,42 +396,32 @@
     "priority_score": 85.0
   },
   {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
+    "cluster_id": "garuda_purana_mgr",
+    "sub_niche": "गरुड़ पुराण - यमलोक रहस्य",
+    "playlist_title": "गरुड़ पुराण के अनसुने रहस्य",
     "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages Garuda Purana death imagery with high immediate curiosity and strict #Shorts formatting under 40 seconds.",
     "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+      "topic": "मृत्यु के समय इंसान को सबसे पहले कौन सा भयानक रूप दिखाई देता है? गरुड़ पुराण का गुप्त सच",
+      "scripture_sources": "गरुड़ पुराण - यमलोक रहस्य",
+      "angle": "अंतिम समय में यमराज के दूतों का रूप देखकर कांप जाती है आत्मा",
+      "bridge_to_title": "मृत्यु के समय इंसान को सबसे पहले कौन सा भयानक रूप दिखाई देता है? गरुड़ पुराण का गुप्त सच",
+      "bridge_to_hook": "सांसें उखड़ने से ठीक 3 घंटे पहले इंसान को क्या दिखाई देता है?"
     },
     "shorts": [
       {
+        "role": "short_1",
         "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "topic": "यमदूतों का भयंकर रूप देखकर क्यों चीखती है आत्मा? #Shorts",
+        "hook": "मरने वाले को सबसे पहले कौन सा यमदूत लेने आता है? होश उड़ जाएंगे!",
+        "core_fact": "गरुड़ पुराण के अनुसार मृत्यु के समय पापी जीव को यमदूत अंगूठे के आकार के भयंकर, काले और विकृत रूप में दिखाई देते हैं जिनकी आंखें आग जैसी होती हैं।",
         "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
       }
     ],
-    "priority_score": 83.0
+    "uploaded_ids": {},
+    "priority_score": 85.0
   },
   {
     "cluster_id": "kalyug_5_signs_already_true_2026",
@@ -527,6 +557,62 @@
         "topic": "थाली में झूठा छोड़ते हैं? यमदूत देंगे ये खौफनाक सजा! 😱 #Shorts",
         "hook": "थाली में खाना फेंकने वालों का हिसाब चित्रगुप्त अपने बहीखाते में अलग से दर्ज करते हैं!",
         "core_fact": "गरुड़ पुराण के अनुसार अन्न का अपमान और अपव्यय करने वालों को यमलोक में 'कुंभीपाक नरक' में खोलते हुए तेल के कड़ाह में डाला जाता है जहां यमदूत उन्हें लोहे के शस्त्रों से दंडित करते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "vaitarani_narak_mgr",
+    "sub_niche": "गरुड़ पुराण - वैतरणी नदी",
+    "playlist_title": "नर्क और वैतरणी नदी के रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Directly hits the Narak punishment curiosity loop, proven to maximize retention among mythological audiences.",
+    "long_1": {
+      "topic": "वैतरणी नदी पार करते समय पापियों को कौन सा जीव नोचता है? गरुड़ पुराण की खौफनाक सच्चाई",
+      "scripture_sources": "गरुड़ पुराण - वैतरणी नदी",
+      "angle": "मवाद और खून से भरी वैतरणी नदी का रहस्य जो रोंगटे खड़े कर दे",
+      "bridge_to_title": "वैतरणी नदी पार करते समय पापियों को कौन सा जीव नोचता है? गरुड़ पुराण की खौफनाक सच्चाई",
+      "bridge_to_hook": "क्या आपकी आत्मा भी वैतरणी नदी में खून और मवाद के बीच फंसेगी?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वैतरणी नदी पार करते समय पापियों का क्या होता है? #Shorts",
+        "hook": "खून और मवाद की नदी वैतरणी में कौन सी भयानक मछली काटती है?",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी में लोहे जैसी तीखे मुंह वाली बड़ी मछलियां और सांप पापियों के शरीर को चीरते हुए उनका मांस खाते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "punarjanm_karma_mgr",
+    "sub_niche": "गरुड़ पुराण - पुनर्जन्म और कर्म",
+    "playlist_title": "कर्म और पुनर्जन्म के रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Taps into fear of karma and rebirth consequences with fast-paced revelation tailored for short attention spans.",
+    "long_1": {
+      "topic": "अगले जन्म में कौन बनता है कुत्ता, बिल्ली या भिखारी? गरुड़ पुराण के कर्म फल का गुप्त नियम",
+      "scripture_sources": "गरुड़ पुराण - पुनर्जन्म और कर्म",
+      "angle": "पिछले जन्म के बुरे कर्म तय करते हैं अगला शरीर, जानिए गरुड़ पुराण का न्याय",
+      "bridge_to_title": "अगले जन्म में कौन बनता है कुत्ता, बिल्ली या भिखारी? गरुड़ पुराण के कर्म फल का गुप्त नियम",
+      "bridge_to_hook": "अगले जन्म में आपको कौन सा जानवर बनना पड़ेगा, आपके कर्म तय करेंगे!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "बुरे कर्मों की वजह से अगला जन्म कौन सा जीव मिलता है? #Shorts",
+        "hook": "चोरी करने वाला इंसान अगले जन्म में क्या बनता है? गरुड़ पुराण का सच!",
+        "core_fact": "गरुड़ पुराण के अनुसार दूसरों का धन चुराने वाला अगले जन्म में चूहा बनता है और अन्न की चोरी करने वाला कीड़े की योनि में जन्म लेता है.",
         "hook_score": 100
       }
     ],

@@ -1,20 +1,20 @@
 {
-  "synced_at": "2026-12-24T11:16:06.485163+00:00",
-  "total_videos": 48,
+  "synced_at": "2026-12-25T11:25:29.905625+00:00",
+  "total_videos": 50,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6556,
+      "total_views": 6557,
       "total_likes": 338,
-      "avg_views": 252.15,
-      "like_view_ratio": 0.0516
+      "avg_views": 252.19,
+      "like_view_ratio": 0.0515
     },
     "jyotirlinga_rudra_mysteries_20261208": {
       "videos": 2,
-      "total_views": 2032,
+      "total_views": 2034,
       "total_likes": 215,
-      "avg_views": 1016.0,
-      "like_view_ratio": 0.1058
+      "avg_views": 1017.0,
+      "like_view_ratio": 0.1057
     },
     "hanuman_chiranjeevi_01": {
       "videos": 2,
@@ -32,10 +32,10 @@
     },
     "GARUD_PURAN_DEATH_MYSTERIES_2026": {
       "videos": 2,
-      "total_views": 199,
+      "total_views": 200,
       "total_likes": 5,
-      "avg_views": 99.5,
-      "like_view_ratio": 0.0251
+      "avg_views": 100.0,
+      "like_view_ratio": 0.025
     },
     "cluster_devi_shaktipeeth_20261211": {
       "videos": 2,
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 72,
+      "total_views": 73,
       "total_likes": 1,
-      "avg_views": 36.0,
-      "like_view_ratio": 0.0139
+      "avg_views": 36.5,
+      "like_view_ratio": 0.0137
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -81,10 +81,10 @@
     },
     "dwadashi_ekadashi_parana_secrets": {
       "videos": 2,
-      "total_views": 236,
+      "total_views": 238,
       "total_likes": 17,
-      "avg_views": 118.0,
-      "like_view_ratio": 0.072
+      "avg_views": 119.0,
+      "like_view_ratio": 0.0714
     },
     "ashwatthama_curse_mystery_mgr": {
       "videos": 1,
@@ -99,21 +99,35 @@
       "total_likes": 0,
       "avg_views": 0.0,
       "like_view_ratio": 0.0
+    },
+    "panchmukhi_hanuman_ahiravan_mgr": {
+      "videos": 1,
+      "total_views": 13,
+      "total_likes": 0,
+      "avg_views": 13.0,
+      "like_view_ratio": 0.0
+    },
+    "cluster_garuda_purana_vaitarani_20261225": {
+      "videos": 1,
+      "total_views": 4,
+      "total_likes": 0,
+      "avg_views": 4.0,
+      "like_view_ratio": 0.0
     }
   },
   "format_summary": {
     "long_form": {
-      "count": 17,
-      "total_views": 739,
-      "avg_views": 43.47,
-      "avg_like_ratio": 0.0271,
-      "avg_view_percentage": 34.09,
+      "count": 18,
+      "total_views": 758,
+      "avg_views": 42.11,
+      "avg_like_ratio": 0.0264,
+      "avg_view_percentage": 33.99,
       "total_subscribers_gained": 0
     },
     "shorts": {
-      "count": 31,
-      "total_views": 9192,
-      "avg_views": 296.52,
+      "count": 32,
+      "total_views": 9197,
+      "avg_views": 287.41,
       "avg_like_ratio": 0.0667,
       "avg_view_percentage": 54.68,
       "total_subscribers_gained": 29
@@ -123,10 +137,10 @@
     {
       "cluster_id": "jyotirlinga_rudra_mysteries_20261208",
       "videos": 2,
-      "total_views": 2032,
+      "total_views": 2034,
       "total_likes": 215,
-      "avg_views": 1016.0,
-      "like_view_ratio": 0.1058
+      "avg_views": 1017.0,
+      "like_view_ratio": 0.1057
     },
     {
       "cluster_id": "hanuman_chiranjeevi_01",
@@ -139,26 +153,26 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6556,
+      "total_views": 6557,
       "total_likes": 338,
-      "avg_views": 252.15,
-      "like_view_ratio": 0.0516
+      "avg_views": 252.19,
+      "like_view_ratio": 0.0515
     },
     {
       "cluster_id": "dwadashi_ekadashi_parana_secrets",
       "videos": 2,
-      "total_views": 236,
+      "total_views": 238,
       "total_likes": 17,
-      "avg_views": 118.0,
-      "like_view_ratio": 0.072
+      "avg_views": 119.0,
+      "like_view_ratio": 0.0714
     },
     {
       "cluster_id": "GARUD_PURAN_DEATH_MYSTERIES_2026",
       "videos": 2,
-      "total_views": 199,
+      "total_views": 200,
       "total_likes": 5,
-      "avg_views": 99.5,
-      "like_view_ratio": 0.0251
+      "avg_views": 100.0,
+      "like_view_ratio": 0.025
     }
   ],
   "top_retained_shorts": [
@@ -443,7 +457,7 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 599.0,
-      "views": 143,
+      "views": 144,
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
@@ -464,9 +478,9 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0175,
-      "avg_view_percentage": 36.72,
-      "avg_view_duration_sec": 185.0,
-      "watch_minutes": 285.0,
+      "avg_view_percentage": 37.02,
+      "avg_view_duration_sec": 187.0,
+      "watch_minutes": 294.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-07T09:38:49Z"
     },
@@ -494,10 +508,10 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 417.0,
-      "views": 84,
+      "views": 86,
       "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.0119,
+      "like_view_ratio": 0.0116,
       "avg_view_percentage": 25.6,
       "avg_view_duration_sec": 106.0,
       "watch_minutes": 129.0,
@@ -511,10 +525,10 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 66,
+      "views": 67,
       "likes": 3,
       "comments": 1,
-      "like_view_ratio": 0.0455,
+      "like_view_ratio": 0.0448,
       "avg_view_percentage": 59.91,
       "avg_view_duration_sec": 41.0,
       "watch_minutes": 15.0,
@@ -624,6 +638,23 @@
       "published_at": "2026-12-05T15:39:06Z"
     },
     {
+      "video_id": "kXNkASbgH6o",
+      "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
+      "cluster_id": "dwadashi_ekadashi_parana_secrets",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 461.0,
+      "views": 39,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 19.41,
+      "avg_view_duration_sec": 89.0,
+      "watch_minutes": 43.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-21T12:11:00Z"
+    },
+    {
       "video_id": "N36x4S8Qo8s",
       "title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
       "cluster_id": "legacy",
@@ -639,23 +670,6 @@
       "watch_minutes": 68.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:18Z"
-    },
-    {
-      "video_id": "kXNkASbgH6o",
-      "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
-      "cluster_id": "dwadashi_ekadashi_parana_secrets",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 461.0,
-      "views": 37,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 20.76,
-      "avg_view_duration_sec": 95.0,
-      "watch_minutes": 43.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-21T12:11:00Z"
     },
     {
       "video_id": "4tYADQ89Cew",
@@ -719,9 +733,9 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.0333,
-      "avg_view_percentage": 18.27,
-      "avg_view_duration_sec": 54.0,
-      "watch_minutes": 21.0,
+      "avg_view_percentage": 17.79,
+      "avg_view_duration_sec": 52.0,
+      "watch_minutes": 22.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:09Z"
     },
@@ -760,6 +774,23 @@
       "published_at": "2026-12-19T14:31:28Z"
     },
     {
+      "video_id": "OtvgJqS6W10",
+      "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
+      "cluster_id": "dead_body_not_left_alone_2026",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 59.0,
+      "views": 20,
+      "likes": 0,
+      "comments": 1,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 31.81,
+      "avg_view_duration_sec": 18.0,
+      "watch_minutes": 1.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-19T08:06:17Z"
+    },
+    {
       "video_id": "EvJoxb3DUcY",
       "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
       "cluster_id": "legacy",
@@ -775,23 +806,6 @@
       "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-17T17:17:15Z"
-    },
-    {
-      "video_id": "OtvgJqS6W10",
-      "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
-      "cluster_id": "dead_body_not_left_alone_2026",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 59.0,
-      "views": 19,
-      "likes": 0,
-      "comments": 1,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 31.81,
-      "avg_view_duration_sec": 18.0,
-      "watch_minutes": 1.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-19T08:06:17Z"
     },
     {
       "video_id": "0rEeH_KIda0",
@@ -826,6 +840,23 @@
       "watch_minutes": 3.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T17:11:52Z"
+    },
+    {
+      "video_id": "Xo5WhBW-AY8",
+      "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
+      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 393.0,
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T18:02:28Z"
     },
     {
       "video_id": "FdnLYs18ShM",
@@ -962,6 +993,23 @@
       "watch_minutes": 5.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T12:30:24Z"
+    },
+    {
+      "video_id": "5bkWPJKgoI8",
+      "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
+      "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 44.0,
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T20:16:43Z"
     },
     {
       "video_id": "9hAiSEhiIP0",
