@@ -1,27 +1,41 @@
 {
-  "fetched_at_ist": "2026-12-25T22:49:37.997549+05:30",
+  "fetched_at_ist": "2026-12-26T01:28:52.356204+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ayodhya",
-      "avg_7d": 15.2,
-      "recent_24h_avg": 16.2,
-      "momentum": 1.1,
+      "avg_7d": 14.8,
+      "recent_24h_avg": 15.8,
+      "momentum": 1.2,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 2.2,
+      "recent_24h_avg": 2.8,
+      "momentum": 0.7,
       "property": "web"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 23.4,
-      "recent_24h_avg": 24.0,
-      "momentum": 0.7,
+      "avg_7d": 23.8,
+      "recent_24h_avg": 24.3,
+      "momentum": 0.6,
       "property": "youtube"
     },
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 2.3,
-      "recent_24h_avg": 2.8,
-      "momentum": 0.6,
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.1,
       "property": "web"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
+      "momentum": 0.0,
+      "property": "youtube"
     },
     {
       "keyword": "shiv puran",
@@ -52,13 +66,6 @@
       "property": "web"
     },
     {
-      "keyword": "sanatan dharma",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
-    },
-    {
       "keyword": "vishnu puran",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
@@ -78,62 +85,37 @@
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "youtube"
     }
   ],
   "rising_queries": [
     {
-      "query": "hotel ayodhya kolhapur",
-      "seed": "ayodhya",
-      "growth": "+80%",
-      "property": "web"
-    },
-    {
-      "query": "wax museum ayodhya",
+      "query": "sunil's ramayan wax museum ayodhya",
       "seed": "ayodhya",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "sunil's ramayan wax museum ayodhya",
+      "query": "wax museum ayodhya",
       "seed": "ayodhya",
       "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "supreet chemicals ipo gmp",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "sagar defence engineering ipo gmp",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "supreet chemicals ipo gmp today",
-      "seed": "krishna",
-      "growth": "Breakout",
-      "property": "web"
-    },
-    {
-      "query": "anvay dravid",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "hotel ayodhya kolhapur",
+      "seed": "ayodhya",
+      "growth": "+60%",
       "property": "web"
     },
     {
       "query": "12 jyotirlinga name and place list in hindi",
       "seed": "jyotirlinga",
-      "growth": "+200%",
+      "growth": "+150%",
+      "property": "web"
+    },
+    {
+      "query": "12 jyotirlinga name and place in hindi",
+      "seed": "jyotirlinga",
+      "growth": "+100%",
       "property": "web"
     },
     {
@@ -143,15 +125,33 @@
       "property": "web"
     },
     {
-      "query": "12 jyotirlinga name and place in hindi",
+      "query": "bhimashankar jyotirlinga timing",
       "seed": "jyotirlinga",
-      "growth": "+80%",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "hotel near grishneshwar jyotirlinga",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
+      "query": "krishna buildspace ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "krishna buildspace gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "krishna buildspace limited ipo gmp",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "krishna buildspace ipo gmp today",
+      "seed": "krishna",
+      "growth": "Breakout",
       "property": "web"
     }
   ],
@@ -159,15 +159,15 @@
     "ayodhya distance",
     "ayodhya mandir",
     "ram mandir ayodhya",
-    "ayodhya hotel",
-    "radha krishna",
-    "shri krishna",
-    "sri krishna",
-    "krishna ji",
+    "ram mandir",
     "jyotirlinga 12",
     "bhimashankar jyotirlinga",
-    "bhimashankar",
-    "grishneshwar jyotirlinga"
+    "grishneshwar jyotirlinga",
+    "omkareshwar jyotirlinga",
+    "radha krishna",
+    "shri krishna",
+    "krishna ji",
+    "sri krishna"
   ],
   "youtube_hindi_suggestions": {
     "ayodhya": [
@@ -180,15 +180,6 @@
       "ayodhya pati band",
       "अयोध्या"
     ],
-    "krishna": [
-      "krishna bhajan",
-      "krishna",
-      "krishna leela",
-      "krishna song",
-      "krishna lila",
-      "krishna ji ke bhajan",
-      "krishna songs"
-    ],
     "jyotirlinga": [
       "jyotirlinga in maharashtra tour",
       "jyotirlinga movie",
@@ -198,18 +189,16 @@
       "jyotirlinga 12 song",
       "jyotirlinga 12 name",
       "jyotirlinga 12"
+    ],
+    "krishna": [
+      "krishna bhajan",
+      "krishna",
+      "krishna leela",
+      "krishna song",
+      "krishna lila",
+      "krishna ji ke bhajan",
+      "krishna songs"
     ]
   },
-  "india_rss_matches": [
-    {
-      "title": "sabarimala temple",
-      "approx_traffic": "200+",
-      "pub_date": "Fri, 25 Dec 2026 08:20:00 -0800",
-      "news_headlines": [
-        "Meet proposes more pilgrim facilities at Sabarimala, TDB chief rules out blame game",
-        "Devaswom minister’s Sabarimala visit amid BJP protests, pilgrim woes draws flak",
-        "'How far can we hold nature's call': Sabrimala pilgrims stranded for hours amid traffic and lack of sanitation facilities"
-      ]
-    }
-  ]
+  "india_rss_matches": []
 }
