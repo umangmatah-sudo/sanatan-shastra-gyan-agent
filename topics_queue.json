@@ -1,68 +1,5 @@
 [
   {
-    "cluster_id": "garuda_shani_karma_20261226",
-    "sub_niche": "गरुड़ पुराण एवं यम-शनि कर्म फल सिद्धांत",
-    "playlist_title": "गरुड़ पुराण: यमराज और शनिदेव का कर्म रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "शनिवार पंचांग कर्म फल सिद्धांत एवं गरुड़ पुराण मृत्यु रहस्य",
-    "panchang_date": "2026-12-26",
-    "long_1": {
-      "topic": "गरुड़ पुराण एवं सूर्य पुराण: यमराज और शनिदेव का कर्म चक्र कैसे तय करता है आत्मा का यमलोक सफर?",
-      "scripture_sources": "गरुड़ पुराण (धर्मकांड व प्रेत कल्प), सूर्य पुराण, स्कंद पुराण",
-      "angle": "शनिदेव जीवित अवस्था में कर्मों का फल देते हैं और उनके भाई यमराज मृत्यु के बाद! गरुड़ पुराण के अनुसार चित्रगुप्त का बहीखाता कैसे तय करता है कि आत्मा को कौन सी 84 लाख योनियों या नरक में भेजा जाएगा?",
-      "bridge_to_title": "मृत्यु के बाद यमदूत आत्मा के साथ क्या करते हैं? गरुड़ पुराण का भयानक सच",
-      "bridge_to_hook": "क्या आप जानते हैं कि आपके किए कर्मों का हिसाब केवल शनिदेव ही नहीं, बल्कि मृत्यु के बाद यमराज के दूत किस प्रकार चुकता करवाते हैं?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "गरुड़ पुराण: मृत्यु के समय यमदूत आत्मा को कहाँ से खींचते हैं?",
-        "hook": "क्या आप जानते हैं कि मृत्यु के समय यमदूत शरीर के किस मार्ग से पापी आत्मा को बाहर खींचते हैं? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार पापी मनुष्य की आत्मा को यमदूत शरीर के निचले मार्गों से घसीटकर निकालते हैं, जबकि पुण्यात्मा का प्राण ब्रह्मरंध्र से मुक्त होता है।"
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "FOvT8GTTYLA"
-    }
-  },
-  {
-    "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
-    "sub_niche": "गरुड़ पुराण एवं वैतरणी नदी का भयानक रहस्य",
-    "playlist_title": "गरुड़ पुराण एवं यमलोक रहस्य",
-    "playlist_id": "PLKlr6W89fnVM",
-    "status": "completed",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Google Trends IN: Jyotirlinga/Moksha search queries & Garuda Purana afterlife curiosity",
-    "panchang_date": "2026-12-25",
-    "long_1": {
-      "topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी कैसे पार करती है आत्मा? जानिए गोदान और धर्म का गुप्त सच",
-      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प एवं धर्म कांड)",
-      "angle": "गरुड़ पुराण में वर्णित 100 योजन चौड़ी वैतरणी नदी का खौफनाक विवरण, पापी और पुण्यात्मा के बीच का अंतर और इस नदी को पार करने का एकमात्र शास्त्रीय उपाय।",
-      "bridge_to_title": "क्या मृत्यु के बाद वैतरणी नदी पार करना सच में असंभव है? जानिए गरुड़ पुराण का खौफनाक सच!",
-      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद हर पापी आत्मा को खोलते हुए खून और मवाद से भरी वैतरणी नदी पार करनी पड़ती है?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "गरुड़ पुराण: वैतरणी नदी का खौफनाक रहस्य",
-        "hook": "क्या आप जानते हैं मृत्यु के बाद हर आत्मा को इस खौफनाक नदी से गुज़रना पड़ता है? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 100 योजन चौड़ी है, जिसमें पानी नहीं बल्कि खोलता हुआ खून और मवाद बहता है, जिसे केवल वैतरणी दान या गोदान करने वाली पुण्यात्माएं ही आसानी से पार कर पाती हैं।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "5bkWPJKgoI8",
-      "long_1": "EtEtG7chV3Y"
-    },
-    "priority_score": 100.0
-  },
-  {
     "cluster_id": "ashwatthama_curse_mystery_mgr",
     "sub_niche": "महाभारत (Mahabharat Lore)",
     "playlist_title": "महाभारत के अनसुलझे रहस्य",
@@ -121,32 +58,63 @@
     "priority_score": 100.0
   },
   {
-    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
-    "sub_niche": "महाभारत / गरुड़ पुराण",
-    "playlist_title": "कर्म और दान के दिव्य रहस्य",
+    "cluster_id": "ramayan_ayodhya_lakshman_mgr",
+    "sub_niche": "वाल्मीकि रामायण / अयोध्या कांड",
+    "playlist_title": "रामायण के गुप्त रहस्य",
     "status": "pending",
     "pack_type": "paired_duo",
     "source": "youtube_manager",
-    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
+    "trend_driver": "Taps into Ayodhya and Ramayan trends with an extreme curiosity gap about why Lord Rama punished Lakshmana.",
     "long_1": {
-      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "scripture_sources": "महाभारत / गरुड़ पुराण",
-      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
-      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
+      "topic": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
+      "scripture_sources": "वाल्मीकि रामायण / अयोध्या कांड",
+      "angle": "अयोध्या वापसी के बाद श्रीराम द्वारा लक्ष्मण के त्याग और दुर्वासा ऋषि के क्रोध की पौराणिक कथा",
+      "bridge_to_title": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
+      "bridge_to_hook": "श्रीराम ने अपने सबसे प्यारे भाई लक्ष्मण को मृत्युदंड देने का आदेश क्यों दिया?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
-        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
-        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
+        "topic": "श्रीराम ने लक्ष्मण को क्यों दिया मृत्युदंड? 😱 #Shorts",
+        "hook": "क्या आप जानते हैं श्रीराम ने अपने भाई लक्ष्मण को सरयू नदी में समाधि लेने पर मजबूर क्यों किया?",
+        "core_fact": "कालदेव से वचनबद्धता के दौरान दुर्वासा ऋषि के क्रोध से अयोध्या को बचाने के लिए लक्ष्मण ने कक्ष में प्रवेश किया, जिससे श्रीराम को अपने वचन के अनुसार लक्ष्मण का त्याग करना पड़ा।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {},
-    "priority_score": 97.0
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "dead_body_not_left_alone_2026",
+    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 100.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
+        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "fEDapFLDzHM"
+    },
+    "playlist_id": "PLKDQz2tfDWn0"
   },
   {
     "cluster_id": "mahakal_ritual_secret_20261218_mgr",
@@ -175,44 +143,6 @@
     ],
     "uploaded_ids": {},
     "priority_score": 97.0
-  },
-  {
-    "cluster_id": "mahabharat_weapons_curses_03",
-    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
-    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
-      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
-      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
-    },
-    "long_2": {
-      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
-      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
-      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
-      }
-    ],
-    "priority_score": 95.0
   },
   {
     "cluster_id": "shiv_puran_kailash_02",
@@ -284,63 +214,32 @@
     "playlist_id": "PLMHWuSiDoqdQ"
   },
   {
-    "cluster_id": "ramayan_ayodhya_lakshman_mgr",
-    "sub_niche": "वाल्मीकि रामायण / अयोध्या कांड",
-    "playlist_title": "रामायण के गुप्त रहस्य",
+    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
+    "sub_niche": "महाभारत / गरुड़ पुराण",
+    "playlist_title": "कर्म और दान के दिव्य रहस्य",
     "status": "pending",
     "pack_type": "paired_duo",
     "source": "youtube_manager",
-    "trend_driver": "Taps into Ayodhya and Ramayan trends with an extreme curiosity gap about why Lord Rama punished Lakshmana.",
+    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
     "long_1": {
-      "topic": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
-      "scripture_sources": "वाल्मीकि रामायण / अयोध्या कांड",
-      "angle": "अयोध्या वापसी के बाद श्रीराम द्वारा लक्ष्मण के त्याग और दुर्वासा ऋषि के क्रोध की पौराणिक कथा",
-      "bridge_to_title": "श्रीराम ने अपने प्राणों से प्रिय लक्ष्मण को मृत्युदंड क्यों दिया था?",
-      "bridge_to_hook": "श्रीराम ने अपने सबसे प्यारे भाई लक्ष्मण को मृत्युदंड देने का आदेश क्यों दिया?"
+      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "scripture_sources": "महाभारत / गरुड़ पुराण",
+      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
+      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "श्रीराम ने लक्ष्मण को क्यों दिया मृत्युदंड? 😱 #Shorts",
-        "hook": "क्या आप जानते हैं श्रीराम ने अपने भाई लक्ष्मण को सरयू नदी में समाधि लेने पर मजबूर क्यों किया?",
-        "core_fact": "कालदेव से वचनबद्धता के दौरान दुर्वासा ऋषि के क्रोध से अयोध्या को बचाने के लिए लक्ष्मण ने कक्ष में प्रवेश किया, जिससे श्रीराम को अपने वचन के अनुसार लक्ष्मण का त्याग करना पड़ा।",
+        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
+        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
+        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {},
-    "priority_score": 91.0
-  },
-  {
-    "cluster_id": "dead_body_not_left_alone_2026",
-    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-    "playlist_title": "घर की परंपराएँ और विज्ञान",
-    "status": "pending",
-    "priority_score": 89.0,
-    "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
-    "long_1": {
-      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
-        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {
-      "short_1": "fEDapFLDzHM"
-    },
-    "playlist_id": "PLKDQz2tfDWn0"
+    "priority_score": 85.0
   },
   {
     "cluster_id": "vaitarni_river_mystery_mgr",
@@ -453,6 +352,72 @@
     ],
     "uploaded_ids": {},
     "priority_score": 85.0
+  },
+  {
+    "cluster_id": "garuda_death_signs_mgr",
+    "sub_niche": "गरुड़ पुराण - मृत्यु के गुप्त संकेत",
+    "playlist_title": "मृत्यु और यमलोक के गुप्त रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "High curiosity death-sign topic matching Garuda Purana trends and strong psychological urgency for immediate watch time.",
+    "long_1": {
+      "topic": "मृत्यु से 24 घंटे पहले यमराज क्या संकेत भेजते हैं? गरुड़ पुराण का सच",
+      "scripture_sources": "गरुड़ पुराण - मृत्यु के गुप्त संकेत",
+      "angle": "गरुड़ पुराण में वर्णित उन 4 गुप्त शारीरिक और मानसिक परिवर्तनों का रहस्य जो मृत्यु का समय पास आने पर हर मनुष्य को दिखाई देने लगते हैं।",
+      "bridge_to_title": "मृत्यु से 24 घंटे पहले यमराज क्या संकेत भेजते हैं? गरुड़ पुराण का सच",
+      "bridge_to_hook": "क्या आपकी परछाईं अचानक आपसे अलग दिखाई देने लगी है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु से 6 घंटे पहले यमदूत का पहला संकेत! 😱 #Shorts",
+        "hook": "सावधान! मृत्यु से ठीक 6 घंटे पहले आपकी परछाईं आपका साथ छोड़ देती है!",
+        "core_fact": "गरुड़ पुराण के अनुसार, मृत्यु निकट आने पर मनुष्य को तेल या पानी में अपनी परछाईं बिना सिर के दिखाई देती है और यमदूत का अदृश्य आभास होने लगता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 85.0
+  },
+  {
+    "cluster_id": "mahabharat_weapons_curses_03",
+    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
+    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
+      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
+      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
+    },
+    "long_2": {
+      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
+      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
+      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
+      }
+    ],
+    "priority_score": 83.0
   },
   {
     "cluster_id": "kalyug_5_signs_already_true_2026",
@@ -644,6 +609,62 @@
         "topic": "बुरे कर्मों की वजह से अगला जन्म कौन सा जीव मिलता है? #Shorts",
         "hook": "चोरी करने वाला इंसान अगले जन्म में क्या बनता है? गरुड़ पुराण का सच!",
         "core_fact": "गरुड़ पुराण के अनुसार दूसरों का धन चुराने वाला अगले जन्म में चूहा बनता है और अन्न की चोरी करने वाला कीड़े की योनि में जन्म लेता है.",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "garuda_narak_kumbhipakam_mgr",
+    "sub_niche": "गरुड़ पुराण - नरक की भयानक यातनाएं",
+    "playlist_title": "गरुड़ पुराण: पाप और नरक की सजा",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Directly targets everyday modern habit blunders (wasting food) with scary scriptural consequences, driving high engagement and comments.",
+    "long_1": {
+      "topic": "अन्न का अपमान करने वालों को कुंभीपाक नरक में क्या सजा मिलती है? गरुड़ पुराण",
+      "scripture_sources": "गरुड़ पुराण - नरक की भयानक यातनाएं",
+      "angle": "भोजन फेंकने और झूठी गवाही देने वालों की आत्मा के साथ नरक में यमदूत क्या करते हैं, इसका रोंगटे खड़े करने वाला शास्त्र ज्ञान।",
+      "bridge_to_title": "अन्न का अपमान करने वालों को कुंभीपाक नरक में क्या सजा मिलती है? गरुड़ पुराण",
+      "bridge_to_hook": "क्या आप भी थाली में खाना छोड़ देते हैं? नरक का यह दृश्य कंपा देगा!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "अन्न फेंकने वालों को नरक में मिलेगी यह खोलती सजा! 😱 #Shorts",
+        "hook": "अगर आप भी थाली में खाना छोड़ते हैं, तो यमराज की इस खौलती सजा को सुन लीजिए!",
+        "core_fact": "गरुड़ पुराण के 14वें अध्याय में लिखा है कि भोजन का अपमान करने वाली आत्माओं को यमदूत 'कुंभीपाक नरक' के उबलते हुए तेल के कुंड में सदियों तक डुबोकर रखते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "garuda_yatrabodh_yamalok_mgr",
+    "sub_niche": "गरुड़ पुराण - यमलोक मार्ग का रहस्य",
+    "playlist_title": "यमलोक यात्रा के 86 हजार योजन",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages terrifying unknown afterlife facts with specific scriptural stats (86,000 yojanas) that trigger intense user retention.",
+    "long_1": {
+      "topic": "यमलोक के मार्ग में 86,000 योजन की भयानक यात्रा आत्मा कैसे तय करती है?",
+      "scripture_sources": "गरुड़ पुराण - यमलोक मार्ग का रहस्य",
+      "angle": "मृत्यु के बाद आत्मा बिना पैरों और बिना भोजन के तपती बालू और नुकीले कांटों वाले यमलोक मार्ग पर कैसे प्रताड़ित होकर आगे बढ़ती है।",
+      "bridge_to_title": "यमलोक के मार्ग में 86,000 योजन की भयानक यात्रा आत्मा कैसे तय करती है?",
+      "bridge_to_hook": "बिना शरीर के आत्मा 86 हजार योजन की भयानक दूरी कैसे तय करती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद आत्मा का 86,000 योजन का भयानक सफर! #Shorts",
+        "hook": "मरने के बाद आत्मा को 86 हजार योजन तक जलती रेत पर नंगे पैर चलना पड़ता है!",
+        "core_fact": "गरुड़ पुराण के अनुसार, मृत्यु के बाद यमदूत आत्मा को अंगूठे बराबर 'यातना शरीर' देकर 86,000 योजन लंबे मार्ग पर ले जाते हैं, जहाँ हवा तक आग बनकर जलती है।",
         "hook_score": 100
       }
     ],
@@ -962,6 +983,38 @@
     ],
     "uploaded_ids": {},
     "priority_score": 73.0
+  },
+  {
+    "cluster_id": "garuda_shani_karma_20261226",
+    "sub_niche": "गरुड़ पुराण एवं यम-शनि कर्म फल सिद्धांत",
+    "playlist_title": "गरुड़ पुराण: यमराज और शनिदेव का कर्म रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "शनिवार पंचांग कर्म फल सिद्धांत एवं गरुड़ पुराण मृत्यु रहस्य",
+    "panchang_date": "2026-12-26",
+    "long_1": {
+      "topic": "गरुड़ पुराण एवं सूर्य पुराण: यमराज और शनिदेव का कर्म चक्र कैसे तय करता है आत्मा का यमलोक सफर?",
+      "scripture_sources": "गरुड़ पुराण (धर्मकांड व प्रेत कल्प), सूर्य पुराण, स्कंद पुराण",
+      "angle": "शनिदेव जीवित अवस्था में कर्मों का फल देते हैं और उनके भाई यमराज मृत्यु के बाद! गरुड़ पुराण के अनुसार चित्रगुप्त का बहीखाता कैसे तय करता है कि आत्मा को कौन सी 84 लाख योनियों या नरक में भेजा जाएगा?",
+      "bridge_to_title": "मृत्यु के बाद यमदूत आत्मा के साथ क्या करते हैं? गरुड़ पुराण का भयानक सच",
+      "bridge_to_hook": "क्या आप जानते हैं कि आपके किए कर्मों का हिसाब केवल शनिदेव ही नहीं, बल्कि मृत्यु के बाद यमराज के दूत किस प्रकार चुकता करवाते हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गरुड़ पुराण: मृत्यु के समय यमदूत आत्मा को कहाँ से खींचते हैं?",
+        "hook": "क्या आप जानते हैं कि मृत्यु के समय यमदूत शरीर के किस मार्ग से पापी आत्मा को बाहर खींचते हैं? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार पापी मनुष्य की आत्मा को यमदूत शरीर के निचले मार्गों से घसीटकर निकालते हैं, जबकि पुण्यात्मा का प्राण ब्रह्मरंध्र से मुक्त होता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "FOvT8GTTYLA"
+    },
+    "priority_score": 71.0
   },
   {
     "cluster_id": "garud_puran_3_signs_before_death_2026",
@@ -1298,6 +1351,39 @@
       }
     ],
     "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
+    "sub_niche": "गरुड़ पुराण एवं वैतरणी नदी का भयानक रहस्य",
+    "playlist_title": "गरुड़ पुराण एवं यमलोक रहस्य",
+    "playlist_id": "PLKlr6W89fnVM",
+    "status": "completed",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Google Trends IN: Jyotirlinga/Moksha search queries & Garuda Purana afterlife curiosity",
+    "panchang_date": "2026-12-25",
+    "long_1": {
+      "topic": "गरुड़ पुराण: मृत्यु के बाद वैतरणी नदी कैसे पार करती है आत्मा? जानिए गोदान और धर्म का गुप्त सच",
+      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प एवं धर्म कांड)",
+      "angle": "गरुड़ पुराण में वर्णित 100 योजन चौड़ी वैतरणी नदी का खौफनाक विवरण, पापी और पुण्यात्मा के बीच का अंतर और इस नदी को पार करने का एकमात्र शास्त्रीय उपाय।",
+      "bridge_to_title": "क्या मृत्यु के बाद वैतरणी नदी पार करना सच में असंभव है? जानिए गरुड़ पुराण का खौफनाक सच!",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद हर पापी आत्मा को खोलते हुए खून और मवाद से भरी वैतरणी नदी पार करनी पड़ती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गरुड़ पुराण: वैतरणी नदी का खौफनाक रहस्य",
+        "hook": "क्या आप जानते हैं मृत्यु के बाद हर आत्मा को इस खौफनाक नदी से गुज़रना पड़ता है? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी 100 योजन चौड़ी है, जिसमें पानी नहीं बल्कि खोलता हुआ खून और मवाद बहता है, जिसे केवल वैतरणी दान या गोदान करने वाली पुण्यात्माएं ही आसानी से पार कर पाती हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "5bkWPJKgoI8",
+      "long_1": "EtEtG7chV3Y"
+    },
+    "priority_score": 100.0
   },
   {
     "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
