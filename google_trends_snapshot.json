@@ -1,41 +1,48 @@
 {
-  "fetched_at_ist": "2026-12-27T23:09:52.058515+05:30",
+  "fetched_at_ist": "2026-12-28T00:30:22.291298+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
+      "keyword": "krishna",
+      "avg_7d": 25.1,
+      "recent_24h_avg": 26.5,
+      "momentum": 1.6,
+      "property": "youtube"
+    },
+    {
       "keyword": "jyotirlinga",
-      "avg_7d": 9.3,
-      "recent_24h_avg": 10.5,
+      "avg_7d": 9.2,
+      "recent_24h_avg": 10.4,
       "momentum": 1.4,
       "property": "web"
     },
     {
-      "keyword": "krishna",
-      "avg_7d": 24.9,
-      "recent_24h_avg": 26.0,
+      "keyword": "ayodhya",
+      "avg_7d": 16.9,
+      "recent_24h_avg": 18.0,
       "momentum": 1.3,
-      "property": "youtube"
+      "property": "web"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 15.9,
-      "recent_24h_avg": 17.0,
-      "momentum": 1.3,
+      "keyword": "krishna",
+      "avg_7d": 60.6,
+      "recent_24h_avg": 61.3,
+      "momentum": 0.8,
+      "property": "web"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 0.3,
+      "recent_24h_avg": 0.6,
+      "momentum": 0.3,
       "property": "web"
     },
     {
       "keyword": "ramayan",
-      "avg_7d": 4.8,
+      "avg_7d": 4.7,
       "recent_24h_avg": 4.9,
       "momentum": 0.2,
       "property": "youtube"
-    },
-    {
-      "keyword": "mahabharat",
-      "avg_7d": 2.1,
-      "recent_24h_avg": 2.2,
-      "momentum": 0.1,
-      "property": "web"
     },
     {
       "keyword": "ayodhya",
@@ -45,13 +52,6 @@
       "property": "youtube"
     },
     {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.3,
-      "recent_24h_avg": 0.4,
-      "momentum": 0.1,
-      "property": "web"
-    },
-    {
       "keyword": "kalki avatar",
       "avg_7d": 0.1,
       "recent_24h_avg": 0.2,
@@ -59,9 +59,16 @@
       "property": "youtube"
     },
     {
-      "keyword": "krishna",
-      "avg_7d": 57.2,
-      "recent_24h_avg": 57.2,
+      "keyword": "ramayan",
+      "avg_7d": 5.7,
+      "recent_24h_avg": 5.7,
+      "momentum": 0.0,
+      "property": "web"
+    },
+    {
+      "keyword": "mahabharat",
+      "avg_7d": 2.1,
+      "recent_24h_avg": 2.1,
       "momentum": 0.0,
       "property": "web"
     },
@@ -78,24 +85,41 @@
       "recent_24h_avg": 1.8,
       "momentum": 0.0,
       "property": "youtube"
-    },
-    {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
     }
   ],
   "rising_queries": [
     {
-      "query": "12 jyotirlinga name and place list in hindi",
-      "seed": "jyotirlinga",
-      "growth": "+300%",
+      "query": "krishna buildspace ipo gmp",
+      "seed": "krishna",
+      "growth": "+1,800%",
       "property": "web"
     },
     {
-      "query": "12 jyotirlinga name and place in hindi",
+      "query": "krishna buildspace gmp",
+      "seed": "krishna",
+      "growth": "+1,800%",
+      "property": "web"
+    },
+    {
+      "query": "krishna ipo gmp",
+      "seed": "krishna",
+      "growth": "+1,700%",
+      "property": "web"
+    },
+    {
+      "query": "gmp of krishna buildspace",
+      "seed": "krishna",
+      "growth": "+1,700%",
+      "property": "web"
+    },
+    {
+      "query": "12 jyotirlinga name and place list in hindi",
+      "seed": "jyotirlinga",
+      "growth": "+250%",
+      "property": "web"
+    },
+    {
+      "query": "hotel near grishneshwar jyotirlinga",
       "seed": "jyotirlinga",
       "growth": "+70%",
       "property": "web"
@@ -107,37 +131,13 @@
       "property": "web"
     },
     {
-      "query": "hotel near grishneshwar jyotirlinga",
+      "query": "12 jyotirlinga name and place in hindi",
       "seed": "jyotirlinga",
-      "growth": "+50%",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "gmp of krishna buildspace ipo",
-      "seed": "krishna",
-      "growth": "+1,900%",
-      "property": "web"
-    },
-    {
-      "query": "krishna buildspace gmp",
-      "seed": "krishna",
-      "growth": "+1,900%",
-      "property": "web"
-    },
-    {
-      "query": "krishna buildspace ipo gmp",
-      "seed": "krishna",
-      "growth": "+1,850%",
-      "property": "web"
-    },
-    {
-      "query": "krishna ipo gmp",
-      "seed": "krishna",
-      "growth": "+1,750%",
-      "property": "web"
-    },
-    {
-      "query": "hotel ayodhya kolhapur",
+      "query": "wax museum ayodhya",
       "seed": "ayodhya",
       "growth": "+60%",
       "property": "web"
@@ -145,7 +145,7 @@
     {
       "query": "ayodhya distance from my location",
       "seed": "ayodhya",
-      "growth": "+50%",
+      "growth": "+60%",
       "property": "web"
     },
     {
@@ -155,37 +155,27 @@
       "property": "web"
     },
     {
-      "query": "wax museum ayodhya",
+      "query": "hotel ayodhya kolhapur",
       "seed": "ayodhya",
       "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
+    "radha krishna",
+    "shri krishna",
+    "sri krishna",
+    "krishna ji",
     "jyotirlinga 12",
     "bhimashankar jyotirlinga",
     "grishneshwar jyotirlinga",
     "omkareshwar jyotirlinga",
-    "radha krishna",
-    "shri krishna",
-    "krishna ji",
-    "sri krishna",
     "ayodhya distance",
     "ayodhya mandir",
-    "ayodhya ram mandir",
-    "ayodhya hotel"
+    "ram mandir ayodhya",
+    "hotel ayodhya"
   ],
   "youtube_hindi_suggestions": {
-    "jyotirlinga": [
-      "jyotirlinga stotram",
-      "jyotirlinga in maharashtra tour",
-      "jyotirlinga movie",
-      "jyotirlinga 12 story",
-      "jyotirlinga bhajan",
-      "jyotirlinga name",
-      "jyotirlinga 12 song",
-      "jyotirlinga 12 name"
-    ],
     "krishna": [
       "krishna bhajan",
       "krishna",
@@ -195,15 +185,25 @@
       "krishna lila",
       "krishna ji ke bhajan"
     ],
+    "jyotirlinga": [
+      "jyotirlinga in maharashtra tour",
+      "jyotirlinga movie",
+      "jyotirlinga 12 story",
+      "jyotirlinga bhajan",
+      "jyotirlinga name",
+      "jyotirlinga 12 song",
+      "jyotirlinga 12 name",
+      "jyotirlinga 12"
+    ],
     "ayodhya": [
       "ayodhya",
       "ayodhya song",
-      "ayodhya live",
       "ayodhya kand",
+      "ayodhya movie",
+      "ayodhya ka itihaas",
       "अयोध्या",
       "ayodhya ji",
-      "ayodhya ram mandir",
-      "अयोध्या राम मंदिर"
+      "ayodhya ram mandir"
     ]
   },
   "india_rss_matches": []

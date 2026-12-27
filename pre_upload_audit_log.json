@@ -413,5 +413,36 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-27T19:16:39.417170+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 42.7,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 96.2,
+        "contrast": 65.0
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Striking depiction of Garuda with perfectly legible Hindi text directly relevant to the video title.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
