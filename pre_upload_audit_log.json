@@ -378,5 +378,40 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-27T17:59:43.355961+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 45.8,
+    "before_seo_score": 93,
+    "after_seo_score": 93,
+    "before_issues": [
+      "Short duration 46s outside 35-43s retention sweet spot"
+    ],
+    "remaining_issues": [
+      "Short duration 46s outside 35-43s retention sweet spot"
+    ],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 97.3,
+        "contrast": 67.5
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 8,
+        "subject_match": true,
+        "reason": "Visually striking golden divine winged figure (Garud Puran context) with clear, fully legible Devanagari text.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]

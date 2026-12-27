@@ -4,7 +4,7 @@
     "sub_niche": "गरुड़ पुराण एवं भविष्य पुराण - यमराज और नरक यातनाएं",
     "playlist_title": "गरुड़ पुराण: यमलोक और यमराज के गुप्त रहस्य",
     "playlist_id": "PLbryeq5YdX2Y",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Ravivar Surya Dev Day & Surya Putra Yama Lore",
@@ -26,7 +26,8 @@
       }
     ],
     "uploaded_ids": {
-      "long_1": "5PaCo51IdwY"
+      "long_1": "5PaCo51IdwY",
+      "short_1": "65BIEqFqKRg"
     }
   },
   {
