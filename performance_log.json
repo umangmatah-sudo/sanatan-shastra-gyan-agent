@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-27T04:17:55.572300+00:00",
+  "synced_at": "2026-12-27T11:01:11.405521+00:00",
   "total_videos": 52,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6563,
+      "total_views": 6564,
       "total_likes": 338,
-      "avg_views": 252.42,
+      "avg_views": 252.46,
       "like_view_ratio": 0.0515
     },
     "jyotirlinga_rudra_mysteries_20261208": {
@@ -102,9 +102,9 @@
     },
     "panchmukhi_hanuman_ahiravan_mgr": {
       "videos": 1,
-      "total_views": 16,
+      "total_views": 17,
       "total_likes": 0,
-      "avg_views": 16.0,
+      "avg_views": 17.0,
       "like_view_ratio": 0.0
     },
     "cluster_garuda_purana_vaitarani_20261225": {
@@ -125,9 +125,9 @@
   "format_summary": {
     "long_form": {
       "count": 19,
-      "total_views": 770,
-      "avg_views": 40.53,
-      "avg_like_ratio": 0.026,
+      "total_views": 772,
+      "avg_views": 40.63,
+      "avg_like_ratio": 0.0259,
       "avg_view_percentage": 33.48,
       "total_subscribers_gained": 1
     },
@@ -160,9 +160,9 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6563,
+      "total_views": 6564,
       "total_likes": 338,
-      "avg_views": 252.42,
+      "avg_views": 252.46,
       "like_view_ratio": 0.0515
     },
     {
@@ -532,10 +532,10 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 70,
+      "views": 71,
       "likes": 3,
       "comments": 1,
-      "like_view_ratio": 0.0429,
+      "like_view_ratio": 0.0423,
       "avg_view_percentage": 59.91,
       "avg_view_duration_sec": 41.0,
       "watch_minutes": 16.0,
@@ -838,7 +838,7 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 393.0,
-      "views": 16,
+      "views": 17,
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,

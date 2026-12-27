@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:56:13.506920+00:00",
+  "generated_at": "2026-12-27T11:03:55.193275+00:00",
   "data_source": "youtube_api_live",
   "apply_edits": false,
   "auto_queue": true,
@@ -7,7 +7,7 @@
     "total_videos": 40,
     "avg_seo_score": 97.3,
     "winners": 3,
-    "needs_rescue": 34,
+    "needs_rescue": 36,
     "applied_edits": 0,
     "thumbnails_uploaded": 0,
     "ideas_generated": 3,
@@ -30,9 +30,9 @@
     ]
   },
   "queue_prioritization": {
-    "total": 60,
+    "total": 63,
     "deduped": 0,
-    "pending_sorted": 47,
+    "pending_sorted": 50,
     "top_pending": [
       {
         "cluster_id": "ashwatthama_curse_mystery_mgr",
@@ -51,13 +51,13 @@
         "priority_score": 100.0
       },
       {
-        "cluster_id": "mahakal_ritual_secret_20261218_mgr",
-        "priority_score": 97.0
+        "cluster_id": "garud_puran_yamdoot_mgr",
+        "priority_score": 100.0
       }
     ]
   },
   "hook_grader": {
-    "graded": 47,
+    "graded": 50,
     "rewritten": 0,
     "details": [
       {
@@ -85,13 +85,13 @@
         "reason": "Strong curiosity hook"
       },
       {
-        "cluster_id": "mahakal_ritual_secret_20261218_mgr",
+        "cluster_id": "garud_puran_yamdoot_mgr",
         "score": 100,
         "rewritten": false,
         "reason": "Strong curiosity hook"
       },
       {
-        "cluster_id": "shiv_puran_kailash_02",
+        "cluster_id": "mahakal_ritual_secret_20261218_mgr",
         "score": 100,
         "rewritten": false,
         "reason": "Strong curiosity hook"
@@ -100,7 +100,7 @@
   },
   "outlier_benchmark": {
     "niche_sample_size": 12,
-    "niche_avg_title_len": 85.0,
+    "niche_avg_title_len": 85.2,
     "niche_curiosity_rate": 0.67,
     "channel_avg_title_len": 52.1,
     "channel_curiosity_rate": 0.72,
@@ -111,12 +111,22 @@
   "watchdog": {
     "status": "FAILURES_DETECTED",
     "runs_24h": 3,
-    "failed_24h": 1,
+    "failed_24h": 3,
     "failures": [
       {
-        "id": 51826719248,
-        "url": "https://github.com/umangmatah-sudo/sanatan-shastra-gyan-agent/actions/runs/51826719248",
-        "created_at": "2026-12-25T18:07:39Z"
+        "id": 51993527249,
+        "url": "https://github.com/umangmatah-sudo/sanatan-shastra-gyan-agent/actions/runs/51993527249",
+        "created_at": "2026-12-26T18:58:38Z"
+      },
+      {
+        "id": 51980448927,
+        "url": "https://github.com/umangmatah-sudo/sanatan-shastra-gyan-agent/actions/runs/51980448927",
+        "created_at": "2026-12-26T17:10:16Z"
+      },
+      {
+        "id": 51975938709,
+        "url": "https://github.com/umangmatah-sudo/sanatan-shastra-gyan-agent/actions/runs/51975938709",
+        "created_at": "2026-12-26T16:32:52Z"
       }
     ],
     "issue_opened": false
@@ -127,7 +137,7 @@
       "title": "मृत्यु के समय पापी आत्मा को यमदूत कहाँ से घसीटते हैं? #Shorts",
       "format": "shorts",
       "duration_sec": 45.0,
-      "age_hours": 14.6,
+      "age_hours": 38.8,
       "views": 0,
       "likes": 0,
       "avg_view_percentage": 0.0,
@@ -138,7 +148,7 @@
         "issues": []
       },
       "thumbnail": {
-        "url": "https://i9.ytimg.com/vi/FOvT8GTTYLA/maxresdefault.jpg?sqp=CNi3vtkG&rs=AOn4CLCtPbCSK82eGXfXBNjHkF5nkIh2Uw",
+        "url": "https://i9.ytimg.com/vi/FOvT8GTTYLA/maxresdefault.jpg?sqp=CLDfw9kG&rs=AOn4CLDj0xhO-CAXB7nbhe8hPhWSBWQl9g",
         "status": "checked",
         "width": 1280,
         "height": 720,
@@ -148,14 +158,40 @@
           "Thumbnail too dark (brightness 48.8) — boost golden/saffron glow"
         ]
       },
-      "thumbnail_action": null,
+      "thumbnail_action": {
+        "generated": true,
+        "uploaded": false,
+        "path": "build_artifacts/rescue_thumbs/rescue_FOvT8GTTYLA.jpg"
+      },
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 48.8) — boost golden/saffron glow"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "यमदूत पापी आत्मा को कहाँ से खींचते हैं? 😱 #Shorts",
+        "suggested_description": "जानिए गरुड़ पुराण के अनुसार मृत्यु के समय पापी आत्मा को यमदूत किस प्रकार और कहाँ से घसीटते हैं। सनातन शास्त्र ज्ञान के इस रहस्य को अंत तक देखें। #GarudPuran #SanatanDharma #Yamraj #Mythology #Shorts",
+        "suggested_tags": [
+          "garud puran",
+          "yamdoot",
+          "sanatan dharma",
+          "yamraj",
+          "shiv puran",
+          "hindu mythology",
+          "death secrets",
+          "krishna",
+          "jyotirlinga",
+          "ayodhya",
+          "kailash parvat",
+          "paapi atma",
+          "hindu scriptures",
+          "shorts"
+        ],
+        "thumbnail_text_overlay": "पापी आत्मा का अंत",
+        "thumbnail_redesign_brief": "Increase brightness significantly. Use a dramatic split background with glowing saffron and fiery red tones. Highlight the terrifying expression of Yamdoot on one side and a scared soul on the other with high contrast and sharp focus.",
+        "hook_diagnosis_advice": "Viewers are dropping off because the current thumbnail is too dark and fails to grab attention instantly. Fix the first 3 seconds by showing a direct, shocking visual of Yamdoot with an intense sound effect and a voiceover starting with 'क्या आप जानते हैं...' instead of a slow intro."
+      },
       "edit_applied": false
     },
     {
@@ -163,7 +199,7 @@
       "title": "वैतरणी का गुप्त सच",
       "format": "long_form",
       "duration_sec": 382.0,
-      "age_hours": 17.0,
+      "age_hours": 41.2,
       "views": 0,
       "likes": 0,
       "avg_view_percentage": 0.0,
@@ -186,9 +222,9 @@
       },
       "thumbnail_action": null,
       "diagnosis": {
-        "status": "MONITORING",
+        "status": "HEALTHY",
         "reasons": [
-          "Video is <24h old — still gathering impressions"
+          "No critical issues detected"
         ]
       },
       "suggested_edit": null,
@@ -199,11 +235,14 @@
       "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
       "format": "shorts",
       "duration_sec": 44.0,
-      "age_hours": 38.6,
-      "views": 4,
+      "age_hours": 62.8,
+      "views": 5,
       "likes": 0,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 18.31,
+      "traffic_sources": {
+        "NO_LINK_OTHER": 0,
+        "SHORTS": 3
+      },
       "seo": {
         "seo_score": 100,
         "title_score": 35,
@@ -228,32 +267,31 @@
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
+          "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
+          "RETENTION_DROP: Avg view 18.3% < 45% target — tighten opening 3 seconds & pacing",
           "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 45.3) — boost golden/saffron glow"
         ]
       },
       "suggested_edit": {
-        "suggested_title": "गरुड़ पुराण का सबसे खौफनाक सच! 😱 वैतरणी नदी का रहस्य #Shorts",
-        "suggested_description": "गरुड़ पुराण के अनुसार मृत्यु के बाद आत्मा को वैतरणी नदी पार करनी पड़ती है। जानिए इस खोलते रक्त की नदी का भयानक रहस्य! Sanatan Shastra Gyan पर ऐसे और भी पौराणिक रहस्यों के लिए सब्सक्राइब करें। #GarudPuran #SanatanDharma #VaitarniNadi #HinduMythology #Shorts #ShivPuran #Yamraj",
+        "suggested_title": "वैतरणी नदी में उबलता रक्त! रहस्य जान कांप उठेगी रूह #Shorts",
+        "suggested_description": "वैतरणी नदी का रहस्य जानकर आपके होश उड़ जाएंगे। गरुड़ पुराण के अनुसार मृत्यु के बाद आत्मा को इस खौफनाक नदी से क्यों गुजरना पड़ता है? जानिए सनातन शास्त्रों का यह सबसे बड़ा सच। #sanatandharma #garudpuran #shivpuran #krishna #shorts",
         "suggested_tags": [
-          "वैतरणी नदी",
-          "garud puran",
-          "garud puran katha",
+          "vaitarani nadi",
+          "garud puran secrets",
           "sanatan dharma",
-          "garud puran rahasya",
-          "hindu mythology",
-          "yamraj katha",
-          "death secrets hinduism",
-          "sanatan shastra gyan",
-          "shorts",
-          "viral shorts",
           "shiv puran",
+          "krishna",
+          "hindu mythology",
+          "afterlife secrets",
+          "vaikunth",
+          "nark ka rahasya",
+          "sanatan shastra gyan",
           "ayodhya",
-          "jyotirlinga",
-          "krishna"
+          "jyotirlinga"
         ],
-        "thumbnail_text_overlay": "मृत्यु के बाद सच! 😱",
-        "thumbnail_redesign_brief": "थंबनेल की ब्राइटनेस बढ़ाएं। बैकग्राउंड में उबलती लाल और सुनहरी (saffron glow) वैतरणी नदी का भयानक दृश्य दिखाएं। डरे हुए चेहरे और गरुड़ पुराण के ग्रंथ को हाइलाइट करें। पीले और सफेद रंग में बोल्ड टेक्स्ट का उपयोग करें ताकि डार्क मोड में भी हाई-कंट्रास्ट दिखे।",
-        "hook_diagnosis_advice": "शुरुआती 3 सेकेंड में व्यूअर्स इसलिए हट रहे हैं क्योंकि शुरुआत धीमी है। वीडियो शुरू होते ही थंडर साउंड इफेक्ट के साथ सीधे हुक डायलॉग बोलें: 'मरने के बाद आत्मा वैतरणी नदी में क्यों तड़पती है?' सस्पेंसफुल विजुअल्स और फास्ट-पेस्ड वॉइसओवर से 100% रिटेंशन हासिल होगा।"
+        "thumbnail_text_overlay": "उबलता रक्त रहस्य!",
+        "thumbnail_redesign_brief": "Boost brightness significantly. Use high-contrast glowing saffron and fiery red tones on the river water. Feature a terrified human silhouette in the foreground with sharp, wide-eyed facial expressions to instantly grab attention.",
+        "hook_diagnosis_advice": "Viewers are dropping off because the opening 3 seconds start too slowly. Cut directly to the boiling red water visual with a bold sound effect and an immediate shocking question about what happens after death to stop the swipe."
       },
       "edit_applied": false
     },
@@ -262,11 +300,13 @@
       "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
       "format": "long_form",
       "duration_sec": 393.0,
-      "age_hours": 40.9,
-      "views": 16,
+      "age_hours": 65.0,
+      "views": 17,
       "likes": 0,
-      "avg_view_percentage": 0.0,
-      "traffic_sources": {},
+      "avg_view_percentage": 23.2,
+      "traffic_sources": {
+        "RELATED_VIDEO": 12
+      },
       "seo": {
         "seo_score": 98,
         "title_score": 35,
@@ -283,12 +323,34 @@
       },
       "thumbnail_action": null,
       "diagnosis": {
-        "status": "HEALTHY",
+        "status": "NEEDS_RESCUE",
         "reasons": [
-          "No critical issues detected"
+          "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
+          "RETENTION_DROP: Avg view 23.2% < 25% target — cut intro fluff, reveal mystery earlier"
         ]
       },
-      "suggested_edit": null,
+      "suggested_edit": {
+        "suggested_title": "अहिरावण का अंत और हनुमानजी का पंचमुखी रूप का रहस्य",
+        "suggested_description": "जानिए कैसे हनुमानजी ने अहिरावण का वध करके राम-लक्ष्मण की जान बचाई। यह रहस्य जानकर आप हैरान रह जाएंगे। वीडियो को अंत तक देखें। #SanatanShastraGyan #HanumanJi #Ramayan #SanatanDharma #ShivPuran",
+        "suggested_tags": [
+          "अहिरावण",
+          "पंचमुखी हनुमान",
+          "रामायण कथा",
+          "हनुमान जी के रहस्य",
+          "sanatan dharma",
+          "ramayan facts",
+          "shiv puran",
+          "garud puran",
+          "hanuman leela",
+          "ayodhya",
+          "sanatan shastra gyan",
+          "jyotirlinga",
+          "krishna"
+        ],
+        "thumbnail_text_overlay": "पंचमुखी हनुमान रहस्य",
+        "thumbnail_redesign_brief": "Use high contrast colors like bright yellow and deep red. Show a fierce Panchmukhi Hanuman graphic on one side and shocked Ram-Lakshman bound in chains on the other. Add a glowing mystical aura to grab instant attention.",
+        "hook_diagnosis_advice": "Viewers are dropping off because the intro is too slow. Start the video directly with the shocking danger Ram and Lakshman faced in Patal Lok, and reveal Hanuman's Panchmukhi form within the first 15 seconds to spike retention."
+      },
       "edit_applied": false
     },
     {
@@ -296,7 +358,7 @@
       "title": "अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? गुप्त सच",
       "format": "long_form",
       "duration_sec": 590.0,
-      "age_hours": 64.6,
+      "age_hours": 88.8,
       "views": 0,
       "likes": 0,
       "avg_view_percentage": 0.0,
@@ -307,7 +369,7 @@
         "issues": []
       },
       "thumbnail": {
-        "url": "https://i9.ytimg.com/vi/o33vj1fuyc0/maxresdefault.jpg?sqp=CNi3vtkG&rs=AOn4CLBv5Y5ggu-ChkyiUOs1t6ZtF8akxQ",
+        "url": "https://i9.ytimg.com/vi/o33vj1fuyc0/maxresdefault.jpg?sqp=CLDfw9kG&rs=AOn4CLDKCX6Z2BuG1w7KQDQJpbc6tm2rEg",
         "status": "checked",
         "width": 1280,
         "height": 720,
@@ -323,28 +385,26 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "यमराज भी कांप गए! अंतिम सांस में हनुमान चालीसा सुनने से क्या हुआ? | Garud Puran Secret",
-        "suggested_description": "क्या अंतिम समय में हनुमान चालीसा का पाठ इंसान को यमदूतों के भय से मुक्त कर सकता है? गरुड़ पुराण और सनातन शास्त्रों में छिपे इस महान रहस्य को जानिए। अगर आप भी श्री हनुमान जी के सच्चे भक्त हैं तो वीडियो को पूरा देखें और चैनल को सब्सक्राइब करें। #HanumanChalisa #GarudPuran #SanatanDharma #Bajrangbali #Yamraj",
+        "suggested_title": "अंतिम सांस में हनुमान चालीसा! यमदूत भी क्यों कांप उठे? गुप्त सच",
+        "suggested_description": "जानिए क्या सचमुच अंतिम समय में हनुमान चालीसा सुनने से यमदूत दूर भाग जाते हैं? गरुड़ पुराण और सनातन शास्त्रों के अनुसार यह रहस्य जानकर आपके रोंगटे खड़े हो जाएंगे। वीडियो को अंत तक जरूर देखें। Garud Puran secrets about Hanuman Chalisa and death. sanatan dharma | garud puran | hanuman chalisa | shiv puran. Don't forget to Like, Share and Subscribe for more Sanatan Shastra Gyan! Link: https://www.youtube.com/@SanatanShastraGyan",
         "suggested_tags": [
           "hanuman chalisa",
           "garud puran",
-          "yamraj hanuman chalisa",
-          "sanatan shastra gyan",
-          "hanuman ji ki kripa",
-          "garud puran rahasya",
-          "death secrets hinduism",
           "sanatan dharma",
-          "hanuman chalisa benefits",
-          "mrityu ke samay hanuman chalisa",
-          "bajrangbali",
-          "hindu mythology hindi",
-          "ayodhya",
+          "yamdoot",
+          "antim sans",
+          "shiv puran",
+          "krishna",
           "jyotirlinga",
-          "krishna"
+          "ayodhya",
+          "kailash parvat",
+          "hindu mythology",
+          "death secrets",
+          "sanatan shastra gyan"
         ],
-        "thumbnail_text_overlay": "यमदूत क्यों कांप उठे?",
-        "thumbnail_redesign_brief": "Background split: Left side dark glowing Yamdutas looking terrified; Right side radiant bright orange/golden aura of Lord Hanuman holding Gada. Center text overlay in bold yellow font with red shadow: 'यमदूत क्यों कांप उठे?'. High contrast, dramatic lighting, vivid cinematic color grading.",
-        "hook_diagnosis_advice": "ऑडियंस शुरुआत में इसलिए हट जाती है क्योंकि इंट्रो में सीधा मुख्य सस्पेंस नहीं मिलता। पहले 3 सेकेंड में थंडर साउंड इफ़ेक्ट के साथ सवाल पूछें: 'क्या अंतिम सांस में हनुमान चालीसा यमदूतों को रोक सकती है?' और सीधे गरुड़ पुराण का श्लोक स्क्रीन पर दिखाएं।"
+        "thumbnail_text_overlay": "यमदूत भी कांप उठे!",
+        "thumbnail_redesign_brief": "Use a high-contrast dark background with a glowing red and gold Hanuman Chalisa book in the center. On one side, show terrified dark Yamdoot figures backing away, and on the other, a peaceful soul surrounded by bright divine light. Use bold Hindi text 'यमदूत भी कांप उठे!' in vibrant yellow and white with a black stroke for maximum CTR.",
+        "hook_diagnosis_advice": "Viewers are scrolling because the opening is likely too slow or academic. Fix the first 3 seconds by starting abruptly with the sound of wind and a chilling question: 'क्या सचमुच अंतिम सांस लेते वक्त हनुमान चालीसा बजाने से यमदूत के दूत पास नहीं आते?' Show high-impact visuals of Yamdoot immediately to retain attention."
       },
       "edit_applied": false
     },
@@ -353,7 +413,7 @@
       "title": "अंतिम सांस में यह चालीसा सुनते ही यमदूत क्यों भागे? #Shorts",
       "format": "shorts",
       "duration_sec": 46.0,
-      "age_hours": 88.1,
+      "age_hours": 112.2,
       "views": 0,
       "likes": 0,
       "avg_view_percentage": 0.0,
@@ -366,7 +426,7 @@
         ]
       },
       "thumbnail": {
-        "url": "https://i9.ytimg.com/vi/Gf7TSIvHdrM/maxresdefault.jpg?sqp=CNi3vtkG&rs=AOn4CLDFxrqKKnQWkThWqDAw85DBAQ8W6g",
+        "url": "https://i9.ytimg.com/vi/Gf7TSIvHdrM/maxresdefault.jpg?sqp=CLDfw9kG&rs=AOn4CLA9vO_vA4jptb8vhwUNRyRmAUkoNA",
         "status": "checked",
         "width": 1280,
         "height": 720,
@@ -382,27 +442,25 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "गरुड़ पुराण का रहस्य: अंतिम सांस में यमदूत क्यों कांपे? 😱 #Shorts",
-        "suggested_description": "क्या आप जानते हैं गरुड़ पुराण और शिव पुराण में लिखा यह अनोखा रहस्य? अंतिम सांस में इस दिव्य चालीसा का पाठ सुनते ही यमदूत पीछे हट जाते हैं। जानिए सनातन धर्म के इस चमत्कारिक सत्य के बारे में। ऐसे ही पौराणिक रहस्यों के लिए Sanatan Shastra Gyan को अभी Subscribe करें! #Shorts #SanatanDharma #GarudPuran #ShivPuran #HindiStories",
+        "suggested_title": "अंतिम सांस में यह पाठ, यमदूत भागेंगे! #Shorts",
+        "suggested_description": "अंतिम समय में गरुड़ पुराण के अनुसार कौन सा पाठ करने से यमदूत दूर भागते हैं और मोक्ष की प्राप्ति होती है? जानिए सनातन शास्त्रों का यह सबसे बड़ा रहस्य। वीडियो को पूरा देखें और सनातन धर्म के प्रचार के लिए शेयर करें। #sanatandharma #garudpuran #hindumythology #shorts #ytshorts",
         "suggested_tags": [
-          "Garud Puran",
-          "Shiv Puran",
-          "Sanatan Dharma",
-          "Sanatan Shastra Gyan",
-          "Yamraj Mystery",
-          "Chalisa Mantra",
-          "Hindi Mythology",
-          "Shorts",
-          "Viral Shorts",
-          "Garud Puran Secrets",
-          "Mythology Shorts Hindi",
-          "Ayodhya",
-          "Jyotirlinga",
-          "krishna"
+          "garud puran",
+          "sanatan dharma",
+          "yamdoot",
+          "antim sans",
+          "shiv puran",
+          "krishna",
+          "jyotirlinga",
+          "hindu mythology",
+          "mokhsh",
+          "spiritual shorts",
+          "sanatan shastra gyan",
+          "ayodhya"
         ],
-        "thumbnail_text_overlay": "यमदूत क्यों भागे? 😱",
-        "thumbnail_redesign_brief": "गहरे लाल और काले बैकग्राउंड में भयभीत यमदूतों का चित्र बनाएं। सामने एक स्वर्णमयी दिव्य प्रकाश (हनुमान चालीसा या मंत्र का प्रतीक) चमकता हुआ दिखाई दे। हाइ-कॉन्ट्रास्ट इलोमिनेशन और डरावने बनाम दिव्य भावों का प्रयोग करें।",
-        "hook_diagnosis_advice": "शुरुआती 3 सेकंड में ही दर्शक स्क्रॉल कर रहे हैं क्योंकि हुक धीमा है। पहले ही फ्रेम में गरुड़ पुराण का रहस्यमयी श्लोक दिखाएं और पूछें: 'क्या मरते समय इस चालीसा को सुनने से यमदूत भी भाग जाते हैं?' साथ ही वीडियो की लंबाई 46 सेकंड से घटाकर 38 सेकंड करें।"
+        "thumbnail_text_overlay": "अंतिम सांस में यह पाठ",
+        "thumbnail_redesign_brief": "गाढ़े लाल और काले रंग की पृष्ठभूमि का प्रयोग करें। एक डरावने यमदूत के силуэт (silhouette) के साथ एक भयभीत मानव चेहरे का क्लोज-अप दिखाएं जिस पर सफेद और पीले रंग में 'अंतिम सांस में यह पाठ' लिखा हो। कंट्रास्ट बहुत हाई होना चाहिए ताकि फीड में तुरंत नजर आए।",
+        "hook_diagnosis_advice": "शुरुआती 3 सेकंड में केवल शीर्षक को दोहराने के बजाय सीधे 'यमराज के दूतों से बचने का एकमात्र उपाय' विजुअल और ऑडियो के साथ शुरू करें। 46 सेकंड की लंबाई के कारण पहले 3 सेकंड में गति (pace) तेज करें और स्क्रीन पर टेक्स्ट पॉप-अप का उपयोग करें ताकि दर्शक स्क्रॉल न कर सकें।"
       },
       "edit_applied": false
     },
@@ -411,7 +469,7 @@
       "title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 43.0,
-      "age_hours": 112.9,
+      "age_hours": 137.1,
       "views": 31,
       "likes": 2,
       "avg_view_percentage": 50.38,
@@ -454,27 +512,37 @@
         ]
       },
       "suggested_edit": {
-        "suggested_title": "श्रीकृष्ण ने अश्वत्थामा की मणि क्यों छीनी? 3000 साल का भयानक सच! 😱 #Shorts",
-        "suggested_description": "श्रीकृष्ण ने अश्वत्थामा का माथा चीरकर दिव्य मणि क्यों निकाल ली? जानिए महाभारत का सबसे भयानक श्राप। सनातन धर्म के ऐसे ही रहस्यमयी ज्ञान के लिए चैनल को सब्सक्राइब करें: https://youtube.com/@SanatanShastraGyan #Shorts #Ashwatthama #Mahabharat #SanatanDharma #Krishna #ShivPuran #GarudPuran",
+        "suggested_title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
+        "suggested_description": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts\n\nजानिए सनातन शास्त्रों और पुराणों का यह अनसुना रहस्य।\n🙏 रोज़ाना ऐसे गुप्त रहस्यों के लिए सब्सक्राइब करें:\nhttps://www.youtube.com/@SanatanShastraGyanHindi?sub_confirmation=1\n\n#Shorts #SanatanDharma #HinduMythology #ShastraGyan #Mahadev",
         "suggested_tags": [
+          "7 chiranjeevi",
           "ashwatthama",
-          "mahabharat",
-          "krishna",
-          "sanatan dharma",
-          "ashwatthama mani",
-          "shiv puran",
-          "garud puran",
+          "ashwatthama alive today",
+          "ashwatthama brahmastra",
           "ashwatthama curse",
-          "mahabharat shorts",
-          "sanatan shastra gyan",
-          "ashwatthama alive",
-          "krishna ashwatthama story",
-          "ayodhya",
-          "jyotirlinga"
+          "ashwatthama mani",
+          "asirgarh fort",
+          "dharmik shorts",
+          "hindu mythology",
+          "mahabharat",
+          "mahabharat rahasya",
+          "mahabharat untold stories",
+          "sanatan dharma",
+          "sauptika parva",
+          "shorts",
+          "shri krishna",
+          "why krishna cursed ashwatthama",
+          "अश्वत्थामा",
+          "अश्वत्थामा का श्राप",
+          "चिरंजीवी",
+          "ब्रह्मास्त्र",
+          "मस्तक मणि",
+          "महाभारत",
+          "Puranas"
         ],
-        "thumbnail_text_overlay": "माथा चीरकर क्यों निकाली?",
-        "thumbnail_redesign_brief": "थंबनेल की ब्राइटनेस को बढ़ाकर 70+ करें। अश्वत्थामा के माथे की दिव्य मणि को चमकते हुए रेड और गोल्डन ग्लो प्रभाव के साथ दिखाएं। बैकग्राउंड में भगवान श्रीकृष्ण का गंभीर रूप रखें और हाई-कॉन्ट्रास्ट केसरिया (Saffron) व पीले रंग का प्रयोग करें।",
-        "hook_diagnosis_advice": "पहला 3 सेकंड दर्शक को रोकने में असफल रहा है। वीडियो की शुरुआत बिना किसी भूमिका के इस धमाकेदार प्रश्न से करें: 'श्रीकृष्ण ने अश्वत्थामा का माथा क्यों चीरा?' शुरुआती 2 सेकंड में ही मणि का विजुअल इफेक्ट और सस्पेंस म्यूजिक जोड़ें ताकि स्क्रॉलिंग तुरंत रुक जाए।"
+        "thumbnail_text_overlay": "यह गुप्त सच!",
+        "thumbnail_redesign_brief": "High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.",
+        "hook_diagnosis_advice": "Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds."
       },
       "edit_applied": false
     },
@@ -483,7 +551,7 @@
       "title": "एकादशी का व्रत द्वादशी की इस 1 भूल से नष्ट? #Shorts",
       "format": "shorts",
       "duration_sec": 55.0,
-      "age_hours": 118.3,
+      "age_hours": 142.4,
       "views": 199,
       "likes": 17,
       "avg_view_percentage": 55.73,
@@ -557,15 +625,15 @@
       "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
       "format": "long_form",
       "duration_sec": 461.0,
-      "age_hours": 118.7,
+      "age_hours": 142.8,
       "views": 39,
       "likes": 0,
-      "avg_view_percentage": 20.96,
+      "avg_view_percentage": 19.87,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "SUBSCRIBER": 8,
         "YT_CHANNEL": 1,
-        "RELATED_VIDEO": 27,
+        "RELATED_VIDEO": 29,
         "EXT_URL": 1
       },
       "seo": {
@@ -589,7 +657,7 @@
         "status": "NEEDS_RESCUE",
         "reasons": [
           "LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks",
-          "RETENTION_DROP: Avg view 21.0% < 25% target — cut intro fluff, reveal mystery earlier",
+          "RETENTION_DROP: Avg view 19.9% < 25% target — cut intro fluff, reveal mystery earlier",
           "LOW_ENGAGEMENT: Like/view ratio 0.0% < 2% — add stronger emotional CTA",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
         ]
@@ -631,7 +699,7 @@
       "title": "हनुमान जी को सिंदूर क्यों? #Shorts",
       "format": "shorts",
       "duration_sec": 34.0,
-      "age_hours": 140.0,
+      "age_hours": 164.2,
       "views": 3,
       "likes": 0,
       "avg_view_percentage": 53.68,
@@ -705,8 +773,8 @@
       "title": "मांस खाने का खतरनाक सच! #Shorts",
       "format": "shorts",
       "duration_sec": 47.0,
-      "age_hours": 164.4,
-      "views": 29,
+      "age_hours": 188.5,
+      "views": 30,
       "likes": 2,
       "avg_view_percentage": 65.49,
       "traffic_sources": {
@@ -781,13 +849,13 @@
       "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
       "format": "shorts",
       "duration_sec": 59.0,
-      "age_hours": 170.8,
+      "age_hours": 194.9,
       "views": 21,
       "likes": 0,
       "avg_view_percentage": 31.81,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
-        "YT_SEARCH": 6,
+        "YT_SEARCH": 7,
         "SHORTS": 13
       },
       "seo": {
@@ -864,7 +932,7 @@
       "title": "शनिदेव ने हनुमान जी को क्यों प्रणाम किया? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 33.0,
-      "age_hours": 171.0,
+      "age_hours": 195.1,
       "views": 30,
       "likes": 2,
       "avg_view_percentage": 51.77,
@@ -944,8 +1012,8 @@
       "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
       "format": "shorts",
       "duration_sec": 54.0,
-      "age_hours": 172.1,
-      "views": 53,
+      "age_hours": 196.2,
+      "views": 55,
       "likes": 1,
       "avg_view_percentage": 55.83,
       "traffic_sources": {
@@ -983,7 +1051,7 @@
         "reasons": [
           "LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling",
           "OVER_DURATION_SHORT: 54s exceeds winning 35-43s sweet spot",
-          "LOW_ENGAGEMENT: Like/view ratio 1.9% < 2% — add stronger emotional CTA",
+          "LOW_ENGAGEMENT: Like/view ratio 1.8% < 2% — add stronger emotional CTA",
           "THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 26.4) — boost golden/saffron glow; Low visual contrast (35.4) — add bolder subject/text separation"
         ]
       },
@@ -1027,7 +1095,7 @@
       "title": "क्यों विष्णु जी ने शिव जी को चढ़ाई अपनी आँख? #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 185.7,
+      "age_hours": 209.8,
       "views": 13,
       "likes": 2,
       "avg_view_percentage": 102.07,
@@ -1106,7 +1174,7 @@
       "title": "गीता में उल्टे पेड़ का गुप्त नियम क्या है? #Shorts",
       "format": "shorts",
       "duration_sec": 36.0,
-      "age_hours": 188.5,
+      "age_hours": 212.6,
       "views": 3,
       "likes": 0,
       "avg_view_percentage": 45.83,
@@ -1189,7 +1257,7 @@
       "title": "क्या सच में उल्टा अटका है हमारा ब्रह्मांड? रहस्यमयी सच",
       "format": "long_form",
       "duration_sec": 473.0,
-      "age_hours": 190.4,
+      "age_hours": 214.5,
       "views": 4,
       "likes": 0,
       "avg_view_percentage": 19.03,
@@ -1257,7 +1325,7 @@
       "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त रहस्य बताया? #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 194.3,
+      "age_hours": 218.4,
       "views": 5,
       "likes": 2,
       "avg_view_percentage": 45.61,
@@ -1332,7 +1400,7 @@
       "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
       "format": "shorts",
       "duration_sec": 45.0,
-      "age_hours": 209.6,
+      "age_hours": 233.7,
       "views": 19,
       "likes": 3,
       "avg_view_percentage": 27.09,
@@ -1418,7 +1486,7 @@
       "title": "विष्णु पुराण की गुप्त कथा",
       "format": "long_form",
       "duration_sec": 74.0,
-      "age_hours": 214.4,
+      "age_hours": 238.5,
       "views": 1,
       "likes": 0,
       "avg_view_percentage": 99.32,
@@ -1491,7 +1559,7 @@
       "title": "एकादशी का वो सच जो आपसे छुपाया गया! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 45.0,
-      "age_hours": 237.4,
+      "age_hours": 261.5,
       "views": 10,
       "likes": 0,
       "avg_view_percentage": 51.16,
@@ -1570,7 +1638,7 @@
       "title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
       "format": "long_form",
       "duration_sec": 640.0,
-      "age_hours": 238.4,
+      "age_hours": 262.5,
       "views": 37,
       "likes": 3,
       "avg_view_percentage": 20.69,
@@ -1656,8 +1724,8 @@
       "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
       "format": "long_form",
       "duration_sec": 297.0,
-      "age_hours": 238.4,
-      "views": 32,
+      "age_hours": 262.5,
+      "views": 34,
       "likes": 1,
       "avg_view_percentage": 17.42,
       "traffic_sources": {
@@ -1725,7 +1793,7 @@
       "title": "12 ज्योतिर्लिंगों का ऐसा रहस्य जो कोई नहीं जानता! #Shorts",
       "format": "shorts",
       "duration_sec": 31.0,
-      "age_hours": 258.0,
+      "age_hours": 282.1,
       "views": 247,
       "likes": 24,
       "avg_view_percentage": 72.21,
@@ -1809,7 +1877,7 @@
       "title": "मोक्षदा एकादशी पर ये 1 गलती पड़ी भारी! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 43.0,
-      "age_hours": 261.8,
+      "age_hours": 286.0,
       "views": 12,
       "likes": 1,
       "avg_view_percentage": 56.53,
@@ -1890,7 +1958,7 @@
       "title": "क्या हुआ जब महादेव ने सती का शव उठाया? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 333.4,
+      "age_hours": 357.5,
       "views": 2,
       "likes": 0,
       "avg_view_percentage": 44.23,
@@ -1968,7 +2036,7 @@
       "title": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच!",
       "format": "long_form",
       "duration_sec": 624.0,
-      "age_hours": 334.4,
+      "age_hours": 358.5,
       "views": 8,
       "likes": 0,
       "avg_view_percentage": 11.64,
@@ -2036,7 +2104,7 @@
       "title": "मृत्यु के बाद आत्मा 13 दिन घर पर क्यों रोती है? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 357.4,
+      "age_hours": 381.5,
       "views": 56,
       "likes": 5,
       "avg_view_percentage": 61.56,
@@ -2112,14 +2180,14 @@
       "title": "मृत्यु के 47 दिन: आत्मा के साथ क्या करते हैं यमदूत?",
       "format": "long_form",
       "duration_sec": 599.0,
-      "age_hours": 358.4,
+      "age_hours": 382.5,
       "views": 144,
       "likes": 0,
-      "avg_view_percentage": 20.44,
+      "avg_view_percentage": 21.43,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
         "SUBSCRIBER": 75,
-        "RELATED_VIDEO": 63,
+        "RELATED_VIDEO": 64,
         "YT_OTHER_PAGE": 3,
         "EXT_URL": 2
       },
@@ -2147,7 +2215,7 @@
       "diagnosis": {
         "status": "NEEDS_RESCUE",
         "reasons": [
-          "RETENTION_DROP: Avg view 20.4% < 25% target — cut intro fluff, reveal mystery earlier",
+          "RETENTION_DROP: Avg view 21.4% < 25% target — cut intro fluff, reveal mystery earlier",
           "LOW_ENGAGEMENT: Like/view ratio 0.0% < 2% — add stronger emotional CTA",
           "THUMBNAIL_WEAKNESS: Low visual contrast (37.8) — add bolder subject/text separation",
           "LOW_SEARCH_DISCOVERY: <5% traffic from YouTube Search — strengthen title/tag keywords"
@@ -2191,7 +2259,7 @@
       "title": "जब गणेश जी ने खुद तोड़ा अपना ही दाँत! 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 381.4,
+      "age_hours": 405.5,
       "views": 5,
       "likes": 0,
       "avg_view_percentage": 20.51,
@@ -2268,7 +2336,7 @@
       "title": "जब गणेश जी को तोड़ना पड़ा अपना दाँत: वेदव्यास की गुप्त शर्त?",
       "format": "long_form",
       "duration_sec": 565.0,
-      "age_hours": 382.4,
+      "age_hours": 406.5,
       "views": 30,
       "likes": 0,
       "avg_view_percentage": 31.45,
@@ -2339,7 +2407,7 @@
       "title": "राजा की थाली में रोज़ ज़हर! चाणक्य का रहस्य 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 36.0,
-      "age_hours": 412.3,
+      "age_hours": 436.4,
       "views": 1136,
       "likes": 9,
       "avg_view_percentage": 40.27,
@@ -2428,7 +2496,7 @@
       "title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? गुप्त सच!",
       "format": "long_form",
       "duration_sec": 464.0,
-      "age_hours": 424.2,
+      "age_hours": 448.3,
       "views": 5,
       "likes": 1,
       "avg_view_percentage": 13.66,
@@ -2504,7 +2572,7 @@
       "title": "हनुमान जी की शक्तियां ऋषियों ने क्यों छीनीं? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 40.0,
-      "age_hours": 427.0,
+      "age_hours": 451.2,
       "views": 687,
       "likes": 51,
       "avg_view_percentage": 36.38,
@@ -2587,7 +2655,7 @@
       "title": "मां के आंसुओं से प्रकट 12वां ज्योतिर्लिंग! #Shorts",
       "format": "shorts",
       "duration_sec": 43.0,
-      "age_hours": 433.3,
+      "age_hours": 457.5,
       "views": 738,
       "likes": 57,
       "avg_view_percentage": 57.62,
@@ -2630,14 +2698,14 @@
       "title": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग",
       "format": "long_form",
       "duration_sec": 417.0,
-      "age_hours": 437.2,
+      "age_hours": 461.4,
       "views": 86,
       "likes": 1,
-      "avg_view_percentage": 26.82,
+      "avg_view_percentage": 26.29,
       "traffic_sources": {
         "NO_LINK_OTHER": 0,
-        "SUBSCRIBER": 12,
-        "RELATED_VIDEO": 69,
+        "SUBSCRIBER": 13,
+        "RELATED_VIDEO": 70,
         "EXT_URL": 1,
         "PLAYLIST": 1,
         "SHORTS_CONTENT_LINKS": 1
@@ -2699,7 +2767,7 @@
       "title": "महाकाल को ताज़ा चिता की भस्म क्यों चढ़ती है? #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 447.2,
+      "age_hours": 471.4,
       "views": 1948,
       "likes": 214,
       "avg_view_percentage": 65.71,
@@ -2742,7 +2810,7 @@
       "title": "एकादशी पर चावल खाने का भयानक सच 😱 पद्म पुराण #Shorts",
       "format": "shorts",
       "duration_sec": 49.0,
-      "age_hours": 450.7,
+      "age_hours": 474.8,
       "views": 52,
       "likes": 2,
       "avg_view_percentage": 62.64,
@@ -2824,7 +2892,7 @@
       "title": "माता सीता ने हनुमान जी को दिया कौन सा वरदान? 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 41.0,
-      "age_hours": 450.8,
+      "age_hours": 474.9,
       "views": 1301,
       "likes": 115,
       "avg_view_percentage": 51.17,
@@ -2867,7 +2935,7 @@
       "title": "शिवलिंग की आधी परिक्रमा क्यों? शिव पुराण का सच 😱 #Shorts",
       "format": "shorts",
       "duration_sec": 39.0,
-      "age_hours": 452.5,
+      "age_hours": 476.7,
       "views": 458,
       "likes": 17,
       "avg_view_percentage": 54.14,
@@ -2947,40 +3015,40 @@
   ],
   "viral_ideas": [
     {
-      "cluster_id": "garuda_death_signs_mgr",
-      "sub_niche": "गरुड़ पुराण - मृत्यु के गुप्त संकेत",
-      "playlist_title": "मृत्यु और यमलोक के गुप्त रहस्य",
-      "long_topic": "मृत्यु से 24 घंटे पहले यमराज क्या संकेत भेजते हैं? गरुड़ पुराण का सच",
-      "long_angle": "गरुड़ पुराण में वर्णित उन 4 गुप्त शारीरिक और मानसिक परिवर्तनों का रहस्य जो मृत्यु का समय पास आने पर हर मनुष्य को दिखाई देने लगते हैं।",
-      "long_hook": "क्या आपकी परछाईं अचानक आपसे अलग दिखाई देने लगी है?",
-      "short_topic": "मृत्यु से 6 घंटे पहले यमदूत का पहला संकेत! 😱 #Shorts",
-      "short_hook": "सावधान! मृत्यु से ठीक 6 घंटे पहले आपकी परछाईं आपका साथ छोड़ देती है!",
-      "short_core_fact": "गरुड़ पुराण के अनुसार, मृत्यु निकट आने पर मनुष्य को तेल या पानी में अपनी परछाईं बिना सिर के दिखाई देती है और यमदूत का अदृश्य आभास होने लगता है।",
-      "why_viral": "High curiosity death-sign topic matching Garuda Purana trends and strong psychological urgency for immediate watch time."
+      "cluster_id": "garud_puran_yamdoot_mgr",
+      "sub_niche": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
+      "playlist_title": "गरुड़ पुराण: मृत्यु के बाद का सच",
+      "long_topic": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
+      "long_angle": "गरुड़ पुराण के अनुसार अंतिम समय में पापी मनुष्य के सामने आने वाले यमदूतों के स्वरूप और उनकी क्रूरता का पर्दाफाश",
+      "long_hook": "क्या आपकी अंतिम सांस के वक्त भी आपके पास ऐसे भयानक यमदूत आने वाले हैं?",
+      "short_topic": "मृत्यु के वक्त यमदूतों का खौफनाक सच! 😱 #Shorts",
+      "short_hook": "मौत से ठीक 3 मिनट पहले यमदूतों का यह भयानक रूप दिखता है!",
+      "short_core_fact": "गरुड़ पुराण के अनुसार पापी जीव की मृत्यु पर यमदूत उसका अंगूठे के बराबर शरीर खींचकर ले जाते हैं और उसे वैतरणी नदी पार कराते वक्त भयंकर यातनाएं देते हैं।",
+      "why_viral": "Leverages direct Garud Purana death imagery, high curiosity about the afterlife, and a fast-paced short-form structure under 40 seconds."
     },
     {
-      "cluster_id": "garuda_narak_kumbhipakam_mgr",
-      "sub_niche": "गरुड़ पुराण - नरक की भयानक यातनाएं",
-      "playlist_title": "गरुड़ पुराण: पाप और नरक की सजा",
-      "long_topic": "अन्न का अपमान करने वालों को कुंभीपाक नरक में क्या सजा मिलती है? गरुड़ पुराण",
-      "long_angle": "भोजन फेंकने और झूठी गवाही देने वालों की आत्मा के साथ नरक में यमदूत क्या करते हैं, इसका रोंगटे खड़े करने वाला शास्त्र ज्ञान।",
-      "long_hook": "क्या आप भी थाली में खाना छोड़ देते हैं? नरक का यह दृश्य कंपा देगा!",
-      "short_topic": "अन्न फेंकने वालों को नरक में मिलेगी यह खोलती सजा! 😱 #Shorts",
-      "short_hook": "अगर आप भी थाली में खाना छोड़ते हैं, तो यमराज की इस खौलती सजा को सुन लीजिए!",
-      "short_core_fact": "गरुड़ पुराण के 14वें अध्याय में लिखा है कि भोजन का अपमान करने वाली आत्माओं को यमदूत 'कुंभीपाक नरक' के उबलते हुए तेल के कुंड में सदियों तक डुबोकर रखते हैं।",
-      "why_viral": "Directly targets everyday modern habit blunders (wasting food) with scary scriptural consequences, driving high engagement and comments."
+      "cluster_id": "garud_puran_vaitarani_mgr",
+      "sub_niche": "गरुड़ पुराण - वैतरणी नदी और पापी कर्म",
+      "playlist_title": "नरक और वैतरणी नदी के रहस्य",
+      "long_topic": "वैतरणी नदी में खून और मवाद का खौफनाक सैलाब: पापी आत्माओं को कैसे पार कराते हैं यमराज के दूत?",
+      "long_angle": "गरुड़ पुराण में वर्णित वैतरणी नदी की गहराई, उसका खौफनाक जहर और पापी जीवों द्वारा झेली जाने वाली सजाओं का रहस्य",
+      "long_hook": "मवाद और खून से भरी इस खौफनाक नदी को पापी आत्माएं कैसे पार करती हैं?",
+      "short_topic": "वैतरणी नदी का खौफनाक सच! ⚠️ #Shorts",
+      "short_hook": "खून और मवाद की वैतरणी नदी में पापी आत्माओं का यह हाल होता है!",
+      "short_core_fact": "गरुड़ पुराण बताता है कि वैतरणी नदी मवाद, रक्त और हड्डियों का सागर है, जिसे पापी मनुष्य अपने जीवन में किए गए गुप्त पापों के कारण नहीं पार कर पाता।",
+      "why_viral": "Taps into graphic mythological curiosity and fear-of-missing-out on good karma, driving massive retention in short video formats."
     },
     {
-      "cluster_id": "garuda_yatrabodh_yamalok_mgr",
-      "sub_niche": "गरुड़ पुराण - यमलोक मार्ग का रहस्य",
-      "playlist_title": "यमलोक यात्रा के 86 हजार योजन",
-      "long_topic": "यमलोक के मार्ग में 86,000 योजन की भयानक यात्रा आत्मा कैसे तय करती है?",
-      "long_angle": "मृत्यु के बाद आत्मा बिना पैरों और बिना भोजन के तपती बालू और नुकीले कांटों वाले यमलोक मार्ग पर कैसे प्रताड़ित होकर आगे बढ़ती है।",
-      "long_hook": "बिना शरीर के आत्मा 86 हजार योजन की भयानक दूरी कैसे तय करती है?",
-      "short_topic": "मृत्यु के बाद आत्मा का 86,000 योजन का भयानक सफर! #Shorts",
-      "short_hook": "मरने के बाद आत्मा को 86 हजार योजन तक जलती रेत पर नंगे पैर चलना पड़ता है!",
-      "short_core_fact": "गरुड़ पुराण के अनुसार, मृत्यु के बाद यमदूत आत्मा को अंगूठे बराबर 'यातना शरीर' देकर 86,000 योजन लंबे मार्ग पर ले जाते हैं, जहाँ हवा तक आग बनकर जलती है।",
-      "why_viral": "Leverages terrifying unknown afterlife facts with specific scriptural stats (86,000 yojanas) that trigger intense user retention."
+      "cluster_id": "garud_puran_pind_daan_mgr",
+      "sub_niche": "गरुड़ पुराण - 13 दिन की यात्रा और पिंडदान",
+      "playlist_title": "13 दिन की प्रेत योनि और पिंडदान रहस्य",
+      "long_topic": "मृत्यु के बाद 13 दिनों तक घर में ही क्यों भटकती है आत्मा? पिंडदान न मिलने पर क्या होता है?",
+      "long_angle": "गरुड़ पुराण के अनुसार 13 दिन के संस्कारों और पिंडदान का महत्व तथा मृत आत्मा की सूक्ष्म शरीर यात्रा का रहस्य",
+      "long_hook": "क्यों 13 दिन तक घर के कोने में बैठकर आपकी आत्मा अपनों को पुकारती रहती है?",
+      "short_topic": "13 दिन घर में क्यों रहती है आत्मा? 🚨 #Shorts",
+      "short_hook": "मृत्यु के बाद 13 दिनों तक आपका सूक्ष्म शरीर यहीं भटकता रहता है!",
+      "short_core_fact": "गरुड़ पुराण के अनुसार 13 दिनों तक पिंडदान और तर्पण न मिलने पर आत्मा प्रेत योनि में फंस जाती है और उसे यमदूत तुरंत नरक खींच ले जाते हैं।",
+      "why_viral": "Connects deeply with cultural rituals, fear of incomplete death rites, and high-retention 35-second pacing for maximum algorithmic reach."
     }
   ],
   "alerts": {

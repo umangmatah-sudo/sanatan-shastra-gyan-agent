@@ -1,17 +1,16 @@
 {
   "winning_patterns": [
-    "Short-form video formats under 60 seconds (#Shorts) consistently generate exponentially higher views, likes, and overall engagement compared to long-form videos.",
-    "Titles featuring high-curiosity hooks and warning elements (e.g., 'रहस्य', 'गलती', 'नष्ट', 'श्राप', and emojis like 😱) drive higher click-through intent.",
-    "Core mythological subjects focusing on foundational deities and texts like Jyotirlingas, Ekadashi rules, and Garuda Purana perform best in terms of audience reach."
+    "Short-form video format (#Shorts) significantly outperforms long-form content in terms of views, engagement, and audience retention.",
+    "Titles featuring hidden secrets, lesser-known facts, or warnings about specific mistakes (e.g., 'रहस्य', '1 भूल', 'सच') drive higher viewer curiosity and engagement.",
+    "Optimal duration for high-performing content is under 60 seconds, which keeps retention rates above 50%."
   ],
   "patterns_to_avoid": [
-    "Producing long-form explainer videos (duration exceeding 250 to 600 seconds) as they suffer from severe audience drop-off and very low view percentages (under 25%).",
-    "Generic titles lacking an immediate emotional trigger or knowledge gap.",
-    "Exceeding 55 seconds of duration for short-form content, as retention drops significantly when pacing slows down."
+    "Long-form videos (over 200 seconds) suffer from very low retention rates, often dropping below 25%, indicating that the current audience prefers quick insights.",
+    "Generic titles without a hook, question, or strong emotional trigger result in minimal views and low initial engagement."
   ],
   "recommended_angles": [
-    "Focus exclusively on short-form vertical videos (30 to 55 seconds) optimized with rapid hook pacing to maintain high view percentages above 50%.",
-    "Create script angles around lesser-known Puranic secrets, strict ritual taboos, and hidden warnings associated with major Hindu festivals and fasts (e.g., Ekadashi mistakes, Garuda Purana afterlife rules).",
-    "Use curiosity-driven title structures framed as hidden truths or forbidden knowledge that only specific scriptures reveal."
+    "Focus heavily on production of YouTube Shorts under 55 seconds centered around hidden mythological secrets and unknown facts.",
+    "Frame video titles around cautionary tales or common mistakes made during rituals, fasts, or daily practices (e.g., Ekadashi rules, Garud Purana truths).",
+    "Explore untold cross-deity interactions and divine curses (e.g., Shiva-Vishnu dynamics, Ashwatthama, Shani and Hanuman) using high-retention storytelling hooks."
   ]
 }

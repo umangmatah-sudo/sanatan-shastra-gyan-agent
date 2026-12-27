@@ -117,6 +117,34 @@
     "playlist_id": "PLKDQz2tfDWn0"
   },
   {
+    "cluster_id": "garud_puran_yamdoot_mgr",
+    "sub_niche": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
+    "playlist_title": "गरुड़ पुराण: मृत्यु के बाद का सच",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages direct Garud Purana death imagery, high curiosity about the afterlife, and a fast-paced short-form structure under 40 seconds.",
+    "long_1": {
+      "topic": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
+      "scripture_sources": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में पापी मनुष्य के सामने आने वाले यमदूतों के स्वरूप और उनकी क्रूरता का पर्दाफाश",
+      "bridge_to_title": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
+      "bridge_to_hook": "क्या आपकी अंतिम सांस के वक्त भी आपके पास ऐसे भयानक यमदूत आने वाले हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के वक्त यमदूतों का खौफनाक सच! 😱 #Shorts",
+        "hook": "मौत से ठीक 3 मिनट पहले यमदूतों का यह भयानक रूप दिखता है!",
+        "core_fact": "गरुड़ पुराण के अनुसार पापी जीव की मृत्यु पर यमदूत उसका अंगूठे के बराबर शरीर खींचकर ले जाते हैं और उसे वैतरणी नदी पार कराते वक्त भयंकर यातनाएं देते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 100.0
+  },
+  {
     "cluster_id": "mahakal_ritual_secret_20261218_mgr",
     "sub_niche": "शिव पुराण एवं महाकाल रहस्य",
     "playlist_title": "महादेव और महाकाल के गुप्त रहस्य",
@@ -665,6 +693,62 @@
         "topic": "मृत्यु के बाद आत्मा का 86,000 योजन का भयानक सफर! #Shorts",
         "hook": "मरने के बाद आत्मा को 86 हजार योजन तक जलती रेत पर नंगे पैर चलना पड़ता है!",
         "core_fact": "गरुड़ पुराण के अनुसार, मृत्यु के बाद यमदूत आत्मा को अंगूठे बराबर 'यातना शरीर' देकर 86,000 योजन लंबे मार्ग पर ले जाते हैं, जहाँ हवा तक आग बनकर जलती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "garud_puran_vaitarani_mgr",
+    "sub_niche": "गरुड़ पुराण - वैतरणी नदी और पापी कर्म",
+    "playlist_title": "नरक और वैतरणी नदी के रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Taps into graphic mythological curiosity and fear-of-missing-out on good karma, driving massive retention in short video formats.",
+    "long_1": {
+      "topic": "वैतरणी नदी में खून और मवाद का खौफनाक सैलाब: पापी आत्माओं को कैसे पार कराते हैं यमराज के दूत?",
+      "scripture_sources": "गरुड़ पुराण - वैतरणी नदी और पापी कर्म",
+      "angle": "गरुड़ पुराण में वर्णित वैतरणी नदी की गहराई, उसका खौफनाक जहर और पापी जीवों द्वारा झेली जाने वाली सजाओं का रहस्य",
+      "bridge_to_title": "वैतरणी नदी में खून और मवाद का खौफनाक सैलाब: पापी आत्माओं को कैसे पार कराते हैं यमराज के दूत?",
+      "bridge_to_hook": "मवाद और खून से भरी इस खौफनाक नदी को पापी आत्माएं कैसे पार करती हैं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वैतरणी नदी का खौफनाक सच! ⚠️ #Shorts",
+        "hook": "खून और मवाद की वैतरणी नदी में पापी आत्माओं का यह हाल होता है!",
+        "core_fact": "गरुड़ पुराण बताता है कि वैतरणी नदी मवाद, रक्त और हड्डियों का सागर है, जिसे पापी मनुष्य अपने जीवन में किए गए गुप्त पापों के कारण नहीं पार कर पाता।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "garud_puran_pind_daan_mgr",
+    "sub_niche": "गरुड़ पुराण - 13 दिन की यात्रा और पिंडदान",
+    "playlist_title": "13 दिन की प्रेत योनि और पिंडदान रहस्य",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Connects deeply with cultural rituals, fear of incomplete death rites, and high-retention 35-second pacing for maximum algorithmic reach.",
+    "long_1": {
+      "topic": "मृत्यु के बाद 13 दिनों तक घर में ही क्यों भटकती है आत्मा? पिंडदान न मिलने पर क्या होता है?",
+      "scripture_sources": "गरुड़ पुराण - 13 दिन की यात्रा और पिंडदान",
+      "angle": "गरुड़ पुराण के अनुसार 13 दिन के संस्कारों और पिंडदान का महत्व तथा मृत आत्मा की सूक्ष्म शरीर यात्रा का रहस्य",
+      "bridge_to_title": "मृत्यु के बाद 13 दिनों तक घर में ही क्यों भटकती है आत्मा? पिंडदान न मिलने पर क्या होता है?",
+      "bridge_to_hook": "क्यों 13 दिन तक घर के कोने में बैठकर आपकी आत्मा अपनों को पुकारती रहती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "13 दिन घर में क्यों रहती है आत्मा? 🚨 #Shorts",
+        "hook": "मृत्यु के बाद 13 दिनों तक आपका सूक्ष्म शरीर यहीं भटकता रहता है!",
+        "core_fact": "गरुड़ पुराण के अनुसार 13 दिनों तक पिंडदान और तर्पण न मिलने पर आत्मा प्रेत योनि में फंस जाती है और उसे यमदूत तुरंत नरक खींच ले जाते हैं।",
         "hook_score": 100
       }
     ],
