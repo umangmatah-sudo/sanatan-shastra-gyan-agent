@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-26T10:52:40.141328+00:00",
+  "synced_at": "2026-12-27T04:17:55.572300+00:00",
   "total_videos": 52,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6559,
+      "total_views": 6563,
       "total_likes": 338,
-      "avg_views": 252.27,
+      "avg_views": 252.42,
       "like_view_ratio": 0.0515
     },
     "jyotirlinga_rudra_mysteries_20261208": {
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 32,
+      "total_views": 34,
       "total_likes": 1,
-      "avg_views": 32.0,
-      "like_view_ratio": 0.0312
+      "avg_views": 34.0,
+      "like_view_ratio": 0.0294
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 74,
+      "total_views": 76,
       "total_likes": 1,
-      "avg_views": 37.0,
-      "like_view_ratio": 0.0135
+      "avg_views": 38.0,
+      "like_view_ratio": 0.0132
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -109,9 +109,9 @@
     },
     "cluster_garuda_purana_vaitarani_20261225": {
       "videos": 2,
-      "total_views": 4,
+      "total_views": 5,
       "total_likes": 0,
-      "avg_views": 2.0,
+      "avg_views": 2.5,
       "like_view_ratio": 0.0
     },
     "garuda_shani_karma_20261226": {
@@ -125,18 +125,18 @@
   "format_summary": {
     "long_form": {
       "count": 19,
-      "total_views": 765,
-      "avg_views": 40.26,
-      "avg_like_ratio": 0.0261,
-      "avg_view_percentage": 34.16,
+      "total_views": 770,
+      "avg_views": 40.53,
+      "avg_like_ratio": 0.026,
+      "avg_view_percentage": 33.48,
       "total_subscribers_gained": 1
     },
     "shorts": {
       "count": 33,
-      "total_views": 9198,
-      "avg_views": 278.73,
+      "total_views": 9202,
+      "avg_views": 278.85,
       "avg_like_ratio": 0.0666,
-      "avg_view_percentage": 54.51,
+      "avg_view_percentage": 53.34,
       "total_subscribers_gained": 29
     }
   },
@@ -160,9 +160,9 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6559,
+      "total_views": 6563,
       "total_likes": 338,
-      "avg_views": 252.27,
+      "avg_views": 252.42,
       "like_view_ratio": 0.0515
     },
     {
@@ -468,9 +468,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 20.44,
-      "avg_view_duration_sec": 122.0,
-      "watch_minutes": 172.0,
+      "avg_view_percentage": 21.43,
+      "avg_view_duration_sec": 128.0,
+      "watch_minutes": 182.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-11T12:30:01Z"
     },
@@ -519,9 +519,9 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.0116,
-      "avg_view_percentage": 26.82,
-      "avg_view_duration_sec": 111.0,
-      "watch_minutes": 136.0,
+      "avg_view_percentage": 26.29,
+      "avg_view_duration_sec": 109.0,
+      "watch_minutes": 138.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-08T05:40:13Z"
     },
@@ -532,13 +532,13 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 67,
+      "views": 70,
       "likes": 3,
       "comments": 1,
-      "like_view_ratio": 0.0448,
+      "like_view_ratio": 0.0429,
       "avg_view_percentage": 59.91,
       "avg_view_duration_sec": 41.0,
-      "watch_minutes": 15.0,
+      "watch_minutes": 16.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-05T21:52:07Z"
     },
@@ -560,6 +560,23 @@
       "published_at": "2026-12-11T13:30:27Z"
     },
     {
+      "video_id": "fEDapFLDzHM",
+      "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
+      "cluster_id": "dead_body_not_left_alone_2026",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 54.0,
+      "views": 55,
+      "likes": 1,
+      "comments": 1,
+      "like_view_ratio": 0.0182,
+      "avg_view_percentage": 55.83,
+      "avg_view_duration_sec": 30.0,
+      "watch_minutes": 12.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-19T06:48:48Z"
+    },
+    {
       "video_id": "ifunzpWYlC4",
       "title": "अयोध्या के राजध्वज पर किस पेड़ का निशान था? #Shorts",
       "cluster_id": "legacy",
@@ -575,23 +592,6 @@
       "watch_minutes": 7.0,
       "subscribers_gained": 1,
       "published_at": "2026-12-05T18:04:25Z"
-    },
-    {
-      "video_id": "fEDapFLDzHM",
-      "title": "शव को अकेला क्यों नहीं छोड़ते? गरुड़ पुराण का सच #Shorts",
-      "cluster_id": "dead_body_not_left_alone_2026",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 54.0,
-      "views": 53,
-      "likes": 1,
-      "comments": 1,
-      "like_view_ratio": 0.0189,
-      "avg_view_percentage": 55.83,
-      "avg_view_duration_sec": 30.0,
-      "watch_minutes": 12.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-19T06:48:48Z"
     },
     {
       "video_id": "dYBcdf4PG-o",
@@ -655,8 +655,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 20.96,
-      "avg_view_duration_sec": 96.0,
+      "avg_view_percentage": 19.87,
+      "avg_view_duration_sec": 91.0,
       "watch_minutes": 53.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-21T12:11:00Z"
@@ -702,10 +702,10 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 297.0,
-      "views": 32,
+      "views": 34,
       "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.0312,
+      "like_view_ratio": 0.0294,
       "avg_view_percentage": 17.42,
       "avg_view_duration_sec": 51.0,
       "watch_minutes": 23.0,
@@ -770,10 +770,10 @@
       "role": "shorts",
       "format": "shorts",
       "duration_sec": 47.0,
-      "views": 29,
+      "views": 30,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.069,
+      "like_view_ratio": 0.0667,
       "avg_view_percentage": 65.49,
       "avg_view_duration_sec": 30.0,
       "watch_minutes": 6.0,
@@ -842,9 +842,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 23.2,
+      "avg_view_duration_sec": 91.0,
+      "watch_minutes": 18.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-24T18:02:28Z"
     },
@@ -985,6 +985,23 @@
       "published_at": "2026-12-18T08:34:58Z"
     },
     {
+      "video_id": "5bkWPJKgoI8",
+      "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
+      "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 44.0,
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 18.31,
+      "avg_view_duration_sec": 8.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T20:16:43Z"
+    },
+    {
       "video_id": "hyqYdmOfSIE",
       "title": "क्या सच में उल्टा अटका है हमारा ब्रह्मांड? रहस्यमयी सच",
       "cluster_id": "gita_chapter_15_secrets",
@@ -1000,23 +1017,6 @@
       "watch_minutes": 5.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T12:30:24Z"
-    },
-    {
-      "video_id": "5bkWPJKgoI8",
-      "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
-      "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 44.0,
-      "views": 4,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-24T20:16:43Z"
     },
     {
       "video_id": "9hAiSEhiIP0",
