@@ -349,5 +349,34 @@
         "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-27T17:34:55.493670+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 410.3,
+    "before_seo_score": 98,
+    "after_seo_score": 98,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 61.5,
+        "contrast": 60.3
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Accurate thematic visual of Yamraj and Garuda with perfectly readable Devanagari text matching the video title.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]
