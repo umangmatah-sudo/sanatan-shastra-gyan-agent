@@ -1,16 +1,17 @@
 {
   "winning_patterns": [
-    "Short-form video format (#Shorts) significantly outperforms long-form content in terms of views, engagement, and audience retention.",
-    "Titles featuring hidden secrets, lesser-known facts, or warnings about specific mistakes (e.g., 'रहस्य', '1 भूल', 'सच') drive higher viewer curiosity and engagement.",
-    "Optimal duration for high-performing content is under 60 seconds, which keeps retention rates above 50%."
+    "High-retention Shorts in the 45-55 second range focusing on common ritual mistakes (e.g., Ekadashi fasting rules)",
+    "Scripture-backed curiosity questions with direct references like Garud Puran or deity actions",
+    "Titles using clear urgency and single-mistake hooks like 'इस 1 भूल से नष्ट'"
   ],
   "patterns_to_avoid": [
-    "Long-form videos (over 200 seconds) suffer from very low retention rates, often dropping below 25%, indicating that the current audience prefers quick insights.",
-    "Generic titles without a hook, question, or strong emotional trigger result in minimal views and low initial engagement."
+    "Long-form videos over 6 minutes which suffer from low average view percentage (<21%)",
+    "Generic ultra-short titles without explicit hook context (e.g., 'मृत्यु के बाद अकेला क्यों?')",
+    "Abstract or overly niche philosophical topics without practical daily connection (e.g., 'उल्टे पेड़ का गुप्त नियम')"
   ],
   "recommended_angles": [
-    "Focus heavily on production of YouTube Shorts under 55 seconds centered around hidden mythological secrets and unknown facts.",
-    "Frame video titles around cautionary tales or common mistakes made during rituals, fasts, or daily practices (e.g., Ekadashi rules, Garud Purana truths).",
-    "Explore untold cross-deity interactions and divine curses (e.g., Shiva-Vishnu dynamics, Ashwatthama, Shani and Hanuman) using high-retention storytelling hooks."
+    "Practical Shastra rules and common mistakes during everyday pujas, fasts, and rituals",
+    "Deep-dive scriptural mysteries from Garud Puran explaining traditional customs and after-death rituals",
+    "Surprising stories of deity interactions framed as intrigue-driven questions (e.g., why Vishnu offered his eye to Shiva)"
   ]
 }

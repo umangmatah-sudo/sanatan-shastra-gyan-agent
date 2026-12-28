@@ -22,43 +22,14 @@
         "target_long": "long_1",
         "topic": "गरुड़ पुराण: यमदूतों को यमराज का गुप्त आदेश",
         "hook": "मरते समय यमदूत किस 1 इंसान के पास भूलकर भी नहीं फटकते? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार जिसके शरीर पर रुद्राक्ष या मुख पर शिव नाम होता है, यमदूत उसे छूने से भी कांपते हैं और वह आत्मा सीधे शिवलोक जाती है।"
+        "core_fact": "गरुड़ पुराण के अनुसार जिसके शरीर पर रुद्राक्ष या मुख पर शिव नाम होता है, यमदूत उसे छूने से भी कांपते हैं और वह आत्मा सीधे शिवलोक जाती है।",
+        "hook_score": 100
       }
     ],
     "uploaded_ids": {
       "short_1": "SlgNhBqeO-4"
-    }
-  },
-  {
-    "cluster_id": "garuda_purana_yamraj_narak_mysteries",
-    "sub_niche": "गरुड़ पुराण एवं भविष्य पुराण - यमराज और नरक यातनाएं",
-    "playlist_title": "गरुड़ पुराण: यमलोक और यमराज के गुप्त रहस्य",
-    "playlist_id": "PLbryeq5YdX2Y",
-    "status": "completed",
-    "pack_type": "paired_duo",
-    "source": "google_trends_watcher",
-    "trend_driver": "Ravivar Surya Dev Day & Surya Putra Yama Lore",
-    "panchang_date": "2026-12-27",
-    "long_1": {
-      "topic": "भविष्य पुराण और गरुड़ पुराण के अनुसार सूर्य पुत्र यमराज पापी आत्माओं को यमलोक में कौन सी भयानक सजाएं देते हैं?",
-      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प) एवं भविष्य पुराण (ब्राह्म पर्व)",
-      "angle": "रविवार और सूर्य देव के दिन गरुड़ पुराण के अनुसार सूर्य पुत्र यमराज के न्याय तंत्र, चित्रगुप्त के कर्म बही-खाते और नरक कुंडों का प्रामाणिक विश्लेषण।",
-      "bridge_to_title": "क्या यमराज की इन भयानक सजाओं से बचना संभव है? गरुड़ पुराण का गुप्त सच",
-      "bridge_to_hook": "क्या आप जानते हैं कि सूर्य देव के पुत्र यमराज यमलोक में पापी आत्माओं को ऐसी भयानक सजाएं देते हैं जिन्हें सुनकर रोंगटे खड़े हो जाएं?"
     },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "गरुड़ पुराण: यमराज की 3 सबसे भयानक सजाएं",
-        "hook": "क्या आप जानते हैं मृत्यु के बाद सूर्य पुत्र यमराज आत्मा को कौन सी 3 भयानक सजाएं देते हैं? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार, जीवन में दूसरों को धोखा देने और अधर्म करने वाली आत्माओं को यमलोक में कुंभीपाक नरक के खौलते तेल में युगों तक पकाया जाता है।"
-      }
-    ],
-    "uploaded_ids": {
-      "long_1": "5PaCo51IdwY",
-      "short_1": "65BIEqFqKRg"
-    }
+    "priority_score": 100.0
   },
   {
     "cluster_id": "ashwatthama_curse_mystery_mgr",
@@ -147,62 +118,100 @@
     "priority_score": 100.0
   },
   {
-    "cluster_id": "dead_body_not_left_alone_2026",
-    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+    "sub_niche": "रामायण (Ramayan Secrets)",
+    "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
     "status": "pending",
-    "priority_score": 100.0,
     "pack_type": "paired_duo",
-    "source": "benchmark_debate_pack",
-    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "source": "youtube_manager",
+    "trend_driver": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts.",
     "long_1": {
-      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
-      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
-      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
+      "topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "scripture_sources": "रामायण (Ramayan Secrets)",
+      "angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
+      "bridge_to_title": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
+      "bridge_to_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
-        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
-        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+        "topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
+        "hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
+        "core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {
-      "short_1": "fEDapFLDzHM"
+      "long_1": "Xo5WhBW-AY8"
     },
-    "playlist_id": "PLKDQz2tfDWn0"
+    "priority_score": 100.0,
+    "playlist_id": "PLMHWuSiDoqdQ"
   },
   {
-    "cluster_id": "garud_puran_yamdoot_mgr",
-    "sub_niche": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
-    "playlist_title": "गरुड़ पुराण: मृत्यु के बाद का सच",
+    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
+    "sub_niche": "महाभारत / गरुड़ पुराण",
+    "playlist_title": "कर्म और दान के दिव्य रहस्य",
     "status": "pending",
     "pack_type": "paired_duo",
     "source": "youtube_manager",
-    "trend_driver": "Leverages direct Garud Purana death imagery, high curiosity about the afterlife, and a fast-paced short-form structure under 40 seconds.",
+    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
     "long_1": {
-      "topic": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
-      "scripture_sources": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
-      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में पापी मनुष्य के सामने आने वाले यमदूतों के स्वरूप और उनकी क्रूरता का पर्दाफाश",
-      "bridge_to_title": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
-      "bridge_to_hook": "क्या आपकी अंतिम सांस के वक्त भी आपके पास ऐसे भयानक यमदूत आने वाले हैं?"
+      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "scripture_sources": "महाभारत / गरुड़ पुराण",
+      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
+      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
+      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "मृत्यु के वक्त यमदूतों का खौफनाक सच! 😱 #Shorts",
-        "hook": "मौत से ठीक 3 मिनट पहले यमदूतों का यह भयानक रूप दिखता है!",
-        "core_fact": "गरुड़ पुराण के अनुसार पापी जीव की मृत्यु पर यमदूत उसका अंगूठे के बराबर शरीर खींचकर ले जाते हैं और उसे वैतरणी नदी पार कराते वक्त भयंकर यातनाएं देते हैं।",
+        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
+        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
+        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
         "hook_score": 100
       }
     ],
     "uploaded_ids": {},
+    "priority_score": 100.0
+  },
+  {
+    "cluster_id": "mahabharat_weapons_curses_03",
+    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
+    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
+      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
+      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
+    },
+    "long_2": {
+      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
+      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
+      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
+      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
+      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
+      }
+    ],
     "priority_score": 100.0
   },
   {
@@ -234,96 +243,27 @@
     "priority_score": 97.0
   },
   {
-    "cluster_id": "shiv_puran_kailash_02",
-    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
-    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
-      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
-      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
-    },
-    "long_2": {
-      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
-      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
-      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
-      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
-      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
-      }
-    ],
-    "priority_score": 95.0
-  },
-  {
-    "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
-    "sub_niche": "रामायण (Ramayan Secrets)",
-    "playlist_title": "श्री हनुमान जी के अद्भुत चमत्कार",
+    "cluster_id": "garud_puran_yamdoot_mgr",
+    "sub_niche": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
+    "playlist_title": "गरुड़ पुराण: मृत्यु के बाद का सच",
     "status": "pending",
     "pack_type": "paired_duo",
     "source": "youtube_manager",
-    "trend_driver": "Leverages Hanuman trend keywords combined with intense mythological conflict and hidden lore which drives massive retention in Shorts.",
+    "trend_driver": "Leverages direct Garud Purana death imagery, high curiosity about the afterlife, and a fast-paced short-form structure under 40 seconds.",
     "long_1": {
-      "topic": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
-      "scripture_sources": "रामायण (Ramayan Secrets)",
-      "angle": "पाताल लोक में पांच दिशाओं में जलते दीपक एक साथ बुझाने का रहस्यमयी अनुष्ठान और हनुमान जी की लीला।",
-      "bridge_to_title": "अहिरावण का वध करने के लिए हनुमान जी ने पंचमुखी रूप क्यों धारण किया?",
-      "bridge_to_hook": "क्या आप जानते हैं हनुमान जी ने एक ही समय में पांच दीपक बुझाने के लिए कौन सा अवतार लिया था?"
+      "topic": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
+      "scripture_sources": "गरुड़ पुराण - यमलोक यात्रा और यमदूत रहस्य",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम समय में पापी मनुष्य के सामने आने वाले यमदूतों के स्वरूप और उनकी क्रूरता का पर्दाफाश",
+      "bridge_to_title": "मृत्यु के समय यमदूतों का भयानक रूप देखकर पापी आत्मा क्यों कांप उठती है? गरुड़ पुराण का गुप्त रहस्य",
+      "bridge_to_hook": "क्या आपकी अंतिम सांस के वक्त भी आपके पास ऐसे भयानक यमदूत आने वाले हैं?"
     },
     "shorts": [
       {
         "role": "short_1",
         "target_long": "long_1",
-        "topic": "पाताल लोक में हनुमान जी का सबसे भयानक रूप! 😱 #Shorts",
-        "hook": "अहिरावण की मृत्यु का राज़ हनुमान जी के पंचमुखी रूप में क्यों छिपा था? 😱",
-        "core_fact": "रामायण अनुसार अहिरावण ने 5 दिशाओं में 5 दीये जला रखे थे, जिन्हें एक साथ बुझाने पर ही उसका वध संभव था; इसीलिए हनुमान जी ने वराह, नृसिंह, गरुड़, हयग्रीव और कपि मुख वाला पंचमुखी रूप धारण किया।",
-        "hook_score": 100
-      }
-    ],
-    "uploaded_ids": {
-      "long_1": "Xo5WhBW-AY8"
-    },
-    "priority_score": 91.0,
-    "playlist_id": "PLMHWuSiDoqdQ"
-  },
-  {
-    "cluster_id": "bhagavad_gita_ekadashi_karna_mgr",
-    "sub_niche": "महाभारत / गरुड़ पुराण",
-    "playlist_title": "कर्म और दान के दिव्य रहस्य",
-    "status": "pending",
-    "pack_type": "paired_duo",
-    "source": "youtube_manager",
-    "trend_driver": "Combines Mahabharat lore with deep curiosity about death, karma, and afterlife rituals matching high retention patterns.",
-    "long_1": {
-      "topic": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "scripture_sources": "महाभारत / गरुड़ पुराण",
-      "angle": "कर्ण की आत्मा के यमलोक और स्वर्ग यात्रा में भोजन न मिलने के रहस्यमयी कारण का खुलासा",
-      "bridge_to_title": "दानवीर कर्ण की मृत्यु के बाद उनकी आत्मा को स्वर्ग में भोजन की जगह सोना क्यों मिला?",
-      "bridge_to_hook": "सबसे बड़े दानवीर कर्ण को स्वर्ग पहुँचने पर खाने के लिए भोजन क्यों नहीं दिया गया?"
-    },
-    "shorts": [
-      {
-        "role": "short_1",
-        "target_long": "long_1",
-        "topic": "दानवीर कर्ण को स्वर्ग में भोजन क्यों नहीं मिला? 😱 #Shorts",
-        "hook": "महाभारत के सबसे बड़े दानवीर कर्ण को स्वर्ग में भोजन के बदले सोना क्यों दिया गया?",
-        "core_fact": "कर्ण ने जीवन भर केवल सोने-चांदी का दान किया था लेकिन कभी अन्न का दान नहीं किया था, इसलिए स्वर्ग में उन्हें भोजन की जगह केवल सोना परोसा गया था।",
+        "topic": "मृत्यु के वक्त यमदूतों का खौफनाक सच! 😱 #Shorts",
+        "hook": "मौत से ठीक 3 मिनट पहले यमदूतों का यह भयानक रूप दिखता है!",
+        "core_fact": "गरुड़ पुराण के अनुसार पापी जीव की मृत्यु पर यमदूत उसका अंगूठे के बराबर शरीर खींचकर ले जाते हैं और उसे वैतरणी नदी पार कराते वक्त भयंकर यातनाएं देते हैं।",
         "hook_score": 100
       }
     ],
@@ -469,44 +409,6 @@
     ],
     "uploaded_ids": {},
     "priority_score": 85.0
-  },
-  {
-    "cluster_id": "mahabharat_weapons_curses_03",
-    "sub_niche": "Mahabharat Unsolved Weapons & Curses",
-    "playlist_title": "महाभारत के अस्त्र-शस्त्र और भयानक श्राप",
-    "playlist_id": "",
-    "status": "pending",
-    "long_1": {
-      "topic": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "scripture_sources": "Mahabharata Drona Parva, Karna Parva, Udyoga Parva",
-      "angle": "Narayanastra, Pashupatastra, and Brahmashirsha: exact activation rules, counters, and why Krishna forbade Arjuna from using them carelessly",
-      "bridge_to_title": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "bridge_to_hook": "लेकिन क्या आप जानते हैं कि कुरुक्षेत्र के बाद दिए गए 4 श्रापों का असर आज के कलयुग में भी दिखता है?"
-    },
-    "long_2": {
-      "topic": "महाभारत युद्ध के 4 सबसे खौफनाक श्राप जो आज भी सच हो रहे हैं",
-      "scripture_sources": "Mahabharata Stri Parva, Shanti Parva, Mausala Parva",
-      "angle": "Gandhari's curse on Krishna's Yaduvansha, Yudhishthira's curse on women, Urvashi's curse on Arjuna, and Krishna's curse on Ashwatthama",
-      "bridge_to_title": "ब्रह्मास्त्र से भी ज्यादा खतरनाक थे महाभारत के ये 3 गुप्त अस्त्र",
-      "bridge_to_hook": "और कुरुक्षेत्र में मौजूद वे 3 दिव्य अस्त्र कौन से थे जिनसे स्वयं ब्रह्मास्त्र भी कांपता था?"
-    },
-    "shorts": [
-      {
-        "target_long": "long_1",
-        "topic": "नारायणास्त्र से बचने का एकमात्र नियम क्या था जिसे केवल श्रीकृष्ण जानते थे?",
-        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
-        "hook_score": 100
-      },
-      {
-        "target_long": "long_2",
-        "topic": "युधिष्ठिर ने महाभारत के बाद पूरी स्त्री जाति को क्या चौंकाने वाला श्राप दिया था?"
-      },
-      {
-        "target_long": "long_1",
-        "topic": "बर्बरीक के 3 बाणों का असली रहस्य जो 1 मिनट में महाभारत खत्म कर सकते थे"
-      }
-    ],
-    "priority_score": 83.0
   },
   {
     "cluster_id": "kalyug_5_signs_already_true_2026",
@@ -815,6 +717,37 @@
     ],
     "uploaded_ids": {},
     "priority_score": 79.0
+  },
+  {
+    "cluster_id": "dead_body_not_left_alone_2026",
+    "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+    "playlist_title": "घर की परंपराएँ और विज्ञान",
+    "status": "pending",
+    "priority_score": 77.0,
+    "pack_type": "paired_duo",
+    "source": "benchmark_debate_pack",
+    "trend_driver": "Modeled on The Divine Tales & Hyper Quest 1M-22M view, 5K-14K comment debate/ritual/science topics.",
+    "long_1": {
+      "topic": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "scripture_sources": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
+      "angle": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+      "bridge_to_title": "मृत्यु के बाद शव को रात में अकेला क्यों नहीं छोड़ते? | Garud Puran Mystery",
+      "bridge_to_hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद शव को अकेला क्यों नहीं छोड़ते? #Shorts",
+        "hook": "क्या आप जानते हैं कि मृत्यु के बाद घर में शव को एक पल भी अकेला क्यों नहीं छोड़ा जाता? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार अंतिम संस्कार से पहले आत्मा शरीर के पास रहती है और शरीर में प्रवेश कर नकारात्मक शक्तियों के प्रभाव को रोकने हेतु दीपक जलाकर पहरा दिया जाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {
+      "short_1": "fEDapFLDzHM"
+    },
+    "playlist_id": "PLKDQz2tfDWn0"
   },
   {
     "cluster_id": "hanuman_shani_karma_secret_2026",
@@ -1128,6 +1061,44 @@
     ],
     "uploaded_ids": {},
     "priority_score": 73.0
+  },
+  {
+    "cluster_id": "shiv_puran_kailash_02",
+    "sub_niche": "Shiv Puran Hidden Rules & Kailash Mysteries",
+    "playlist_title": "शिव पुराण और कैलाश पर्वत के रहस्य",
+    "playlist_id": "",
+    "status": "pending",
+    "long_1": {
+      "topic": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "scripture_sources": "Shiva Purana Vidyeshvara Samhita, Rudra Samhita, Linga Purana",
+      "angle": "Scriptural prohibitions in Shiva Puja: why Ketaki flower, Tulsi, Kumkum, Shankh water, and full Parikrama (Somasutra) are forbidden",
+      "bridge_to_title": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "bridge_to_hook": "पर क्या आप जानते हैं कि महादेव के निवास कैलाश पर्वत पर आज तक दुनिया का कोई भी पर्वतारोही क्यों नहीं पहुंच पाया?"
+    },
+    "long_2": {
+      "topic": "कैलाश पर्वत के ऊपर आज तक कोई इंसान क्यों नहीं चढ़ पाया?",
+      "scripture_sources": "Skanda Purana Manasa Khanda, Shiva Purana, Matsya Purana",
+      "angle": "Sacred geography of Mount Kailash, Ashtapada, Mansarovar vs Rakshastal, time distortion, and why climbing is forbidden in Shastras",
+      "bridge_to_title": "शिव पुराण के 5 गुप्त नियम जो 99% शिव भक्त पूजा में तोड़ते हैं",
+      "bridge_to_hook": "और महादेव की पूजा में वह कौन सी 5 गलतियां हैं जिनसे स्वयं चंडेश्वर नाराज हो जाते हैं?"
+    },
+    "shorts": [
+      {
+        "target_long": "long_1",
+        "topic": "शिवलिंग पर शंख से जल और केतकी का फूल क्यों नहीं चढ़ाते? शिव पुराण का श्राप",
+        "hook": "क्या आप जानते हैं?  — सच जानकर चौंक जाएंगे! 😱",
+        "hook_score": 100
+      },
+      {
+        "target_long": "long_2",
+        "topic": "कैलाश पर्वत के पास मानसरोवर मीठा और राक्षसताल खारा क्यों है?"
+      },
+      {
+        "target_long": "long_1",
+        "topic": "शिव पुराण के अनुसार बेलपत्र चढ़ाते समय की जाने वाली सबसे बड़ी भूल"
+      }
+    ],
+    "priority_score": 71.0
   },
   {
     "cluster_id": "garuda_shani_karma_20261226",
@@ -1496,6 +1467,37 @@
       }
     ],
     "uploaded_ids": {}
+  },
+  {
+    "cluster_id": "garuda_purana_yamraj_narak_mysteries",
+    "sub_niche": "गरुड़ पुराण एवं भविष्य पुराण - यमराज और नरक यातनाएं",
+    "playlist_title": "गरुड़ पुराण: यमलोक और यमराज के गुप्त रहस्य",
+    "playlist_id": "PLbryeq5YdX2Y",
+    "status": "completed",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Ravivar Surya Dev Day & Surya Putra Yama Lore",
+    "panchang_date": "2026-12-27",
+    "long_1": {
+      "topic": "भविष्य पुराण और गरुड़ पुराण के अनुसार सूर्य पुत्र यमराज पापी आत्माओं को यमलोक में कौन सी भयानक सजाएं देते हैं?",
+      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प) एवं भविष्य पुराण (ब्राह्म पर्व)",
+      "angle": "रविवार और सूर्य देव के दिन गरुड़ पुराण के अनुसार सूर्य पुत्र यमराज के न्याय तंत्र, चित्रगुप्त के कर्म बही-खाते और नरक कुंडों का प्रामाणिक विश्लेषण।",
+      "bridge_to_title": "क्या यमराज की इन भयानक सजाओं से बचना संभव है? गरुड़ पुराण का गुप्त सच",
+      "bridge_to_hook": "क्या आप जानते हैं कि सूर्य देव के पुत्र यमराज यमलोक में पापी आत्माओं को ऐसी भयानक सजाएं देते हैं जिन्हें सुनकर रोंगटे खड़े हो जाएं?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "गरुड़ पुराण: यमराज की 3 सबसे भयानक सजाएं",
+        "hook": "क्या आप जानते हैं मृत्यु के बाद सूर्य पुत्र यमराज आत्मा को कौन सी 3 भयानक सजाएं देते हैं? 😱",
+        "core_fact": "गरुड़ पुराण के अनुसार, जीवन में दूसरों को धोखा देने और अधर्म करने वाली आत्माओं को यमलोक में कुंभीपाक नरक के खौलते तेल में युगों तक पकाया जाता है।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "5PaCo51IdwY",
+      "short_1": "65BIEqFqKRg"
+    }
   },
   {
     "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
