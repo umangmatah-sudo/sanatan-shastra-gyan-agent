@@ -473,5 +473,37 @@
         "model": "gemini-3.8-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-28T22:02:41.841276+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 49.6,
+    "before_seo_score": 93,
+    "after_seo_score": 93,
+    "before_issues": [
+      "Short duration 50s outside 35-43s retention sweet spot"
+    ],
+    "remaining_issues": [
+      "Short duration 50s outside 35-43s retention sweet spot"
+    ],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 83.7,
+        "contrast": 59.1
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": false,
+        "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      }
+    }
   }
 ]

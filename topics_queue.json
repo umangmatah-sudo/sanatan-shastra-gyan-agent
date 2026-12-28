@@ -4,7 +4,7 @@
     "sub_niche": "गरुड़ पुराण एवं सफला एकादशी यमदूत मुक्ति रहस्य",
     "playlist_title": "गरुड़ पुराण: एकादशी और यमलोक मुक्ति रहस्य",
     "playlist_id": "PLEXl7lsQ3lNs",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "Google Trends India breakout search query '+1000% Saphala Ekadashi' integrated with channel primary pillar Garuda Purana afterlife secrets.",
@@ -26,7 +26,8 @@
       }
     ],
     "uploaded_ids": {
-      "long_1": "cslWiHlUPWw"
+      "long_1": "cslWiHlUPWw",
+      "short_1": "021TtfOT1Jk"
     }
   },
   {

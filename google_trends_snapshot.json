@@ -1,62 +1,55 @@
 {
-  "fetched_at_ist": "2026-12-29T02:29:14.187490+05:30",
+  "fetched_at_ist": "2026-12-29T03:21:41.105088+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 42.9,
-      "recent_24h_avg": 60.1,
-      "momentum": 20.0,
+      "avg_7d": 43.2,
+      "recent_24h_avg": 59.9,
+      "momentum": 19.4,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
       "avg_7d": 46.4,
-      "recent_24h_avg": 61.6,
-      "momentum": 17.8,
+      "recent_24h_avg": 61.8,
+      "momentum": 18.0,
       "property": "web"
     },
     {
       "keyword": "jyotirlinga",
-      "avg_7d": 68.3,
-      "recent_24h_avg": 72.0,
+      "avg_7d": 68.4,
+      "recent_24h_avg": 73.0,
+      "momentum": 5.4,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 21.6,
+      "recent_24h_avg": 25.3,
       "momentum": 4.3,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 21.4,
-      "recent_24h_avg": 25.0,
-      "momentum": 4.2,
       "property": "youtube"
     },
     {
       "keyword": "kailash parvat",
-      "avg_7d": 7.7,
-      "recent_24h_avg": 9.1,
-      "momentum": 1.6,
+      "avg_7d": 7.5,
+      "recent_24h_avg": 8.8,
+      "momentum": 1.5,
       "property": "youtube"
     },
     {
       "keyword": "bhagavad gita",
-      "avg_7d": 25.8,
-      "recent_24h_avg": 26.2,
-      "momentum": 0.5,
+      "avg_7d": 26.0,
+      "recent_24h_avg": 27.0,
+      "momentum": 1.1,
       "property": "youtube"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 24.8,
-      "recent_24h_avg": 25.2,
-      "momentum": 0.5,
+      "avg_7d": 24.4,
+      "recent_24h_avg": 24.8,
+      "momentum": 0.4,
       "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 2.5,
-      "recent_24h_avg": 2.6,
-      "momentum": 0.1,
-      "property": "web"
     },
     {
       "keyword": "shiv puran",
@@ -67,17 +60,17 @@
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 16.3,
-      "recent_24h_avg": 16.3,
+      "avg_7d": 15.6,
+      "recent_24h_avg": 15.6,
       "momentum": 0.0,
       "property": "web"
     },
     {
-      "keyword": "mahabharat",
-      "avg_7d": 2.1,
-      "recent_24h_avg": 2.1,
+      "keyword": "kailash parvat",
+      "avg_7d": 2.3,
+      "recent_24h_avg": 2.3,
       "momentum": 0.0,
-      "property": "youtube"
+      "property": "web"
     },
     {
       "keyword": "ayodhya",
@@ -85,29 +78,36 @@
       "recent_24h_avg": 1.1,
       "momentum": 0.0,
       "property": "youtube"
+    },
+    {
+      "keyword": "kalki avatar",
+      "avg_7d": 0.5,
+      "recent_24h_avg": 0.5,
+      "momentum": 0.0,
+      "property": "web"
     }
   ],
   "rising_queries": [
     {
+      "query": "amavasya january 2027",
+      "seed": "ekadashi",
+      "growth": "+1,300%",
+      "property": "web"
+    },
+    {
       "query": "ekadashi january 2027",
       "seed": "ekadashi",
-      "growth": "+1,150%",
+      "growth": "+1,050%",
       "property": "web"
     },
     {
-      "query": "saphala ekadashi",
+      "query": "iskcon ekadashi calendar 2027",
       "seed": "ekadashi",
-      "growth": "+1,000%",
+      "growth": "+1,050%",
       "property": "web"
     },
     {
-      "query": "january me ekadashi kab hai 2027",
-      "seed": "ekadashi",
-      "growth": "+1,000%",
-      "property": "web"
-    },
-    {
-      "query": "january ekadashi",
+      "query": "ekadashi january",
       "seed": "ekadashi",
       "growth": "+1,000%",
       "property": "web"
@@ -115,7 +115,7 @@
     {
       "query": "bharat gaurav train 12 jyotirlinga ticket price",
       "seed": "jyotirlinga",
-      "growth": "Breakout",
+      "growth": "+900%",
       "property": "web"
     },
     {
@@ -125,49 +125,55 @@
       "property": "web"
     },
     {
-      "query": "bhimashankar jyotirlinga timing",
-      "seed": "jyotirlinga",
-      "growth": "+70%",
-      "property": "web"
-    },
-    {
       "query": "hotel near grishneshwar jyotirlinga",
       "seed": "jyotirlinga",
+      "growth": "+80%",
+      "property": "web"
+    },
+    {
+      "query": "grishneshwar jyotirlinga location",
+      "seed": "jyotirlinga",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "kailash parvat ki unchai",
+      "query": "kailash parvat ka paryayvachi",
       "seed": "kailash parvat",
-      "growth": "+90%",
-      "property": "web"
-    },
-    {
-      "query": "kailash parvat restaurant",
-      "seed": "kailash parvat",
-      "growth": "+70%",
+      "growth": "Breakout",
       "property": "web"
     },
     {
       "query": "kailash parvat is in which country",
       "seed": "kailash parvat",
-      "growth": "+60%",
+      "growth": "+140%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat ki unchai kitni hai",
+      "seed": "kailash parvat",
+      "growth": "+50%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat weather",
+      "seed": "kailash parvat",
+      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
     "2027 ekadashi",
     "ekadashi kab hai",
+    "ekadashi january",
     "ekadashi 2026",
-    "january ekadashi",
     "jyotirlinga 12",
     "bhimashankar jyotirlinga",
-    "grishneshwar jyotirlinga",
-    "omkareshwar jyotirlinga",
+    "bhimashankar",
+    "grishneshwar",
     "kailash parvat kahan hai",
     "kailash parvat photo",
     "where is kailash parvat",
-    "kailash parvat kaha hai"
+    "kailash parvat height"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
