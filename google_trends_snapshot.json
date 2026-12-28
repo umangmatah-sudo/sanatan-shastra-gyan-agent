@@ -1,67 +1,74 @@
 {
-  "fetched_at_ist": "2026-12-28T00:30:22.291298+05:30",
+  "fetched_at_ist": "2026-12-29T02:29:14.187490+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "krishna",
-      "avg_7d": 25.1,
-      "recent_24h_avg": 26.5,
+      "keyword": "ekadashi",
+      "avg_7d": 42.9,
+      "recent_24h_avg": 60.1,
+      "momentum": 20.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ekadashi",
+      "avg_7d": 46.4,
+      "recent_24h_avg": 61.6,
+      "momentum": 17.8,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 68.3,
+      "recent_24h_avg": 72.0,
+      "momentum": 4.3,
+      "property": "web"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 21.4,
+      "recent_24h_avg": 25.0,
+      "momentum": 4.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 7.7,
+      "recent_24h_avg": 9.1,
       "momentum": 1.6,
       "property": "youtube"
     },
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 9.2,
-      "recent_24h_avg": 10.4,
-      "momentum": 1.4,
-      "property": "web"
-    },
-    {
-      "keyword": "ayodhya",
-      "avg_7d": 16.9,
-      "recent_24h_avg": 18.0,
-      "momentum": 1.3,
-      "property": "web"
+      "keyword": "bhagavad gita",
+      "avg_7d": 25.8,
+      "recent_24h_avg": 26.2,
+      "momentum": 0.5,
+      "property": "youtube"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 60.6,
-      "recent_24h_avg": 61.3,
-      "momentum": 0.8,
-      "property": "web"
+      "avg_7d": 24.8,
+      "recent_24h_avg": 25.2,
+      "momentum": 0.5,
+      "property": "youtube"
     },
     {
       "keyword": "kailash parvat",
-      "avg_7d": 0.3,
-      "recent_24h_avg": 0.6,
-      "momentum": 0.3,
+      "avg_7d": 2.5,
+      "recent_24h_avg": 2.6,
+      "momentum": 0.1,
       "property": "web"
     },
     {
-      "keyword": "ramayan",
-      "avg_7d": 4.7,
-      "recent_24h_avg": 4.9,
-      "momentum": 0.2,
+      "keyword": "shiv puran",
+      "avg_7d": 0.1,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.1,
       "property": "youtube"
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 1.2,
-      "momentum": 0.1,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.1,
-      "recent_24h_avg": 0.2,
-      "momentum": 0.1,
-      "property": "youtube"
-    },
-    {
-      "keyword": "ramayan",
-      "avg_7d": 5.7,
-      "recent_24h_avg": 5.7,
+      "avg_7d": 16.3,
+      "recent_24h_avg": 16.3,
       "momentum": 0.0,
       "property": "web"
     },
@@ -70,52 +77,57 @@
       "avg_7d": 2.1,
       "recent_24h_avg": 2.1,
       "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "mahabharat",
-      "avg_7d": 1.9,
-      "recent_24h_avg": 1.9,
-      "momentum": 0.0,
       "property": "youtube"
     },
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 1.8,
-      "recent_24h_avg": 1.8,
+      "keyword": "ayodhya",
+      "avg_7d": 1.1,
+      "recent_24h_avg": 1.1,
       "momentum": 0.0,
       "property": "youtube"
     }
   ],
   "rising_queries": [
     {
-      "query": "krishna buildspace ipo gmp",
-      "seed": "krishna",
-      "growth": "+1,800%",
+      "query": "ekadashi january 2027",
+      "seed": "ekadashi",
+      "growth": "+1,150%",
       "property": "web"
     },
     {
-      "query": "krishna buildspace gmp",
-      "seed": "krishna",
-      "growth": "+1,800%",
+      "query": "saphala ekadashi",
+      "seed": "ekadashi",
+      "growth": "+1,000%",
       "property": "web"
     },
     {
-      "query": "krishna ipo gmp",
-      "seed": "krishna",
-      "growth": "+1,700%",
+      "query": "january me ekadashi kab hai 2027",
+      "seed": "ekadashi",
+      "growth": "+1,000%",
       "property": "web"
     },
     {
-      "query": "gmp of krishna buildspace",
-      "seed": "krishna",
-      "growth": "+1,700%",
+      "query": "january ekadashi",
+      "seed": "ekadashi",
+      "growth": "+1,000%",
+      "property": "web"
+    },
+    {
+      "query": "bharat gaurav train 12 jyotirlinga ticket price",
+      "seed": "jyotirlinga",
+      "growth": "Breakout",
       "property": "web"
     },
     {
       "query": "12 jyotirlinga name and place list in hindi",
       "seed": "jyotirlinga",
-      "growth": "+250%",
+      "growth": "+300%",
+      "property": "web"
+    },
+    {
+      "query": "bhimashankar jyotirlinga timing",
+      "seed": "jyotirlinga",
+      "growth": "+70%",
       "property": "web"
     },
     {
@@ -125,85 +137,68 @@
       "property": "web"
     },
     {
-      "query": "bhimashankar jyotirlinga timing",
-      "seed": "jyotirlinga",
+      "query": "kailash parvat ki unchai",
+      "seed": "kailash parvat",
+      "growth": "+90%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat restaurant",
+      "seed": "kailash parvat",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "kailash parvat is in which country",
+      "seed": "kailash parvat",
       "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "12 jyotirlinga name and place in hindi",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "wax museum ayodhya",
-      "seed": "ayodhya",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "ayodhya distance from my location",
-      "seed": "ayodhya",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "sunil's ramayan wax museum ayodhya",
-      "seed": "ayodhya",
-      "growth": "+50%",
-      "property": "web"
-    },
-    {
-      "query": "hotel ayodhya kolhapur",
-      "seed": "ayodhya",
-      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "radha krishna",
-    "shri krishna",
-    "sri krishna",
-    "krishna ji",
+    "2027 ekadashi",
+    "ekadashi kab hai",
+    "ekadashi 2026",
+    "january ekadashi",
     "jyotirlinga 12",
     "bhimashankar jyotirlinga",
     "grishneshwar jyotirlinga",
     "omkareshwar jyotirlinga",
-    "ayodhya distance",
-    "ayodhya mandir",
-    "ram mandir ayodhya",
-    "hotel ayodhya"
+    "kailash parvat kahan hai",
+    "kailash parvat photo",
+    "where is kailash parvat",
+    "kailash parvat kaha hai"
   ],
   "youtube_hindi_suggestions": {
-    "krishna": [
-      "krishna bhajan",
-      "krishna",
-      "krishna leela",
-      "krishna song",
-      "krishna aur kalpana ki movie",
-      "krishna lila",
-      "krishna ji ke bhajan"
+    "ekadashi": [
+      "ekadashi kab hai",
+      "एकादशी की कथा",
+      "एकादशी",
+      "एकादशी व्रत कथा",
+      "एकादशी की कहानी",
+      "ekadashi vrat katha",
+      "एकादशी के भजन",
+      "एकादशी की आरती"
     ],
     "jyotirlinga": [
+      "jyotirlinga stotram",
       "jyotirlinga in maharashtra tour",
       "jyotirlinga movie",
       "jyotirlinga 12 story",
       "jyotirlinga bhajan",
       "jyotirlinga name",
       "jyotirlinga 12 song",
-      "jyotirlinga 12 name",
-      "jyotirlinga 12"
+      "jyotirlinga 12 name"
     ],
-    "ayodhya": [
-      "ayodhya",
-      "ayodhya song",
-      "ayodhya kand",
-      "ayodhya movie",
-      "ayodhya ka itihaas",
-      "अयोध्या",
-      "ayodhya ji",
-      "ayodhya ram mandir"
+    "kailash parvat": [
+      "kailash parvat real video",
+      "kailash parvat kahan hai",
+      "kailash parvat yatra",
+      "कैलाश पर्वत",
+      "kailash parvat",
+      "कैलाश पर्वत कहां पर है",
+      "kailash parvat ka rahasya",
+      "कैलाश पर्वत का रहस्य"
     ]
   },
   "india_rss_matches": []

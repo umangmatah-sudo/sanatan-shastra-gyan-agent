@@ -1,5 +1,35 @@
 [
   {
+    "cluster_id": "garuda_purana_saphala_ekadashi_2026_w53",
+    "sub_niche": "गरुड़ पुराण एवं सफला एकादशी यमदूत मुक्ति रहस्य",
+    "playlist_title": "गरुड़ पुराण: एकादशी और यमलोक मुक्ति रहस्य",
+    "playlist_id": "PLEXl7lsQ3lNs",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "Google Trends India breakout search query '+1000% Saphala Ekadashi' integrated with channel primary pillar Garuda Purana afterlife secrets.",
+    "panchang_date": "2026-12-29",
+    "long_1": {
+      "topic": "सफला एकादशी पर गरुड़ पुराण का गुप्त रहस्य: क्या एकादशी व्रत रखने वाले की आत्मा को यमदूत नहीं छूते?",
+      "scripture_sources": "गरुड़ पुराण (धर्मकांड) एवं पद्म पुराण (उत्तराखंड - एकादशी महात्म्य)",
+      "angle": "गरुड़ पुराण के अनुसार सफला एकादशी का व्रत और रात्रि जागरण करने से यमराज के बही-खाते से पापकर्म कट जाते हैं और आत्मा को 86,000 योजन लंबे यमलोक मार्ग की भयानक यातनाएं नहीं भोगनी पड़तीं।",
+      "bridge_to_title": "सफला एकादशी व्रत से यमदूत क्यों डरते हैं? गरुड़ पुराण का गुप्त सच",
+      "bridge_to_hook": "क्या सफला एकादशी का एक व्रत इंसान को यमलोक की भयानक यातनाओं से बचा सकता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "सफला एकादशी और यमदूतों का डर",
+        "hook": "क्या आप जानते हैं कि सफला एकादशी का व्रत रखते ही यमराज के दूत पीछे क्यों हट जाते हैं? 😱",
+        "core_fact": "गरुड़ पुराण के धर्मकांड अनुसार सफला एकादशी का व्रत करने वाली आत्मा के समीप यमदूत नहीं आते और उसके जन्म जन्मांतर के पापकर्म कट जाते हैं।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "cslWiHlUPWw"
+    }
+  },
+  {
     "cluster_id": "garuda_shiva_yamdoot_20261228",
     "sub_niche": "गरुड़ पुराण एवं शिव भक्ति रहस्य",
     "playlist_title": "गरुड़ पुराण: मृत्यु रहस्य और यमलोक यात्रा",

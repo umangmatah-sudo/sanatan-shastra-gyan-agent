@@ -444,5 +444,34 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-28T21:42:13.250084+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 457.9,
+    "before_seo_score": 98,
+    "after_seo_score": 98,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 74.0,
+        "contrast": 57.5
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Clear, dramatic mythological composition with perfect Hindi typography and thematic alignment to Yamlok and Ekadashi.",
+        "model": "gemini-3.8-flash"
+      }
+    }
   }
 ]
