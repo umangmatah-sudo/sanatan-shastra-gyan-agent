@@ -505,5 +505,37 @@
         "reason": "vision QA unavailable: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
       }
     }
+  },
+  {
+    "checked_at": "2026-12-29T00:09:06.137366+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 46.3,
+    "before_seo_score": 93,
+    "after_seo_score": 93,
+    "before_issues": [
+      "Short duration 46s outside 35-43s retention sweet spot"
+    ],
+    "remaining_issues": [
+      "Short duration 46s outside 35-43s retention sweet spot"
+    ],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 60.9,
+        "contrast": 54.2
+      },
+      "vision_qa": {
+        "checked": false,
+        "passed": false,
+        "reason": "vision QA unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "
+      }
+    }
   }
 ]

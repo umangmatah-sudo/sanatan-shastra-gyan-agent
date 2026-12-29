@@ -1,76 +1,76 @@
 {
-  "fetched_at_ist": "2026-12-29T03:21:41.105088+05:30",
+  "fetched_at_ist": "2026-12-29T05:23:54.911009+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 43.2,
-      "recent_24h_avg": 59.9,
-      "momentum": 19.4,
+      "avg_7d": 38.2,
+      "recent_24h_avg": 54.2,
+      "momentum": 18.6,
       "property": "youtube"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 46.4,
-      "recent_24h_avg": 61.8,
-      "momentum": 18.0,
+      "avg_7d": 47.8,
+      "recent_24h_avg": 63.7,
+      "momentum": 18.5,
       "property": "web"
     },
     {
       "keyword": "jyotirlinga",
-      "avg_7d": 68.4,
+      "avg_7d": 18.9,
+      "recent_24h_avg": 21.9,
+      "momentum": 3.5,
+      "property": "youtube"
+    },
+    {
+      "keyword": "jyotirlinga",
+      "avg_7d": 70.2,
       "recent_24h_avg": 73.0,
-      "momentum": 5.4,
+      "momentum": 3.3,
       "property": "web"
     },
     {
-      "keyword": "jyotirlinga",
-      "avg_7d": 21.6,
-      "recent_24h_avg": 25.3,
-      "momentum": 4.3,
+      "keyword": "bhagavad gita",
+      "avg_7d": 23.0,
+      "recent_24h_avg": 23.7,
+      "momentum": 0.9,
       "property": "youtube"
     },
     {
       "keyword": "kailash parvat",
-      "avg_7d": 7.5,
-      "recent_24h_avg": 8.8,
-      "momentum": 1.5,
-      "property": "youtube"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 26.0,
-      "recent_24h_avg": 27.0,
-      "momentum": 1.1,
-      "property": "youtube"
-    },
-    {
-      "keyword": "krishna",
-      "avg_7d": 24.4,
-      "recent_24h_avg": 24.8,
+      "avg_7d": 6.8,
+      "recent_24h_avg": 7.2,
       "momentum": 0.4,
       "property": "youtube"
     },
     {
+      "keyword": "krishna",
+      "avg_7d": 24.9,
+      "recent_24h_avg": 25.0,
+      "momentum": 0.2,
+      "property": "youtube"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 2.3,
+      "recent_24h_avg": 2.4,
+      "momentum": 0.2,
+      "property": "web"
+    },
+    {
       "keyword": "shiv puran",
-      "avg_7d": 0.1,
+      "avg_7d": 0.0,
       "recent_24h_avg": 0.1,
       "momentum": 0.1,
       "property": "youtube"
     },
     {
-      "keyword": "ayodhya",
-      "avg_7d": 15.6,
-      "recent_24h_avg": 15.6,
+      "keyword": "mahabharat",
+      "avg_7d": 2.0,
+      "recent_24h_avg": 2.0,
       "momentum": 0.0,
-      "property": "web"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 2.3,
-      "recent_24h_avg": 2.3,
-      "momentum": 0.0,
-      "property": "web"
+      "property": "youtube"
     },
     {
       "keyword": "ayodhya",
@@ -80,30 +80,30 @@
       "property": "youtube"
     },
     {
-      "keyword": "kalki avatar",
-      "avg_7d": 0.5,
-      "recent_24h_avg": 0.5,
+      "keyword": "shiv puran",
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
     }
   ],
   "rising_queries": [
     {
-      "query": "amavasya january 2027",
+      "query": "january ekadashi 2027",
       "seed": "ekadashi",
-      "growth": "+1,300%",
-      "property": "web"
-    },
-    {
-      "query": "ekadashi january 2027",
-      "seed": "ekadashi",
-      "growth": "+1,050%",
+      "growth": "+1,100%",
       "property": "web"
     },
     {
       "query": "iskcon ekadashi calendar 2027",
       "seed": "ekadashi",
       "growth": "+1,050%",
+      "property": "web"
+    },
+    {
+      "query": "saphala ekadashi",
+      "seed": "ekadashi",
+      "growth": "+1,000%",
       "property": "web"
     },
     {
@@ -115,49 +115,49 @@
     {
       "query": "bharat gaurav train 12 jyotirlinga ticket price",
       "seed": "jyotirlinga",
-      "growth": "+900%",
+      "growth": "+950%",
       "property": "web"
     },
     {
       "query": "12 jyotirlinga name and place list in hindi",
       "seed": "jyotirlinga",
-      "growth": "+300%",
+      "growth": "+350%",
       "property": "web"
     },
     {
       "query": "hotel near grishneshwar jyotirlinga",
       "seed": "jyotirlinga",
-      "growth": "+80%",
-      "property": "web"
-    },
-    {
-      "query": "grishneshwar jyotirlinga location",
-      "seed": "jyotirlinga",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "kailash parvat ka paryayvachi",
-      "seed": "kailash parvat",
-      "growth": "Breakout",
+      "query": "bhimashankar jyotirlinga timing",
+      "seed": "jyotirlinga",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "kailash parvat is in which country",
-      "seed": "kailash parvat",
-      "growth": "+140%",
+      "query": "bhagavad gita for pregnancy",
+      "seed": "bhagavad gita",
+      "growth": "+170%",
       "property": "web"
     },
     {
-      "query": "kailash parvat ki unchai kitni hai",
-      "seed": "kailash parvat",
-      "growth": "+50%",
+      "query": "bhagavad gita me kitne shlok hai",
+      "seed": "bhagavad gita",
+      "growth": "+120%",
       "property": "web"
     },
     {
-      "query": "kailash parvat weather",
-      "seed": "kailash parvat",
-      "growth": "+50%",
+      "query": "best bhagavad gita book",
+      "seed": "bhagavad gita",
+      "growth": "+70%",
+      "property": "web"
+    },
+    {
+      "query": "best quotes from bhagavad gita in sanskrit",
+      "seed": "bhagavad gita",
+      "growth": "+60%",
       "property": "web"
     }
   ],
@@ -168,12 +168,12 @@
     "ekadashi 2026",
     "jyotirlinga 12",
     "bhimashankar jyotirlinga",
-    "bhimashankar",
-    "grishneshwar",
-    "kailash parvat kahan hai",
-    "kailash parvat photo",
-    "where is kailash parvat",
-    "kailash parvat height"
+    "grishneshwar jyotirlinga",
+    "omkareshwar jyotirlinga",
+    "bhagavad gita pdf",
+    "bhagavad gita telugu",
+    "the bhagavad gita",
+    "bhagavad gita hindi"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
@@ -181,10 +181,10 @@
       "एकादशी की कथा",
       "एकादशी",
       "एकादशी व्रत कथा",
+      "एकादशी के तारीख की है",
       "एकादशी की कहानी",
       "ekadashi vrat katha",
-      "एकादशी के भजन",
-      "एकादशी की आरती"
+      "एकादशी के भजन"
     ],
     "jyotirlinga": [
       "jyotirlinga stotram",
@@ -196,15 +196,15 @@
       "jyotirlinga 12 song",
       "jyotirlinga 12 name"
     ],
-    "kailash parvat": [
-      "kailash parvat real video",
-      "kailash parvat kahan hai",
-      "kailash parvat yatra",
-      "कैलाश पर्वत",
-      "kailash parvat",
-      "कैलाश पर्वत कहां पर है",
-      "kailash parvat ka rahasya",
-      "कैलाश पर्वत का रहस्य"
+    "bhagavad gita": [
+      "bhagavad gita",
+      "bhagavad gita song",
+      "bhagavad gita hindi",
+      "bhagavad gita daily",
+      "bhagavad gita chapter 2",
+      "bhagavad gita gyan",
+      "bhagavad gita shlok",
+      "bhagavad gita gujarati"
     ]
   },
   "india_rss_matches": []
