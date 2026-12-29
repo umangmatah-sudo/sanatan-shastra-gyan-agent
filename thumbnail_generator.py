@@ -365,7 +365,10 @@ def compose_thumbnail(
 _DEITY_VISUAL_MAP = (
     (("अश्वत्थामा", "ashwatthama"), "fierce immortal Mahabharata warrior Ashwatthama with glowing cracked forehead gem socket, long wind-swept dark hair, rudraksha beads, battle-scarred tattered royal armor on misty Kurukshetra battlefield ruins"),
     (("चाणक्य", "चंद्रगुप्त", "chanakya", "chandragupta"), "ancient royal strategist Chanakya in golden Mauryan palace court"),
-    (("गरुड़", "यमराज", "मृत्यु", "garud", "yama"), "mighty golden Garuda soaring over celestial clouds and glowing gates"),
+    (("वैतरणी", "vaitarani"), "Garuda Purana churning boiling crimson-amber Vaitarani river between dark volcanic sandstone cliffs with a clothed soul in white dhoti gazing across toward sunlit golden gates (NO bird, NO eagle)"),
+    (("रुद्राक्ष", "rudraksha"), "glowing sacred brown Rudraksha mala around a peaceful elderly Indian devotee radiating golden Shiva shield light pushing back horned Yamdoot messengers in amber smoke (NO bird, NO eagle)"),
+    (("यमदूत", "नरक", "यमलोक", "yamdoot", "yamalok", "narak"), "fearsome regal Lord Yamraj and dark-armored horned Yamdoot guards holding blazing golden paash noose inside glowing ember-lit sandstone court of Yamalok facing a fully clothed white-dhoti soul (NO bird, NO eagle)"),
+    (("गरुड़", "यमराज", "मृत्यु", "garud", "yama"), "dramatic Garuda Purana Yamalok afterlife court with regal Lord Yamraj holding golden danda mace amidst warm glowing amber mist and ancient sandstone temple gates facing a luminous clothed soul (NO generic soaring bird)"),
     (("परशुराम", "parashuram"), "sage-warrior Lord Parashurama holding shining divine axe on Himalayan peak"),
     (("कर्ण", "कवच", "सूर्यदेव", "karna", "surya"), "radiant warrior Karna wearing golden solar armor and glowing earrings at dawn"),
     (("केदारनाथ", "भैंसे", "kedarnath"), "snow-crowned Kedarnath temple in Himalayan valley under radiant sunrise"),
@@ -877,7 +880,7 @@ def generate_short_thumbnail(
     badge = ""
     low_c = f"{subject_hint or ''} {topic or ''} {headline or ''}".lower()
     for tokens, bname in (
-        (("गरुड़", "garud", "मृत्यु"), "गरुड़ पुराण"),
+        (("गरुड़", "garud", "यमदूत", "यमराज", "यमलोक", "वैतरणी", "नरक", "मृत्यु", "yamdoot", "yamalok", "vaitarani", "narak"), "गरुड़ पुराण"),
         (("शिव", "महादेव", "महाकाल", "कैलाश", "ज्योतिर्लिंग", "shiva"), "शिव पुराण"),
         (("गीता", "gita"), "श्रीमद्भगवद्गीता"),
         (("अश्वत्थामा", "ashwatthama"), "महाभारत रहस्य"),
