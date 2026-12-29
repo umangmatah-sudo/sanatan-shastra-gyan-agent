@@ -221,9 +221,9 @@ def compose_thumbnail(
         sw, sh = rgb_src.size
         # Trim outer 3% margins to strip archival print borders / corner watermarks
         trimmed = rgb_src.crop((int(sw * 0.03), int(sh * 0.02), int(sw * 0.97), int(sh * 0.93)))
-        trimmed = ImageEnhance.Brightness(trimmed).enhance(1.12)
-        trimmed = ImageEnhance.Color(trimmed).enhance(1.36)
-        trimmed = ImageEnhance.Contrast(trimmed).enhance(1.20)
+        trimmed = ImageEnhance.Brightness(trimmed).enhance(1.10)
+        trimmed = ImageEnhance.Color(trimmed).enhance(1.06)
+        trimmed = ImageEnhance.Contrast(trimmed).enhance(1.14)
 
     if is_short:
         fitted = ImageOps.fit(trimmed, (width, height), method=Image.Resampling.LANCZOS)
@@ -282,11 +282,12 @@ def compose_thumbnail(
                 m_px[x, y] = val
         canvas.paste(hero, (width - hero_w, 0), mask)
 
+        # Movie-poster hero layout: keep hero fully visible with soft edge glow (no thick opaque box/oval)
         scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         s_px = scrim.load()
-        left_span = int(width * 0.58)
+        left_span = int(width * 0.44)
         for x in range(left_span):
-            alpha = int(232 * (1.0 - (x / float(left_span)) ** 1.5))
+            alpha = int(170 * (1.0 - (x / float(left_span)) ** 1.6))
             for y in range(height):
                 s_px[x, y] = (*bg_tint, alpha)
         composed = Image.alpha_composite(canvas, scrim)
@@ -349,7 +350,10 @@ def compose_thumbnail(
             with Image.open(out_tmp) as final_im:
                 _save_jpeg_under_limit(final_im, output_path)
         else:
-            _save_jpeg_under_limit(composed, output_path)
+            raise RuntimeError(
+                "Thumbnail text rendering failed (Playwright Chromium and FFmpeg libass both unavailable); "
+                "refusing to emit blank/tofu fallback thumbnail."
+            )
     finally:
         for tmp in (bg_tmp, out_tmp):
             if tmp.exists():
@@ -534,8 +538,9 @@ def render_viral_long_thumbnail(
             "center": (0.5, 0.38),
         }.get(crop_anchor, (0.5, 0.38))
         fitted = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS, centering=centering)
-        fitted = ImageEnhance.Color(fitted).enhance(1.18)
-        fitted = ImageEnhance.Contrast(fitted).enhance(1.10)
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.08)
+        fitted = ImageEnhance.Color(fitted).enhance(1.08)
+        fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
         fitted = ImageEnhance.Sharpness(fitted).enhance(1.12)
         bg_tmp = output_path.with_suffix(".viral_bg.png")
         fitted.save(bg_tmp, format="PNG")
@@ -667,7 +672,8 @@ body {{
             with Image.open(out_tmp) as final_im:
                 _save_jpeg_under_limit(final_im, output_path)
         else:
-            # Clean FFmpeg libass fallback if Playwright unavailable
+            # Clean FFmpeg libass fallback if Playwright unavailable (never silently emit broken boxes)
+            print("[thumbnail] WARN: Playwright failed for viral long thumb; attempting libass compose.")
             compose_thumbnail(bg_tmp, f"{primary_hook} {secondary_question}".strip(), output_path, width=width, height=height, is_short=False)
     finally:
         for tmp in (bg_tmp, out_tmp):
@@ -705,7 +711,8 @@ def render_viral_short_thumbnail(
             "center": (0.5, 0.40),
         }.get(crop_anchor, (0.5, 0.40))
         fitted = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS, centering=centering)
-        fitted = ImageEnhance.Color(fitted).enhance(1.20)
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.08)
+        fitted = ImageEnhance.Color(fitted).enhance(1.08)
         fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
         fitted = ImageEnhance.Sharpness(fitted).enhance(1.10)
         bg_tmp = output_path.with_suffix(".s_bg.png")
@@ -843,10 +850,13 @@ def generate_short_thumbnail(
         tok in primary_ctx
         for tok in ("श्राप", "शाप", "मृत्यु", "क्रोध", "वध", "प्रलय", "नरक", "कलयुग", "भयानक", "curse", "death", "war", "battlefield", "ashwatthama", "wrath")
     )
+    # Film-grade color & bright contrast (avoid neon oversaturation & muddy dark shadows)
     palette_clause = (
-        "intense fiery amber, molten gold and deep crimson twilight atmosphere with glowing embers and volumetric rim light, readable mid-bright contrast (NOT rainbow pink, NOT pitch black)"
+        "dramatic sunlit golden-amber and deep crimson twilight atmosphere with volumetric rim light, "
+        "natural filmic color grading, bright readable subject faces (NOT neon oversaturated, NOT pitch black)"
         if is_dramatic
-        else "vibrant saffron gold red and turquoise palette, luminous divine glow, NO dark or gloomy shadows"
+        else "warm luminous golden sunlight, natural cinematic film color grading, bright clear deity expression, "
+             "rich sandstone and sky detail (NOT neon oversaturated, NOT dark shadows)"
     )
     prompt = (
         f"Ultra-detailed vertical 9:16 Raja Ravi Varma meets cinematic 3D Indian mythological artwork of {safe_topic}, "

@@ -181,8 +181,15 @@ def _gen_tanpura_loop(root_hz: float = 130.81, dur: float = 8.0) -> List[float]:
     return [x * scale for x in out]
 
 
-def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
-    """Ensure the CC0 synthesized SFX & Tanpura pack exists and return {name: Path}."""
+def ensure_sfx_pack(
+    sfx_dir: Path = Path("assets/sfx"),
+    custom_dir: Path = Path("assets/sfx_custom"),
+) -> Dict[str, Path]:
+    """
+    Ensure the CC0 SFX & Tanpura pack exists and return {name: Path}.
+    If real studio WAV/MP3 recordings are placed in `assets/sfx_custom/<name>.(wav|mp3)`,
+    they automatically override the synthesized fallback for cinema-grade impact.
+    """
     generators = {
         "whoosh": _gen_whoosh,
         "pop": _gen_pop,
@@ -192,11 +199,22 @@ def ensure_sfx_pack(sfx_dir: Path = Path("assets/sfx")) -> Dict[str, Path]:
         "riser": _gen_riser,
         "ghanta": _gen_ghanta,
         "shankh": _gen_shankh,
+        "war_drum": _gen_glitch,
         "tanpura_c3": lambda: _gen_tanpura_loop(130.81, 8.0),
         "tanpura_d3": lambda: _gen_tanpura_loop(146.83, 8.0),
     }
     paths: Dict[str, Path] = {}
     for name, fn in generators.items():
+        custom_hit = None
+        if custom_dir.exists():
+            for ext in (".wav", ".mp3", ".m4a"):
+                cand = custom_dir / f"{name}{ext}"
+                if cand.exists() and cand.stat().st_size > 1000:
+                    custom_hit = cand
+                    break
+        if custom_hit is not None:
+            paths[name] = custom_hit
+            continue
         p = sfx_dir / f"{name}.wav"
         if not p.exists() or p.stat().st_size < 1000:
             _write_wav(p, fn())
@@ -255,29 +273,30 @@ def detect_sfx_events(
     """Map WordBoundary events to contextual SFX timestamps (seconds, sfx_name)."""
     events: List[Tuple[float, str]] = []
     if scene_idx == 1:
-        events.append((0.02, "ghanta"))
+        events.append((0.02, "bass_drop"))
+        events.append((0.18, "ghanta"))
     else:
         events.append((0.02, "whoosh"))
 
     sacred_kw = ("रहस्य", "अवतार", "मंदिर", "महादेव", "कृष्ण", "विष्णु", "श्लोक", "गीता", "पुराण", "वेद")
-    tension_kw = ("श्राप", "प्रलय", "कलयुग", "भयानक", "अंत", "क्रोध", "युद्ध", "असुर")
-    reveal_kw = ("सत्य", "चमत्कार", "वरदान", "अमर", "मोक्ष", "secret", "proof")
+    tension_kw = ("श्राप", "शाप", "प्रलय", "कलयुग", "भयानक", "अंत", "क्रोध", "युद्ध", "असुर", "यमदूत", "नरक", "मृत्यु")
+    reveal_kw = ("सत्य", "चमत्कार", "वरदान", "अमर", "मोक्ष", "secret", "proof", "अचानक", "तभी")
 
-    last_t = 0.8
+    last_t = 0.7
     for start, _end, word in word_events:
         if len(events) >= max_events:
             break
-        if start - last_t < 2.6:
+        if start - last_t < 2.2:
             continue
         w = word.lower().strip(".,!?:;\"'।")
         if any(k in w for k in sacred_kw):
             events.append((max(0.1, start), "ghanta"))
             last_t = start
         elif any(k in w for k in tension_kw):
-            events.append((max(0.1, start), "shankh"))
+            events.append((max(0.1, start), "war_drum"))
             last_t = start
         elif any(k in w for k in reveal_kw):
-            events.append((max(0.1, start), "pop"))
+            events.append((max(0.1, start), "shankh"))
             last_t = start
 
     return events
@@ -291,9 +310,10 @@ def build_mastered_scene_audio(
     total_scenes: int,
     out_audio_path: Path,
     duration: float,
+    target_lufs: float = -12.0,
 ) -> Path:
-    """Master voiceover (-14 LUFS) + Karplus-Strong Tanpura bed with sidechain ducking + SFX."""
-    sfx_events = detect_sfx_events(word_events, scene_idx, total_scenes)
+    """Master voiceover (target -11.5 Long / -12.5 Short LUFS) + Tanpura/CC0 bed + SFX."""
+    sfx_events = detect_sfx_events(word_events, scene_idx, total_scenes, max_events=6)
 
     # 3-act Sacred Tanpura drone (C3 for opening/closing, D3 for storytelling build) or cached CC0 track
     progress = scene_idx / max(1, total_scenes)
@@ -305,11 +325,11 @@ def build_mastered_scene_audio(
     filter_parts = [
         (
             "[0:a]aresample=44100,aformat=channel_layouts=stereo,"
-            "equalizer=f=120:width_type=h:width=100:g=3,"
-            "equalizer=f=3100:width_type=o:width=1.4:g=1.8,"
-            "acompressor=threshold=-18dB:ratio=3:attack=5:release=50,"
-            "aecho=0.8:0.88:28:0.12,"
-            "loudnorm=I=-14:TP=-1.5:LRA=9,asplit=2[vo][vo_sc]"
+            "equalizer=f=115:width_type=h:width=95:g=3.2,"
+            "equalizer=f=3200:width_type=o:width=1.3:g=2.2,"
+            "acompressor=threshold=-17dB:ratio=3.2:attack=5:release=55:makeup=2.0,"
+            "aecho=0.8:0.86:24:0.09,"
+            f"loudnorm=I={target_lufs:.1f}:TP=-1.0:LRA=7,asplit=2[vo][vo_sc]"
         )
     ]
 
@@ -319,9 +339,9 @@ def build_mastered_scene_audio(
         next_input_idx += 1
         filter_parts.append(
             f"[{bed_idx}:a]aresample=44100,aformat=channel_layouts=stereo,"
-            f"lowpass=f=1800,volume=-18dB,"
+            f"lowpass=f=2400,volume=-15dB,"
             f"afade=t=in:st=0:d=0.06,afade=t=out:st={max(0.06, duration - 0.08):.3f}:d=0.08[bed_raw];"
-            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4:attack=30:release=250[bed]"
+            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.028:ratio=3.5:attack=25:release=220[bed]"
         )
     else:
         f1, f2, f3 = (146.83, 220.00, 293.66) if tanpura_key == "tanpura_d3" else (130.81, 196.00, 261.63)
@@ -330,20 +350,20 @@ def build_mastered_scene_audio(
             f"sine=frequency={f2}:sample_rate=44100:duration={duration:.3f},volume=0.25[b2];"
             f"sine=frequency={f3}:sample_rate=44100:duration={duration:.3f},volume=0.18[b3];"
             f"[b1][b2][b3]amix=inputs=3:duration=first:normalize=1,lowpass=f=360,"
-            f"volume=-24dB,afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed_raw];"
-            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4:attack=30:release=250[bed]"
+            f"volume=-20dB,afade=t=in:st=0:d=0.04,afade=t=out:st={max(0.05, duration - 0.06):.3f}:d=0.06[bed_raw];"
+            f"[bed_raw][vo_sc]sidechaincompress=threshold=0.028:ratio=3.5:attack=25:release=220[bed]"
         )
 
     mix_inputs = ["[vo]", "[bed]"]
     for ts, sfx_name in sfx_events:
-        sfx_file = sfx_pack.get(sfx_name)
+        sfx_file = sfx_pack.get(sfx_name) or sfx_pack.get("shankh")
         if not sfx_file or not sfx_file.exists():
             continue
         cmd.extend(["-i", str(sfx_file)])
         sfx_idx = next_input_idx
         next_input_idx += 1
         delay_ms = max(0, int(round(ts * 1000)))
-        vol = 0.38 if sfx_name == "bass_drop" else 0.30
+        vol = 0.44 if sfx_name in ("bass_drop", "war_drum") else 0.32
         filter_parts.append(
             f"[{sfx_idx}:a]aresample=44100,aformat=channel_layouts=stereo,"
             f"adelay={delay_ms}|{delay_ms},volume={vol}[sfx{sfx_idx}]"
@@ -353,7 +373,7 @@ def build_mastered_scene_audio(
     n_mix = len(mix_inputs)
     filter_parts.append(
         f"{''.join(mix_inputs)}amix=inputs={n_mix}:duration=first:normalize=0,"
-        "alimiter=limit=0.95[aout]"
+        "alimiter=limit=0.96[aout]"
     )
 
     cmd.extend(

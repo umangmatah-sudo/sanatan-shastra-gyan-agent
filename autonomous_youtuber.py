@@ -185,7 +185,11 @@ class YouTubeBlueprint(BaseModel):
         description="Alternative 2-3 word Hindi hook for Variant C",
     )
     thumbnail_prompt: str = Field(
-        description="Strictly text-free bright, vibrant, high-saturation 3D Indian mythological artwork depicting the exact deity/temple/event of this video with radiant golden sunlight, vivid saffron/cyan/crimson glow, and rich detail"
+        description="Strictly text-free bright, cinematic movie-poster 3D Indian mythological artwork depicting dramatic conflict/interaction between the exact deities/characters of this video with warm sunlit golden rim lighting and natural filmic color grading"
+    )
+    character_bible: str = Field(
+        default="",
+        description="Consistent English visual description of the 1-2 lead characters (exact face, age, hair, attire, crown, weapon, skin tone) repeated in every shot prompt so characters look identical across the whole video",
     )
     scenes: List[VideoScene]
 
@@ -209,12 +213,12 @@ You will receive XML-delimited inputs per run:
 2. **0:00-0:25 Immediate Mystery Hook (NO Greetings):** Open Scene 1 immediately with a high-stakes mystery paying off the thumbnail. **STRICTLY BAN** greetings or filler ("नमस्कार", "स्वागत है", "आज के इस वीडियो में").
 3. **Seamless Narrative Flow & Mini Open Loops:** Write all scenes as ONE continuous documentary story with mini open-loop curiosity transitions every 60-90 seconds ("लेकिन असली रहस्य अभी बाकी था...", "परंतु शास्त्रों में जो आगे लिखा है...").
 4. **Format Pacing, Binge Bridge & Loops:**
-   - `long_form`: **950-1,100 Hindi words** (~6.5-7.5 minutes spoken audio at 1.25x pace) across 6-8 tight scenes:
-     * Scene 1 (`0:00-0:15`): High-stakes 15s cold open hook (5-6 rapid `shots`).
-     * Middle Scenes (`0:15-5:30`): 3-4 progressive chapters with mini open loops every 60-90s (zero slow filler).
-     * Citation Scene (`5:30-6:30`): Concrete authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include at least 2 `shloka_card` scenes.
+   - `long_form`: **950-1,100 Hindi words** (~6.5-7.5 minutes spoken audio at 1.25x pace) structured as a **gripping FULL-STORY EPIC MOVIE ARC** (NOT dry Q&A trivia!) across 7-9 tight scenes:
+     * Scene 1 (`0:00-0:15`): High-stakes 15s cold-open action hook (5-6 rapid `shots`, ZERO greetings or "क्या आप जानते हैं").
+     * Middle Scenes (`0:15-5:30`): Rising conflict → confrontation → betrayal/twist → divine escalation with mini open loops every 45-60s.
+     * Climax & Citation Scene (`5:30-6:30`): Dramatic payoff backed by authentic scripture citations (Purana, Skanda, Adhyaya, Sarga) — include 1-2 `shloka_card` scenes only mid-video (never in Scene 1).
      * **Final 20s Binge Bridge (`Final Scene`):** **STRICTLY BAN** "लाइक, शेयर, सब्सक्राइब, कमेंट में जय श्री राम लिखें". Instead, narrate a sharp curiosity tease using `<bridge_to_hook>` (if provided) and tell the viewer to tap the video appearing on screen right now ("अगला रहस्य देखने के लिए स्क्रीन पर दिख रहे इस वीडियो पर अभी क्लिक करें!").
-   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes using the **4-Beat Secret-Twist Formula**:
+   - `shorts`: **85-105 Hindi words** (~32-38 seconds MAX at 1.25x pace) across 3-4 scenes using the **4-Beat High-TAM Secret/Conflict Formula** (broad universal emotions like fear, karma, worry, death, or iconic epic matchups — e.g., Ravan vs Indra, Yamdoot vs Soul):
      * Scene 1 (`0-2.5s` — **MANDATORY SHOCKING HOOK**): Open with **ONE explosive 7-10 word Hindi shock statement or paradox** mid-action (curse, forbidden consequence, shocking number, or unbelievable conflict — e.g. `"महादेव ने क्रोध में ब्रह्मा का पाँचवाँ सिर काट दिया!"`, `"एकादशी पर एक दाना चावल — पूरा व्रत नष्ट?"`). **STRICTLY BAN** slow lead-ins: `"क्या आप जानते हैं"`, `"आज हम जानेंगे"`, `"जानिए"`, `"सुनिए"`, `"नमस्कार"`, `"दोस्तों"`.
      * Scene 2 (`2.5-15s`): **Hidden Granth Secret** — reveal the lesser-known scripture reason & exact Granth/Adhyaya/number 99% of people miss.
      * Scene 3 (`15-27s`): **Unexpected Twist** — reveal the shocking turn or secret detail inside the story/temple.
@@ -224,11 +228,12 @@ You will receive XML-delimited inputs per run:
      * Use **dramatic pauses (`...` and `—`)** right before major twists, numbers, or curses so the narrator lands the punch.
      * Alternate energy: urgent whisper/tension → booming revelation → direct rhetorical question to the viewer ("जरा सोचिए...", "क्या सच में?", "लेकिन तभी...").
      * Use vivid sensory verbs (काँप उठे, चीर दिया, गूँज उठा, थर्रा उठा) instead of stiff passive phrasing (`किया गया था`, `बताया जाता है`, `उल्लेख मिलता है`).
-5. **Beat-by-Beat Visual Sync & Flux Art-Director Prompts (Strictly Authentic Indian Heritage & Text-Free `shots`):** Write `shots` in English for Cloudflare Flux-1-Schnell. Every single shot in `shots` MUST directly depict the **exact deity, temple, character, or event being spoken in that exact beat of `narration`**, explicitly specifying **authentic ancient Indian / South Asian facial features, traditional Vedic attire (dhoti, angavastram, brass kavach, rudraksha), and Indian stone architecture (Nagara/Dravidian temple, Rajput/Deccan sandstone fort)** — so image generators never drift into East Asian/generic fantasy visuals. Write cinematic art-director prompts (camera framing, lighting, Raja Ravi Varma meets cinematic 3D style, varied color environments). Never include text, letters, or watermarks.
-6. **High-CTR Titles & Dharmik SEO:**
+5. **Character Consistency & Beat-by-Beat Visual Sync (`character_bible` + `shots`):** Fill `character_bible` with exact consistent descriptors of the 1-2 main characters (face, age, skin tone, hair, crown, attire, weapon). Write **4-5 DISTINCT `shots`** per scene in English for Flux/Veo (never duplicate prompts). Every shot MUST depict the **exact deity, temple, character, or action spoken in that beat**, explicitly specifying **authentic ancient Indian / South Asian facial features, traditional Vedic attire (dhoti, angavastram, brass kavach, rudraksha), and Indian stone architecture**. Use **bright sunlit/golden-amber cinematic film grading** (NOT neon oversaturated, NOT pitch black). Never include text, letters, or watermarks.
+6. **High-CTR Titles (NO Template Repetition!):**
+   - **AVOID overusing `"गुप्त रहस्य"`, `"गुप्त सच"`, `"वो सच जो कोई नहीं बताता"`** — use concrete conflict, emotional stakes, numbers, or direct story titles (e.g., `"रावण इंद्र से युद्ध क्यों हारा?"`, `"महिषासुर वध — पूरी कथा"`, `"ज्यादा चिंता करने वाले ये 4 बातें सुनें"`).
    - `seo_title`, `alt_title`, `title_c`:
      * For `shorts`: crisp complete pure Hindi/Devanagari question or paradox (`45–75` chars, optional `#Shorts` at end — NEVER chop mid-sentence!).
-     * For `long_form`: Hindi curiosity question + optional bilingual English search hook (`Hindi Question | English Search Hook`, `<= 95` chars) — inspired by top 20M+ view channels.
+     * For `long_form`: Hindi story/conflict title + optional bilingual English search hook (`Hindi Hook | English Search Hook`, `<= 95` chars).
    - `thumbnail_headline`, `thumbnail_headline_b`, `thumbnail_headline_c`: 2-3 ULTRA-PUNCHY Hindi words each, never repeating the title verbatim.
    - `tags` & `seo_description_intro`: Include exact **Hindi + Hinglish + English** phrases Dharmik viewers search.
 
@@ -779,6 +784,63 @@ def _image_mean_brightness(image_path: Path) -> float:
         return float(ImageStat.Stat(gray).mean[0])
 
 
+# Runtime quality diagnostics reset before each render & checked in pre_upload_seo_qa_gate
+_RENDER_DIAGNOSTICS: Dict[str, Any] = {
+    "wikimedia_hits": 0,
+    "fallback_graphic_hits": 0,
+    "reused_art_hits": 0,
+    "font_fallback_hits": 0,
+    "thumbnail_fallback_hits": 0,
+    "veo_clips": 0,
+}
+
+
+def _reset_render_diagnostics() -> None:
+    for k in _RENDER_DIAGNOSTICS:
+        _RENDER_DIAGNOSTICS[k] = 0
+
+
+_BANNED_OPENERS_RE = re.compile(
+    r"^\s*(?:क्या\s+आप\s+जानते\s+हैं(?:\s+कि)?|आज\s+(?:हम|इस\s+वीडियो\s+में)\s+[^\।!?]*[\।!?]?|"
+    r"नमस्कार[\s,!।]*|स्वागत\s+है[\s,!।]*|दोस्तों[\s,!।]*|सुनिए[\s,!।]*|जानिए(?:\s+आज)?[\s,!।]*)\s*",
+    flags=re.UNICODE,
+)
+
+
+def strip_banned_hindi_openers(narration: str) -> str:
+    """Hard code-level enforcement stripping stacked slow textbook lead-ins from Scene 1."""
+    original = (narration or "").strip()
+    cleaned = original
+    for _ in range(5):
+        nxt = _BANNED_OPENERS_RE.sub("", cleaned).strip()
+        nxt = re.sub(r"^\s*कि\s+", "", nxt).strip()
+        if nxt == cleaned:
+            break
+        cleaned = nxt
+    if cleaned and cleaned != original:
+        print(f"[qa] Stripped banned slow opener from Scene 1 -> '{cleaned[:60]}...'")
+        return cleaned
+    return original
+
+
+def _check_overused_title_template(title: str) -> Optional[str]:
+    """Warn/flag repetitive 'गुप्त रहस्य' / 'गुप्त सच' phrasing across recent uploads."""
+    templates = ("गुप्त रहस्य", "गुप्त सच", "वो सच जो कोई नहीं बताता", "जो कोई नहीं जानता")
+    hit = next((t for t in templates if t in (title or "")), None)
+    if not hit:
+        return None
+    try:
+        titles_p = Path("published_titles.json")
+        if titles_p.exists():
+            recent = json.loads(titles_p.read_text(encoding="utf-8"))[-5:]
+            count = sum(1 for r in recent if any(t in str(r) for t in templates))
+            if count >= 2:
+                return f"Template '{hit}' already used in {count}/5 recent uploads"
+    except Exception:
+        pass
+    return None
+
+
 def _load_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     """Load a Devanagari-capable bold font across Linux (GitHub Actions) and Windows."""
     candidates = [
@@ -795,6 +857,8 @@ def _load_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
             return ImageFont.truetype(path, size=size)
         except OSError:
             continue
+    _RENDER_DIAGNOSTICS["font_fallback_hits"] += 1
+    print("[qa-ERROR] No Devanagari TTF font found; ImageFont.load_default() would emit tofu boxes!")
     return ImageFont.load_default()
 
 
@@ -980,8 +1044,8 @@ def generate_image_cloudflare(
                     out_file.write_bytes(img_bytes)
 
                 brightness = _image_mean_brightness(out_file)
-                if brightness < 14.0:
-                    raise RuntimeError(f"Cloudflare image too dark ({brightness:.2f}/255 < 14.0)")
+                if brightness < 24.0:
+                    raise RuntimeError(f"Cloudflare image too dark ({brightness:.2f}/255 < 24.0)")
                 return True
             except urllib.error.HTTPError as exc:
                 if exc.code in (402, 429):
@@ -1273,12 +1337,20 @@ def generate_image_asset(
     if try_generate_gemini_image(client, prompt, output_path, aspect_ratio):
         return output_path
     # Never let low-quality Pollinations fallback produce hero thumbnails or vertical Shorts frames
+    allow_wiki = os.environ.get("ALLOW_WIKIMEDIA_FALLBACK", "false").strip().lower() in ("1", "true", "yes")
     if not high_quality and aspect_ratio != "9:16" and try_generate_pollinations_image(prompt, output_path, aspect_ratio):
         return output_path
-    if try_fetch_wikimedia_image(prompt, output_path):
+    if allow_wiki and not high_quality and aspect_ratio != "9:16" and try_fetch_wikimedia_image(prompt, output_path):
+        _RENDER_DIAGNOSTICS["wikimedia_hits"] += 1
         return output_path
     if _try_local_hero_art_fallback(prompt, fallback_title, output_path, aspect_ratio):
+        _RENDER_DIAGNOSTICS["reused_art_hits"] += 1
+        if high_quality:
+            _RENDER_DIAGNOSTICS["thumbnail_fallback_hits"] += 1
         return output_path
+    _RENDER_DIAGNOSTICS["fallback_graphic_hits"] += 1
+    if high_quality:
+        _RENDER_DIAGNOSTICS["thumbnail_fallback_hits"] += 1
     return _render_fallback_graphic(
         output_path,
         title=fallback_title or prompt[:60] or "SANATAN SHASTRA GYAN",
@@ -1452,37 +1524,44 @@ def create_shorts_hook_frame(
     raw_image_path: Path,
     headline: str,
     output_path: Path,
-    accent_rgb: Tuple[int, int, int] = (255, 180, 40),
+    accent_rgb: Tuple[int, int, int] = (255, 215, 40),
 ) -> Path:
-    """Create a 1080x1920 9:16 Shorts opening hook card with HarfBuzz-shaped Devanagari text."""
+    """
+    Create a 1080x1920 9:16 Shorts opening hook frame WITHOUT hiding the deity/hero face:
+    - Full-screen bright, filmic artwork from frame 1 (no dark rounded box across the center).
+    - Soft lower-third gradient scrim + floating bold outlined Devanagari hook above Shorts UI.
+    """
     target_w, target_h = 1080, 1920
     with Image.open(raw_image_path) as src:
         fitted = ImageOps.fit(
-            src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS
+            src.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.35)
         )
-        fitted = ImageEnhance.Brightness(fitted).enhance(1.18)
-        fitted = ImageEnhance.Color(fitted).enhance(1.35)
+        fitted = ImageEnhance.Brightness(fitted).enhance(1.08)
+        fitted = ImageEnhance.Color(fitted).enhance(1.08)
         fitted = ImageEnhance.Contrast(fitted).enhance(1.12)
         base = fitted.convert("RGBA")
 
+    # Soft bottom-only scrim so center face/action stays 100% unobstructed from t=0.0s
     scrim = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    scrim_start = int(target_h * 0.56)
+    s_strip = Image.new("RGBA", (1, target_h - scrim_start))
+    s_px = s_strip.load()
+    span = float(max(1, target_h - scrim_start))
+    for i in range(target_h - scrim_start):
+        ratio = i / span
+        alpha = int(205 * (ratio ** 1.35))
+        s_px[0, i] = (6, 4, 12, alpha)
+    scrim.paste(s_strip.resize((target_w, target_h - scrim_start), Image.Resampling.BILINEAR), (0, scrim_start))
     composed = Image.alpha_composite(base, scrim)
     draw = ImageDraw.Draw(composed)
 
     clean = " ".join(headline.split()) or "असली रहस्य"
-    lines = textwrap.wrap(clean, width=11)[:3]
-    font_sz = 108 if len(lines) <= 2 else 92
-    line_spacing = int(font_sz * 1.24)
+    lines = textwrap.wrap(clean, width=12)[:2]
+    font_sz = 112 if len(lines) == 1 else 96
+    line_spacing = int(font_sz * 1.22)
     total_h = len(lines) * line_spacing
-    y_cursor = (target_h - total_h) // 2 - 120
+    y_cursor = int(target_h * 0.68) - total_h // 2
 
-    draw.rounded_rectangle(
-        [72, y_cursor - 44, target_w - 72, y_cursor + total_h + 44],
-        radius=28,
-        fill=(18, 10, 32, 165),
-        outline=(*accent_rgb, 255),
-        width=6,
-    )
     if _render_ass_text_on_image(
         composed, lines, output_path, target_w, target_h,
         font_sz, line_spacing, y_cursor, accent_rgb,
@@ -1494,10 +1573,9 @@ def create_shorts_hook_frame(
     for idx, line in enumerate(lines):
         bbox = draw.textbbox((0, 0), line, font=head_font)
         tw = bbox[2] - bbox[0]
-        tx = max(96, (target_w - tw) // 2)
+        tx = max(72, (target_w - tw) // 2)
         fill_col = (*accent_rgb, 255) if idx == len(lines) - 1 else (255, 255, 255, 255)
-        draw.text((tx + 5, y_cursor + 6), line, font=head_font, fill=(0, 0, 0, 240))
-        draw.text((tx, y_cursor), line, font=head_font, fill=fill_col)
+        draw.text((tx, y_cursor), line, font=head_font, fill=fill_col, stroke_width=8, stroke_fill=(8, 6, 14, 255))
         y_cursor += line_spacing
 
     composed.convert("RGB").save(output_path, format="PNG")
@@ -1707,12 +1785,12 @@ def build_ass_subtitles(
     - Automatic top-center scripture authority pill whenever a Granth/Purana is spoken.
     """
     is_landscape = width >= 1920
-    font_size = 48 if is_landscape else 78
-    margin_v = 56 if is_landscape else 430
+    font_size = 60 if is_landscape else 88
+    margin_v = 84 if is_landscape else 470
     pill_size = 34 if is_landscape else 42
     pill_y = 66 if is_landscape else 180
     font_name = _ass_font_name()
-    chunk_sz = 5 if is_landscape else min(words_per_chunk, 3)
+    chunk_sz = 4 if is_landscape else min(words_per_chunk, 3)
 
     header = (
         "[Script Info]\n"
@@ -1890,16 +1968,22 @@ def _classify_hindi_director_style(text: str) -> str:
     return base + "Maintain lively, confident storytelling rhythm with expressive pitch variation on key words."
 
 
-def _master_voiceover_studio(audio_path: Path) -> None:
-    """Apply crisp, bright, modern broadcast EQ, gentle compression & YouTube loudnorm."""
+def _master_voiceover_studio(audio_path: Path, target_lufs: float = -12.0) -> None:
+    """
+    Studio Hindi voice mastering:
+    - Trim dead pauses >0.25s (drops silence from ~10.8% down to <2% for modern pacing).
+    - Warm presence EQ + dynamic compression + punchy YouTube loudness (-11.5 Long / -12.5 Short).
+    """
     tmp_out = audio_path.with_suffix(".mastered.mp3")
     af = (
-        "highpass=f=90,"
-        "equalizer=f=180:t=q:w=1.2:g=1.2,"
-        "equalizer=f=3600:t=q:w=1.3:g=3.0,"
-        "equalizer=f=8500:t=q:w=1.0:g=2.0,"
-        "acompressor=threshold=-20dB:ratio=2.8:attack=6:release=90:makeup=2.5,"
-        "loudnorm=I=-14:TP=-1.0:LRA=8"
+        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06:"
+        "stop_periods=-1:stop_duration=0.28:stop_threshold=-40dB:stop_silence=0.14,"
+        "highpass=f=85,"
+        "equalizer=f=160:t=q:w=1.2:g=1.6,"
+        "equalizer=f=3400:t=q:w=1.3:g=2.8,"
+        "equalizer=f=8200:t=q:w=1.0:g=1.8,"
+        "acompressor=threshold=-19dB:ratio=3.0:attack=5:release=75:makeup=2.5,"
+        f"loudnorm=I={target_lufs:.1f}:TP=-1.0:LRA=7"
     )
     try:
         subprocess.run(
@@ -2320,12 +2404,11 @@ def build_shot_motion_filter(
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={width}x{height}"
         )
 
-    # Cohesive cinema color grade (no random emerald/indigo/crimson flip-flopping between cuts)
-    # Shot 0 gets a slightly punchier contrast/brightness lift for scroll-stop hook energy.
+    # Filmic cinema color grade (avoid muddy darks & neon orange oversaturation)
     if shot_global_idx == 0:
-        grade_filter = "colorbalance=rs=0.05:gs=0.02:bs=-0.04,eq=contrast=1.14:saturation=1.24:brightness=0.03"
+        grade_filter = "colorbalance=rs=0.02:gs=0.01:bs=-0.02,eq=contrast=1.08:saturation=1.06:brightness=0.05"
     else:
-        grade_filter = "colorbalance=rs=0.04:gs=0.01:bs=-0.03,eq=contrast=1.09:saturation=1.20:brightness=0.01"
+        grade_filter = "colorbalance=rs=0.01:gs=0.00:bs=-0.01,eq=contrast=1.06:saturation=1.04:brightness=0.04"
 
     fade_part = ""
     if apply_fades:
@@ -2534,13 +2617,17 @@ def render_video(
     thumb_prefix: str = "long",
 ) -> tuple[Path, Path, List[tuple[str, str]]]:
     work_dir.mkdir(parents=True, exist_ok=True)
+    _reset_render_diagnostics()
     if not blueprint.approved or not blueprint.scenes:
         raise RuntimeError(
             f"Refusing to render unapproved/empty blueprint: approved={blueprint.approved}, "
             f"scenes={len(blueprint.scenes or [])}, title='{blueprint.seo_title}'"
         )
+    # Hard code-level hook enforcement: strip banned slow textbook openers from Scene 1
+    blueprint.scenes[0].narration = strip_banned_hindi_openers(blueprint.scenes[0].narration)
     sfx_pack = ensure_sfx_pack(Path("assets/sfx"))
     is_short = aspect_ratio != "16:9"
+    target_lufs = -12.5 if is_short else -11.5
 
     def _img_gen_cb(prompt_txt: str, out_p: Path, ratio: str) -> Path:
         return generate_image_asset(
@@ -2665,22 +2752,23 @@ def render_video(
             total_scenes=total_scenes,
             out_audio_path=master_audio_path,
             duration=scene_duration,
+            target_lufs=target_lufs,
         )
 
         shots = list(
             scene.shots
             or [
-                "Cinematic ancient Indian temple illuminated by golden oil lamps, cosmic night sky, volumetric divine light"
+                "Cinematic ancient Indian temple illuminated by sunlit golden rays, natural filmic colors, South Asian heritage"
             ]
         )
-        # Phase 4: Enforce 5-8s visual pacing on Long-Form & 2.5-2.8s rapid cuts on Shorts
+        # Double pacing to match viral benchmarks: Shorts ~2.2s/shot (~27 cuts/min), Longs ~4.5s/shot (~13 cuts/min)
         if is_short:
-            target_shots = max(3, math.ceil(scene_duration / 2.8))
+            target_shots = max(4, math.ceil(scene_duration / 2.2))
             base_shots = list(shots)
             while len(shots) < target_shots:
                 shots.append(base_shots[len(shots) % len(base_shots)])
         else:
-            target_shots = max(5 if idx in (1, 2) else 3, math.ceil(scene_duration / 7.5))
+            target_shots = max(6 if idx in (1, 2) else 4, math.ceil(scene_duration / 4.5))
             base_shots = list(shots)
             while len(shots) < target_shots:
                 shots.append(base_shots[len(shots) % len(base_shots)])
@@ -2725,11 +2813,15 @@ def render_video(
                     work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}_veo.mp4",
                     aspect_ratio=aspect_ratio,
                 )
-                if (idx == 1 and s_idx == 1)
+                if (idx == 1 and s_idx <= (2 if is_short else 3))
                 else None
             )
+            if veo_clip is not None:
+                _RENDER_DIAGNOSTICS["veo_clips"] += 1
             img_path = work_dir / f"scene_{idx:02d}_shot_{s_idx:02d}.png"
-            heritage_prompt = _enforce_indian_heritage_prompt(shot_prompt)
+            char_ctx = (blueprint.character_bible or "").strip()
+            enriched_prompt = f"{shot_prompt}. Consistent lead character appearance: {char_ctx}" if char_ctx else shot_prompt
+            heritage_prompt = _enforce_indian_heritage_prompt(enriched_prompt)
             # Keep @cf/leonardo/lucid-origin reserved for thumbnails so 10k daily Neurons cover all 5 videos
             cf_hit = generate_image_cloudflare(heritage_prompt, str(img_path))
             ai_art_ok = (
@@ -2782,8 +2874,12 @@ def render_video(
                 ]
             else:
                 if not ai_art_ok:
-                    if not try_fetch_wikimedia_image(shot_prompt, img_path):
-                        # Reuse any existing AI/Wikimedia artwork in the cluster before falling back to geometric circles
+                    allow_wiki = os.environ.get("ALLOW_WIKIMEDIA_FALLBACK", "false").strip().lower() in ("1", "true", "yes")
+                    wiki_ok = bool(allow_wiki and not is_short and try_fetch_wikimedia_image(shot_prompt, img_path))
+                    if wiki_ok:
+                        _RENDER_DIAGNOSTICS["wikimedia_hits"] += 1
+                    else:
+                        # Reuse cohesive AI artwork from the same video before touching geometric fallback
                         reused = False
                         pool = [
                             p for p in sorted(work_dir.parent.rglob("*.png"))
@@ -2792,8 +2888,10 @@ def render_video(
                         if pool:
                             import shutil as _sh
                             _sh.copy2(pool[global_shot_idx % len(pool)], img_path)
+                            _RENDER_DIAGNOSTICS["reused_art_hits"] += 1
                             reused = True
                         if not reused:
+                            _RENDER_DIAGNOSTICS["fallback_graphic_hits"] += 1
                             _render_fallback_graphic(
                                 img_path,
                                 title=f"{scene.chapter_title}_{idx}_{s_idx}",
@@ -2840,28 +2938,10 @@ def render_video(
             shot_clips, render_shot_duration, scene_vid_only, fps, xfade_dur=xfade_dur
         )
 
-        wave_size = "320x44" if width >= 1920 else "360x52"
-        wave_y = "H-h-145" if width >= 1920 else "H-h-345"
-        banner_x = 64 if width >= 1920 else 48
-        banner_y = height - 220 if width >= 1920 else height - 430
-        banner_w = 660 if width >= 1920 else 740
-        banner_h = 56 if width >= 1920 else 62
-        banner_font_sz = 24 if width >= 1920 else 28
-        banner_enable = "between(t,0.2,4.2)"
-        chapter_label = _escape_drawtext(f"{idx:02d} // {scene.chapter_title}")
-
+        # Clean cinematic progress line only (removed leftover '01 // ...' tech HUD & showwaves)
         video_chain = (
-            f"[1:a]showwaves=s={wave_size}:mode=cline:colors=0xFF9933|0xFFD700:rate={fps},format=rgba[wave];"
-            f"[0:v][wave]overlay=x=(W-w)/2:y={wave_y}:shortest=1,"
-            f"drawbox=x=0:y=0:w='iw*min(1,t/{max(0.5, scene_duration):.3f})':h=6:color=0xFF9933@0.95:t=fill"
+            f"[0:v]drawbox=x=0:y=0:w='iw*min(1,t/{max(0.5, scene_duration):.3f})':h=4:color=0xFF9933@0.85:t=fill"
         )
-        if aspect_ratio == "16:9":
-            video_chain += (
-                f",drawbox=x={banner_x}:y={banner_y}:w={banner_w}:h={banner_h}:color=0x140A1E@0.78:t=fill:enable='{banner_enable}',"
-                f"drawbox=x={banner_x}:y={banner_y}:w=6:h={banner_h}:color=0xFF9933@0.95:t=fill:enable='{banner_enable}',"
-                f"drawtext={font_arg}:text='{chapter_label}':fontcolor=white:fontsize={banner_font_sz}:"
-                f"x={banner_x + 22}:y={banner_y + 14}:enable='{banner_enable}'"
-            )
 
         if word_events:
             build_ass_subtitles(
@@ -3225,6 +3305,33 @@ def pre_upload_seo_qa_gate(
     if not thumbnail_path.exists() or thumbnail_path.stat().st_size < 5_000:
         raise RuntimeError(f"Pre-upload QA failed: thumbnail missing or too small ({thumbnail_path})")
 
+    # Hard pre-upload visual/fallback/tofu QA abort gate (blocks broken orange-oval / Wikimedia / tofu uploads)
+    allow_fb_upload = os.environ.get("ALLOW_FALLBACK_UPLOAD", "false").strip().lower() in ("1", "true", "yes")
+    if not allow_fb_upload:
+        bad_reasons: List[str] = []
+        if _RENDER_DIAGNOSTICS.get("fallback_graphic_hits", 0) > 0:
+            bad_reasons.append(f"fallback_graphic_hits={_RENDER_DIAGNOSTICS['fallback_graphic_hits']}")
+        if _RENDER_DIAGNOSTICS.get("wikimedia_hits", 0) > 0:
+            bad_reasons.append(f"wikimedia_hits={_RENDER_DIAGNOSTICS['wikimedia_hits']}")
+        if _RENDER_DIAGNOSTICS.get("font_fallback_hits", 0) > 0:
+            bad_reasons.append(f"font_fallback_hits={_RENDER_DIAGNOSTICS['font_fallback_hits']}")
+        if _RENDER_DIAGNOSTICS.get("thumbnail_fallback_hits", 0) > 0:
+            bad_reasons.append(f"thumbnail_fallback_hits={_RENDER_DIAGNOSTICS['thumbnail_fallback_hits']}")
+        if bad_reasons:
+            raise RuntimeError(
+                f"Pre-upload QA ABORTED (broken visual/font fallback detected): {', '.join(bad_reasons)}"
+            )
+
+    # Thumbnail brightness & contrast hard check (prevents crushed-black & flat orange-oval thumbnails)
+    with Image.open(thumbnail_path) as _t_im:
+        _t_gray = _t_im.convert("L")
+        _t_stat = ImageStat.Stat(_t_gray)
+        _t_mean, _t_std = _t_stat.mean[0], _t_stat.stddev[0]
+        if _t_mean < 42.0 or _t_mean > 228.0 or _t_std < 32.0:
+            raise RuntimeError(
+                f"Pre-upload QA ABORTED: thumbnail quality failed (brightness={_t_mean:.1f}/255, contrast={_t_std:.1f})"
+            )
+
     dur_sec = get_audio_duration(video_path)
     if dur_sec < 3.0:
         raise RuntimeError(f"Pre-upload QA failed: video duration {dur_sec:.1f}s is too short")
@@ -3236,6 +3343,10 @@ def pre_upload_seo_qa_gate(
         if dur_sec > 43.0:
             print(f"[qa-gate WARN] Short duration {dur_sec:.1f}s > 43s sweet spot (winners average 36-41s)")
     else:
+        if dur_sec < 180.0:
+            raise RuntimeError(
+                f"Pre-upload QA ABORTED: video {dur_sec:.1f}s < 180s cannot be published as long_form (possible Short misclassification)"
+            )
         if dur_sec < 360.0:
             raise RuntimeError(f"Pre-upload QA failed: Long-form duration {dur_sec:.1f}s < 360s (6:00) floor")
 
@@ -3255,6 +3366,9 @@ def pre_upload_seo_qa_gate(
     dup = _is_recent_duplicate_title(clean_title)
     if dup:
         print(f"[qa-gate WARN] Title overlaps heavily with recent upload: '{dup}'")
+    tpl_warn = _check_overused_title_template(clean_title)
+    if tpl_warn:
+        print(f"[qa-gate WARN] Repetitive title template detected: {tpl_warn}")
     blueprint.seo_title = clean_title
 
     # Merge topic tags -> Hinglish search tags -> ONLY relevant trend keywords -> core Dharmik/Shorts tags
