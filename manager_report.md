@@ -1,51 +1,59 @@
 # Sanatan Shastra Gyan — YouTube Manager Report
 
-- **Generated:** `2026-12-28T12:58:13.002217+00:00`
+- **Generated:** `2026-12-29T12:13:47.908310+00:00`
 - **Data Source:** `youtube_api_live`
 - **Mode:** `apply_edits=False`, `auto_queue=True`
-- **Channel Health Score:** **97.3/100** (avg SEO across 40 videos)
-- **Winners:** 2 | **Needs Rescue:** 35 | **Applied Edits:** 0 | **Ideas Queued:** 0
+- **Channel Health Score:** **97.0/100** (avg SEO across 40 videos)
+- **Winners:** 0 | **Needs Rescue:** 35 | **Applied Edits:** 0 | **Ideas Queued:** 3
 
 ## Underperforming Videos — Diagnosis & Suggested Edits
+
+### `5PaCo51IdwY` — मृत्यु के बाद आत्मा के साथ क्या होता है? यमलोक की ख़ौफ़नाक सजाएं!
+- **Format:** long_form (411s) | **Views:** 71 | **Retention:** 0.0% | **SEO Score:** 98/100
+- **Why it's not working:** LOW_ENGAGEMENT: Like/view ratio 0.0% < 2% — add stronger emotional CTA
+- **Suggested Title:** मृत्यु के बाद आत्मा का सच! यमलोक की भयंकर सजाएं और भगवद गीता का रहस्य
+- **Thumbnail Overlay:** `आत्मा का भयानक सच` — Use a high-contrast dark background with a glowing silhouette of Yamraj in deep red and gold tones. Add a shocked human face in the foreground. Keep lighting dramatic and expressions intense.
+- **Hook Fix:** Viewers are likely dropping off because the intro lacks a shocking visual or direct question about their own mortality in the first 3 seconds. Start immediately with a haunting description of Yamlok or a direct quote from Bhagavad Gita instead of a slow introduction.
+- **Edit Applied Live:** NO (suggestion only)
 
 ### `FOvT8GTTYLA` — मृत्यु के समय पापी आत्मा को यमदूत कहाँ से घसीटते हैं? #Shorts
 - **Format:** shorts (45s) | **Views:** 0 | **Retention:** 0.0% | **SEO Score:** 100/100
 - **Why it's not working:** LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling; THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 48.8) — boost golden/saffron glow
-- **Suggested Title:** मृत्यु के समय यमदूत पापी आत्मा के साथ क्या करते हैं? 😱 #Shorts
-- **Thumbnail Overlay:** `आत्मा का खौफनाक सच!` — थंबनेल का अंधेरापन हटाएं। पृष्ठभूमि में चमकीली भगवा और डरावनी लाल लाइट का प्रयोग करें। केंद्र में यमदूत और भयभीत आत्मा का हाई-कंट्रास्ट 3D चित्र दिखाएं ताकि दर्शक तुरंत क्लिक करें।
-- **Hook Fix:** वीडियो के पहले 3 सेकंड में दर्शक स्क्रॉल कर रहे हैं। सामान्य भूमिका के बजाय सीधे गरुड़ पुराण के खौफनाक तथ्य और गूंजते हुए साउंड इफ़ेक्ट के साथ शुरुआत करें: 'क्या आप जानते हैं यमदूत पापी आत्मा को कैसे घसीटते हैं?'
+- **Suggested Title:** यमदूत पापी आत्मा को कहाँ से खींचते हैं? 😱 #Shorts
+- **Thumbnail Overlay:** `यमदूत का खौफनाक सच!` — थंबनेल का अंधेरापन हटाकर पीछे गहरा लाल और सुनहरा भगवा ग्लो (Saffron Glow) दें। डरे हुए चेहरे और यमदूत की खौफनाक आकृति के बीच हाई-कॉन्ट्रास्ट बनाएं। ऊपर पीले और सफेद रंग में बोल्ड फोंट का उपयोग करें।
+- **Hook Fix:** दर्शकों के स्वाइप करने का मुख्य कारण शुरुआती 3 सेकंड में सस्पेंस की कमी है। वीडियो को तुरंत एक चौंकाने वाले सवाल या डरावने साउंड इफेक्ट से शुरू करें, जैसे: 'क्या आप जानते हैं पापी आत्मा को यमदूत कहाँ से खींचते हैं?'
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `EtEtG7chV3Y` — वैतरणी का गुप्त सच
 - **Format:** long_form (382s) | **Views:** 0 | **Retention:** 0.0% | **SEO Score:** 92/100
 - **Why it's not working:** LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks
-- **Suggested Title:** गरुड़ पुराण का सबसे खौफनाक रहस्य: वैतरणी नदी में पापियों के साथ क्या होता है?
-- **Thumbnail Overlay:** `वैतरणी का खौफनाक सच!` — बैकग्राउंड में आग और रक्त की बहती हुई डरावनी वैतरणी नदी दिखाएं। दाईं ओर गरुड़ पुराण की जलती हुई दिव्य पुस्तक और बाईं ओर यमदूतों का डरावना साया हो। टेक्स्ट के लिए बोल्ड पीले और लाल रंग का उपयोग करें जिसमें हाई कॉन्ट्रास्ट हो ताकि स्क्रॉल करते समय तुरंत ध्यान आकर्षित हो।
-- **Hook Fix:** शुरुआती 3 सेकेंड में सीधे एक गंभीर और रहस्यमयी सवाल से शुरुआत करें, जैसे: 'क्या आप जानते हैं मृत्यु के बाद आत्मा को किस भयानक नदी से गुजरना पड़ता है?' बिना किसी लंबे इंट्रो के तुरंत वैतरणी नदी का विजुअल दिखाएं और सस्पेंस बैकग्राउंड म्यूजिक का इस्तेमाल करें ताकि दर्शक वीडियो छोड़कर न जाएं।
+- **Suggested Title:** मृत्यु के बाद वैतरणी नदी पार कैसे होती है? गरुड़ पुराण का सबसे भयानक सच!
+- **Thumbnail Overlay:** `वैतरणी का खौफनाक सच!` — पृष्ठभूमि में उफनती हुई खौफनाक लाल वैतरणी नदी और आग की लपटें दिखाएं। बाईं ओर यमराज का उग्र चेहरा और दाईं ओर भयभीत आत्मा की जलती हुई छवि रखें। टेक्स्ट को ब्राइट पीले और सफेद बोल्ड कंट्रास्ट फॉन्ट में हाइलाइट करें।
+- **Hook Fix:** वीडियो के पहले 3 सेकंड में बिना किसी इंट्रो के सीधे गरुड़ पुराण के खौफनाक दृश्य से शुरुआत करें और कहें: 'क्या आपकी आत्मा वैतरणी नदी पार कर पाएगी?' इससे दर्शकों में तुरंत उत्सुकता पैदा होगी और वे वीडियो छोड़कर नहीं जाएंगे।
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `5bkWPJKgoI8` — वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts
-- **Format:** shorts (44s) | **Views:** 5 | **Retention:** 18.3% | **SEO Score:** 100/100
-- **Why it's not working:** LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling; RETENTION_DROP: Avg view 18.3% < 45% target — tighten opening 3 seconds & pacing; THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 45.3) — boost golden/saffron glow
-- **Suggested Title:** वैतरणी नदी का खौफनाक सच! #Shorts
-- **Thumbnail Overlay:** `उबलता रक्त क्यों?` — Use high contrast with a vibrant saffron and golden glow surrounding the boiling red river. Show a shocked human face silhouette in the foreground to trigger curiosity.
-- **Hook Fix:** The retention dropped because the intro started with slow narration. Start the first 3 seconds directly with the most terrifying visual of boiling blood and a direct shocking question about who faces this punishment to stop the scroll instantly.
+- **Format:** shorts (44s) | **Views:** 5 | **Retention:** 13.7% | **SEO Score:** 100/100
+- **Why it's not working:** LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling; RETENTION_DROP: Avg view 13.7% < 45% target — tighten opening 3 seconds & pacing; THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 45.3) — boost golden/saffron glow
+- **Suggested Title:** मरने के बाद इस नदी में क्यों उबलता है खून? 😱 #Shorts
+- **Thumbnail Overlay:** `नरक की खौफनाक नदी!` — थंबनेल की ब्राइटनेस बढ़ाएं। बैकग्राउंड में उबलते हुए लाल-केसरिया खून की नदी और किनारे पर यमराज या डरती हुई आत्मा का हाई-इंटेन्सिटी विजुअल जोड़ें। टेक्स्ट पर चमकीला पीला और लाल आउटलाइन इस्तेमाल करें ताकि स्क्रॉल करते समय तुरंत ध्यान आकर्षित हो।
+- **Hook Fix:** 13.65% रिटेंशन यह दिखाता है कि दर्शक पहले 3 सेकंड में ही वीडियो छोड़ रहे हैं। शुरुआती 3 सेकंड में कोई औपचारिक परिचय न दें, सीधे एक शॉक-फैक्ट से शुरुआत करें जैसे- 'मरते ही पापी आत्माओं को इस उबलती नदी में क्यों फेंका जाता है?' साथ ही तेज कट-पेसिंग और सस्पेंस भरा बैकग्राउंड साउंड इस्तेमाल करें।
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `Xo5WhBW-AY8` — जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?
 - **Format:** long_form (393s) | **Views:** 17 | **Retention:** 23.2% | **SEO Score:** 98/100
 - **Why it's not working:** LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks; RETENTION_DROP: Avg view 23.2% < 25% target — cut intro fluff, reveal mystery earlier
-- **Suggested Title:** अहिरावण का वह खौफनाक रहस्य: हनुमान जी ने क्यों लिया पंचमुखी रूप? | Ramayan Rahasya
-- **Thumbnail Overlay:** `राम-लक्ष्मण बंधक! पंचमुखी रूप` — Use a high-contrast red and deep blue background. Feature a fierce, glowing Panchmukhi Hanuman avatar on one side, and bound figures of Ram and Lakshman in dark chains on the other. Add glowing yellow shockwave effects and expressive shock elements to maximize CTR.
-- **Hook Fix:** Viewers are dropping off because the opening spends too much time on unnecessary background details. Cut the intro fluff entirely, start directly with the chilling moment Ahiravan captures Ram and Lakshman in the dead of night, and tease the terrifying Panchmukhi form within the first 3 seconds.
+- **Suggested Title:** पाताल लोक में श्रीराम-लक्ष्मण का अपहरण! क्यों लिया हनुमान जी ने पंचमुखी अवतार?
+- **Thumbnail Overlay:** `पंचमुखी अवतार का रहस्य` — पृष्ठभूमि को गहरा और रहस्यमयी (गहरा लाल, काला और अग्नि की चिंगारियों वाला पाताल लोक जैसा) रखें। बाईं ओर श्रीराम और लक्ष्मण को जंजीरों में बंधे हुए और पीछे अहिरावण की डरावनी परछाईं दिखाएं। दाईं ओर चमकते सुनहरे और भगवा आभामंडल में पंचमुखी हनुमान जी का अत्यंत क्रोधित और तेजस्वी (रौद्र रूप) चेहरा रखें, जिनकी आंखें चमक रही हों। टेक्स्ट को मोटे पीले और सफेद रंग में काली आउटलाइन के साथ ऊपर या मध्य में स्पष्ट लगाएं ताकि हाई-कंट्रास्ट बने।
+- **Hook Fix:** 23.2% रिटेंशन का मुख्य कारण वीडियो के शुरुआती 15-30 सेकंड में धीमी शुरुआत, चैनल इंट्रो या पुरानी कहानी दोहराना है। दर्शक तुरंत रहस्य जानना चाहते हैं। पहले 3 सेकंड में किसी भी लोगो या अभिवादन को हटाकर सीधे नाटकीय हुक से शुरू करें, जैसे: 'स्वयं भगवान श्रीराम की कुछ ही पलों में बलि चढ़ने वाली थी, लेकिन एक साथ 5 दिशाओं के 5 दीपक बुझाने के लिए हनुमान जी को अपना सबसे अद्भुत और रौद्र रूप लेना पड़ा!' इसके तुरंत बाद विजुअल्स के साथ मुख्य कथा पर आएं।
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `o33vj1fuyc0` — अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? गुप्त सच
 - **Format:** long_form (590s) | **Views:** 0 | **Retention:** 0.0% | **SEO Score:** 98/100
 - **Why it's not working:** LOW_CTR_LONG_FORM: Long-form title/thumbnail not attracting clicks
-- **Suggested Title:** हनुमान चालीसा सुनते ही यमदूत क्यों भागे? जानिए अंतिम समय का गुप्त सच!
-- **Thumbnail Overlay:** `यमदूत क्यों कांप उठे?` — पृष्ठभूमि में गहरा काला और लाल रंग रखें। यमदूत के चेहरे पर डर और अचरज के भाव हों। सामने श्री हनुमान जी का दिव्य सुनहरी चमक वाला रूप हो। पीले और सफेद रंग में बोल्ड हिंदी टेक्स्ट का उपयोग करें।
-- **Hook Fix:** शुरुआती 3 सेकंड में बिना किसी भूमिका के सीधे यमराज/यमदूत के भयभीत दृश्य और हनुमान चालीसा की तीव्र दिव्य ध्वनि बजाएं ताकि दर्शक तुरंत वीडियो से जुड़ जाएं।
+- **Suggested Title:** अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? गुप्त सच
+- **Thumbnail Overlay:** `यह गुप्त सच!` — High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.
+- **Hook Fix:** Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds.
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `Gf7TSIvHdrM` — अंतिम सांस में यह चालीसा सुनते ही यमदूत क्यों भागे? #Shorts
@@ -89,34 +97,40 @@
 - **Edit Applied Live:** NO (suggestion only)
 
 ### `Y19glFQhSOI` — मांस खाने का खतरनाक सच! #Shorts
-- **Format:** shorts (47s) | **Views:** 31 | **Retention:** 65.5% | **SEO Score:** 93/100
+- **Format:** shorts (47s) | **Views:** 31 | **Retention:** 68.1% | **SEO Score:** 93/100
 - **Why it's not working:** LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling; THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 48.8) — boost golden/saffron glow
 - **Suggested Title:** मांस खाने का खतरनाक सच! #Shorts
 - **Thumbnail Overlay:** `यह गुप्त सच!` — High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.
 - **Hook Fix:** Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds.
 - **Edit Applied Live:** NO (suggestion only)
 
-### `OtvgJqS6W10` — मृत्यु के बाद अकेला क्यों? #Shorts
-- **Format:** shorts (59s) | **Views:** 21 | **Retention:** 26.8% | **SEO Score:** 85/100
-- **Why it's not working:** LOW_VIEWS_OR_WEAK_HOOK: Low Short reach after 48h — hook or title failed to stop scrolling; RETENTION_DROP: Avg view 26.8% < 45% target — tighten opening 3 seconds & pacing; OVER_DURATION_SHORT: 59s exceeds winning 35-43s sweet spot; THUMBNAIL_WEAKNESS: Thumbnail too dark (brightness 39.2) — boost golden/saffron glow
-- **Suggested Title:** मृत्यु के बाद अकेला क्यों? #Shorts
-- **Thumbnail Overlay:** `यह गुप्त सच!` — High-contrast saffron/gold glow behind central deity or symbol, bold yellow Devanagari text (3 words max) with dark drop shadow, shocked/divine focal expression.
-- **Hook Fix:** Open immediately with a direct 'क्या आप जानते हैं...' question in the first 2.5 seconds and cut straight to the twist before 8 seconds.
-- **Edit Applied Live:** NO (suggestion only)
-
 ## Top Winning Videos
 
-- **`UxS_tMrcqFk`** (738 views, 57.6% retention, SEO 100/100): मां के आंसुओं से प्रकट 12वां ज्योतिर्लिंग! #Shorts
-- **`KTG0OOlbxQE`** (1949 views, 65.7% retention, SEO 100/100): महाकाल को ताज़ा चिता की भस्म क्यों चढ़ती है? #Shorts
+_No winners flagged yet._
 
 ## New Viral Content Ideas
+
+### 13 दिनों में यह 1 भूल से आत्मा बनेगी प्रेत! #Shorts
+- **Long Companion:** ग़रुड़ पुराण: 13 दिनों के दौरान परिवार की 1 भूल से आत्मा को क्यों भुगतनी पड़ती है भयानक पीड़ा?
+- **Hook:** मृत्यु के 13 दिनों तक घर में यह काम कभी मत करना, वरना यमदूत आत्मा को सीधे प्रेत योनि में फेंक देंगे!
+- **Why Viral:** यह विचार '1 गलती से नुकसान' वाले वायरल पैटर्न पर आधारित है और गरुड़ पुराण के श्राद्ध नियमों पर लोगों की गहरी जिज्ञासा का लाभ उठाता है।
+
+### मृत्यु से 6 महीने पहले यमराज का पहला संकेत! #Shorts
+- **Long Companion:** मृत्यु से ठीक 6 महीने पहले यमराज इंसान को देते हैं यह 4 गुप्त संकेत: गरुड़ पुराण का बड़ा खुलासा!
+- **Hook:** अगर तेल या पानी में अपनी परछाईं बिना सिर की दिखे, तो समझ जाना यमराज ने बुलावा भेज दिया है!
+- **Why Viral:** मृत्यु के संकेतों पर आधारित विषय ऑडियंस में तुरंत भय और उत्सुकता जगाते हैं, जिससे 35-40 सेकंड का ऑडियंस रिटेंशन बहुत उच्च रहता है।
+
+### यमराज की असिपत्रवन सजा: इस 1 पाप का फल! #Shorts
+- **Long Companion:** चित्रगुप्त की बही का सबसे खौफनाक पन्ना: जानिए किस 1 पाप के लिए असिपत्रवन नरक में मिलती है चीरने की सजा?
+- **Hook:** सावधान! धोखा देने वालों के लिए यमराज ने बनाया है असिपत्रवन नरक, जहाँ पेड़ के पत्ते भी तलवार बनकर शरीर काटते हैं!
+- **Why Viral:** विशिष्ट नरक और यमराज की सजाओं पर बने शॉट्स में विजुअल इमेजरी मजबूत होती है, जो उच्च वॉच-टाइम और शेयरिंग को बढ़ावा देती है।
 
 ## Automation & Growth Pack Summary
 
 - **A/B Title Experiments:** evaluated=0, wins=0, rollbacks=0
-- **Shorts→Long Funnel:** checked=10, missing_cta=5, comments_posted=0
+- **Shorts→Long Funnel:** checked=10, missing_cta=7, comments_posted=0
 - **Workflow Watchdog:** `HEALTHY` (runs_24h=3, failed_24h=0, issue_opened=False)
-- **Queue Prioritizer:** deduped=0, pending_sorted=51
-- **Hook Pre-Flight Grader:** graded=51, rewritten=0
-- **Outlier Benchmark:** channel_curiosity=72% vs niche=67% | Channel title structure matches or exceeds niche outlier benchmark.
+- **Queue Prioritizer:** deduped=0, pending_sorted=54
+- **Hook Pre-Flight Grader:** graded=54, rewritten=0
+- **Outlier Benchmark:** channel_curiosity=78% vs niche=67% | Channel title structure matches or exceeds niche outlier benchmark.
 - **Digest Alerts:** configured=False, sent=[]
