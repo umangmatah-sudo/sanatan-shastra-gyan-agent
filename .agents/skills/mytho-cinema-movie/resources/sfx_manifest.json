@@ -1,0 +1,28 @@
+{
+  "base_dir": "assets/sfx_custom",
+  "fallback_dir": "assets/sfx",
+  "ambient_beds": {
+    "action": "ambient_dark.wav",
+    "documentary": "ambient_heaven.wav",
+    "default": "tanpura_c3.wav"
+  },
+  "tags": {
+    "boom": "bass_drop.wav",
+    "bass_drop": "bass_drop.wav",
+    "thunder": "thunder_boom.wav",
+    "wind": "wind_howl.wav",
+    "fire": "fire_crackle.wav",
+    "sword": "sword_clash.wav",
+    "hit": "war_drum.wav",
+    "war_drum": "war_drum.wav",
+    "horn": "epic_horn.wav",
+    "chant": "crowd_roar.wav",
+    "crowd": "crowd_roar.wav",
+    "bell": "ghanta.wav",
+    "ghanta": "ghanta.wav",
+    "conch": "shankh.wav",
+    "shankh": "shankh.wav",
+    "whoosh": "whoosh.wav",
+    "riser": "riser.wav"
+  }
+}
