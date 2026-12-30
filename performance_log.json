@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-29T12:09:54.344794+00:00",
+  "synced_at": "2026-12-30T11:40:04.805869+00:00",
   "total_videos": 58,
   "clusters": {
     "legacy": {
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 36,
+      "total_views": 37,
       "total_likes": 1,
-      "avg_views": 36.0,
-      "like_view_ratio": 0.0278
+      "avg_views": 37.0,
+      "like_view_ratio": 0.027
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -95,9 +95,9 @@
     },
     "garuda_purana_hanuman_chalisa_death_20261223": {
       "videos": 2,
-      "total_views": 0,
+      "total_views": 8,
       "total_likes": 0,
-      "avg_views": 0.0,
+      "avg_views": 4.0,
       "like_view_ratio": 0.0
     },
     "panchmukhi_hanuman_ahiravan_mgr": {
@@ -109,55 +109,55 @@
     },
     "cluster_garuda_purana_vaitarani_20261225": {
       "videos": 2,
-      "total_views": 5,
+      "total_views": 6,
       "total_likes": 0,
-      "avg_views": 2.5,
+      "avg_views": 3.0,
       "like_view_ratio": 0.0
     },
     "garuda_shani_karma_20261226": {
       "videos": 1,
-      "total_views": 0,
+      "total_views": 9,
       "total_likes": 0,
-      "avg_views": 0.0,
+      "avg_views": 9.0,
       "like_view_ratio": 0.0
     },
     "garuda_purana_yamraj_narak_mysteries": {
       "videos": 2,
-      "total_views": 74,
+      "total_views": 82,
       "total_likes": 1,
-      "avg_views": 37.0,
-      "like_view_ratio": 0.0135
+      "avg_views": 41.0,
+      "like_view_ratio": 0.0122
     },
     "garuda_shiva_yamdoot_20261228": {
       "videos": 2,
-      "total_views": 3,
-      "total_likes": 0,
-      "avg_views": 1.5,
-      "like_view_ratio": 0.0
+      "total_views": 12,
+      "total_likes": 1,
+      "avg_views": 6.0,
+      "like_view_ratio": 0.0833
     },
     "garuda_purana_saphala_ekadashi_2026_w53": {
       "videos": 2,
-      "total_views": 62,
-      "total_likes": 1,
-      "avg_views": 31.0,
-      "like_view_ratio": 0.0161
+      "total_views": 71,
+      "total_likes": 2,
+      "avg_views": 35.5,
+      "like_view_ratio": 0.0282
     }
   },
   "format_summary": {
     "long_form": {
       "count": 21,
-      "total_views": 917,
-      "avg_views": 43.67,
-      "avg_like_ratio": 0.0229,
-      "avg_view_percentage": 33.41,
-      "total_subscribers_gained": 1
+      "total_views": 932,
+      "avg_views": 44.38,
+      "avg_like_ratio": 0.0236,
+      "avg_view_percentage": 33.54,
+      "total_subscribers_gained": 2
     },
     "shorts": {
       "count": 37,
-      "total_views": 9212,
-      "avg_views": 248.97,
-      "avg_like_ratio": 0.0665,
-      "avg_view_percentage": 53.12,
+      "total_views": 9242,
+      "avg_views": 249.78,
+      "avg_like_ratio": 0.0664,
+      "avg_view_percentage": 54.66,
       "total_subscribers_gained": 29
     }
   },
@@ -206,7 +206,7 @@
   "top_retained_shorts": [
     {
       "video_id": "1meRUXwSLNI",
-      "title": "12 ज्योतिर्लिंगों का ऐसा रहस्य जो कोई नहीं जानता! #Shorts",
+      "title": "12 ज्योतिर्लिंगों में सबसे पहला कैसे प्रकट हुआ? #Shorts",
       "cluster_id": "legacy",
       "role": "shorts",
       "format": "shorts",
@@ -232,9 +232,9 @@
       "likes": 214,
       "comments": 1,
       "like_view_ratio": 0.1098,
-      "avg_view_percentage": 65.71,
+      "avg_view_percentage": 65.85,
       "avg_view_duration_sec": 25.0,
-      "watch_minutes": 444.0,
+      "watch_minutes": 445.0,
       "subscribers_gained": 11,
       "published_at": "2026-12-07T19:38:54Z"
     },
@@ -302,9 +302,9 @@
       "likes": 214,
       "comments": 1,
       "like_view_ratio": 0.1098,
-      "avg_view_percentage": 65.71,
+      "avg_view_percentage": 65.85,
       "avg_view_duration_sec": 25.0,
-      "watch_minutes": 444.0,
+      "watch_minutes": 445.0,
       "subscribers_gained": 11,
       "published_at": "2026-12-07T19:38:54Z"
     },
@@ -446,7 +446,7 @@
     },
     {
       "video_id": "1meRUXwSLNI",
-      "title": "12 ज्योतिर्लिंगों का ऐसा रहस्य जो कोई नहीं जानता! #Shorts",
+      "title": "12 ज्योतिर्लिंगों में सबसे पहला कैसे प्रकट हुआ? #Shorts",
       "cluster_id": "legacy",
       "role": "shorts",
       "format": "shorts",
@@ -497,7 +497,7 @@
     },
     {
       "video_id": "_xvBxZ4RF14",
-      "title": "हनुमान जी की 8 सिद्धियां कैसे मिलती हैं? 😱 गुप्त रहस्य",
+      "title": "हनुमान जी को 8 सिद्धियां कैसे मिलीं? माता सीता के वरदान का सच",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
@@ -506,15 +506,15 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0167,
-      "avg_view_percentage": 37.07,
-      "avg_view_duration_sec": 187.0,
+      "avg_view_percentage": 36.35,
+      "avg_view_duration_sec": 183.0,
       "watch_minutes": 320.0,
       "subscribers_gained": 1,
       "published_at": "2026-12-07T09:38:49Z"
     },
     {
       "video_id": "wateturWgWM",
-      "title": "जगन्नाथ रथ यात्रा का वह रहस्य जो कोई नहीं जानता #Shorts",
+      "title": "जगन्नाथ रथ यात्रा की मूर्तियाँ अधूरी क्यों हैं? #Shorts",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
@@ -531,7 +531,7 @@
     },
     {
       "video_id": "Favi-v2VVec",
-      "title": "अग्निस्तंभ और महाकाल भस्म आरती का गुप्त सच! | 12 ज्योतिर्लिंग",
+      "title": "महाकाल को ताज़ा चिता की भस्म क्यों चढ़ती है? 12 ज्योतिर्लिंग | Shiv Purana",
       "cluster_id": "jyotirlinga_rudra_mysteries_20261208",
       "role": "long_1",
       "format": "long_form",
@@ -547,6 +547,23 @@
       "published_at": "2026-12-08T05:40:13Z"
     },
     {
+      "video_id": "5PaCo51IdwY",
+      "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? यमलोक की ख़ौफ़नाक सजाएं!",
+      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 411.0,
+      "views": 79,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 35.12,
+      "avg_view_duration_sec": 144.0,
+      "watch_minutes": 39.0,
+      "subscribers_gained": 1,
+      "published_at": "2026-12-27T17:37:10Z"
+    },
+    {
       "video_id": "cd7GmSt0u7E",
       "title": "मंदिर में मूर्ति की प्राण प्रतिष्ठा का असली रहस्य! #Shorts",
       "cluster_id": "legacy",
@@ -557,28 +574,11 @@
       "likes": 3,
       "comments": 1,
       "like_view_ratio": 0.0395,
-      "avg_view_percentage": 59.91,
-      "avg_view_duration_sec": 41.0,
-      "watch_minutes": 16.0,
+      "avg_view_percentage": 61.76,
+      "avg_view_duration_sec": 43.0,
+      "watch_minutes": 17.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-05T21:52:07Z"
-    },
-    {
-      "video_id": "5PaCo51IdwY",
-      "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? यमलोक की ख़ौफ़नाक सजाएं!",
-      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 411.0,
-      "views": 71,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-27T17:37:10Z"
     },
     {
       "video_id": "cslWiHlUPWw",
@@ -587,10 +587,10 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 458.0,
-      "views": 62,
-      "likes": 1,
+      "views": 67,
+      "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0161,
+      "like_view_ratio": 0.0299,
       "avg_view_percentage": 0.0,
       "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
@@ -684,7 +684,7 @@
     },
     {
       "video_id": "TgFyZVi73Ns",
-      "title": "श्री कृष्ण जन्म का वह रहस्य जो कोई नहीं जानता #Shorts",
+      "title": "श्रीकृष्ण जन्म की रात जेल के ताले अपने आप कैसे खुले? #Shorts",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
@@ -717,8 +717,25 @@
       "published_at": "2026-12-21T12:11:00Z"
     },
     {
+      "video_id": "bKDqPiFjkWI",
+      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
+      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 297.0,
+      "views": 37,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.027,
+      "avg_view_percentage": 16.01,
+      "avg_view_duration_sec": 47.0,
+      "watch_minutes": 24.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-16T12:30:09Z"
+    },
+    {
       "video_id": "N36x4S8Qo8s",
-      "title": "गीता उपदेश का वो गुप्त सच जो कोई नहीं बताता! श्रीकृष्ण ने यही दिन क्यों चुना?",
+      "title": "गीता उपदेश के लिए श्रीकृष्ण ने यही एक दिन क्यों चुना? | Bhagavad Gita",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
@@ -732,23 +749,6 @@
       "watch_minutes": 68.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:18Z"
-    },
-    {
-      "video_id": "bKDqPiFjkWI",
-      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
-      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 297.0,
-      "views": 36,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.0278,
-      "avg_view_percentage": 16.47,
-      "avg_view_duration_sec": 48.0,
-      "watch_minutes": 24.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-16T12:30:09Z"
     },
     {
       "video_id": "4tYADQ89Cew",
@@ -955,8 +955,42 @@
       "published_at": "2026-12-16T13:30:06Z"
     },
     {
+      "video_id": "FOvT8GTTYLA",
+      "title": "मृत्यु के समय पापी आत्मा को यमदूत कहाँ से घसीटते हैं? #Shorts",
+      "cluster_id": "garuda_shani_karma_20261226",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 45.0,
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-29T13:36:02Z"
+    },
+    {
+      "video_id": "mLgQU117VcI",
+      "title": "मरते समय रुद्राक्ष पहनने से यमदूत क्यों भागते हैं? #Shorts",
+      "cluster_id": "garuda_shiva_yamdoot_20261228",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 47.0,
+      "views": 9,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.1111,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-29T14:43:38Z"
+    },
+    {
       "video_id": "HE8wzTeFwZs",
-      "title": "जब विष्णु को महादेव के क्रोध से कांपना पड़ा: गुप्त सच!",
+      "title": "जब भगवान विष्णु भी महादेव के क्रोध से कांप उठे! | Shiv Purana",
       "cluster_id": "cluster_devi_shaktipeeth_20261211",
       "role": "long_1",
       "format": "long_form",
@@ -972,8 +1006,25 @@
       "published_at": "2026-12-12T12:30:52Z"
     },
     {
+      "video_id": "Gf7TSIvHdrM",
+      "title": "अंतिम सांस में यह चालीसा सुनते ही यमदूत क्यों भागे? #Shorts",
+      "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 46.0,
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-29T14:43:25Z"
+    },
+    {
       "video_id": "P9gCaJRaTpI",
-      "title": "इन्द्रप्रस्थ और पुराना किला का असली रहस्य | Mahabharat History",
+      "title": "पुराना किला और महाभारत के इन्द्रप्रस्थ का असली सबूत! #Shorts",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
@@ -989,8 +1040,25 @@
       "published_at": "2026-12-06T08:17:47Z"
     },
     {
+      "video_id": "5bkWPJKgoI8",
+      "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
+      "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 44.0,
+      "views": 6,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 13.65,
+      "avg_view_duration_sec": 6.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T20:16:43Z"
+    },
+    {
       "video_id": "tYCd7eCLVdg",
-      "title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? गुप्त सच!",
+      "title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? ऋषियों के श्राप की कथा",
       "cluster_id": "hanuman_chiranjeevi_01",
       "role": "long_1",
       "format": "long_form",
@@ -1035,13 +1103,13 @@
       "like_view_ratio": 0.0,
       "avg_view_percentage": 19.03,
       "avg_view_duration_sec": 89.0,
-      "watch_minutes": 5.0,
+      "watch_minutes": 6.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-18T12:30:24Z"
     },
     {
       "video_id": "Qn3eiRhnG_0",
-      "title": "गीता में श्रीकृष्ण ने महादेव का कौन सा गुप्त रहस्य बताया? #Shorts",
+      "title": "गीता में श्रीकृष्ण ने महादेव के बारे में क्या कहा? #Shorts",
       "cluster_id": "legacy",
       "role": "shorts",
       "format": "shorts",
@@ -1057,21 +1125,21 @@
       "published_at": "2026-12-18T08:34:58Z"
     },
     {
-      "video_id": "5bkWPJKgoI8",
-      "title": "वैतरणी नदी में उबलता रक्त क्यों बहता है? #Shorts",
-      "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
-      "role": "short_2",
+      "video_id": "021TtfOT1Jk",
+      "title": "सफला एकादशी पर यमदूत क्यों कांपने लगते हैं? #Shorts",
+      "cluster_id": "garuda_purana_saphala_ekadashi_2026_w53",
+      "role": "short_1",
       "format": "shorts",
-      "duration_sec": 44.0,
-      "views": 5,
+      "duration_sec": 50.0,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 13.65,
-      "avg_view_duration_sec": 6.0,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
-      "published_at": "2026-12-24T20:16:43Z"
+      "published_at": "2026-12-29T14:43:17Z"
     },
     {
       "video_id": "9hAiSEhiIP0",
@@ -1118,8 +1186,8 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.3333,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
+      "avg_view_percentage": 101.74,
+      "avg_view_duration_sec": 46.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-27T18:00:33Z"
@@ -1135,9 +1203,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 55.27,
+      "avg_view_duration_sec": 23.0,
+      "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-27T19:17:08Z"
     },
@@ -1160,7 +1228,7 @@
     },
     {
       "video_id": "-whpftm0Knw",
-      "title": "विष्णु पुराण की गुप्त कथा",
+      "title": "सुदर्शन चक्र से देवता भी क्यों डरते थे? विष्णु पुराण की कथा #Shorts",
       "cluster_id": "vishnu_puran_sudarshan_chakra_secrets",
       "role": "long_1",
       "format": "long_form",
@@ -1176,30 +1244,13 @@
       "published_at": "2026-12-17T12:30:00Z"
     },
     {
-      "video_id": "Gf7TSIvHdrM",
-      "title": "अंतिम सांस में यह चालीसा सुनते ही यमदूत क्यों भागे? #Shorts",
-      "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 46.0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-22T18:49:43Z"
-    },
-    {
       "video_id": "o33vj1fuyc0",
-      "title": "अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? गुप्त सच",
+      "title": "अंतिम सांस में हनुमान चालीसा बजते ही यमदूत क्यों कांप उठे? | Garuda Purana",
       "cluster_id": "garuda_purana_hanuman_chalisa_death_20261223",
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 590.0,
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
@@ -1207,11 +1258,11 @@
       "avg_view_duration_sec": 0.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
-      "published_at": "2026-12-23T18:16:15Z"
+      "published_at": "2026-12-29T14:43:41Z"
     },
     {
       "video_id": "EtEtG7chV3Y",
-      "title": "वैतरणी का गुप्त सच",
+      "title": "वैतरणी नदी का ख़ौफ़: पापी आत्मा को यहाँ क्या सज़ा मिलती है? | Garuda Purana",
       "cluster_id": "cluster_garuda_purana_vaitarani_20261225",
       "role": "long_1",
       "format": "long_form",
@@ -1225,57 +1276,6 @@
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-25T17:52:03Z"
-    },
-    {
-      "video_id": "FOvT8GTTYLA",
-      "title": "मृत्यु के समय पापी आत्मा को यमदूत कहाँ से घसीटते हैं? #Shorts",
-      "cluster_id": "garuda_shani_karma_20261226",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 45.0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-25T20:14:47Z"
-    },
-    {
-      "video_id": "021TtfOT1Jk",
-      "title": "सफला एकादशी पर यमदूत क्यों कांपने लगते हैं? #Shorts",
-      "cluster_id": "garuda_purana_saphala_ekadashi_2026_w53",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 50.0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-28T22:02:42Z"
-    },
-    {
-      "video_id": "mLgQU117VcI",
-      "title": "मृत्यु के वक्त यमदूत इस 1 इंसान से दूर क्यों भागते हैं? #Shorts",
-      "cluster_id": "garuda_shiva_yamdoot_20261228",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 47.0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-29T00:09:06Z"
     }
   ]
 }
