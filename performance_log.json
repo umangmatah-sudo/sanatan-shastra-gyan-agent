@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-30T11:40:04.805869+00:00",
+  "synced_at": "2026-12-31T12:00:38.469899+00:00",
   "total_videos": 58,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6574,
+      "total_views": 6575,
       "total_likes": 337,
-      "avg_views": 252.85,
+      "avg_views": 252.88,
       "like_view_ratio": 0.0513
     },
     "jyotirlinga_rudra_mysteries_20261208": {
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 78,
+      "total_views": 79,
       "total_likes": 1,
-      "avg_views": 39.0,
-      "like_view_ratio": 0.0128
+      "avg_views": 39.5,
+      "like_view_ratio": 0.0127
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -102,9 +102,9 @@
     },
     "panchmukhi_hanuman_ahiravan_mgr": {
       "videos": 1,
-      "total_views": 17,
+      "total_views": 19,
       "total_likes": 0,
-      "avg_views": 17.0,
+      "avg_views": 19.0,
       "like_view_ratio": 0.0
     },
     "cluster_garuda_purana_vaitarani_20261225": {
@@ -123,39 +123,39 @@
     },
     "garuda_purana_yamraj_narak_mysteries": {
       "videos": 2,
-      "total_views": 82,
+      "total_views": 92,
       "total_likes": 1,
-      "avg_views": 41.0,
-      "like_view_ratio": 0.0122
+      "avg_views": 46.0,
+      "like_view_ratio": 0.0109
     },
     "garuda_shiva_yamdoot_20261228": {
       "videos": 2,
-      "total_views": 12,
+      "total_views": 20,
       "total_likes": 1,
-      "avg_views": 6.0,
-      "like_view_ratio": 0.0833
+      "avg_views": 10.0,
+      "like_view_ratio": 0.05
     },
     "garuda_purana_saphala_ekadashi_2026_w53": {
       "videos": 2,
-      "total_views": 71,
+      "total_views": 75,
       "total_likes": 2,
-      "avg_views": 35.5,
-      "like_view_ratio": 0.0282
+      "avg_views": 37.5,
+      "like_view_ratio": 0.0267
     }
   },
   "format_summary": {
     "long_form": {
       "count": 21,
-      "total_views": 932,
-      "avg_views": 44.38,
-      "avg_like_ratio": 0.0236,
-      "avg_view_percentage": 33.54,
+      "total_views": 948,
+      "avg_views": 45.14,
+      "avg_like_ratio": 0.0232,
+      "avg_view_percentage": 32.72,
       "total_subscribers_gained": 2
     },
     "shorts": {
       "count": 37,
-      "total_views": 9242,
-      "avg_views": 249.78,
+      "total_views": 9252,
+      "avg_views": 250.05,
       "avg_like_ratio": 0.0664,
       "avg_view_percentage": 54.66,
       "total_subscribers_gained": 29
@@ -181,9 +181,9 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6574,
+      "total_views": 6575,
       "total_likes": 337,
-      "avg_views": 252.85,
+      "avg_views": 252.88,
       "like_view_ratio": 0.0513
     },
     {
@@ -506,11 +506,28 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0167,
-      "avg_view_percentage": 36.35,
-      "avg_view_duration_sec": 183.0,
-      "watch_minutes": 320.0,
+      "avg_view_percentage": 35.72,
+      "avg_view_duration_sec": 180.0,
+      "watch_minutes": 321.0,
       "subscribers_gained": 1,
       "published_at": "2026-12-07T09:38:49Z"
+    },
+    {
+      "video_id": "5PaCo51IdwY",
+      "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? यमलोक की ख़ौफ़नाक सजाएं!",
+      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 411.0,
+      "views": 88,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 31.65,
+      "avg_view_duration_sec": 130.0,
+      "watch_minutes": 82.0,
+      "subscribers_gained": 1,
+      "published_at": "2026-12-27T17:37:10Z"
     },
     {
       "video_id": "wateturWgWM",
@@ -547,36 +564,19 @@
       "published_at": "2026-12-08T05:40:13Z"
     },
     {
-      "video_id": "5PaCo51IdwY",
-      "title": "मृत्यु के बाद आत्मा के साथ क्या होता है? यमलोक की ख़ौफ़नाक सजाएं!",
-      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 411.0,
-      "views": 79,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 35.12,
-      "avg_view_duration_sec": 144.0,
-      "watch_minutes": 39.0,
-      "subscribers_gained": 1,
-      "published_at": "2026-12-27T17:37:10Z"
-    },
-    {
       "video_id": "cd7GmSt0u7E",
       "title": "मंदिर में मूर्ति की प्राण प्रतिष्ठा का असली रहस्य! #Shorts",
       "cluster_id": "legacy",
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 76,
+      "views": 77,
       "likes": 3,
       "comments": 1,
-      "like_view_ratio": 0.0395,
-      "avg_view_percentage": 61.76,
-      "avg_view_duration_sec": 43.0,
-      "watch_minutes": 17.0,
+      "like_view_ratio": 0.039,
+      "avg_view_percentage": 63.93,
+      "avg_view_duration_sec": 44.0,
+      "watch_minutes": 18.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-05T21:52:07Z"
     },
@@ -587,13 +587,13 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 458.0,
-      "views": 67,
+      "views": 71,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0299,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "like_view_ratio": 0.0282,
+      "avg_view_percentage": 20.39,
+      "avg_view_duration_sec": 93.0,
+      "watch_minutes": 93.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-28T21:44:44Z"
     },
@@ -604,10 +604,10 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 54.0,
-      "views": 57,
+      "views": 58,
       "likes": 1,
       "comments": 1,
-      "like_view_ratio": 0.0175,
+      "like_view_ratio": 0.0172,
       "avg_view_percentage": 55.83,
       "avg_view_duration_sec": 30.0,
       "watch_minutes": 12.0,
@@ -727,8 +727,8 @@
       "likes": 1,
       "comments": 0,
       "like_view_ratio": 0.027,
-      "avg_view_percentage": 16.01,
-      "avg_view_duration_sec": 47.0,
+      "avg_view_percentage": 15.54,
+      "avg_view_duration_sec": 46.0,
       "watch_minutes": 24.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:09Z"
@@ -870,6 +870,23 @@
       "published_at": "2026-12-17T17:17:15Z"
     },
     {
+      "video_id": "Xo5WhBW-AY8",
+      "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
+      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 393.0,
+      "views": 19,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 23.2,
+      "avg_view_duration_sec": 91.0,
+      "watch_minutes": 18.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T18:02:28Z"
+    },
+    {
       "video_id": "0rEeH_KIda0",
       "title": "गीता के वो 3 श्लोक जो सब बदल दें #Shorts",
       "cluster_id": "legacy",
@@ -887,21 +904,21 @@
       "published_at": "2026-12-06T02:57:51Z"
     },
     {
-      "video_id": "Xo5WhBW-AY8",
-      "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
-      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 393.0,
-      "views": 17,
-      "likes": 0,
+      "video_id": "mLgQU117VcI",
+      "title": "मरते समय रुद्राक्ष पहनने से यमदूत क्यों भागते हैं? #Shorts",
+      "cluster_id": "garuda_shiva_yamdoot_20261228",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 47.0,
+      "views": 15,
+      "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 23.2,
-      "avg_view_duration_sec": 91.0,
-      "watch_minutes": 18.0,
+      "like_view_ratio": 0.0667,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
       "subscribers_gained": 0,
-      "published_at": "2026-12-24T18:02:28Z"
+      "published_at": "2026-12-29T14:43:38Z"
     },
     {
       "video_id": "X1YVPuJgJak",
@@ -970,23 +987,6 @@
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-29T13:36:02Z"
-    },
-    {
-      "video_id": "mLgQU117VcI",
-      "title": "मरते समय रुद्राक्ष पहनने से यमदूत क्यों भागते हैं? #Shorts",
-      "cluster_id": "garuda_shiva_yamdoot_20261228",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 47.0,
-      "views": 9,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.1111,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-29T14:43:38Z"
     },
     {
       "video_id": "HE8wzTeFwZs",
@@ -1125,6 +1125,40 @@
       "published_at": "2026-12-18T08:34:58Z"
     },
     {
+      "video_id": "SlgNhBqeO-4",
+      "title": "मरते समय यमदूत इस 1 इंसान से क्यों कांपते हैं? #Shorts",
+      "cluster_id": "garuda_shiva_yamdoot_20261228",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 43.0,
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 55.27,
+      "avg_view_duration_sec": 23.0,
+      "watch_minutes": 1.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-27T19:17:08Z"
+    },
+    {
+      "video_id": "65BIEqFqKRg",
+      "title": "यमराज की 3 ख़ौफ़नाक सजाएं! #Shorts",
+      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 46.0,
+      "views": 4,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.25,
+      "avg_view_percentage": 101.74,
+      "avg_view_duration_sec": 46.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-27T18:00:33Z"
+    },
+    {
       "video_id": "021TtfOT1Jk",
       "title": "सफला एकादशी पर यमदूत क्यों कांपने लगते हैं? #Shorts",
       "cluster_id": "garuda_purana_saphala_ekadashi_2026_w53",
@@ -1174,40 +1208,6 @@
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-20T14:52:36Z"
-    },
-    {
-      "video_id": "65BIEqFqKRg",
-      "title": "यमराज की 3 ख़ौफ़नाक सजाएं! #Shorts",
-      "cluster_id": "garuda_purana_yamraj_narak_mysteries",
-      "role": "short_1",
-      "format": "shorts",
-      "duration_sec": 46.0,
-      "views": 3,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.3333,
-      "avg_view_percentage": 101.74,
-      "avg_view_duration_sec": 46.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-27T18:00:33Z"
-    },
-    {
-      "video_id": "SlgNhBqeO-4",
-      "title": "मरते समय यमदूत इस 1 इंसान से क्यों कांपते हैं? #Shorts",
-      "cluster_id": "garuda_shiva_yamdoot_20261228",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 43.0,
-      "views": 3,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 55.27,
-      "avg_view_duration_sec": 23.0,
-      "watch_minutes": 1.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-27T19:17:08Z"
     },
     {
       "video_id": "Ed12nAid4N4",

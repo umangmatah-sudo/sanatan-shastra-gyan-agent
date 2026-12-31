@@ -841,6 +841,62 @@
     "priority_score": 79.0
   },
   {
+    "cluster_id": "yamdoot_chitragupta_karma_mgr",
+    "sub_niche": "गरुड़ पुराण - चित्रगुप्त और कर्म लेखा",
+    "playlist_title": "गरुड़ पुराण के रहस्य और यमलोक यात्रा",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Combines psychological curiosity about hidden sins with strict Shastra accountability, ensuring high viewer engagement and retention.",
+    "long_1": {
+      "topic": "यमराज के दरबार में चित्रगुप्त कैसे खोलते हैं हर इंसान के एक-एक गुप्त पाप का चिट्ठा? गरुड़ पुराण का रहस्य",
+      "scripture_sources": "गरुड़ पुराण - चित्रगुप्त और कर्म लेखा",
+      "angle": "मृत्यु के ठीक बाद आत्मा का यमलोक पहुंचना और चित्रगुप्त द्वारा कर्मों के हिसाब से सजा तय करना",
+      "bridge_to_title": "यमराज के दरबार में चित्रगुप्त कैसे खोलते हैं हर इंसान के एक-एक गुप्त पाप का चिट्ठा? गरुड़ पुराण का रहस्य",
+      "bridge_to_hook": "आपकी कौन सी छुपकर की गई गलती चित्रगुप्त के मुख्य रजिस्टर में सीधे दर्ज हो रही है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "चित्रगुप्त कैसे लिखते हैं आपके हर एक सेकंड के कर्म का हिसाब? #Shorts",
+        "hook": "सांस लेते ही आपका हर पाप सीधे यमराज के कंप्यूटर यानी चित्रगुप्त के पास कैसे पहुंचता है?",
+        "core_fact": "गरुड़ पुराण बताता है कि मनुष्य के शरीर में विराजमान सूर्य, चंद्रमा और वायु देवता उसके हर गुप्त कर्म के साक्षी होते हैं, जिन्हें चित्रगुप्त पलभर में यमराज के सामने पेश करते हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "pind_daan_13_days_mgr",
+    "sub_niche": "गरुड़ पुराण - तेरहवीं और पिंड दान",
+    "playlist_title": "गरुड़ पुराण के रहस्य और यमलोक यात्रा",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Focuses on practical ritual mistakes and post-death timelines which consistently trigger massive curiosity and high shareability in the Sanatan audience.",
+    "long_1": {
+      "topic": "मृत्यु के बाद 13 दिनों तक घर में ही क्यों भटकती है आत्मा? पिंड दान बंद होने पर गरुड़ पुराण की चेतावनी",
+      "scripture_sources": "गरुड़ पुराण - तेरहवीं और पिंड दान",
+      "angle": "परिवार द्वारा 13 दिनों तक किए जाने वाले संस्कारों का महत्व और प्रेत योनि से मुक्ति का विधान",
+      "bridge_to_title": "मृत्यु के बाद 13 दिनों तक घर में ही क्यों भटकती है आत्मा? पिंड दान बंद होने पर गरुड़ पुराण की चेतावनी",
+      "bridge_to_hook": "अगर घर में तेरहवीं का संस्कार गलत तरीके से हो तो आत्मा का क्या हश्र होता है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "मृत्यु के बाद 13 दिन तक घर में ही क्यों रुकी रहती है आत्मा? #Shorts",
+        "hook": "शव जलाने के बाद भी 13 दिन तक आपके घर के दरवाज़े पर कौन सी आत्मा बैठी रहती है?",
+        "core_fact": "गरुड़ पुराण स्पष्ट कहता है कि शुरुआती 10 दिनों में पिंड दान से आत्मा को नया सूक्ष्म शरीर मिलता है, और 13वें दिन बिना संस्कार के आत्मा सीधे प्रेत योनि में फंस जाती है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
     "cluster_id": "dead_body_not_left_alone_2026",
     "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
     "playlist_title": "घर की परंपराएँ और विज्ञान",
