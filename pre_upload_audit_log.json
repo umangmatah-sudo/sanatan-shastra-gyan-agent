@@ -566,5 +566,36 @@
         "model": "gemini-3.5-flash"
       }
     }
+  },
+  {
+    "checked_at": "2027-01-01T19:25:48.846785+00:00",
+    "video": "final_upload.mp4",
+    "format": "shorts",
+    "duration_sec": 35.0,
+    "before_seo_score": 100,
+    "after_seo_score": 100,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [
+      "Injected channel subscribe CTA link into description"
+    ],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1080,
+        "h": 1920,
+        "brightness": 77.0,
+        "contrast": 61.8
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Clear readable Devanagari text with high-quality, visually relevant artwork depicting Garuda Purana divine judgment.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]

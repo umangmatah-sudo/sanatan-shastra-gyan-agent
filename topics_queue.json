@@ -4,7 +4,7 @@
     "sub_niche": "गरुड़ पुराण एवं एकादशी व्रत पापनाश रहस्य",
     "playlist_title": "गरुड़ पुराण और एकादशी व्रत का गुप्त रहस्य",
     "playlist_id": "PLNyOqoF_MM2o",
-    "status": "pending",
+    "status": "completed",
     "pack_type": "paired_duo",
     "source": "google_trends_watcher",
     "trend_driver": "january 2027 ekadashi web search surge",
@@ -26,7 +26,8 @@
       }
     ],
     "uploaded_ids": {
-      "long_1": "XzqAs_b-l1s"
+      "long_1": "XzqAs_b-l1s",
+      "short_1": "h_G-8TmBcSE"
     }
   },
   {
