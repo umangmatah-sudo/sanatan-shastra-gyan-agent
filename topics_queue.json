@@ -897,6 +897,62 @@
     "priority_score": 79.0
   },
   {
+    "cluster_id": "karma_punishments_mgr",
+    "sub_niche": "गरुड़ पुराण - नर्क की सजाएं",
+    "playlist_title": "नर्क और कर्म फल",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Utilizes the high-performing punishment angle and fear-inducing framing about specific sins that drive exceptional short retention and high click-through rates.",
+    "long_1": {
+      "topic": "जीवन के पापों की कौन सी 3 खौफनाक सजाएं मिलती हैं यमलोक में? गरुड़ पुराण",
+      "scripture_sources": "गरुड़ पुराण - नर्क की सजाएं",
+      "angle": "गुप्त पापों के लिए मिलने वाली नर्क की भयानक यातनाओं और कर्मों का हिसाब",
+      "bridge_to_title": "जीवन के पापों की कौन सी 3 खौफनाक सजाएं मिलती हैं यमलोक में? गरुड़ पुराण",
+      "bridge_to_hook": "क्या आप जानते हैं इस एक गलती की सजा सीधे नर्क की सबसे गहरी खाई में मिलती है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "नर्क की 3 खौफनाक सजाएं! #Shorts",
+        "hook": "इस एक पाप की सीधे नर्क में सजा मिलती है!",
+        "core_fact": "गरुड़ पुराण में वर्णन है कि दूसरों का हक मारने वालों को यमराज के दरबार में कुंभीपाक नर्क में खोलते हुए तेल में तड़पाया जाता है।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
+    "cluster_id": "vaitarani_river_mgr",
+    "sub_niche": "गरुड़ पुराण - वैतरणी नदी रहस्य",
+    "playlist_title": "यमलोक और वैतरणी नदी",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "youtube_manager",
+    "trend_driver": "Taps into graphic mythological imagery and ritual salvation solutions which historically achieve high engagement and loops on YouTube Shorts.",
+    "long_1": {
+      "topic": "वैतरणी नदी को पार करते समय आत्मा को क्यों मिलती है सबसे दर्दनाक सजा? गरुड़ पुराण",
+      "scripture_sources": "गरुड़ पुराण - वैतरणी नदी रहस्य",
+      "angle": "मवाद और खून से भरी वैतरणी नदी का रहस्य और उसे पार करने का एकमात्र नियम",
+      "bridge_to_title": "वैतरणी नदी को पार करते समय आत्मा को क्यों मिलती है सबसे दर्दनाक सजा? गरुड़ पुराण",
+      "bridge_to_hook": "मछली और मगरमच्छों से भरी उस खौफनाक नदी का सच क्या है जिसे पार करना असंभव है?"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "वैतरणी नदी पार करने का गुप्त सच! #Shorts",
+        "hook": "खून और मवाद की नदी पार करते वक्त क्या होता है?",
+        "core_fact": "गरुड़ पुराण के अनुसार वैतरणी नदी मवाद और रक्त से भरी होती है, जिसे पापी आत्माएं केवल गौदान के पुण्य से ही पार कर पाती हैं।",
+        "hook_score": 100
+      }
+    ],
+    "uploaded_ids": {},
+    "priority_score": 79.0
+  },
+  {
     "cluster_id": "dead_body_not_left_alone_2026",
     "sub_niche": "गरुड़ पुराण एवं अंतिम संस्कार नियम",
     "playlist_title": "घर की परंपराएँ और विज्ञान",

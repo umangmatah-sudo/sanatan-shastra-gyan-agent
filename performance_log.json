@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-12-31T12:00:38.469899+00:00",
+  "synced_at": "2027-01-01T12:23:08.821644+00:00",
   "total_videos": 58,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6575,
-      "total_likes": 337,
-      "avg_views": 252.88,
-      "like_view_ratio": 0.0513
+      "total_views": 6577,
+      "total_likes": 338,
+      "avg_views": 252.96,
+      "like_view_ratio": 0.0514
     },
     "jyotirlinga_rudra_mysteries_20261208": {
       "videos": 2,
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 37,
+      "total_views": 38,
       "total_likes": 1,
-      "avg_views": 37.0,
-      "like_view_ratio": 0.027
+      "avg_views": 38.0,
+      "like_view_ratio": 0.0263
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -88,10 +88,10 @@
     },
     "ashwatthama_curse_mystery_mgr": {
       "videos": 1,
-      "total_views": 31,
+      "total_views": 32,
       "total_likes": 2,
-      "avg_views": 31.0,
-      "like_view_ratio": 0.0645
+      "avg_views": 32.0,
+      "like_view_ratio": 0.0625
     },
     "garuda_purana_hanuman_chalisa_death_20261223": {
       "videos": 2,
@@ -102,9 +102,9 @@
     },
     "panchmukhi_hanuman_ahiravan_mgr": {
       "videos": 1,
-      "total_views": 19,
+      "total_views": 20,
       "total_likes": 0,
-      "avg_views": 19.0,
+      "avg_views": 20.0,
       "like_view_ratio": 0.0
     },
     "cluster_garuda_purana_vaitarani_20261225": {
@@ -130,34 +130,34 @@
     },
     "garuda_shiva_yamdoot_20261228": {
       "videos": 2,
-      "total_views": 20,
+      "total_views": 15,
       "total_likes": 1,
-      "avg_views": 10.0,
-      "like_view_ratio": 0.05
+      "avg_views": 7.5,
+      "like_view_ratio": 0.0667
     },
     "garuda_purana_saphala_ekadashi_2026_w53": {
       "videos": 2,
-      "total_views": 75,
+      "total_views": 76,
       "total_likes": 2,
-      "avg_views": 37.5,
-      "like_view_ratio": 0.0267
+      "avg_views": 38.0,
+      "like_view_ratio": 0.0263
     }
   },
   "format_summary": {
     "long_form": {
       "count": 21,
-      "total_views": 948,
-      "avg_views": 45.14,
-      "avg_like_ratio": 0.0232,
-      "avg_view_percentage": 32.72,
+      "total_views": 953,
+      "avg_views": 45.38,
+      "avg_like_ratio": 0.0241,
+      "avg_view_percentage": 31.39,
       "total_subscribers_gained": 2
     },
     "shorts": {
       "count": 37,
-      "total_views": 9252,
-      "avg_views": 250.05,
+      "total_views": 9248,
+      "avg_views": 249.95,
       "avg_like_ratio": 0.0664,
-      "avg_view_percentage": 54.66,
+      "avg_view_percentage": 66.11,
       "total_subscribers_gained": 29
     }
   },
@@ -181,10 +181,10 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6575,
-      "total_likes": 337,
-      "avg_views": 252.88,
-      "like_view_ratio": 0.0513
+      "total_views": 6577,
+      "total_likes": 338,
+      "avg_views": 252.96,
+      "like_view_ratio": 0.0514
     },
     {
       "cluster_id": "dwadashi_ekadashi_parana_secrets",
@@ -570,10 +570,10 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 77,
-      "likes": 3,
+      "views": 79,
+      "likes": 4,
       "comments": 1,
-      "like_view_ratio": 0.039,
+      "like_view_ratio": 0.0506,
       "avg_view_percentage": 63.93,
       "avg_view_duration_sec": 44.0,
       "watch_minutes": 18.0,
@@ -587,13 +587,13 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 458.0,
-      "views": 71,
+      "views": 72,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0282,
-      "avg_view_percentage": 20.39,
-      "avg_view_duration_sec": 93.0,
-      "watch_minutes": 93.0,
+      "like_view_ratio": 0.0278,
+      "avg_view_percentage": 21.0,
+      "avg_view_duration_sec": 96.0,
+      "watch_minutes": 103.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-28T21:44:44Z"
     },
@@ -723,13 +723,13 @@
       "role": "long_1",
       "format": "long_form",
       "duration_sec": 297.0,
-      "views": 37,
+      "views": 38,
       "likes": 1,
       "comments": 0,
-      "like_view_ratio": 0.027,
+      "like_view_ratio": 0.0263,
       "avg_view_percentage": 15.54,
       "avg_view_duration_sec": 46.0,
-      "watch_minutes": 24.0,
+      "watch_minutes": 25.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-16T12:30:09Z"
     },
@@ -768,6 +768,23 @@
       "published_at": "2026-12-07T03:54:04Z"
     },
     {
+      "video_id": "RGh9SSKy1-o",
+      "title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
+      "cluster_id": "ashwatthama_curse_mystery_mgr",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 43.0,
+      "views": 32,
+      "likes": 2,
+      "comments": 1,
+      "like_view_ratio": 0.0625,
+      "avg_view_percentage": 50.38,
+      "avg_view_duration_sec": 21.0,
+      "watch_minutes": 6.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-21T17:57:45Z"
+    },
+    {
       "video_id": "Y19glFQhSOI",
       "title": "मांस खाने का खतरनाक सच! #Shorts",
       "cluster_id": "legacy",
@@ -783,23 +800,6 @@
       "watch_minutes": 7.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-19T14:31:28Z"
-    },
-    {
-      "video_id": "RGh9SSKy1-o",
-      "title": "अश्वत्थामा की मणि क्यों छीनी गई? 3000 साल का श्राप 😱 #Shorts",
-      "cluster_id": "ashwatthama_curse_mystery_mgr",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 43.0,
-      "views": 31,
-      "likes": 2,
-      "comments": 1,
-      "like_view_ratio": 0.0645,
-      "avg_view_percentage": 50.38,
-      "avg_view_duration_sec": 21.0,
-      "watch_minutes": 6.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-21T17:57:45Z"
     },
     {
       "video_id": "3nocmVmwfco",
@@ -853,6 +853,23 @@
       "published_at": "2026-12-19T08:06:17Z"
     },
     {
+      "video_id": "Xo5WhBW-AY8",
+      "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
+      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 393.0,
+      "views": 20,
+      "likes": 0,
+      "comments": 0,
+      "like_view_ratio": 0.0,
+      "avg_view_percentage": 23.2,
+      "avg_view_duration_sec": 91.0,
+      "watch_minutes": 18.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-24T18:02:28Z"
+    },
+    {
       "video_id": "EvJoxb3DUcY",
       "title": "क्या सुदर्शन चक्र वास्तव में शिवजी का था? जानिए सच #Shorts",
       "cluster_id": "legacy",
@@ -870,23 +887,6 @@
       "published_at": "2026-12-17T17:17:15Z"
     },
     {
-      "video_id": "Xo5WhBW-AY8",
-      "title": "जब अहिरावण ने राम-लक्ष्मण को बाँधा: क्यों लिया पंचमुखी रूप?",
-      "cluster_id": "panchmukhi_hanuman_ahiravan_mgr",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 393.0,
-      "views": 19,
-      "likes": 0,
-      "comments": 0,
-      "like_view_ratio": 0.0,
-      "avg_view_percentage": 23.2,
-      "avg_view_duration_sec": 91.0,
-      "watch_minutes": 18.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-24T18:02:28Z"
-    },
-    {
       "video_id": "0rEeH_KIda0",
       "title": "गीता के वो 3 श्लोक जो सब बदल दें #Shorts",
       "cluster_id": "legacy",
@@ -902,23 +902,6 @@
       "watch_minutes": 3.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-06T02:57:51Z"
-    },
-    {
-      "video_id": "mLgQU117VcI",
-      "title": "मरते समय रुद्राक्ष पहनने से यमदूत क्यों भागते हैं? #Shorts",
-      "cluster_id": "garuda_shiva_yamdoot_20261228",
-      "role": "short_2",
-      "format": "shorts",
-      "duration_sec": 47.0,
-      "views": 15,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.0667,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-29T14:43:38Z"
     },
     {
       "video_id": "X1YVPuJgJak",
@@ -972,6 +955,23 @@
       "published_at": "2026-12-16T13:30:06Z"
     },
     {
+      "video_id": "mLgQU117VcI",
+      "title": "मरते समय रुद्राक्ष पहनने से यमदूत क्यों भागते हैं? #Shorts",
+      "cluster_id": "garuda_shiva_yamdoot_20261228",
+      "role": "short_2",
+      "format": "shorts",
+      "duration_sec": 47.0,
+      "views": 10,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.1,
+      "avg_view_percentage": 61.18,
+      "avg_view_duration_sec": 28.0,
+      "watch_minutes": 2.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-29T14:43:38Z"
+    },
+    {
       "video_id": "FOvT8GTTYLA",
       "title": "मृत्यु के समय पापी आत्मा को यमदूत कहाँ से घसीटते हैं? #Shorts",
       "cluster_id": "garuda_shani_karma_20261226",
@@ -982,9 +982,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 35.09,
+      "avg_view_duration_sec": 15.0,
+      "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-29T13:36:02Z"
     },
@@ -1016,9 +1016,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
-      "watch_minutes": 0.0,
+      "avg_view_percentage": 516.74,
+      "avg_view_duration_sec": 237.0,
+      "watch_minutes": 4.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-29T14:43:25Z"
     },
@@ -1050,8 +1050,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 13.65,
-      "avg_view_duration_sec": 6.0,
+      "avg_view_percentage": 10.23,
+      "avg_view_duration_sec": 4.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-24T20:16:43Z"
@@ -1169,8 +1169,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
+      "avg_view_percentage": 32.8,
+      "avg_view_duration_sec": 16.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-29T14:43:17Z"
@@ -1254,8 +1254,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 0.0,
-      "avg_view_duration_sec": 0.0,
+      "avg_view_percentage": 5.54,
+      "avg_view_duration_sec": 32.0,
       "watch_minutes": 0.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-29T14:43:41Z"
