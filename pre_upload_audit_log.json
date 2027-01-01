@@ -537,5 +537,34 @@
         "reason": "vision QA unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again "
       }
     }
+  },
+  {
+    "checked_at": "2027-01-01T18:59:57.899361+00:00",
+    "video": "final_upload.mp4",
+    "format": "long_form",
+    "duration_sec": 403.1,
+    "before_seo_score": 98,
+    "after_seo_score": 98,
+    "before_issues": [],
+    "remaining_issues": [],
+    "fixes_applied": [],
+    "thumbnail": {
+      "checked": true,
+      "enhanced": false,
+      "before": {
+        "w": 1280,
+        "h": 720,
+        "brightness": 59.8,
+        "contrast": 57.4
+      },
+      "vision_qa": {
+        "checked": true,
+        "passed": true,
+        "score": 9,
+        "subject_match": true,
+        "reason": "Clear depiction of Lord Yamraj on his buffalo with accurately spelled Devanagari text directly matching the Ekadashi punishment topic.",
+        "model": "gemini-3.5-flash"
+      }
+    }
   }
 ]

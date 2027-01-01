@@ -1,210 +1,209 @@
 {
-  "fetched_at_ist": "2026-12-29T05:23:54.911009+05:30",
+  "fetched_at_ist": "2027-01-01T23:57:14.402064+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
       "keyword": "ekadashi",
-      "avg_7d": 38.2,
-      "recent_24h_avg": 54.2,
-      "momentum": 18.6,
-      "property": "youtube"
+      "avg_7d": 30.1,
+      "recent_24h_avg": 57.2,
+      "momentum": 31.6,
+      "property": "web"
     },
     {
       "keyword": "ekadashi",
-      "avg_7d": 47.8,
-      "recent_24h_avg": 63.7,
-      "momentum": 18.5,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 18.9,
-      "recent_24h_avg": 21.9,
-      "momentum": 3.5,
-      "property": "youtube"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 70.2,
-      "recent_24h_avg": 73.0,
-      "momentum": 3.3,
-      "property": "web"
-    },
-    {
-      "keyword": "bhagavad gita",
-      "avg_7d": 23.0,
-      "recent_24h_avg": 23.7,
-      "momentum": 0.9,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 6.8,
-      "recent_24h_avg": 7.2,
-      "momentum": 0.4,
+      "avg_7d": 31.8,
+      "recent_24h_avg": 52.6,
+      "momentum": 24.2,
       "property": "youtube"
     },
     {
       "keyword": "krishna",
-      "avg_7d": 24.9,
-      "recent_24h_avg": 25.0,
-      "momentum": 0.2,
-      "property": "youtube"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 2.3,
-      "recent_24h_avg": 2.4,
-      "momentum": 0.2,
+      "avg_7d": 65.9,
+      "recent_24h_avg": 76.0,
+      "momentum": 11.8,
       "property": "web"
     },
     {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.1,
-      "momentum": 0.1,
+      "keyword": "hanuman",
+      "avg_7d": 41.8,
+      "recent_24h_avg": 51.9,
+      "momentum": 11.8,
+      "property": "web"
+    },
+    {
+      "keyword": "hanuman chalisa",
+      "avg_7d": 30.1,
+      "recent_24h_avg": 38.3,
+      "momentum": 9.5,
+      "property": "web"
+    },
+    {
+      "keyword": "krishna",
+      "avg_7d": 27.6,
+      "recent_24h_avg": 29.8,
+      "momentum": 2.6,
       "property": "youtube"
     },
     {
+      "keyword": "jyotirlinga",
+      "avg_7d": 23.4,
+      "recent_24h_avg": 24.2,
+      "momentum": 1.0,
+      "property": "web"
+    },
+    {
+      "keyword": "bhagavad gita",
+      "avg_7d": 6.2,
+      "recent_24h_avg": 7.0,
+      "momentum": 1.0,
+      "property": "web"
+    },
+    {
+      "keyword": "kailash parvat",
+      "avg_7d": 0.8,
+      "recent_24h_avg": 0.9,
+      "momentum": 0.1,
+      "property": "web"
+    },
+    {
+      "keyword": "sanatan dharma",
+      "avg_7d": 0.1,
+      "recent_24h_avg": 0.1,
+      "momentum": 0.1,
+      "property": "web"
+    },
+    {
       "keyword": "mahabharat",
-      "avg_7d": 2.0,
-      "recent_24h_avg": 2.0,
+      "avg_7d": 2.2,
+      "recent_24h_avg": 2.2,
       "momentum": 0.0,
       "property": "youtube"
     },
     {
       "keyword": "ayodhya",
-      "avg_7d": 1.1,
-      "recent_24h_avg": 1.1,
+      "avg_7d": 1.2,
+      "recent_24h_avg": 1.2,
       "momentum": 0.0,
       "property": "youtube"
-    },
-    {
-      "keyword": "shiv puran",
-      "avg_7d": 0.0,
-      "recent_24h_avg": 0.0,
-      "momentum": 0.0,
-      "property": "web"
     }
   ],
   "rising_queries": [
     {
-      "query": "january ekadashi 2027",
+      "query": "when is ekadashi in january 2027",
+      "seed": "ekadashi",
+      "growth": "+1,400%",
+      "property": "web"
+    },
+    {
+      "query": "january 2027 ekadashi",
       "seed": "ekadashi",
       "growth": "+1,100%",
       "property": "web"
     },
     {
-      "query": "iskcon ekadashi calendar 2027",
+      "query": "january ekadashi",
       "seed": "ekadashi",
-      "growth": "+1,050%",
+      "growth": "+1,100%",
       "property": "web"
     },
     {
-      "query": "saphala ekadashi",
-      "seed": "ekadashi",
-      "growth": "+1,000%",
-      "property": "web"
-    },
-    {
-      "query": "ekadashi january",
+      "query": "ekadashi january 2027 date and time",
       "seed": "ekadashi",
       "growth": "+1,000%",
       "property": "web"
     },
     {
-      "query": "bharat gaurav train 12 jyotirlinga ticket price",
-      "seed": "jyotirlinga",
+      "query": "sri krishna sweets kavundampalayam",
+      "seed": "krishna",
+      "growth": "Breakout",
+      "property": "web"
+    },
+    {
+      "query": "astronaut kalpana krishna",
+      "seed": "krishna",
+      "growth": "+4,900%",
+      "property": "web"
+    },
+    {
+      "query": "krishna kotipalli",
+      "seed": "krishna",
+      "growth": "+1,250%",
+      "property": "web"
+    },
+    {
+      "query": "krishna mukherjee",
+      "seed": "krishna",
+      "growth": "+600%",
+      "property": "web"
+    },
+    {
+      "query": "hanuman ashtami 2026",
+      "seed": "hanuman",
       "growth": "+950%",
       "property": "web"
     },
     {
-      "query": "12 jyotirlinga name and place list in hindi",
-      "seed": "jyotirlinga",
-      "growth": "+350%",
-      "property": "web"
-    },
-    {
-      "query": "hotel near grishneshwar jyotirlinga",
-      "seed": "jyotirlinga",
+      "query": "hanuman mandir cp",
+      "seed": "hanuman",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "bhimashankar jyotirlinga timing",
-      "seed": "jyotirlinga",
-      "growth": "+60%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita for pregnancy",
-      "seed": "bhagavad gita",
-      "growth": "+170%",
-      "property": "web"
-    },
-    {
-      "query": "bhagavad gita me kitne shlok hai",
-      "seed": "bhagavad gita",
-      "growth": "+120%",
-      "property": "web"
-    },
-    {
-      "query": "best bhagavad gita book",
-      "seed": "bhagavad gita",
+      "query": "jai hanuman movie",
+      "seed": "hanuman",
       "growth": "+70%",
       "property": "web"
     },
     {
-      "query": "best quotes from bhagavad gita in sanskrit",
-      "seed": "bhagavad gita",
-      "growth": "+60%",
+      "query": "hanuman ansh hindi on which ott platform",
+      "seed": "hanuman",
+      "growth": "+50%",
       "property": "web"
     }
   ],
   "top_queries": [
     "2027 ekadashi",
+    "january ekadashi",
+    "january 2027 ekadashi",
     "ekadashi kab hai",
-    "ekadashi january",
-    "ekadashi 2026",
-    "jyotirlinga 12",
-    "bhimashankar jyotirlinga",
-    "grishneshwar jyotirlinga",
-    "omkareshwar jyotirlinga",
-    "bhagavad gita pdf",
-    "bhagavad gita telugu",
-    "the bhagavad gita",
-    "bhagavad gita hindi"
+    "radha krishna",
+    "shri krishna",
+    "krishna ji",
+    "sri krishna",
+    "hanuman chalisa",
+    "hanuman ji",
+    "hanuman mandir",
+    "hanuman ansh"
   ],
   "youtube_hindi_suggestions": {
     "ekadashi": [
       "ekadashi kab hai",
-      "एकादशी की कथा",
-      "एकादशी",
-      "एकादशी व्रत कथा",
-      "एकादशी के तारीख की है",
-      "एकादशी की कहानी",
       "ekadashi vrat katha",
-      "एकादशी के भजन"
+      "ekadashi bhajan",
+      "ekadashi ka bhajan",
+      "एकादशी कब है",
+      "एकादशी कब की है",
+      "एकादशी की कथा",
+      "एकादशी व्रत कथा"
     ],
-    "jyotirlinga": [
-      "jyotirlinga stotram",
-      "jyotirlinga in maharashtra tour",
-      "jyotirlinga movie",
-      "jyotirlinga 12 story",
-      "jyotirlinga bhajan",
-      "jyotirlinga name",
-      "jyotirlinga 12 song",
-      "jyotirlinga 12 name"
+    "krishna": [
+      "krishna bhajan",
+      "krishna",
+      "krishna leela",
+      "krishna song",
+      "krishna ji ke bhajan",
+      "krishna lila",
+      "krishna songs"
     ],
-    "bhagavad gita": [
-      "bhagavad gita",
-      "bhagavad gita song",
-      "bhagavad gita hindi",
-      "bhagavad gita daily",
-      "bhagavad gita chapter 2",
-      "bhagavad gita gyan",
-      "bhagavad gita shlok",
-      "bhagavad gita gujarati"
+    "hanuman": [
+      "hanuman chalisa",
+      "hanuman ansh movie",
+      "hanuman song",
+      "hanuman bhajan",
+      "hanuman ansh song",
+      "hanuman ji ke bhajan",
+      "hanuman beniwal song",
+      "hanuman movie"
     ]
   },
   "india_rss_matches": []

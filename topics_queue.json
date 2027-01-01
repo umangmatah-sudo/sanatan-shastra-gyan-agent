@@ -1,5 +1,35 @@
 [
   {
+    "cluster_id": "ekadashi-garuda-purana-yamdoot-2027",
+    "sub_niche": "गरुड़ पुराण एवं एकादशी व्रत पापनाश रहस्य",
+    "playlist_title": "गरुड़ पुराण और एकादशी व्रत का गुप्त रहस्य",
+    "playlist_id": "PLNyOqoF_MM2o",
+    "status": "pending",
+    "pack_type": "paired_duo",
+    "source": "google_trends_watcher",
+    "trend_driver": "january 2027 ekadashi web search surge",
+    "panchang_date": "2027-01-01",
+    "long_1": {
+      "topic": "गरुड़ पुराण: एकादशी व्रत न रखने वाले जीव को यमलोक में कौन सी खौफनाक सजा मिलती है?",
+      "scripture_sources": "गरुड़ पुराण (प्रेत कल्प एवं धर्मकांड), पद्म पुराण (एकादशी माहात्म्य)",
+      "angle": "Explaining the afterlife karmic consequences mentioned in Garuda Purana for skipping or disrespecting Ekadashi fast, and how this sacred vrata grants immunity from Yamdoot tortures.",
+      "bridge_to_title": "एकादशी व्रत न करने वालों की यमलोक यात्रा का सच!",
+      "bridge_to_hook": "अगर आप भी एकादशी का व्रत छोड़ते हैं तो गरुड़ पुराण की यह खौफनाक चेतावनी जरूर सुनें!"
+    },
+    "shorts": [
+      {
+        "role": "short_1",
+        "target_long": "long_1",
+        "topic": "एकादशी पर अन्न खाने वालों को यमलोक में सजा",
+        "hook": "क्या आप भी एकादशी के दिन गलती से अन्न खा लेते हैं? रुकिए! यमलोक का यह सच आपको हिला देगा!",
+        "core_fact": "गरुड़ पुराण के अनुसार एकादशी के दिन समस्त पातक अन्न में आश्रय लेते हैं और इस दिन अन्न ग्रहण करने वाले जीव को यमलोक में तप्त लोहे की शिला पर लिटाया जाता है।"
+      }
+    ],
+    "uploaded_ids": {
+      "long_1": "XzqAs_b-l1s"
+    }
+  },
+  {
     "cluster_id": "garuda_shiva_yamdoot_20261228",
     "sub_niche": "गरुड़ पुराण एवं शिव भक्ति रहस्य",
     "playlist_title": "गरुड़ पुराण: मृत्यु रहस्य और यमलोक यात्रा",
