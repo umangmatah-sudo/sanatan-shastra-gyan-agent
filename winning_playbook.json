@@ -1,17 +1,17 @@
 {
   "winning_patterns": [
-    "Shorts format videos under 60 seconds generate significantly higher views and engagement scores compared to long-form videos (e.g., _X5eAG_1HAs with 199 views vs. 5PaCo51IdwY with 88 views).",
-    "Titles featuring direct questions combined with strong curiosity or fear-inducing elements like '1 भूल' (1 mistake) or 'खौफनाक सजाएं' (terrifying punishments) drive higher click-throughs and view counts.",
-    "High audience retention and loops occur when Shorts are kept tightly edited around 40 to 50 seconds, with retention percentages exceeding 100% on specific concise storytelling beats."
+    "Curiosity-driven titles addressing specific practical ritual mistakes (e.g., Ekadashi fast errors) yield the highest views (199 views) and engagement",
+    "Shorts of 45–55 seconds maintain high audience retention (55%+ average retention) compared to shorter under-40s clips",
+    "Long-form videos (6–7 minutes) exploring afterlife mysteries and Yamlok punishments generate higher watch time and subscriber conversion"
   ],
   "patterns_to_avoid": [
-    "Long-form deep dive videos (ranging from 390 to 460 seconds) suffer from very low retention rates (often dropping below 25-30%) and lower overall view velocities.",
-    "Generic titles lacking a specific hook, warning, or emotional trigger result in minimal algorithmic pickup and low engagement scores.",
-    "Extremely short view durations caused by weak hooks within the first 3 seconds, leading to immediate drop-offs."
+    "Abstract or obscure scriptural concepts without direct personal relevance (e.g., reverse tree symbolism in Gita) fail to generate interest",
+    "Overly graphic or purely shock-focused hooks without actionability (e.g., boiling blood in Vaitarni river) result in drop-offs and poor retention (10.2%)",
+    "Generic title structures lacking urgency or clear consequence fail to cross low view thresholds"
   ],
   "recommended_angles": [
-    "Ekadashi and ritual mistakes: Focus on hidden ritual pitfalls and strict rules that people inadvertently break, framing it around avoiding negative karmic consequences.",
-    "Garuda Purana and Yamloka secrets: Tap into the morbid curiosity surrounding death, soul journeys, Yamdoot interactions, and post-death punishments.",
-    "Mythological loops and lesser-known boons: Highlight unique divine exchanges, curses, or obscure secrets from epics like the Mahabharata and Ramayana using high-stakes question hooks."
+    "Framing titles around common devotional mistakes with severe scriptural consequences (e.g., '1 भूल जो आपका व्रत नष्ट कर सकती है')",
+    "Explaining Garud Puran afterlife rules with practical daily-life takeaways for 45-55 second Shorts",
+    "Long-form storytelling focusing on Yamlok consequences and ritual safeguards during key Ekadashi and festival dates"
   ]
 }

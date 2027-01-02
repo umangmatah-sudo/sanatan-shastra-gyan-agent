@@ -1,12 +1,12 @@
 {
-  "synced_at": "2027-01-01T12:23:08.821644+00:00",
-  "total_videos": 58,
+  "synced_at": "2027-01-02T11:13:03.999171+00:00",
+  "total_videos": 60,
   "clusters": {
     "legacy": {
       "videos": 26,
-      "total_views": 6577,
+      "total_views": 6580,
       "total_likes": 338,
-      "avg_views": 252.96,
+      "avg_views": 253.08,
       "like_view_ratio": 0.0514
     },
     "jyotirlinga_rudra_mysteries_20261208": {
@@ -46,10 +46,10 @@
     },
     "mokshada_ekadashi_vaikuntha_2026": {
       "videos": 1,
-      "total_views": 38,
+      "total_views": 40,
       "total_likes": 1,
-      "avg_views": 38.0,
-      "like_view_ratio": 0.0263
+      "avg_views": 40.0,
+      "like_view_ratio": 0.025
     },
     "vishnu_puran_sudarshan_chakra_secrets": {
       "videos": 1,
@@ -67,10 +67,10 @@
     },
     "dead_body_not_left_alone_2026": {
       "videos": 2,
-      "total_views": 79,
+      "total_views": 80,
       "total_likes": 1,
-      "avg_views": 39.5,
-      "like_view_ratio": 0.0127
+      "avg_views": 40.0,
+      "like_view_ratio": 0.0125
     },
     "hanuman_shani_karma_secret_2026": {
       "videos": 1,
@@ -141,23 +141,30 @@
       "total_likes": 2,
       "avg_views": 38.0,
       "like_view_ratio": 0.0263
+    },
+    "ekadashi-garuda-purana-yamdoot-2027": {
+      "videos": 2,
+      "total_views": 29,
+      "total_likes": 4,
+      "avg_views": 14.5,
+      "like_view_ratio": 0.1379
     }
   },
   "format_summary": {
     "long_form": {
-      "count": 21,
-      "total_views": 953,
-      "avg_views": 45.38,
-      "avg_like_ratio": 0.0241,
-      "avg_view_percentage": 31.39,
+      "count": 22,
+      "total_views": 981,
+      "avg_views": 44.59,
+      "avg_like_ratio": 0.0255,
+      "avg_view_percentage": 31.34,
       "total_subscribers_gained": 2
     },
     "shorts": {
-      "count": 37,
-      "total_views": 9248,
-      "avg_views": 249.95,
-      "avg_like_ratio": 0.0664,
-      "avg_view_percentage": 66.11,
+      "count": 38,
+      "total_views": 9255,
+      "avg_views": 243.55,
+      "avg_like_ratio": 0.0666,
+      "avg_view_percentage": 66.18,
       "total_subscribers_gained": 29
     }
   },
@@ -181,9 +188,9 @@
     {
       "cluster_id": "legacy",
       "videos": 26,
-      "total_views": 6577,
+      "total_views": 6580,
       "total_likes": 338,
-      "avg_views": 252.96,
+      "avg_views": 253.08,
       "like_view_ratio": 0.0514
     },
     {
@@ -502,10 +509,10 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 506.0,
-      "views": 120,
+      "views": 121,
       "likes": 2,
       "comments": 0,
-      "like_view_ratio": 0.0167,
+      "like_view_ratio": 0.0165,
       "avg_view_percentage": 35.72,
       "avg_view_duration_sec": 180.0,
       "watch_minutes": 321.0,
@@ -523,9 +530,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 31.65,
-      "avg_view_duration_sec": 130.0,
-      "watch_minutes": 82.0,
+      "avg_view_percentage": 31.32,
+      "avg_view_duration_sec": 128.0,
+      "watch_minutes": 84.0,
       "subscribers_gained": 1,
       "published_at": "2026-12-27T17:37:10Z"
     },
@@ -570,10 +577,10 @@
       "role": "long_form",
       "format": "long_form",
       "duration_sec": 70.0,
-      "views": 79,
+      "views": 81,
       "likes": 4,
       "comments": 1,
-      "like_view_ratio": 0.0506,
+      "like_view_ratio": 0.0494,
       "avg_view_percentage": 63.93,
       "avg_view_duration_sec": 44.0,
       "watch_minutes": 18.0,
@@ -591,9 +598,9 @@
       "likes": 2,
       "comments": 0,
       "like_view_ratio": 0.0278,
-      "avg_view_percentage": 21.0,
-      "avg_view_duration_sec": 96.0,
-      "watch_minutes": 103.0,
+      "avg_view_percentage": 20.63,
+      "avg_view_duration_sec": 94.0,
+      "watch_minutes": 104.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-28T21:44:44Z"
     },
@@ -604,10 +611,10 @@
       "role": "short_1",
       "format": "shorts",
       "duration_sec": 54.0,
-      "views": 58,
+      "views": 59,
       "likes": 1,
       "comments": 1,
-      "like_view_ratio": 0.0172,
+      "like_view_ratio": 0.0169,
       "avg_view_percentage": 55.83,
       "avg_view_duration_sec": 30.0,
       "watch_minutes": 12.0,
@@ -700,6 +707,23 @@
       "published_at": "2026-12-05T15:39:06Z"
     },
     {
+      "video_id": "bKDqPiFjkWI",
+      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
+      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 297.0,
+      "views": 40,
+      "likes": 1,
+      "comments": 0,
+      "like_view_ratio": 0.025,
+      "avg_view_percentage": 15.54,
+      "avg_view_duration_sec": 46.0,
+      "watch_minutes": 25.0,
+      "subscribers_gained": 0,
+      "published_at": "2026-12-16T12:30:09Z"
+    },
+    {
       "video_id": "kXNkASbgH6o",
       "title": "एकादशी व्रत और द्वादशी पारण: क्या आप भी करते हैं ये भूल? | Ekadashi Parana",
       "cluster_id": "dwadashi_ekadashi_parana_secrets",
@@ -715,23 +739,6 @@
       "watch_minutes": 53.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-21T12:11:00Z"
-    },
-    {
-      "video_id": "bKDqPiFjkWI",
-      "title": "जब पुत्र के एक व्रत ने पिता को नरक की अग्नि से निकाला!",
-      "cluster_id": "mokshada_ekadashi_vaikuntha_2026",
-      "role": "long_1",
-      "format": "long_form",
-      "duration_sec": 297.0,
-      "views": 38,
-      "likes": 1,
-      "comments": 0,
-      "like_view_ratio": 0.0263,
-      "avg_view_percentage": 15.54,
-      "avg_view_duration_sec": 46.0,
-      "watch_minutes": 25.0,
-      "subscribers_gained": 0,
-      "published_at": "2026-12-16T12:30:09Z"
     },
     {
       "video_id": "N36x4S8Qo8s",
@@ -836,6 +843,23 @@
       "published_at": "2026-12-19T07:55:37Z"
     },
     {
+      "video_id": "XzqAs_b-l1s",
+      "title": "एकादशी न करने पर यमराज इतनी भयानक सजा क्यों देते हैं?",
+      "cluster_id": "ekadashi-garuda-purana-yamdoot-2027",
+      "role": "long_1",
+      "format": "long_form",
+      "duration_sec": 404.0,
+      "views": 23,
+      "likes": 2,
+      "comments": 0,
+      "like_view_ratio": 0.087,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2027-01-01T19:02:35Z"
+    },
+    {
       "video_id": "OtvgJqS6W10",
       "title": "मृत्यु के बाद अकेला क्यों? #Shorts",
       "cluster_id": "dead_body_not_left_alone_2026",
@@ -863,9 +887,9 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 23.2,
-      "avg_view_duration_sec": 91.0,
-      "watch_minutes": 18.0,
+      "avg_view_percentage": 22.91,
+      "avg_view_duration_sec": 90.0,
+      "watch_minutes": 21.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-24T18:02:28Z"
     },
@@ -1057,6 +1081,23 @@
       "published_at": "2026-12-24T20:16:43Z"
     },
     {
+      "video_id": "h_G-8TmBcSE",
+      "title": "एकादशी पर अन्न छूते ही क्यों मिलता है यमलोक? #Shorts",
+      "cluster_id": "ekadashi-garuda-purana-yamdoot-2027",
+      "role": "short_1",
+      "format": "shorts",
+      "duration_sec": 35.0,
+      "views": 6,
+      "likes": 2,
+      "comments": 0,
+      "like_view_ratio": 0.3333,
+      "avg_view_percentage": 0.0,
+      "avg_view_duration_sec": 0.0,
+      "watch_minutes": 0.0,
+      "subscribers_gained": 0,
+      "published_at": "2027-01-01T19:26:16Z"
+    },
+    {
       "video_id": "tYCd7eCLVdg",
       "title": "हनुमान जी अपनी ही शक्तियां क्यों भूल गए थे? ऋषियों के श्राप की कथा",
       "cluster_id": "hanuman_chiranjeevi_01",
@@ -1135,8 +1176,8 @@
       "likes": 0,
       "comments": 0,
       "like_view_ratio": 0.0,
-      "avg_view_percentage": 55.27,
-      "avg_view_duration_sec": 23.0,
+      "avg_view_percentage": 57.79,
+      "avg_view_duration_sec": 24.0,
       "watch_minutes": 1.0,
       "subscribers_gained": 0,
       "published_at": "2026-12-27T19:17:08Z"
