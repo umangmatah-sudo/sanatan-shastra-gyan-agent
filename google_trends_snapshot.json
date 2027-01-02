@@ -1,79 +1,37 @@
 {
-  "fetched_at_ist": "2027-01-02T00:46:42.510724+05:30",
+  "fetched_at_ist": "2027-01-02T23:14:35.692351+05:30",
   "geo": "IN",
   "top_niche_keywords": [
     {
-      "keyword": "ekadashi",
-      "avg_7d": 30.8,
-      "recent_24h_avg": 58.5,
-      "momentum": 32.3,
+      "keyword": "hanuman chalisa",
+      "avg_7d": 29.7,
+      "recent_24h_avg": 35.0,
+      "momentum": 6.2,
       "property": "web"
-    },
-    {
-      "keyword": "ekadashi",
-      "avg_7d": 32.2,
-      "recent_24h_avg": 52.4,
-      "momentum": 23.5,
-      "property": "youtube"
     },
     {
       "keyword": "hanuman",
-      "avg_7d": 42.0,
-      "recent_24h_avg": 51.5,
-      "momentum": 11.1,
-      "property": "web"
-    },
-    {
-      "keyword": "krishna",
-      "avg_7d": 62.9,
-      "recent_24h_avg": 71.5,
-      "momentum": 10.0,
-      "property": "web"
-    },
-    {
-      "keyword": "hanuman chalisa",
-      "avg_7d": 28.7,
-      "recent_24h_avg": 36.1,
-      "momentum": 8.6,
-      "property": "web"
-    },
-    {
-      "keyword": "krishna",
-      "avg_7d": 27.1,
-      "recent_24h_avg": 28.6,
-      "momentum": 1.8,
+      "avg_7d": 27.0,
+      "recent_24h_avg": 30.5,
+      "momentum": 4.0,
       "property": "youtube"
     },
     {
-      "keyword": "bhagavad gita",
-      "avg_7d": 6.3,
-      "recent_24h_avg": 7.1,
-      "momentum": 1.0,
-      "property": "web"
-    },
-    {
-      "keyword": "jyotirlinga",
-      "avg_7d": 23.8,
-      "recent_24h_avg": 24.5,
-      "momentum": 0.9,
-      "property": "web"
+      "keyword": "mahabharat",
+      "avg_7d": 2.2,
+      "recent_24h_avg": 2.2,
+      "momentum": 0.0,
+      "property": "youtube"
     },
     {
       "keyword": "sanatan dharma",
-      "avg_7d": 0.1,
-      "recent_24h_avg": 0.2,
-      "momentum": 0.2,
-      "property": "web"
-    },
-    {
-      "keyword": "kailash parvat",
-      "avg_7d": 0.8,
-      "recent_24h_avg": 0.8,
+      "avg_7d": 0.0,
+      "recent_24h_avg": 0.0,
       "momentum": 0.0,
       "property": "web"
     },
     {
-      "keyword": "shiv puran",
+      "keyword": "vishnu puran",
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
@@ -84,34 +42,38 @@
       "avg_7d": 0.0,
       "recent_24h_avg": 0.0,
       "momentum": 0.0,
+      "property": "youtube"
+    },
+    {
+      "keyword": "shiv puran",
+      "avg_7d": 0.1,
+      "recent_24h_avg": 0.0,
+      "momentum": -0.1,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ramayan",
+      "avg_7d": 4.8,
+      "recent_24h_avg": 4.5,
+      "momentum": -0.3,
+      "property": "youtube"
+    },
+    {
+      "keyword": "ayodhya",
+      "avg_7d": 17.2,
+      "recent_24h_avg": 16.4,
+      "momentum": -1.0,
+      "property": "web"
+    },
+    {
+      "keyword": "krishna",
+      "avg_7d": 64.9,
+      "recent_24h_avg": 62.1,
+      "momentum": -3.3,
       "property": "web"
     }
   ],
   "rising_queries": [
-    {
-      "query": "when is ekadashi in january 2027",
-      "seed": "ekadashi",
-      "growth": "+1,500%",
-      "property": "web"
-    },
-    {
-      "query": "ekadashi january 2027 date and time",
-      "seed": "ekadashi",
-      "growth": "+1,100%",
-      "property": "web"
-    },
-    {
-      "query": "january ekadashi",
-      "seed": "ekadashi",
-      "growth": "+1,000%",
-      "property": "web"
-    },
-    {
-      "query": "january mein ekadashi kab ki hai",
-      "seed": "ekadashi",
-      "growth": "+1,000%",
-      "property": "web"
-    },
     {
       "query": "hanuman ashtami 2026",
       "seed": "hanuman",
@@ -119,72 +81,72 @@
       "property": "web"
     },
     {
-      "query": "hanuman mandir cp",
+      "query": "prachin hanuman mandir",
       "seed": "hanuman",
       "growth": "+80%",
       "property": "web"
     },
     {
+      "query": "hanuman mandir cp",
+      "seed": "hanuman",
+      "growth": "+60%",
+      "property": "web"
+    },
+    {
       "query": "jai hanuman movie",
       "seed": "hanuman",
-      "growth": "+70%",
+      "growth": "+60%",
       "property": "web"
     },
     {
-      "query": "hanuman ansh hindi on which ott platform",
-      "seed": "hanuman",
-      "growth": "+50%",
+      "query": "mahabharat indraprastha",
+      "seed": "mahabharat",
+      "growth": "+130%",
       "property": "web"
     },
     {
-      "query": "sri krishna sweets kavundampalayam",
-      "seed": "krishna",
-      "growth": "Breakout",
+      "query": "lakhinandan lahon krishna mahabharat flute",
+      "seed": "mahabharat",
+      "growth": "+100%",
       "property": "web"
     },
     {
-      "query": "astronaut kalpana krishna",
-      "seed": "krishna",
-      "growth": "+3,800%",
+      "query": "mahabharat murders",
+      "seed": "mahabharat",
+      "growth": "+80%",
       "property": "web"
     },
     {
-      "query": "krishna kotipalli",
-      "seed": "krishna",
-      "growth": "+1,000%",
-      "property": "web"
-    },
-    {
-      "query": "krishna mukherjee",
-      "seed": "krishna",
-      "growth": "+650%",
+      "query": "mayur verma mahabharat",
+      "seed": "mahabharat",
+      "growth": "+80%",
       "property": "web"
     }
   ],
   "top_queries": [
-    "2027 ekadashi",
-    "january ekadashi",
-    "ekadashi kab hai",
-    "ekadashi 2026",
+    "hanuman chalisa lyrics",
+    "hanuman chalisa pdf",
+    "hanuman chalisa telugu",
+    "hanuman chalisa hindi",
     "hanuman chalisa",
     "hanuman ji",
     "hanuman mandir",
     "hanuman ansh",
-    "radha krishna",
-    "shri krishna",
-    "krishna ji",
-    "sri krishna"
+    "mahabharat mein",
+    "krishna mahabharat",
+    "krishna",
+    "mahabharat arjun"
   ],
   "youtube_hindi_suggestions": {
-    "ekadashi": [
-      "ekadashi kab hai",
-      "ekadashi vrat katha",
-      "ekadashi bhajan",
-      "एकादशी कब है",
-      "एकादशी कब की है",
-      "एकादशी की कथा",
-      "एकादशी व्रत कथा",
-      "एकादशी की आरती"
+    "hanuman chalisa": [
+      "hanuman chalisa",
+      "hanuman chalisa fast",
+      "hanuman chalisa dj",
+      "hanuman chalisa ringtone",
+      "hanuman chalisa lyrics",
+      "hanuman chalisa lofi",
+      "हनुमान चालीसा हनुमान चालीसा",
+      "हनुमान चालीसा सुनाइए"
     ],
     "hanuman": [
       "hanuman chalisa",
@@ -193,17 +155,18 @@
       "hanuman bhajan",
       "hanuman ansh song",
       "hanuman ji ke bhajan",
-      "hanuman beniwal song",
-      "hanuman movie"
+      "hanuman movie",
+      "hanuman beniwal song"
     ],
-    "krishna": [
-      "krishna bhajan",
-      "krishna",
-      "krishna leela",
-      "krishna song",
-      "krishna ji ke bhajan",
-      "krishna lila",
-      "krishna songs"
+    "mahabharat": [
+      "mahabharat",
+      "mahabharat song",
+      "mahabharat bhag 1",
+      "mahabharat mahabharat",
+      "mahabharat yudh",
+      "mahabharat abhimanyu vadh",
+      "mahabharat 1",
+      "mahabharat full episode"
     ]
   },
   "india_rss_matches": []
